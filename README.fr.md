@@ -4,6 +4,10 @@
 
 # NeoMundi Evidence
 
+**Des opérations IA aux preuves vérifiables.**
+
+Le Gateway Evidence permet la vérification indépendante des enregistrements de mesure et des archives pris en charge. Cette couche soutient l'approche Evidence Packs, en commençant par la documentation EU AI Act ; elle ne génère pas les dossiers et ne juge pas la conformité.
+
 **Un résultat d'IA est contesté. Pouvez-vous prouver ce qui s'est passé ?**
 
 **Des observations de l'IA aux preuves vérifiables indépendamment.**
@@ -25,7 +29,7 @@ Conservez des preuves techniques, vérifiez leur intégrité et transmettez des 
 **Mesure → Station → Evidence → Gateway**
 
 [![Mesure](https://img.shields.io/badge/Mesure-Mesurer-2563eb?style=flat-square)](https://github.com/neomundi-io/neomundi-runtime-measurement)
-[![Intégrations](https://img.shields.io/badge/Int%C3%A9grations-7%20frameworks-7c3aed?style=flat-square)](https://github.com/neomundi-io/neomundi-integrations)
+[![Intégrations](https://img.shields.io/badge/Int%C3%A9grations-Catalogue-7c3aed?style=flat-square)](https://github.com/neomundi-io/neomundi-integrations)
 [![Station](https://img.shields.io/badge/Station-Observer-0f766e?style=flat-square)](https://github.com/neomundi-io/neomundi-station-public)
 [![Evidence](https://img.shields.io/badge/Evidence-Vérifier-D4A545?style=flat-square)](verifier/README.fr.md)
 [![Gateway](https://img.shields.io/badge/Gateway-Intégrer-475569?style=flat-square)](https://github.com/neomundi-io/neomundi-evidence-gateway)
