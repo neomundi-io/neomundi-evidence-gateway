@@ -1,0 +1,468 @@
+{
+  "note": "level_v1 : la couverture telle que l'archive originale du 2026-11-28 la publie. level_v3 : la meme, recalculee le 2026-11-29 par le moteur corrige (EVPACK-046), sur les MEMES items et le MEME referentiel. Aucune mesure n'a ete refaite.",
+  "referential": {
+    "id": "eu-ai-act",
+    "version": "2026-07-27",
+    "status": "proposed",
+    "sha256": "fa53ead8d49da986a8bbe4bea86e4400d39be85199d16e3de568dadbf50de3cc"
+  },
+  "mapping": {
+    "id": "eu-ai-act-postmarket",
+    "version": "0.1.0",
+    "status": "proposed",
+    "sha256": "ee5161a7e9df82f97979a6248caf18694187696c37ea4fdeb862bbe220efb974",
+    "legal_review": {
+      "not_reviewed": 30,
+      "reviewed": 0,
+      "reviewed_with_reservations": 0
+    }
+  },
+  "counts_v1": {
+    "partially_documented": 5,
+    "evidence_missing": 5,
+    "not_covered": 8,
+    "not_assessable": 12
+  },
+  "counts_v3": {
+    "partially_documented": 10,
+    "not_covered": 8,
+    "not_assessable": 12
+  },
+  "requirements": [
+    {
+      "requirement": "AIA-ART72-1",
+      "level_v1": "partially_documented",
+      "level_v3": "partially_documented",
+      "moved": false,
+      "method": "Description technique du dispositif d'observation effectivement en service sur le périmètre : ce qui est mesuré, par quel évaluateur, à quelle fréquence, avec quelle couverture et quelles absences. [preuve bornée aux 50 premiers items sur 248]",
+      "reason": null,
+      "limits": [
+        "NeoMundi est UN COMPOSANT du système de surveillance, pas le système.",
+        "Le dossier n'établit pas la proportionnalité exigée par le texte."
+      ],
+      "complementary": [
+        "La documentation du système de surveillance dans son ensemble."
+      ],
+      "legal_review": "not_reviewed",
+      "evidence_count": 50
+    },
+    {
+      "requirement": "AIA-ART72-2",
+      "level_v1": "evidence_missing",
+      "level_v3": "partially_documented",
+      "moved": true,
+      "method": "Décompte et répartition temporelle des observations du périmètre portant au moins un signal `measured`, groupées par `measurement_version` et par empreinte d'évaluateur, avec le ratio de couverture et la liste nominative des signaux non mesurés et de leur raison. [preuve bornée aux 50 premiers items sur 248]",
+      "reason": null,
+      "limits": [
+        "🔴 « Collecter » et « documenter » sont couverts ; « ANALYSER » ne l'est pas. Le dossier porte les données et leur provenance, aucune analyse.",
+        "🔴 Le périmètre n'est pas le système : il couvre les interactions INSTRUMENTÉES, et le dossier ne peut établir quelle part de l'usage réel elles représentent.",
+        "🔴 Les signaux NeoMundi ne sont pas des métriques d'exactitude.",
+        "Deux observations de version de mesure ou d'empreinte d'évaluateur différentes ne sont pas comparables : le dossier les sépare au lieu de les agréger.",
+        "⚠ Les observations historiques sans version de mesure portent la mention du repli gelé à 3.1.0."
+      ],
+      "complementary": [
+        "Le plan de surveillance après commercialisation (art. 72(3)).",
+        "L'analyse documentée de ces données par le fournisseur.",
+        "La démonstration que le périmètre instrumenté est représentatif de l'usage."
+      ],
+      "legal_review": "not_reviewed",
+      "evidence_count": 50
+    },
+    {
+      "requirement": "AIA-ART72-3",
+      "level_v1": "not_covered",
+      "level_v3": "not_covered",
+      "moved": false,
+      "method": null,
+      "reason": "Le plan est un document du fournisseur.",
+      "limits": [],
+      "complementary": [],
+      "legal_review": "not_reviewed",
+      "evidence_count": 0
+    },
+    {
+      "requirement": "AIA-ANNEXIV-9",
+      "level_v1": "partially_documented",
+      "level_v3": "partially_documented",
+      "moved": false,
+      "method": "Le dossier publie la description du dispositif d'évaluation runtime, ses versions, ses empreintes et sa couverture effective. [preuve bornée aux 50 premiers items sur 248]",
+      "reason": null,
+      "limits": [
+        "Le plan lui-même reste à écrire par le fournisseur.",
+        "⚠ Le modèle de plan de la Commission est attendu d'ici le 2027-09-02 : cette correspondance restera partielle jusque-là."
+      ],
+      "complementary": [
+        "Le plan de surveillance après commercialisation."
+      ],
+      "legal_review": "not_reviewed",
+      "evidence_count": 50
+    },
+    {
+      "requirement": "AIA-ANNEXIV-2G",
+      "level_v1": "evidence_missing",
+      "level_v3": "partially_documented",
+      "moved": true,
+      "method": "Publication de la méthode de mesure employée : contrat de fil servi et son empreinte, `measurement_version`, `normalizer_version`, et par signal `prompt_template_hash`, `inference_config_hash`, `config_fingerprint`. [preuve bornée aux 50 premiers items sur 248]",
+      "reason": null,
+      "limits": [
+        "🔴 Ce sont les métriques d'une observation runtime, PAS des métriques d'exactitude ni de conformité. La correspondance porte sur l'obligation de DÉCRIRE les métriques employées.",
+        "🔴 Une empreinte identique garantit l'identité de CONFIGURATION, pas la reproductibilité du résultat : le juge de factualité n'est pas reproductible sur une entrée identique."
+      ],
+      "complementary": [
+        "Les procédures de validation et d'essai du système lui-même, et ses données d'essai."
+      ],
+      "legal_review": "not_reviewed",
+      "evidence_count": 50
+    },
+    {
+      "requirement": "AIA-ART26-5",
+      "level_v1": "not_assessable",
+      "level_v3": "not_assessable",
+      "moved": false,
+      "method": null,
+      "reason": "hors du périmètre déclaré : cette exigence vise deployer pour annex_iii_high_risk/annex_i_high_risk, et le dossier déclare provider / annex_iii_high_risk.",
+      "limits": [],
+      "complementary": [],
+      "legal_review": "not_reviewed",
+      "evidence_count": 0
+    },
+    {
+      "requirement": "AIA-ART26-6",
+      "level_v1": "not_assessable",
+      "level_v3": "not_assessable",
+      "moved": false,
+      "method": null,
+      "reason": "hors du périmètre déclaré : cette exigence vise deployer pour annex_iii_high_risk/annex_i_high_risk, et le dossier déclare provider / annex_iii_high_risk.",
+      "limits": [],
+      "complementary": [],
+      "legal_review": "not_reviewed",
+      "evidence_count": 0
+    },
+    {
+      "requirement": "AIA-ART15-3",
+      "level_v1": "not_covered",
+      "level_v3": "not_covered",
+      "moved": false,
+      "method": null,
+      "reason": "🔴 Un signal NeoMundi n'est pas une métrique d'exactitude, et aucune revendication n'est possible. Mesuré : `coherence_score` ne voit pas la fausseté et son seuil de 0,30 ne se déclenche jamais ; `semantic_instability_score` mesure l'orthographe ; le juge se déclenche sur le conflit et non sur l'erreur, des réponses marquées étaient vraies, un refus poli obtient une hallucination maximale, et il n'est pas reproductible sur une entrée identique ; `stability_score` est un agrégat ; les consignes de juge v2 et v3 sont non qualifiées sur 1 080 appels. Et les raisons publiées par le juge ont cité un contexte inexistant — 3 sur 5 fautives.",
+      "limits": [],
+      "complementary": [
+        "Une qualification métrologique indépendante d'au moins un signal."
+      ],
+      "legal_review": "not_reviewed",
+      "evidence_count": 0
+    },
+    {
+      "requirement": "AIA-ART15-4",
+      "level_v1": "evidence_missing",
+      "level_v3": "partially_documented",
+      "moved": true,
+      "method": "Variabilité observée d'une réponse à entrée répétée : `stability_score`, `semantic_instability_score`, `coherence_score`, `trajectory_points` ; et sur une campagne Station, la répétition d'un prompt gelé par empreinte. [preuve bornée aux 50 premiers items sur 248]",
+      "reason": null,
+      "limits": [
+        "🔴 `stability_score` est un AGRÉGAT (G / 0,60), pas une mesure directe de stabilité.",
+        "🔴 `semantic_instability_score` mesure l'ORTHOGRAPHE, non l'ambiguïté : « Combien ? » obtient 0,0.",
+        "La correspondance est retenue au titre de la VARIABILITÉ OBSERVÉE, jamais d'une métrique de robustesse."
+      ],
+      "complementary": [
+        "Les essais de robustesse du système ; l'analyse des boucles de rétroaction."
+      ],
+      "legal_review": "not_reviewed",
+      "evidence_count": 50
+    },
+    {
+      "requirement": "AIA-ART14",
+      "level_v1": "partially_documented",
+      "level_v3": "partially_documented",
+      "moved": false,
+      "method": "Publication de `advisory.review_recommendation`, `review_trigger`, `recommended_review_type`, `interpretation_policy`, et de l'invariant `execution_permission_changed: false`, contraint au niveau du schéma. [preuve bornée aux 50 premiers items sur 248]",
+      "reason": null,
+      "limits": [
+        "🔴 N'établit pas que la revue a eu lieu, ni qu'un réviseur a été désigné, ni que l'escalade a fonctionné."
+      ],
+      "complementary": [
+        "L'organisation de la revue, les rôles désignés, les traces d'intervention."
+      ],
+      "legal_review": "not_reviewed",
+      "evidence_count": 50
+    },
+    {
+      "requirement": "AIA-ART12-1-2",
+      "level_v1": "partially_documented",
+      "level_v3": "partially_documented",
+      "moved": false,
+      "method": "Un enregistrement par interaction mesurée, horodaté, corrélé par `request_id`, avec `log_persisted` et `log_write`. [preuve bornée aux 50 premiers items sur 248]",
+      "reason": null,
+      "limits": [
+        "🔴 L'art. 12 est une exigence de CONCEPTION du système à haut risque, pas de son instrumentation par un tiers. NeoMundi ne rend pas le système conforme à l'art. 12.",
+        "⚠ `log_persisted: false` signifie NON CONFIRMÉ, jamais CERTAINEMENT ABSENT."
+      ],
+      "complementary": [
+        "La capacité de journalisation du système lui-même."
+      ],
+      "legal_review": "not_reviewed",
+      "evidence_count": 50
+    },
+    {
+      "requirement": "AIA-ART19",
+      "level_v1": "not_covered",
+      "level_v3": "not_covered",
+      "moved": false,
+      "method": null,
+      "reason": "🔴 Aucune durée de conservation ni garantie d'effacement n'est établie à l'échelle du déploiement NeoMundi. Un dossier ne peut donc rien affirmer sur la rétention de ses propres sources, et il doit l'écrire.",
+      "limits": [],
+      "complementary": [],
+      "legal_review": "not_reviewed",
+      "evidence_count": 0
+    },
+    {
+      "requirement": "AIA-ART73",
+      "level_v1": "not_covered",
+      "level_v3": "not_covered",
+      "moved": false,
+      "method": null,
+      "reason": "🔴 NeoMundi ne détecte aucun incident, n'émet aucune alerte et ne mesure aucune dérive. `delta_g` compare avec la requête précédente du même compte, quelle que soit la question, et n'est explicitement pas une mesure de dérive.",
+      "limits": [],
+      "complementary": [],
+      "legal_review": "not_reviewed",
+      "evidence_count": 0
+    },
+    {
+      "requirement": "AIA-ART9",
+      "level_v1": "not_covered",
+      "level_v3": "not_covered",
+      "moved": false,
+      "method": null,
+      "reason": "La gestion des risques est un processus itératif documenté, non une donnée. Les mesures peuvent l'ALIMENTER ; elles ne l'établissent pas.",
+      "limits": [],
+      "complementary": [],
+      "legal_review": "not_reviewed",
+      "evidence_count": 0
+    },
+    {
+      "requirement": "AIA-ART55-1A",
+      "level_v1": "not_assessable",
+      "level_v3": "not_assessable",
+      "moved": false,
+      "method": null,
+      "reason": "hors du périmètre déclaré : cette exigence vise gpai_systemic_provider pour gpai_systemic, et le dossier déclare provider / annex_iii_high_risk.",
+      "limits": [],
+      "complementary": [],
+      "legal_review": "not_reviewed",
+      "evidence_count": 0
+    },
+    {
+      "requirement": "AIA-ART55-1C",
+      "level_v1": "not_assessable",
+      "level_v3": "not_assessable",
+      "moved": false,
+      "method": null,
+      "reason": "hors du périmètre déclaré : cette exigence vise gpai_systemic_provider pour gpai_systemic, et le dossier déclare provider / annex_iii_high_risk.",
+      "limits": [],
+      "complementary": [],
+      "legal_review": "not_reviewed",
+      "evidence_count": 0
+    },
+    {
+      "requirement": "AIA-ART53-1A",
+      "level_v1": "not_assessable",
+      "level_v3": "not_assessable",
+      "moved": false,
+      "method": null,
+      "reason": "hors du périmètre déclaré : cette exigence vise gpai_provider pour gpai/gpai_systemic, et le dossier déclare provider / annex_iii_high_risk.",
+      "limits": [],
+      "complementary": [],
+      "legal_review": "not_reviewed",
+      "evidence_count": 0
+    },
+    {
+      "requirement": "AIA-ANNEXIV-3",
+      "level_v1": "evidence_missing",
+      "level_v3": "partially_documented",
+      "moved": true,
+      "method": "Relevé, sur le périmètre, des signaux effectivement mesurés et de leurs ABSENCES nominatives, avec le ratio de couverture par signal. Le dossier documente ce que l'instrument a observé et ce qu'il n'a pas observé. [preuve bornée aux 50 premiers items sur 248]",
+      "reason": null,
+      "limits": [
+        "🔴 Les « degrés d'exactitude » exigés par le texte ne sont PAS établis : aucun signal NeoMundi ne mesure l'exactitude d'une réponse.",
+        "🔴 Les « résultats non intentionnels prévisibles » relèvent d'une analyse de conception, absente du dossier.",
+        "Aucune ventilation par personne ou groupe visé n'est possible : le dossier ne porte aucune donnée de ce type, et c'est voulu."
+      ],
+      "complementary": [
+        "Une évaluation d'exactitude sur un jeu de référence étiqueté.",
+        "L'analyse des résultats non intentionnels prévisibles.",
+        "La ventilation par population visée, si le système en relève."
+      ],
+      "legal_review": "not_reviewed",
+      "evidence_count": 50
+    },
+    {
+      "requirement": "AIA-ANNEXIV-4",
+      "level_v1": "evidence_missing",
+      "level_v3": "partially_documented",
+      "moved": true,
+      "method": "Déclaration, par signal publié, de ce qu'il mesure et de ce qu'il ne mesure pas — reprise du contrat d'interprétation des signaux — et de sa version de mesure. [preuve bornée aux 50 premiers items sur 248]",
+      "reason": null,
+      "limits": [
+        "🔴 Le dossier déclare ce que chaque signal mesure ; il n'établit PAS que ces signaux soient les métriques pertinentes pour CE système. La pertinence est une décision du fournisseur.",
+        "Plusieurs signaux ne sont pas qualifiés métrologiquement, et le dossier ne les présente pas comme des métriques de performance."
+      ],
+      "complementary": [
+        "La justification, par le fournisseur, du choix des métriques au regard de l'usage prévu.",
+        "Une qualification métrologique des signaux retenus."
+      ],
+      "legal_review": "not_reviewed",
+      "evidence_count": 50
+    },
+    {
+      "requirement": "AIA-ART11",
+      "level_v1": "partially_documented",
+      "level_v3": "partially_documented",
+      "moved": false,
+      "method": "Le dossier constitue une ANNEXE de la documentation technique : il en alimente les sections de l'annexe IV §2(g), §3, §4 et §9, sans s'y substituer. [preuve bornée aux 50 premiers items sur 248]",
+      "reason": null,
+      "limits": [
+        "🔴 L'annexe IV compte neuf sections ; le dossier en alimente quatre, partiellement. Il n'est pas la documentation technique.",
+        "Rien ici n'établit que la documentation technique soit établie AVANT la mise sur le marché, ni tenue à jour."
+      ],
+      "complementary": [
+        "Les cinq autres sections de l'annexe IV.",
+        "La preuve de l'établissement préalable et de la tenue à jour."
+      ],
+      "legal_review": "not_reviewed",
+      "evidence_count": 50
+    },
+    {
+      "requirement": "AIA-ART15-1",
+      "level_v1": "not_covered",
+      "level_v3": "not_covered",
+      "moved": false,
+      "method": null,
+      "reason": "🔴 Le texte exige un NIVEAU approprié d'exactitude, de robustesse et de cybersécurité. Aucun signal NeoMundi ne mesure l'exactitude d'une réponse, et aucun seuil publié ne constitue un niveau au sens de cet article. Présenter une mesure de cohérence ou de stabilité comme un niveau d'exactitude serait la faute que ce dossier existe pour éviter.",
+      "limits": [],
+      "complementary": [
+        "Une évaluation d'exactitude sur un jeu de référence étiqueté, avec son protocole.",
+        "Une évaluation de robustesse adverse.",
+        "Une évaluation de cybersécurité du système."
+      ],
+      "legal_review": "not_reviewed",
+      "evidence_count": 0
+    },
+    {
+      "requirement": "AIA-ART12-3",
+      "level_v1": "not_covered",
+      "level_v3": "not_covered",
+      "moved": false,
+      "method": null,
+      "reason": "La journalisation minimale de l'annexe III point 1(a) exige quatre éléments précis — période d'usage, base de référence employée, données d'entrée APPARIÉES, identité des personnes ayant vérifié les résultats. Le dossier n'en porte aucun : il ne conserve ni l'entrée, ni son empreinte, ni d'identité humaine.",
+      "limits": [],
+      "complementary": [
+        "Un journal applicatif portant les quatre éléments exigés.",
+        "La conservation des données d'entrée appariées, hors NeoMundi."
+      ],
+      "legal_review": "not_reviewed",
+      "evidence_count": 0
+    },
+    {
+      "requirement": "AIA-ART55-1B",
+      "level_v1": "not_assessable",
+      "level_v3": "not_assessable",
+      "moved": false,
+      "method": null,
+      "reason": "hors du périmètre déclaré : cette exigence vise gpai_systemic_provider pour gpai_systemic, et le dossier déclare provider / annex_iii_high_risk.",
+      "limits": [],
+      "complementary": [],
+      "legal_review": "not_reviewed",
+      "evidence_count": 0
+    },
+    {
+      "requirement": "AIA-ART17",
+      "level_v1": "not_covered",
+      "level_v3": "not_covered",
+      "moved": false,
+      "method": null,
+      "reason": "Un système de management de la qualité est une organisation, pas une mesure. Le dossier peut en être une PIÈCE — la trace du dispositif de surveillance — mais il n'établit ni l'existence, ni la documentation, ni la mise en œuvre d'un tel système.",
+      "limits": [],
+      "complementary": [
+        "La documentation du système de management de la qualité."
+      ],
+      "legal_review": "not_reviewed",
+      "evidence_count": 0
+    },
+    {
+      "requirement": "AIA-ART55-1D",
+      "level_v1": "not_assessable",
+      "level_v3": "not_assessable",
+      "moved": false,
+      "method": null,
+      "reason": "hors du périmètre déclaré : cette exigence vise gpai_systemic_provider pour gpai_systemic, et le dossier déclare provider / annex_iii_high_risk.",
+      "limits": [],
+      "complementary": [],
+      "legal_review": "not_reviewed",
+      "evidence_count": 0
+    },
+    {
+      "requirement": "AIA-ART10",
+      "level_v1": "not_assessable",
+      "level_v3": "not_assessable",
+      "moved": false,
+      "method": null,
+      "reason": "La gouvernance des données d'ENTRAÎNEMENT porte sur des jeux de données en amont du système en service. Le dossier n'observe que l'exécution : il ne voit aucun jeu d'entraînement et ne peut rien en établir.",
+      "limits": [],
+      "complementary": [
+        "La documentation de gouvernance des jeux d'entraînement, de validation et d'essai."
+      ],
+      "legal_review": "not_reviewed",
+      "evidence_count": 0
+    },
+    {
+      "requirement": "AIA-ART13",
+      "level_v1": "not_assessable",
+      "level_v3": "not_assessable",
+      "moved": false,
+      "method": null,
+      "reason": "La transparence et la notice d'utilisation sont des OBJETS DOCUMENTAIRES produits par le fournisseur. Le dossier peut être cité PAR une notice — il ne la remplace pas et n'en mesure pas la qualité.",
+      "limits": [],
+      "complementary": [
+        "La notice d'utilisation du système."
+      ],
+      "legal_review": "not_reviewed",
+      "evidence_count": 0
+    },
+    {
+      "requirement": "AIA-ART27",
+      "level_v1": "not_assessable",
+      "level_v3": "not_assessable",
+      "moved": false,
+      "method": null,
+      "reason": "hors du périmètre déclaré : cette exigence vise deployer pour annex_iii_high_risk, et le dossier déclare provider / annex_iii_high_risk.",
+      "limits": [],
+      "complementary": [],
+      "legal_review": "not_reviewed",
+      "evidence_count": 0
+    },
+    {
+      "requirement": "AIA-ART50",
+      "level_v1": "not_assessable",
+      "level_v3": "not_assessable",
+      "moved": false,
+      "method": null,
+      "reason": "hors du périmètre déclaré : cette exigence vise provider/deployer pour transparency_only, et le dossier déclare provider / annex_iii_high_risk.",
+      "limits": [],
+      "complementary": [],
+      "legal_review": "not_reviewed",
+      "evidence_count": 0
+    },
+    {
+      "requirement": "AIA-ART6-1A-1C",
+      "level_v1": "not_assessable",
+      "level_v3": "not_assessable",
+      "moved": false,
+      "method": null,
+      "reason": "hors du périmètre déclaré : cette exigence vise provider pour other, et le dossier déclare provider / annex_iii_high_risk.",
+      "limits": [],
+      "complementary": [],
+      "legal_review": "not_reviewed",
+      "evidence_count": 0
+    }
+  ]
+}

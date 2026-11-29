@@ -39,6 +39,16 @@ venv/
 !verifier/examples/**/*.ots
 !verifier/examples/**/*.zip
 
+# EXCEPTION : l Evidence Pack de la demonstration publique EST suivi.
+# `docs/demo/artifacts/` est le SEUL endroit de ce depot ou un artefact de
+# preuve est publie DELIBEREMENT -- c est la raison d etre de la page de
+# demonstration, et son manifeste publie l empreinte de chaque fichier.
+# Sans cette ligne, le ZIP serait silencieusement absent : le lien de
+# telechargement rendrait 404 et le verificateur de la page annoncerait
+# « unknown file » pour un fichier qu elle pretend publier.
+# Le garde-fou qui attrape cet oubli : `tests/test_demo_publique.py`.
+!docs/demo/artifacts/*.zip
+
 # EXCEPTION : `trust/trust-store.json` EST suivi, et c est delibere. Il ne
 # porte aucun materiel de cle privee -- seulement le point public `x` d une
 # cle Ed25519 -- et il est la preuve ACCESSIBLE que le second canal ne fait

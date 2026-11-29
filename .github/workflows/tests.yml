@@ -116,6 +116,14 @@ jobs:
       - name: Aucune logique de verification dans le produit (epreuves A et B)
         run: python tests/test_no_verification_logic.py
 
+      # 🔴 La demonstration PUBLIQUE est une surface vendeuse : elle ne doit
+      # ni prononcer un verdict de conformite, ni publier un fichier sans son
+      # empreinte, ni annoncer une empreinte sans le fichier. Le `.gitignore`
+      # a deja avale son Evidence Pack une fois -- ce controle existe pour
+      # que l oubli ne reparte pas en production.
+      - name: La demonstration publique ne publie rien qu elle n ait suivi
+        run: python tests/test_demo_publique.py
+
       - name: La demonstration joue ses deux scenarios sans moteur
         run: sh demo/demo.sh --no-engine
 
@@ -225,7 +233,14 @@ jobs:
           # Les fixtures du corpus sont des ZIP, des JWS et des OTS : un
           # CRLF y est un octet compresse, pas une fin de ligne. Les
           # confronter rendrait un faux positif sur 14 fichiers.
-          BINAIRES = (".zip", ".jws", ".ots", ".bin", ".lock")
+          #
+          # `.pdf` pour la MEME raison, et c est mesure : les deux rapports
+          # de la demonstration publique portent 13 fins de ligne Windows
+          # DANS LEURS FLUX FlateDecode. Les declarer fautifs serait un
+          # faux positif --
+          # et les « corriger » casserait leur sha256, donc le manifeste
+          # publie qui les annonce.
+          BINAIRES = (".zip", ".jws", ".ots", ".bin", ".lock", ".pdf")
           fautifs = []
           ignores = 0
           for nom in suivis:

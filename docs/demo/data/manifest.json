@@ -1,0 +1,36 @@
+{
+  "note": "SHA-256 of every file published by this demonstration. Class `document`: it establishes that the file you downloaded is the one published here. It establishes NO origin -- anyone holding the file computes the same digest. manifest.json is absent from its own list: a container does not contain its own digest.",
+  "generated_on": "2026-11-29",
+  "files": [
+    {
+      "file": "artifacts/detailed-evidence-report.pdf",
+      "bytes": 902953,
+      "sha256": "31e50a543e0abd191d6bfb0e2cc3d40a85692f515dba5f473f5cb4ec65d3e46d"
+    },
+    {
+      "file": "artifacts/evidence-pack-248-original.zip",
+      "bytes": 1831471,
+      "sha256": "9912647a59df83b0ecf9969c216e4e4e244fc3b5005a9e51b94a3fe2477d0d1d"
+    },
+    {
+      "file": "artifacts/executive-report.pdf",
+      "bytes": 149106,
+      "sha256": "289866db44099fde7c81209430f59d0d5ab60d68b552f86f8174dc6f525628a3"
+    },
+    {
+      "file": "data/coverage.json",
+      "bytes": 21659,
+      "sha256": "7c4b2da21562d600fe67a036255ade67107193ffd953123cd1e3524e55c0fcf6"
+    },
+    {
+      "file": "data/integrations.json",
+      "bytes": 47138,
+      "sha256": "a3c5dff2a1864bf6997791392068524cf1cbd9f9da3c5985c3e6942b3ede4f34"
+    },
+    {
+      "file": "data/observations.json",
+      "bytes": 439081,
+      "sha256": "78ac748246f7fa659cb693fc9be3bfd9db168d93b9eb9c5013b26bf86ccab1a1"
+    }
+  ]
+}
