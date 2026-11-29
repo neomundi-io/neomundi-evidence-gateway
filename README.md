@@ -4,6 +4,10 @@
 
 # NeoMundi Evidence
 
+**From AI operations to verifiable evidence.**
+
+The Evidence Gateway provides independent verification of supported measurement records and archives. This verification layer supports the Evidence Pack approach, starting with EU AI Act documentation; it is not the dossier generator or a compliance assessment.
+
 **Your AI produced an output. Can you prove what happened?**
 
 **From AI observations to independently checkable evidence.**
@@ -25,7 +29,7 @@ Preserve technical evidence. Verify its integrity. Share records others can chec
 **Measurement → Station → Evidence → Gateway**
 
 [![Measurement](https://img.shields.io/badge/Measurement-Measure-2563eb?style=flat-square)](https://github.com/neomundi-io/neomundi-runtime-measurement)
-[![Integrations](https://img.shields.io/badge/Integrations-7%20frameworks-7c3aed?style=flat-square)](https://github.com/neomundi-io/neomundi-integrations)
+[![Integrations](https://img.shields.io/badge/Integrations-Catalogue-7c3aed?style=flat-square)](https://github.com/neomundi-io/neomundi-integrations)
 [![Station](https://img.shields.io/badge/Station-Observe-0f766e?style=flat-square)](https://github.com/neomundi-io/neomundi-station-public)
 [![Evidence](https://img.shields.io/badge/Evidence-Verify-D4A545?style=flat-square)](verifier/README.md)
 [![Gateway](https://img.shields.io/badge/Gateway-Integrate-475569?style=flat-square)](https://github.com/neomundi-io/neomundi-evidence-gateway)
