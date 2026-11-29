@@ -124,6 +124,41 @@ jobs:
       - name: La demonstration publique ne publie rien qu elle n ait suivi
         run: python tests/test_demo_publique.py
 
+      # 🔴 LE GARDE-FOU CROISE. C est la reparation durable de EVPACK-001 et
+      # EVPACK-P0-01, qui ont la MEME cause a six jours d intervalle : aucune
+      # integration continue ne soumettait un artefact FRAIS au verificateur
+      # DISTRIBUE. Les deux depots etaient verts chacun de son cote pendant
+      # que la chaine etait rompue -- et la seconde fois, c est la page
+      # publique qui offrait la commande qui echoue.
+      #
+      # Ce pas soumet le pack REELLEMENT PUBLIE au verificateur de CE depot,
+      # et exige que huit falsifications soient refusees. Il tourne dans le
+      # job OBLIGATOIRE : si la chaine se rompt encore, elle se rompt en
+      # rouge, pas en silence.
+      - name: GARDE-FOU -- le pack publie passe le verificateur distribue
+        run: |
+          set -eu
+          # La racine de confiance est obtenue INDEPENDAMMENT de l archive.
+          # Un agent explicite : sans lui, Cloudflare rend 403 et le pas
+          # conclurait a tort que la route est cassee.
+          curl -sS --fail --max-time 30                -A "neomundi-evidence-gateway CI"                https://api.neomundi.io/v1/rgc/jwks -o jwks-ci.json
+          python -c "import json;k=json.load(open('jwks-ci.json'))['keys'];print(f'{len(k)} cle(s) de confiance')"
+          python -m pip install --quiet cryptography
+          python tests/test_dossier_adversarial.py --jwks jwks-ci.json
+
+      # ⚠ Et le meme garde-fou SANS racine de confiance : les liaisons entre
+      # le contenu, son empreinte et la charge signee doivent tenir en
+      # bibliotheque standard seule, et les lignes de signature doivent dire
+      # NOT TESTED -- jamais PASS.
+      - name: GARDE-FOU -- sans trousseau, aucune origine n est affirmee
+        run: |
+          set -eu
+          python verifier/verify.py             docs/demo/artifacts/evidence-pack-248-original.zip > sortie.txt
+          grep -q "aucun trousseau de confiance fourni" sortie.txt
+          ! grep -E "^\[PASS *\] signatures Ed25519" sortie.txt
+          grep -q "dossier_signe: false" sortie.txt
+          echo "OK : aucune origine affirmee sans trousseau"
+
       - name: La demonstration joue ses deux scenarios sans moteur
         run: sh demo/demo.sh --no-engine
 

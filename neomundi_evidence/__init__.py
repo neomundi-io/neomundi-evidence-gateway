@@ -59,7 +59,33 @@ __all__ = ["__version__", "VERSION_DU_CORPUS", "REVISION_DU_PROTOCOLE"]
 #: presque toute archive portant de la prose reelle echouait. Un tiers en
 #: concluait que l archive etait fautive -- l inverse exact de ce que ce
 #: paquet existe pour etablir.
-__version__ = "0.2.1"
+#: 0.3.0 -- EVPACK-P0-01 et P0-02. Le schema `neomundi.evidence.dossier/1`
+#: est AJOUTE : la 0.2.1 rendait `FAIL - schema inconnu`, code 1, sur le pack
+#: EU AI Act que la demonstration publique distribue. Meme cause que
+#: EVPACK-001, a six jours : aucune integration continue ne soumettait un
+#: artefact FRAIS au verificateur DISTRIBUE. Le garde-fou croise arrive avec
+#: cette version, et c est lui la vraie reparation.
+#:
+#: 🟢 Et l ancrage independant que ce depot cherchait existait deja dans
+#: l artefact : chaque item porte un JWS Ed25519 emis par l API sur une
+#: charge qui contient son empreinte canonique -- une empreinte
+#: RECALCULABLE depuis l archive. Mesure le 2026-11-29 sur les 248 items du
+#: dossier publie : 248/248 sur les quatre liaisons. Aucune cryptographie
+#: nouvelle, aucune cle nouvelle, aucun service tiers.
+#:
+#: Sept controles s ajoutent, et deux refus les gouvernent :
+#:   * une cle livree DANS l archive n est JAMAIS une racine de confiance ;
+#:     `--jwks` designe un fichier obtenu ailleurs. Sans lui : NOT TESTED.
+#:   * `dossier_signe: false` reste NOT TESTED, jamais PASS. Aucune
+#:     signature ne couvre l ENSEMBLE des items, donc la COMPLETUDE n est
+#:     pas etablie -- seuls les decomptes DECLARES la trahissent.
+#:
+#: MINEURE et non corrective : un schema de plus, des controles de plus,
+#: aucun verdict change sur les formats deja pris en charge. Mesure :
+#: `A-05-archive-valid` rend 17 PASS / 0 FAIL / 4 NOT TESTED et le code 0,
+#: `D-10-archive-member-tampered` 16 PASS / 1 FAIL et le code 1 -- les deux
+#: identiques a la 0.2.1.
+__version__ = "0.3.0"
 
 #: Version du corpus de conformite dont les verificateurs embarques sont
 #: issus, et revision du protocole qu ils implementent. Ce sont les deux

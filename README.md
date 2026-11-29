@@ -222,6 +222,55 @@ echo $?
 neomundi-evidence verify <archive.zip> --strict
 ```
 
+### Verify the EU AI Act Evidence Pack — the four links, and the key that is not in the archive
+
+```sh
+# 1. the trust root, obtained INDEPENDENTLY of the archive. One HTTP call,
+#    no key, no account. Pin it, or compare it with a colleague.
+curl -s https://api.neomundi.io/v1/rgc/jwks -o jwks.json
+
+# 2. the pack, from the public demonstration
+curl -sL -o pack.zip https://neomundi-io.github.io/neomundi-evidence-gateway/demo/artifacts/evidence-pack-248-original.zip
+
+# 3. verify. Everything below runs OFFLINE from here on.
+pip install "neomundi-evidence-verify[attestations]"
+neomundi-evidence verify pack.zip --jwks jwks.json
+echo $?        # 0
+```
+
+Measured on 2026-11-29, from the built package in a clean environment:
+**14 PASS, 0 FAIL, 3 NOT TESTED**, exit `0`. Among the PASS lines:
+
+| line | what it establishes |
+|---|---|
+| `empreinte canonique recalculee depuis l archive` | **248/248** — the content delivered produces the digest it declares |
+| `empreinte presente dans la charge signee` | **248/248** — that digest is the one inside the signed payload |
+| `signatures Ed25519 des items` | **248/248** verified with a key **from outside the archive** |
+| `referentiels livres conformes aux declares` | `referential.yaml` and `mapping.yaml` are the files the dossier declares |
+
+🔴 **A key delivered inside the archive is never accepted.** Drop a `jwks.json`
+into the archive and the verifier says so, in those words, and refuses it as a
+trust root. Without `--jwks`, the four links above still run — but no **origin**
+is established, and the line reads `NOT TESTED`, never `PASS`.
+
+🔴 **What stays NOT TESTED, by construction.** `dossier_signe: false`: no
+signature covers the **set** of items. Each item is anchored individually;
+the **completeness** of the set is not. Remove an observation and the other
+signatures stay valid — only the *declared* counts betray it. That guarantee
+belongs to the producer, not the recipient.
+
+**Try it on a falsified copy.** Alter one signal, recompute **every** internal
+checksum, and the pack still fails:
+
+```sh
+neomundi-evidence verify falsifie.zip --jwks jwks.json
+echo $?        # 1 - the canonical digest no longer matches the signed payload
+```
+
+`python tests/test_dossier_adversarial.py --jwks jwks.json` builds eight such
+copies from the published pack and requires each to be refused: **11 PASS,
+0 FAIL** on 2026-11-29.
+
 **Try it on the public conformance corpus.** The corpus is **not** shipped in
 the wheel — it lives in this repository, so clone it to run the two cases
 below:

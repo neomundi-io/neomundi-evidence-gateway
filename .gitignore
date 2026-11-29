@@ -71,3 +71,9 @@ neomundi_evidence/_verifier/
 build/
 dist/
 *.egg-info/
+
+# L atelier du corpus adversarial du dossier. Les vecteurs sont FABRIQUES a
+# l execution depuis le pack publie, jamais commites : un binaire de plus
+# serait une copie de musee, et c est exactement ce qui a laisse passer
+# EVPACK-001 puis EVPACK-P0-01.
+.adversarial/
