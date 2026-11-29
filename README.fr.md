@@ -14,13 +14,7 @@ Le Gateway Evidence permet la vérification indépendante des enregistrements de
 
 **Un résultat d'IA est contesté. Pouvez-vous prouver ce qui s'est passé ?**
 
-**Des observations de l'IA aux preuves vérifiables indépendamment.**
-
-**Rendez les enregistrements des mesures d'IA en exécution vérifiables indépendamment.**
-
 Conservez et vérifiez l'intégrité des preuves issues des exécutions instrumentées. La vérification établit l'intégrité des enregistrements, et non la vérité factuelle d'une réponse d'IA.
-
-Conservez des preuves techniques, vérifiez leur intégrité et transmettez des dossiers contrôlables par un tiers.
 
 **INSTALL → TRACE → MEASURE → VERIFY → ACT**
 
@@ -51,7 +45,8 @@ Conservez des preuves techniques, vérifiez leur intégrité et transmettez des 
 ---
 
 
-**Vous utilisez déjà LangChain, LiteLLM, MLflow, OpenTelemetry, Langfuse, le SDK OpenAI Agents ou le Microsoft Agent Framework ?** Les observations dont parle cette page peuvent être produites depuis le point d'accroche que votre framework vous donne déjà — sept paquets publiés, chacun avec un niveau de preuve calculé depuis une preuve versionnée : **[bibliothèque d'intégrations](https://github.com/neomundi-io/neomundi-integrations)**.
+**Vous utilisez déjà LangChain, LiteLLM, MLflow, OpenTelemetry, Langfuse, Google ADK, le SDK OpenAI Agents ou le Microsoft Agent Framework ?** Les observations dont parle cette page peuvent être produites depuis le point d'accroche que votre framework vous donne déjà — des paquets publiés, chacun avec un niveau de preuve calculé depuis une preuve versionnée : **[bibliothèque d'intégrations](https://github.com/neomundi-io/neomundi-integrations)**.
+
 ## Des observations IA aux preuves vérifiables indépendamment
 
 <p align="center">

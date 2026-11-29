@@ -14,13 +14,7 @@ The Evidence Gateway provides independent verification of supported measurement 
 
 **Your AI produced an output. Can you prove what happened?**
 
-**From AI observations to independently checkable evidence.**
-
-**Make records of runtime AI measurements independently verifiable.**
-
 Preserve and verify the integrity of evidence derived from instrumented executions. Verification establishes record integrity, not the factual truth of an AI output.
-
-Preserve technical evidence. Verify its integrity. Share records others can check independently.
 
 **INSTALL → TRACE → MEASURE → VERIFY → ACT**
 
@@ -51,7 +45,8 @@ Preserve technical evidence. Verify its integrity. Share records others can chec
 ---
 
 
-**Already running LangChain, LiteLLM, MLflow, OpenTelemetry, Langfuse, the OpenAI Agents SDK or the Microsoft Agent Framework?** The observations this page is about can be produced from the hook your framework already gives you — seven published packages, each with an evidence level computed from a committed proof: **[integration library](https://github.com/neomundi-io/neomundi-integrations)**.
+**Already running LangChain, LiteLLM, MLflow, OpenTelemetry, Langfuse, Google ADK, the OpenAI Agents SDK or the Microsoft Agent Framework?** The observations this page is about can be produced from the hook your framework already gives you — published packages, each with an evidence level computed from a committed proof: **[integration library](https://github.com/neomundi-io/neomundi-integrations)**.
+
 ## From an AI observation to independently checkable evidence
 
 <p align="center">
