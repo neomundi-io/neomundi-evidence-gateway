@@ -235,9 +235,9 @@ jobs:
           # confronter rendrait un faux positif sur 14 fichiers.
           #
           # `.pdf` pour la MEME raison, et c est mesure : les deux rapports
-          # de la demonstration publique portent 13 octets `
-` dans leurs
-          # flux FlateDecode. Les declarer fautifs serait un faux positif --
+          # de la demonstration publique portent 13 fins de ligne Windows
+          # DANS LEURS FLUX FlateDecode. Les declarer fautifs serait un
+          # faux positif --
           # et les « corriger » casserait leur sha256, donc le manifeste
           # publie qui les annonce.
           BINAIRES = (".zip", ".jws", ".ots", ".bin", ".lock", ".pdf")
