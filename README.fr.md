@@ -4,6 +4,10 @@
 
 # NeoMundi Evidence
 
+**Connectez votre infrastructure IA existante.**  
+**Mesurez le comportement des IA en continu.**  
+**Générez des preuves vérifiables à la demande.**
+
 **Des opérations IA aux preuves vérifiables.**
 
 Le Gateway Evidence permet la vérification indépendante des enregistrements de mesure et des archives pris en charge. Cette couche soutient l'approche Evidence Packs, en commençant par la documentation EU AI Act ; elle ne génère pas les dossiers et ne juge pas la conformité.
@@ -37,6 +41,10 @@ Conservez des preuves techniques, vérifiez leur intégrité et transmettez des 
 **[Installer le vérificateur](#installer-le-vérificateur-public)** · **[Reproduire les contrôles](#vérifier-une-preuve-en-trois-commandes)** · **[Limites des vérifications](references/LIMITS.md)**
 
 **[neomundi.io](https://neomundi.io/)**
+
+**Une technologie sophistiquée.**  
+**Une expérience simple.**  
+**Des preuves vérifiables.**
 
 </div>
 
