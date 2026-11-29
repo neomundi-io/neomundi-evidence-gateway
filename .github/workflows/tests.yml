@@ -233,7 +233,14 @@ jobs:
           # Les fixtures du corpus sont des ZIP, des JWS et des OTS : un
           # CRLF y est un octet compresse, pas une fin de ligne. Les
           # confronter rendrait un faux positif sur 14 fichiers.
-          BINAIRES = (".zip", ".jws", ".ots", ".bin", ".lock")
+          #
+          # `.pdf` pour la MEME raison, et c est mesure : les deux rapports
+          # de la demonstration publique portent 13 octets `
+` dans leurs
+          # flux FlateDecode. Les declarer fautifs serait un faux positif --
+          # et les « corriger » casserait leur sha256, donc le manifeste
+          # publie qui les annonce.
+          BINAIRES = (".zip", ".jws", ".ots", ".bin", ".lock", ".pdf")
           fautifs = []
           ignores = 0
           for nom in suivis:
