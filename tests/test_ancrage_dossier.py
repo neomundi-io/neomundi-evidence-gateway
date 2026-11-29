@@ -465,6 +465,41 @@ def main() -> int:
                     "ancrage %s (attendu %s), code %d" % (ancrage, attendu, code),
                 )
 
+        # ---- 4 bis. une absence de signature n est pas une signature valide
+        #
+        # 🔴 Mesure du 2026-11-30 : quand AUCUN item ne porte de signature, il
+        # n y a ni signature invalide ni kid inconnu, et la ligne tombait en
+        # PASS avec le detail « 0/1 verifiees ». Un dossier entierement NON
+        # SIGNE etait rendu au vert sur la ligne des signatures.
+        #
+        # ⚠ Le traitement juste existait deux controles plus haut -- `empreinte
+        # presente dans la charge signee` rend NOT TESTED sur le meme fait.
+        if arguments.jwks:
+            noms, contenu = membres(authentique)
+            d = json.loads(contenu["dossier.json"])
+            for item in d["items"]:
+                item["contrat"]["integrity"].pop("signature", None)
+            contenu["dossier.json"] = json.dumps(
+                d, sort_keys=True, separators=(",", ":"), ensure_ascii=True
+            ).encode()
+            recalculer_sommes(noms, contenu)
+            sans_sig = t / "sans-signature.zip"
+            ecrire(sans_sig, noms, contenu)
+            _, sortie = lancer(sans_sig, jwks=arguments.jwks)
+            etat = etat_de_la_ligne(sortie, "signatures Ed25519 des items")
+            if etat == NOT_TESTED:
+                bilan.dire(PASS, "aucun item signe : la ligne n est PAS un PASS",
+                           "NOT TESTED, et la raison nomme la source")
+            else:
+                bilan.dire(FAIL, "aucun item signe : la ligne n est PAS un PASS",
+                           "la ligne vaut %s -- une absence rendue au vert" % etat)
+        else:
+            bilan.dire(
+                NOT_TESTED, "aucun item signe : la ligne n est PAS un PASS",
+                "exige --jwks : sans trousseau la ligne est deja NOT TESTED "
+                "pour une autre raison, et le cas ne prouverait rien.",
+            )
+
         # ---- 5. le mode strict exige l ancrage
         code, _ = lancer(authentique, jwks=arguments.jwks)
         code_strict = subprocess.run(  # noqa: S603

@@ -1323,6 +1323,32 @@ def controle_dossier_ancrage(
             "%d valide(s), %d INVALIDE(s), %d kid inconnu(s), trousseau %s"
             % (sig_ok, sig_ko, len(kid_inconnus), source_cle),
         )
+    elif sig_ok == 0:
+        # 🔴 UNE ABSENCE QUI RESSEMBLAIT A UN SUCCES, et elle a ete mesuree.
+        #
+        # Quand AUCUN item ne porte de signature, il n y a ni signature
+        # invalide ni kid inconnu : les deux branches ci-dessus ne tirent pas,
+        # et la ligne tombait en PASS avec le detail « 0/1 verifiees ». Un
+        # dossier entierement NON SIGNE etait donc rendu au vert sur la ligne
+        # des signatures.
+        #
+        # Mesure du 2026-11-30, sur un dossier ISO issu d une archive de
+        # campagne synthetique :
+        #
+        #     [PASS] signatures Ed25519 des items - 0/1 verifiees
+        #
+        # ⚠ Le traitement juste existait DEJA, deux controles plus haut :
+        # `empreinte presente dans la charge signee` rend NOT TESTED quand
+        # `sans_signature == total`. Il n avait pas ete applique ici.
+        bilan.dire(
+            NOT_TESTED,
+            "signatures Ed25519 des items",
+            "aucun item ne porte de signature : il n y a rien a verifier, et "
+            "l absence de signature INVALIDE n est pas une signature VALIDE. "
+            "Un trousseau a bien ete fourni (%s) ; c est la source qui ne "
+            "porte aucun contrat signe." % source_cle,
+            requis=True,
+        )
     else:
         bilan.dire(
             PASS,
