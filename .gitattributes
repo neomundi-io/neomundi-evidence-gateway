@@ -4,6 +4,15 @@
 * text=auto eol=lf
 *.zip binary
 
+# 🔴 Les artefacts de la demonstration publique portent une empreinte PUBLIEE
+# dans `docs/demo/data/manifest.json`. Toute normalisation de fin de ligne
+# changerait leur sha256, et le manifeste annoncerait alors une valeur que le
+# fichier telecharge ne rend pas -- le verificateur de la page dirait
+# « altered ». `text=auto` les detecte en principe comme binaires ; on ne s en
+# remet pas a une detection pour une propriete qui porte la preuve.
+*.pdf binary
+docs/demo/artifacts/** -text
+
 # Le magasin de confiance porte une empreinte publiee. Git ne doit JAMAIS le
 # normaliser : `text=auto` reecrirait ses fins de ligne et changerait son
 # sha256, donc la preuve. `-text` le soustrait a toute conversion.
