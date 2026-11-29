@@ -402,8 +402,8 @@ neomundi-evidence verify --archive evidence-pack-248-original.zip</code></pre>
         <li><b>No conformity verdict.</b> Nothing here says an organisation
           complies with the EU AI Act, and nothing here can.</li>
         <li><b>The referential and its mappings are <span class="mono">proposed</span>,
-          and <span class="pill p-warn">30 / 30 mappings are not reviewed by a
-          lawyer</span>.</b> Their form is settled; their content is provisional.</li>
+          and 30 / 30 mappings are not reviewed by a lawyer.</b> Their form is
+          settled; their content is provisional.</li>
         <li><b>The scope is not established.</b> No route reachable with an API
           key enumerates the observations of a period, so this pack cannot claim
           to cover all of them. It says <span class="mono">expected: not
@@ -455,6 +455,11 @@ const bytes=n=>n>=1048576?(n/1048576).toFixed(1)+" MB":n>=1024?(n/1024).toFixed(
 const SIG=["coherence_score","factual_hallucination_score","semantic_instability_score","semantic_risk","stability_score"];
 const LEVEL={documented_by_measurement:"documented by measurement",partially_documented:"partially documented",
   evidence_missing:"evidence missing",not_covered:"not covered by measurement",not_assessable:"not assessable by measurement"};
+/* 🔴 Abreger un niveau par son PREMIER MOT inverse son sens : `evidence
+   missing` devenait la pastille « evidence », qui se lit comme une preuve
+   PRESENTE, et `not_covered` devenait « not », qui ne dit rien. Ces formes
+   courtes sont choisies pour qu aucune ne puisse se lire a l envers. */
+const LEVEL_COURT={documented_by_measurement:"documented",partially_documented:"partial",evidence_missing:"missing",not_covered:"not covered",not_assessable:"not assessable"};
 const REVIEW={not_reviewed:"not reviewed by a lawyer",reviewed:"reviewed",reviewed_with_reservations:"reviewed with reservations",no_mapping_entry:"no mapping entry"};
 const dotCls=s=>s==="measured"?"m":s==="insufficient_coverage"?"i":"n";
 
@@ -599,7 +604,7 @@ function renderCov(){
   $("#cov-table tbody").innerHTML=rows.map(r=>`
     <tr data-r="${esc(r.requirement)}" style="cursor:pointer">
       <td class="mono"><b>${esc(r.requirement)}</b></td>
-      <td><span class="pill p-off">${esc((LEVEL[r.level_v1]||r.level_v1||"—").split(" ")[0])}</span></td>
+      <td><span class="pill p-off" title="${esc(LEVEL[r.level_v1]||r.level_v1||"—")}">${esc(LEVEL_COURT[r.level_v1]||LEVEL[r.level_v1]||r.level_v1||"—")}</span></td>
       <td><span class="pill ${r.moved?"p-acc":r.level_v3==="partially_documented"?"p-ok":"p-off"}">${esc(LEVEL[r.level_v3]||r.level_v3)}</span></td>
       <td class="small">${esc((r.method||"—").slice(0,120))}${(r.method||"").length>120?"…":""}</td>
       <td><span class="pill ${r.legal_review==="not_reviewed"?"p-warn":"p-ok"}">${esc(REVIEW[r.legal_review]||r.legal_review)}</span></td>

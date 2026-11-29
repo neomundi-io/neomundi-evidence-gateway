@@ -89,6 +89,20 @@ intact in the original archive.
 
 ---
 
+## 3bis. The verification route answers 403 to a bare script
+
+Checked live on 2026-11-29: every one of a 12-contract sample verifies
+`valid`, `signature_valid` and `payload_hash_match` through
+`https://api.neomundi.io/v1/rgc/verify/<request_id>`, with no key.
+
+But a script that sends no `User-Agent` gets **403 Forbidden** -- that is
+**Cloudflare**, not the route and not a missing key. `curl` sends its own
+agent and works, which is why the recipe on the page is a `curl` recipe.
+
+Keep it that way. A Python or `fetch` recipe added here must set an explicit
+`User-Agent`, or every visitor who copies it will conclude the verification
+route is broken.
+
 ## 4. The four notions the page must never merge
 
 Any edit that blurs these is a regression, whatever it looks like.

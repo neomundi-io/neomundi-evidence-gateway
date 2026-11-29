@@ -230,6 +230,36 @@ def controle_couverture() -> None:
           f"{souci}" if souci else "30 exigences, 0 documentee, 30 non relues")
 
 
+def controle_aucun_niveau_abrege_a_l_envers() -> None:
+    """🔴 Le defaut que ce controle fige, et qui etait EN LIGNE.
+
+    La colonne « v1 » abregeait chaque niveau par son premier mot. Donc
+    `evidence_missing` s affichait « evidence » -- une pastille qui se lit
+    comme une preuve PRESENTE, soit l inverse exact de ce qu elle dit -- et
+    `not_covered` s affichait « not », qui ne dit rien du tout.
+
+    Une absence qui ressemble a une presence : c est la faute que tout ce
+    produit existe pour empecher, et elle etait dans son propre affichage.
+    """
+    html = (DEMO / "index.html").read_text(encoding="utf-8")
+    fautes = []
+    if 'split(" ")[0]' in html:
+        fautes.append("un niveau est encore abrege par son premier mot")
+    for niveau, attendu in (("evidence_missing", "missing"),
+                            ("not_covered", "not covered"),
+                            ("not_assessable", "not assessable"),
+                            ("partially_documented", "partial"),
+                            ("documented_by_measurement", "documented")):
+        if f'{niveau}:"{attendu}"' not in html:
+            fautes.append(f"{niveau} n a pas la forme courte « {attendu} »")
+    for piege in ('"evidence"', '"not"'):
+        if f"_missing:{piege}" in html or f"_covered:{piege}" in html:
+            fautes.append(f"forme courte inversible : {piege}")
+    _dire("FAIL" if fautes else "PASS",
+          "aucun niveau de couverture n est abrege a l envers",
+          f"{fautes}" if fautes else "5 formes courtes, aucune inversible")
+
+
 def main() -> int:
     if not DEMO.is_dir():
         print(f"FAIL : {DEMO} est absent")
@@ -245,6 +275,7 @@ def main() -> int:
     controle_aucun_secret()
     controle_projection()
     controle_couverture()
+    controle_aucun_niveau_abrege_a_l_envers()
 
     reussis = sum(1 for e, _, _ in BILAN if e == "PASS")
     echoues = sum(1 for e, _, _ in BILAN if e == "FAIL")
