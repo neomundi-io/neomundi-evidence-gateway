@@ -373,19 +373,43 @@ ul.tight{margin:var(--s2) 0;padding-left:var(--s5)} ul.tight li{margin-bottom:va
       <div class="lbl">1 · Integrity of the archive members</div>
       <pre class="mono" style="overflow-x:auto"><code>unzip -o evidence-pack-248-original.zip -d pack
 cd pack &amp;&amp; sha256sum -c checksums.sha256</code></pre>
+      <p class="small"><b>What this does not catch.</b> <code>checksums.sha256</code>
+      travels inside the archive. Alter a member <i>and</i> recompute that file and
+      this check passes — measured. Internal consistency is not an anchor: the
+      anchor is the SHA-256 published on this page, outside the archive, and the
+      Ed25519 signature on each observation in step 2.</p>
       <div class="hr"></div>
       <div class="lbl">2 · Authenticity of one observation — public, keyless</div>
       <pre class="mono" style="overflow-x:auto"><code>curl -s https://api.neomundi.io/v1/rgc/verify/&lt;REQUEST_ID&gt;</code></pre>
       <p class="small">Request ids are in the explorer above. Each observation
       detail panel links straight to its verification URL.</p>
       <div class="hr"></div>
-      <div class="lbl">3 · The independent verifier, offline</div>
+      <div class="lbl">3 · The independent verifier — and what it does not cover</div>
       <pre class="mono" style="overflow-x:auto"><code>pip install neomundi-evidence-verify
-neomundi-evidence verify --archive evidence-pack-248-original.zip</code></pre>
+neomundi-evidence doctor</code></pre>
       <p class="small">A separate package, with its own
       <a href="https://github.com/neomundi-io/neomundi-evidence-gateway/blob/main/references/LIMITS.md" rel="noopener">documented
       limits</a>. The engine that produces a pack and the verifier that checks
       one are deliberately not the same software.</p>
+      <p class="small"><b>It does not verify the pack above, and we will not
+      pretend otherwise.</b> The verifier reads Evidence <i>archives</i> —
+      <code>station.export.campagne/1</code> to <code>/4</code> and
+      <code>neomundi.evidence.med-demo/1</code>. This dossier declares
+      <code>neomundi.evidence.dossier/1</code>, which it does not know, so
+      <code>neomundi-evidence verify</code> returns
+      <code>FAIL · schema unknown</code> and exit code <code>1</code> on it.
+      That is the verifier refusing to vouch for a format it cannot read —
+      the correct answer, and the reason steps 1 and 2 are the reproducible
+      checks for <i>this</i> artifact.</p>
+      <p class="small">To see the verifier actually work, run it on a format it
+      supports — a frozen conformance vector, valid and tampered:</p>
+      <pre class="mono" style="overflow-x:auto"><code>neomundi-evidence verify verifier/conformance/fixtures/A-valid/A-05-archive-valid/archive.zip
+neomundi-evidence verify verifier/conformance/fixtures/D-tampered/D-10-archive-member-tampered/archive.zip</code></pre>
+      <p class="small">The first returns <code>17 PASS, 0 FAIL, 4 NOT TESTED</code>
+      and exit <code>0</code>; the second <code>16 PASS, 1 FAIL</code> and exit
+      <code>1</code>. Both measured on <code>0.2.1</code> on 2026-11-29. The four
+      <code>NOT TESTED</code> lines are not a shortfall — they name what no local
+      check can establish.</p>
     </div>
   </section>
 
