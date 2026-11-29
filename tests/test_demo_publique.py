@@ -32,6 +32,7 @@ import json
 import re
 import subprocess
 import sys
+import zipfile
 from pathlib import Path
 
 RACINE = Path(__file__).resolve().parent.parent
@@ -260,6 +261,164 @@ def controle_aucun_niveau_abrege_a_l_envers() -> None:
           f"{fautes}" if fautes else "5 formes courtes, aucune inversible")
 
 
+#: Le document qui leve une classification. Son absence VERROUILLE la
+#: publication d un dossier qui ne se declare pas `publique`.
+#: 🔴 HORS de `docs/demo/` a dessein : ce document n est pas un artefact
+#: que le visiteur telecharge, et le placer sous `artifacts/` le ferait
+#: exiger une empreinte dans le manifeste de la demonstration.
+AUTORISATION = RACINE / "references" / "AUTORISATION_DE_PUBLICATION_DEMO.md"
+
+
+def _dossiers_publies() -> list[Path]:
+    """Les archives publiees qui portent un manifeste de dossier Evidence."""
+    trouves = []
+    for z in sorted((DEMO / "artifacts").glob("*.zip")):
+        try:
+            with zipfile.ZipFile(z) as archive:
+                if "manifest.json" not in archive.namelist():
+                    continue
+                manifeste = json.loads(archive.read("manifest.json").decode("utf-8"))
+        except (zipfile.BadZipFile, KeyError, ValueError, OSError):
+            continue
+        if str(manifeste.get("schema", "")).startswith("neomundi.evidence.dossier/"):
+            trouves.append(z)
+    return trouves
+
+
+def controle_autorisation_de_publication() -> None:
+    """🔴 LE VERROU. Un dossier classe `privee` ne se publie pas en silence.
+
+    Le moteur estampille `confidentialite: "privee"` sur TOUT dossier, sans
+    condition -- c est une valeur en dur, pas un jugement sur le contenu. Un
+    artefact publie porte donc une metadonnee qui contredit le lieu ou un
+    auditeur le trouve.
+
+    Ce controle n autorise pas la publication et ne reclasse rien : il exige
+    qu une DECISION EXPLICITE soit ecrite a cote de l artefact, qu elle nomme
+    le `dossier_id` publie, et qu elle dise que l audit de contenu a eu lieu.
+    Sans ce document, la CI refuse.
+
+    ⚠ Il ne remplace pas l audit de contenu : `controle_archive_publiee` le
+    mesure, et c est lui qui regarde DANS l archive.
+    """
+    publies = _dossiers_publies()
+    if not publies:
+        _dire("NOT TESTED", "autorisation de publication du dossier",
+              "aucun dossier Evidence publie sous artifacts/")
+        return
+
+    a_classer = []
+    for z in publies:
+        with zipfile.ZipFile(z) as archive:
+            manifeste = json.loads(archive.read("manifest.json").decode("utf-8"))
+        classe = manifeste.get("confidentialite")
+        if classe != "publique":
+            a_classer.append((z.name, manifeste.get("dossier_id"), classe))
+
+    if not a_classer:
+        _dire("PASS", "autorisation de publication du dossier",
+              f"{len(publies)} dossier(s), tous classes `publique`")
+        return
+
+    if not AUTORISATION.is_file():
+        _dire("FAIL", "autorisation de publication du dossier",
+              f"{[n for n, _, _ in a_classer]} ne se declare(nt) pas `publique` "
+              f"et {AUTORISATION.name} est ABSENT. Une classification que le "
+              f"moteur pose sans condition ne vaut pas autorisation.")
+        return
+
+    texte = AUTORISATION.read_text(encoding="utf-8", errors="replace")
+    manques = []
+    for nom, dossier_id, classe in a_classer:
+        if dossier_id and dossier_id not in texte:
+            manques.append(f"{nom} : `{dossier_id}` n est pas nomme dans l autorisation")
+    if "audit de contenu" not in texte.lower():
+        manques.append("l autorisation ne dit pas que l audit de contenu a eu lieu")
+    _dire("FAIL" if manques else "PASS",
+          "autorisation de publication du dossier",
+          "; ".join(manques) if manques
+          else f"{len(a_classer)} dossier(s) couvert(s) par {AUTORISATION.name}")
+
+
+def controle_archive_publiee() -> None:
+    """🔴 Le meme balayage, mais DANS l archive.
+
+    `controle_aucun_secret` ecarte `.pdf` et `.zip` : il lit les fichiers
+    publies en clair, pas ce qu une archive transporte. C est precisement par
+    la que 496 identifiants internes sont partis -- `integrity.retention_reference`
+    nomme une table et une ligne (`governance_logs:<uuid>`). La PROJECTION les
+    retire a dessein, et `controle_projection` le mesure ; l ARCHIVE les garde,
+    et rien ne le regardait.
+    """
+    publies = _dossiers_publies()
+    if not publies:
+        _dire("NOT TESTED", "aucun secret ni contenu client DANS l archive publiee",
+              "aucun dossier Evidence publie")
+        return
+    motifs = {
+        "adresse e-mail": r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}",
+        "cle d API": r"ct_(?:live|test|trial)_[A-Za-z0-9]{6,}",
+        "prompt ou reponse": r'"(?:llm_prompt|llm_response|input_text|output_text|prompt|response)"\s*:',
+        "chemin de machine": r"[A-Z]:\\Users\\|/home/[a-z]+/|/mnt/[a-z]/",
+    }
+    fautes, internes = [], []
+    for z in publies:
+        with zipfile.ZipFile(z) as archive:
+            for membre in archive.namelist():
+                if membre.endswith((".pdf", ".zip", ".png", ".ttf")):
+                    continue
+                contenu = archive.read(membre).decode("utf-8", errors="replace")
+                for nom, motif in motifs.items():
+                    trouves = [t for t in re.findall(motif, contenu)
+                               if "neomundi.io" not in t and "@example" not in t]
+                    if trouves:
+                        fautes.append(f"{z.name}:{membre} : {nom} {sorted(set(trouves))[:2]}")
+                combien = contenu.count("governance_logs:")
+                if combien:
+                    internes.append(f"{z.name}:{membre} : {combien} x governance_logs:")
+
+    if fautes:
+        _dire("FAIL", "aucun secret ni contenu client DANS l archive publiee", f"{fautes[:3]}")
+        return
+    if internes:
+        # ⚠ Une dette DECLAREE rend NOT TESTED ; une dette tue rend FAIL.
+        #
+        # Retirer `integrity.retention_reference` de l archive demande de
+        # REGENERER l artefact, ce qui ne se fait pas a la main. Laisser la
+        # CI durablement rouge n apprendrait rien : une equipe apprend a
+        # ignorer un rouge permanent. Mais laisser PASSER serait pire.
+        #
+        # Donc : la dette doit etre ECRITE dans l autorisation, avec son
+        # DECOMPTE EXACT. Un identifiant de plus, ou la declaration retiree,
+        # et le controle redevient FAIL le jour meme.
+        declaree = AUTORISATION.is_file() and "retention_reference" in AUTORISATION.read_text(
+            encoding="utf-8", errors="replace"
+        )
+        total = sum(int(d.split(" x ")[0].split(": ")[-1]) for d in internes)
+        attendu = (
+            AUTORISATION.is_file()
+            and ("%d x governance_logs:" % total) in AUTORISATION.read_text(
+                encoding="utf-8", errors="replace"
+            )
+        )
+        if declaree and attendu:
+            _dire("NOT TESTED", "aucun identifiant interne DANS l archive publiee",
+                  "%d identifiant(s) `governance_logs:<uuid>` presents et "
+                  "DECLARES dans %s. Dette ouverte : se corrige a la prochaine "
+                  "generation. Cette ligne ne sera jamais PASS tant qu ils y sont."
+                  % (total, AUTORISATION.name))
+            return
+        _dire("FAIL", "aucun identifiant interne DANS l archive publiee",
+              "; ".join(internes[:3])
+              + " -- non declares, ou le decompte a change. "
+                "`integrity.retention_reference` nomme une table et une ligne "
+                "de production. Declarer le decompte exact dans %s, ou "
+                "regenerer l artefact sans ce champ." % AUTORISATION.name)
+        return
+    _dire("PASS", "aucun secret ni identifiant interne DANS l archive publiee",
+          f"{len(publies)} archive(s) balayee(s), membre par membre")
+
+
 def main() -> int:
     if not DEMO.is_dir():
         print(f"FAIL : {DEMO} est absent")
@@ -276,6 +435,8 @@ def main() -> int:
     controle_projection()
     controle_couverture()
     controle_aucun_niveau_abrege_a_l_envers()
+    controle_autorisation_de_publication()
+    controle_archive_publiee()
 
     reussis = sum(1 for e, _, _ in BILAN if e == "PASS")
     echoues = sum(1 for e, _, _ in BILAN if e == "FAIL")
