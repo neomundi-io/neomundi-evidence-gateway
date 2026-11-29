@@ -4,6 +4,10 @@
 
 # NeoMundi Evidence
 
+**Connect your existing AI stack.**  
+**Measure AI behavior continuously.**  
+**Generate verifiable evidence on demand.**
+
 **From AI operations to verifiable evidence.**
 
 The Evidence Gateway provides independent verification of supported measurement records and archives. This verification layer supports the Evidence Pack approach, starting with EU AI Act documentation; it is not the dossier generator or a compliance assessment.
@@ -37,6 +41,10 @@ Preserve technical evidence. Verify its integrity. Share records others can chec
 **[Install verifier](#install-the-public-verifier)** · **[Reproduce the checks](#verify-a-proof-in-three-commands)** · **[Verification limits](references/LIMITS.md)**
 
 **[neomundi.io](https://neomundi.io/)**
+
+**Sophisticated technology.**  
+**Simple experience.**  
+**Verifiable evidence.**
 
 </div>
 
