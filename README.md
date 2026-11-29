@@ -22,6 +22,8 @@ Preserve and verify the integrity of evidence derived from instrumented executio
 
 ### Give customers and auditors evidence they can check — not claims they must trust.
 
+[![EU AI Act Evidence Pack](https://img.shields.io/badge/EU_AI_Act-Evidence_Pack_demonstration-D4A545?style=flat-square)](https://neomundi-io.github.io/neomundi-evidence-gateway/demo/) [![Live demo](https://img.shields.io/badge/Live_demo-248_observations-2563eb?style=flat-square)](https://neomundi-io.github.io/neomundi-evidence-gateway/demo/) [![Independent verifier](https://img.shields.io/badge/Independent_verifier-public-0f766e?style=flat-square)](verifier/README.md)
+
 [![PyPI](https://img.shields.io/pypi/v/neomundi-evidence-verify?style=flat-square&label=PyPI&color=0f766e)](https://pypi.org/project/neomundi-evidence-verify/) [![Status](https://img.shields.io/badge/Status-experimental-a16207?style=flat-square)](#maturity--read-this-before-quoting-anything) [![Dependencies](https://img.shields.io/badge/Dependencies-Python_stdlib-0f766e?style=flat-square)](#requirements) [![License](https://img.shields.io/badge/License-Apache_2.0-0f766e?style=flat-square)](LICENSE)
 
 **Measurement → Station → Evidence → Gateway**
@@ -31,6 +33,8 @@ Preserve and verify the integrity of evidence derived from instrumented executio
 [![Station](https://img.shields.io/badge/Station-Observe-0f766e?style=flat-square)](https://github.com/neomundi-io/neomundi-station-public)
 [![Evidence](https://img.shields.io/badge/Evidence-Verify-D4A545?style=flat-square)](verifier/README.md)
 [![Gateway](https://img.shields.io/badge/Gateway-Integrate-475569?style=flat-square)](https://github.com/neomundi-io/neomundi-evidence-gateway)
+
+**[EU AI Act Evidence Pack — interactive demonstration](https://neomundi-io.github.io/neomundi-evidence-gateway/demo/)** · **[Download & verify](https://neomundi-io.github.io/neomundi-evidence-gateway/demo/#verify)**
 
 **[Install verifier](#install-the-public-verifier)** · **[Reproduce the checks](#verify-a-proof-in-three-commands)** · **[Verification limits](references/LIMITS.md)**
 
@@ -46,6 +50,53 @@ Preserve and verify the integrity of evidence derived from instrumented executio
 
 
 **Already running LangChain, LiteLLM, MLflow, OpenTelemetry, Langfuse, Google ADK, the OpenAI Agents SDK or the Microsoft Agent Framework?** The observations this page is about can be produced from the hook your framework already gives you — published packages, each with an evidence level computed from a committed proof: **[integration library](https://github.com/neomundi-io/neomundi-integrations)**.
+
+## EU AI Act Evidence Pack — the public demonstration
+
+**[Open the demonstration →](https://neomundi-io.github.io/neomundi-evidence-gateway/demo/)** · **[Download & verify →](https://neomundi-io.github.io/neomundi-evidence-gateway/demo/#verify)**
+
+A real Evidence Pack, built from **248 instrumented observations** of dossier
+`eu-ai-act-v1-2026-11`, measured under measurement version `3.5.0`. No account,
+no API key, no billed call, no live feed. The engine that produced it stays
+private; what is published is the dossier, its manifest and the instructions to
+check it.
+
+| Artifact | Bytes | SHA-256 (first 16) |
+| --- | --- | --- |
+| [Executive report (PDF)](https://neomundi-io.github.io/neomundi-evidence-gateway/demo/artifacts/executive-report.pdf) | 149 106 | `289866db44099fde` |
+| [Detailed evidence report (PDF)](https://neomundi-io.github.io/neomundi-evidence-gateway/demo/artifacts/detailed-evidence-report.pdf) | 902 953 | `31e50a543e0abd19` |
+| [Evidence Pack, 248 items (ZIP)](https://neomundi-io.github.io/neomundi-evidence-gateway/demo/artifacts/evidence-pack-248-original.zip) | 1 831 471 | `9912647a59df83b0` |
+| [SHA-256 manifest](https://neomundi-io.github.io/neomundi-evidence-gateway/demo/data/manifest.json) | 1 366 | — *a container does not contain its own digest* |
+
+🔴 **An Evidence Pack supports audit and documentation work. It is not a
+certification, a declaration of conformity or a legal opinion.** **0 of the 30
+requirements are fully documented by measurement**, and **none of the 30
+mappings has been reviewed by a lawyer**. Those are results, not omissions.
+
+⚠ **This is a demonstration pack, not a client offer.** It shows the deliverable
+on a frozen, documented dossier. A client engagement requires its own scope,
+its own instrumentation and its own qualification.
+
+### What you can check yourself, and with what
+
+| # | Route | Establishes | Status, measured 2026-11-29 |
+| --- | --- | --- | --- |
+| 1 | `sha256sum -c checksums.sha256` inside the archive | internal consistency of the members | 🟢 6/6 OK. 🔴 **Not an anchor** — alter a member *and* recompute that file and it passes |
+| 2 | the SHA-256 published on the demonstration page | that the bytes you hold are the bytes published | 🟢 catches both a naive alteration and a coherent rewrite |
+| 3 | `GET /v1/rgc/verify/{request_id}` — **no key, no account** | that the record was emitted by this instrument and is unaltered | 🟢 `valid`, `payload_hash_match`, `signature_valid`, `key_id neomundi-rgc-2026-01` |
+| 4 | `neomundi-evidence verify <archive.zip>` | integrity of an Evidence **archive** | 🔴 **does not cover this dossier** — see below |
+
+🔴 **The independent verifier does not verify this pack, and we will not imply
+it does.** `neomundi-evidence-verify` reads Evidence *archives* declaring
+`station.export.campagne/1` … `/4` or `neomundi.evidence.med-demo/1`. This
+dossier declares **`neomundi.evidence.dossier/1`**, which the verifier does not
+know, so it returns `FAIL · schema unknown` and exit code `1` on it. That is the
+verifier refusing to vouch for a format it cannot read — the correct behaviour,
+and the reason routes 1 to 3 are the reproducible checks for *this* artifact.
+Support for the dossier schema is a development direction, with no date.
+
+🟢 **The verifier is real, and it is easy to see it work** — on a format it
+supports: [a valid and a tampered conformance vector](#verify-a-proof-in-three-commands).
 
 ## From an AI observation to independently checkable evidence
 
@@ -88,6 +139,7 @@ Evidence checks the technical record; it does **not** establish that the underly
 
 ## 5. See it in action — reproduce the checks
 
+- [**Open the EU AI Act Evidence Pack demonstration**](https://neomundi-io.github.io/neomundi-evidence-gateway/demo/) — 248 observations, three downloadable artifacts, in-browser SHA-256 check. No account, no key.
 - [Install the public verifier](#install-the-public-verifier) with `pip install neomundi-evidence-verify`.
 - [Verify a valid and a tampered archive](#verify-a-proof-in-three-commands) using the public fixtures.
 - [Inspect the Python and Rust verifiers and conformance corpus](verifier/README.md), including different coverage boundaries.
@@ -139,6 +191,15 @@ result.
 ```sh
 pip install neomundi-evidence-verify
 ```
+
+🔴 **What it reads.** Evidence **archives** declaring
+`station.export.campagne/1` … `/4` or `neomundi.evidence.med-demo/1`, detached
+Ed25519/JWS attestations, OpenTimestamps proofs, and third-party submission
+packages. An archive declaring any other schema returns `FAIL · schema unknown`
+and exit `1` — including the `neomundi.evidence.dossier/1` dossier of the
+[EU AI Act demonstration](#eu-ai-act-evidence-pack--the-public-demonstration).
+That refusal is the design: the verifier never vouches for a format it cannot
+read.
 
 No dependencies are pulled: the verifier runs on the Python standard library
 alone. Two optional extras buy two specific controls — `[attestations]` for
