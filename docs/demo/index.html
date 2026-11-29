@@ -391,16 +391,30 @@ neomundi-evidence doctor</code></pre>
       <a href="https://github.com/neomundi-io/neomundi-evidence-gateway/blob/main/references/LIMITS.md" rel="noopener">documented
       limits</a>. The engine that produces a pack and the verifier that checks
       one are deliberately not the same software.</p>
-      <p class="small"><b>It does not verify the pack above, and we will not
-      pretend otherwise.</b> The verifier reads Evidence <i>archives</i> —
+            <p class="small"><b>The published package does not yet verify the pack
+      above, and we will not pretend otherwise.</b> PyPI serves
+      <code>0.2.1</code>, which reads Evidence <i>archives</i> &mdash;
       <code>station.export.campagne/1</code> to <code>/4</code> and
       <code>neomundi.evidence.med-demo/1</code>. This dossier declares
-      <code>neomundi.evidence.dossier/1</code>, which it does not know, so
-      <code>neomundi-evidence verify</code> returns
-      <code>FAIL · schema unknown</code> and exit code <code>1</code> on it.
-      That is the verifier refusing to vouch for a format it cannot read —
-      the correct answer, and the reason steps 1 and 2 are the reproducible
-      checks for <i>this</i> artifact.</p>
+      <code>neomundi.evidence.dossier/1</code>, which <code>0.2.1</code> does
+      not know, so it returns <code>FAIL &middot; schema unknown</code> and exit
+      code <code>1</code> on it. That is the verifier refusing to vouch for a
+      format it cannot read &mdash; the correct answer.</p>
+      <p class="small">🟢 <b>Support is written, measured and merged</b> &mdash;
+      <code>0.3.0</code> in
+      <a href="https://github.com/neomundi-io/neomundi-evidence-gateway/blob/main/verifier/verify.py" rel="noopener"><code>verifier/verify.py</code></a>.
+      It verifies, on the 248 items of this pack: the canonical digest
+      <b>recomputed from the archive</b>, its match with the digest
+      <b>inside the signed payload</b>, and the <b>Ed25519 signature</b> of each
+      item against a key obtained <b>independently</b> of the archive &mdash;
+      <code>248/248</code> on all three. 🔴 <b>It is not on PyPI yet</b>, and
+      until it is, the commands above are what a third party can run. Steps 1
+      and 2 remain the reproducible checks for this artifact today.</p>
+      <p class="small">🔴 <b>What no per-item signature can establish:
+      completeness.</b> Remove an observation and the others stay valid; only
+      the <i>declared</i> counts betray it. The dossier says so itself with
+      <code>dossier_signe: false</code>, and <code>0.3.0</code> reports it as
+      <code>NOT TESTED</code> &mdash; never as a pass.</p>
       <p class="small">To see the verifier actually work, run it on a format it
       supports — a frozen conformance vector, valid and tampered:</p>
       <pre class="mono" style="overflow-x:auto"><code>neomundi-evidence verify verifier/conformance/fixtures/A-valid/A-05-archive-valid/archive.zip

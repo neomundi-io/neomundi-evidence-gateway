@@ -238,6 +238,16 @@ neomundi-evidence verify pack.zip --jwks jwks.json
 echo $?        # 0
 ```
 
+🔴 **PyPI serves `0.2.1`, which does NOT read this format yet.** Dossier support
+is `0.3.0`, merged here and measured below, **not yet published** — publication
+is subject to authorisation. Until it is on the index, run it from this
+repository:
+
+```sh
+git clone https://github.com/neomundi-io/neomundi-evidence-gateway
+python neomundi-evidence-gateway/verifier/verify.py pack.zip --jwks jwks.json
+```
+
 Measured on 2026-11-29, from the built package in a clean environment:
 **14 PASS, 0 FAIL, 3 NOT TESTED**, exit `0`. Among the PASS lines:
 
