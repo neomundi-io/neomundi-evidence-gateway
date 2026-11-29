@@ -153,6 +153,13 @@ def commande_verify(args: argparse.Namespace) -> int:
         if not _fichier_present(args.corpus, "corpus"):
             return CODE_EMPLOI_INCORRECT
         arguments += ["--corpus", str(Path(args.corpus).resolve())]
+    # 🔴 Le trousseau n est jamais lu DANS l archive : c est l appelant qui le
+    # designe, et il doit se l etre procure ailleurs. Sans lui, la verification
+    # tourne et dit NOT TESTED sur l origine -- jamais PASS.
+    if getattr(args, "jwks", None):
+        if not _fichier_present(args.jwks, "trousseau JWKS"):
+            return CODE_EMPLOI_INCORRECT
+        arguments += ["--jwks", str(Path(args.jwks).resolve())]
     if args.json:
         arguments += ["--json", str(Path(args.json).resolve())]
     arguments += ["--lang", args.lang]
@@ -313,6 +320,11 @@ def construire_analyseur() -> argparse.ArgumentParser:
     p.add_argument("--corpus", default=None, metavar="REPERTOIRE",
                    help="entrees rejouees ; les fournir rend eprouvable "
                         "l empreinte des entrees")
+    p.add_argument("--jwks", default=None, metavar="FICHIER",
+                   help="trousseau de cles publiques (JWKS) obtenu "
+                        "INDEPENDAMMENT de l archive. Necessaire pour verifier "
+                        "les signatures des items d un dossier Evidence. Une "
+                        "cle livree dans l archive est toujours refusee.")
     communs(p)
     p.set_defaults(fonction=commande_verify)
 

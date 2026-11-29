@@ -3,10 +3,19 @@
 
 Emploi :  python verify.py <archive.zip>
           python verify.py <archive.zip> --corpus <repertoire du corpus d entree>
+          python verify.py <dossier.zip> --jwks <jwks obtenu INDEPENDAMMENT>
 
-BIBLIOTHEQUE STANDARD SEULE. Aucune dependance, aucun code NeoMundi, aucun
-appel reseau, aucune ecriture. Il est fait pour etre lu de bout en bout avant
-d'etre execute : c'est la condition d'une verification independante.
+BIBLIOTHEQUE STANDARD SEULE pour tout controle LIANT. Aucun code NeoMundi,
+aucun appel reseau, aucune ecriture. Il est fait pour etre lu de bout en bout
+avant d'etre execute : c'est la condition d'une verification independante.
+
+UNE SEULE EXCEPTION, et elle est dite : la verification des signatures Ed25519
+des items d'un dossier importe `cryptography` si elle est installee. Sans
+elle, ce controle rend NOT TESTED -- JAMAIS PASS -- exactement comme `attest`.
+Tous les controles qui LIENT le contenu a sa signature (recalcul de l empreinte
+canonique, concordance avec la charge signee, decomptes, doublons) restent en
+bibliotheque standard seule : ce sont eux qui detectent une reecriture
+coherente, et ils n ont besoin d aucune dependance.
 
 Chaque controle rend PASS, FAIL ou NOT TESTED. Un controle qui ne peut pas
 etre fait ici rend NOT TESTED avec sa raison. Aucun echec n'est jamais
@@ -28,6 +37,7 @@ enregistrements portent sur leurs propres entrees se recalculent.
 from __future__ import annotations
 
 import argparse
+import base64
 import csv
 import hashlib
 import io
@@ -41,6 +51,17 @@ from pathlib import Path
 # doivent jamais dependre d elle. Sans `i18n.py` a cote, l outil tourne,
 # rend exactement les memes verdicts et le meme code de sortie -- en
 # francais. Un auditeur peut donc copier ce seul fichier.
+#: 🔴 La SEULE dependance optionnelle de ce fichier, et elle ne sert qu a UN
+#: controle : verifier une signature Ed25519. Absente, `controle_dossier_ancrage`
+#: rend NOT TESTED sur la signature -- jamais PASS -- et conserve tous ses
+#: autres controles, qui sont ceux qui detectent une reecriture coherente.
+try:  # pragma: no cover - presence dependante de l environnement
+    from cryptography.exceptions import InvalidSignature
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
+    _ED25519 = True
+except ImportError:  # pragma: no cover - chemin de degradation
+    _ED25519 = False
+
 try:
     import i18n
 except ImportError:  # pragma: no cover - chemin de degradation
@@ -73,6 +94,7 @@ SCHEMAS_CONNUS = (
     "station.export.campagne/3",
     "station.export.campagne/4",
     "neomundi.evidence.med-demo/1",
+    "neomundi.evidence.dossier/1",
 )
 
 #: EVPACK-001 -- pourquoi `/4` est ajoute ici, et pourquoi c est le
@@ -116,8 +138,35 @@ SCHEMAS_CONNUS = (
 #: correction est la vraie reparation ; cette ligne n est que le symptome
 #: traite.
 
+#: EVPACK-P0-01 -- pourquoi `neomundi.evidence.dossier/1` est ajoute ici.
+#:
+#: Le moteur Evidence Dossiers produit ce schema depuis le 2026-11-28, et la
+#: demonstration publique le distribue. Ce verificateur ne le connaissait pas :
+#: `controle_schema` rendait FAIL des le premier controle, donc `2 PASS, 1 FAIL`
+#: et le code 1 sur l artefact que notre propre page offrait a telecharger.
+#:
+#: 🔴 C est la MEME cause que EVPACK-001, a six jours d intervalle : aucune
+#: integration continue ne soumet une archive FRAICHEMENT PRODUITE au
+#: verificateur DISTRIBUE. Les deux depots etaient verts chacun de son cote.
+#: La ligne ci-dessous traite le symptome ; la reparation durable est le
+#: controle croise inter-composants.
+#:
+#: ⚠ Un dossier n est PAS un export de campagne. Ses controles propres vivent
+#: dans `controle_dossier_*` et ne tournent que pour ce schema ; les controles
+#: Station ne tournent pas pour lui, car leurs membres n existent pas ici et
+#: un NOT TESTED par membre absent n apprendrait rien a personne.
+
 #: Les membres attendus par version de schema.
 MEMBRES_PAR_SCHEMA = {
+    "neomundi.evidence.dossier/1": (
+        "dossier.json",
+        "manifest.json",
+        "referential.yaml",
+        "mapping.yaml",
+        "coverage.json",
+        "LIMITES.md",
+        "checksums.sha256",
+    ),
     "station.export.campagne/1": (
         "observations.csv",
         "observations.jsonl",
@@ -958,6 +1007,437 @@ def controle_completude(
     )
 
 
+# --------------------------------------------------------------------- dossier
+#
+# 🔴 Ce que ces quatre controles etablissent, et ce qu ils n etablissent pas.
+#
+# Un item de dossier porte un contrat RGC complet : son contenu, son empreinte
+# canonique declaree (`integrity.payload_hash`), et un JWS Ed25519 emis par
+# l API de mesure sur une charge qui CONTIENT cette empreinte.
+#
+# 🟢 L ancrage est donc deja la, et il ne vient pas de l archive :
+#    1. l empreinte canonique se RECALCULE depuis le contrat tel que l archive
+#       le porte -- sha256 de la charge canonique privee d `integrity` ;
+#    2. elle doit egaler `integrity.payload_hash` ;
+#    3. elle doit egaler le `payload_hash` DANS la charge signee ;
+#    4. la signature se verifie avec une cle obtenue INDEPENDAMMENT.
+#
+# 🔴 D ou le refus central : une cle fournie DANS l archive n est jamais
+# acceptee. `--jwks` designe un fichier que l appelant s est procure ailleurs.
+# Sans lui, la signature rend NOT TESTED, et les liaisons 1 a 3 tournent quand
+# meme -- ce sont elles qui attrapent une reecriture coherente des checksums.
+#
+# 🔴 Et ce qu aucun de ces controles n etablit : la COMPLETUDE. Aucune
+# signature d item ne dit que l ensemble est entier. Une observation retiree
+# laisse les autres signatures valides. Seuls les decomptes DECLARES la
+# trahissent, et un adversaire qui les corrige tous passe. Fermer cela exige
+# une signature au niveau du DOSSIER, que `signature.dossier_signe: false`
+# refuse aujourd hui pour une raison ecrite (EVPACK-009 : la cle d attestation
+# d archive est de statut `test` et ephemere).
+
+#: Le champ du contrat NON couvert par l empreinte canonique signee :
+#: `integrity`, qui porte l empreinte et la signature elles-memes.
+#: Mesure le 2026-11-29 sur les 248 items du dossier `eu-ai-act-v1-2026-11` :
+#: 248/248 concordent. La canonicalisation est celle que le contrat declare,
+#: `sorted-json-utf8`, et `ensure_ascii=True` en fait partie -- un `False`
+#: rendrait 248 empreintes fausses.
+CHAMP_NON_COUVERT = "integrity"
+
+
+def _empreinte_canonique(contrat: dict) -> str:
+    """`sha256` de la charge canonique, recalculee depuis l archive."""
+    charge = {c: v for c, v in contrat.items() if c != CHAMP_NON_COUVERT}
+    canonique = json.dumps(
+        charge, sort_keys=True, separators=(",", ":"), ensure_ascii=True
+    )
+    return hashlib.sha256(canonique.encode("utf-8")).hexdigest()
+
+
+def _b64url(valeur: str) -> bytes:
+    return base64.urlsafe_b64decode(valeur + "=" * (-len(valeur) % 4))
+
+
+def _dossier(archive: zipfile.ZipFile, noms: list[str]) -> dict | None:
+    if "dossier.json" not in noms:
+        return None
+    try:
+        return objet_json(archive.read("dossier.json"), "dossier.json")
+    except EntreeIllisible:
+        return None
+
+
+def controle_dossier_forme(
+    bilan: Bilan, archive: zipfile.ZipFile, noms: list[str], manifeste: dict
+) -> None:
+    """Le manifeste et le dossier disent-ils la meme chose."""
+    dossier = _dossier(archive, noms)
+    if dossier is None:
+        bilan.dire(FAIL, "dossier.json lisible", "membre absent ou illisible")
+        return
+    ecarts = []
+    for cle in ("schema", "dossier_id", "genere_le"):
+        attendu, recu = manifeste.get(cle), dossier.get(cle)
+        if attendu != recu:
+            ecarts.append("%s : manifeste %r, dossier %r" % (cle, attendu, recu))
+    annonces = manifeste.get("fichiers")
+    if isinstance(annonces, list):
+        manquants = [m for m in annonces if m not in noms]
+        if manquants:
+            ecarts.append("fichiers annonces et absents : %s" % manquants)
+    if ecarts:
+        bilan.dire(FAIL, "concordance manifeste / dossier", "; ".join(ecarts[:5]))
+    else:
+        bilan.dire(PASS, "concordance manifeste / dossier")
+
+
+def controle_dossier_decomptes(
+    bilan: Bilan, archive: zipfile.ZipFile, noms: list[str], manifeste: dict
+) -> None:
+    """Tous les decomptes DECLARES, confrontes aux items reellement presents.
+
+    ⚠ Ce sont des decomptes DECLARES : ce controle hausse le cout d une
+    suppression, il ne la rend pas impossible. Un adversaire qui les corrige
+    tous passe. Le dire est le controle ; le taire serait la faute.
+    """
+    dossier = _dossier(archive, noms)
+    if dossier is None:
+        bilan.dire(NOT_TESTED, "coherence des decomptes declares", "dossier.json illisible")
+        return
+    items = dossier.get("items")
+    if not isinstance(items, list):
+        bilan.dire(FAIL, "coherence des decomptes declares", "`items` n est pas une liste")
+        return
+    reel = len(items)
+    signature = dossier.get("signature") or {}
+    observations = dossier.get("observations") or {}
+    decomptes = manifeste.get("decomptes") or {}
+    registre = manifeste.get("registre") or {}
+    declares = {
+        "signature.items_total": signature.get("items_total"),
+        "manifeste.decomptes.items": decomptes.get("items"),
+        "manifeste.registre.enregistrements": registre.get("enregistrements"),
+        "manifeste.registre.enregistrements_exportes": registre.get("enregistrements_exportes"),
+        "observations.collectees": observations.get("collectees"),
+    }
+    ecarts = [
+        "%s = %r, items presents = %d" % (nom, valeur, reel)
+        for nom, valeur in sorted(declares.items())
+        if isinstance(valeur, int) and not isinstance(valeur, bool) and valeur != reel
+    ]
+    if ecarts:
+        bilan.dire(FAIL, "coherence des decomptes declares", "; ".join(ecarts))
+    else:
+        combien = sum(
+            1 for v in declares.values()
+            if isinstance(v, int) and not isinstance(v, bool)
+        )
+        bilan.dire(
+            PASS,
+            "coherence des decomptes declares",
+            "%d items, et %d decompte(s) declare(s) concordent" % (reel, combien),
+        )
+
+
+def controle_dossier_ancrage(
+    bilan: Bilan, archive: zipfile.ZipFile, noms: list[str], jwks: object
+) -> None:
+    """L ancrage cryptographique des items, et la cle qui n est pas dans l archive."""
+    dossier = _dossier(archive, noms)
+    if dossier is None:
+        bilan.dire(NOT_TESTED, "ancrage cryptographique des items", "dossier.json illisible")
+        return
+    items = dossier.get("items")
+    if not isinstance(items, list) or not items:
+        bilan.dire(NOT_TESTED, "ancrage cryptographique des items", "aucun item dans le dossier")
+        return
+
+    # 🔴 Une cle livree DANS l archive n est jamais une racine de confiance.
+    dans_archive = [n for n in noms if n.endswith(("jwks.json", "keys.json"))]
+
+    confiance: dict = {}
+    source_cle = None
+    if jwks is not None and Path(jwks).is_file():
+        try:
+            trousseau = json.loads(Path(jwks).read_text(encoding="utf-8"))
+            for cle in trousseau.get("keys", []):
+                if cle.get("kty") == "OKP" and cle.get("crv") == "Ed25519" and cle.get("x"):
+                    confiance[cle.get("kid")] = cle["x"]
+            source_cle = str(jwks)
+        except (OSError, ValueError, AttributeError) as erreur:
+            bilan.dire(FAIL, "trousseau de confiance lisible", "%s : %s" % (jwks, erreur))
+            return
+
+    liaison_ko: list = []
+    charge_ko: list = []
+    rid_ko: list = []
+    doublons: list = []
+    sans_signature = 0
+    kid_inconnus: set = set()
+    sig_ok = sig_ko = 0
+    vus: set = set()
+
+    for rang, item in enumerate(items):
+        contrat = item.get("contrat") if isinstance(item, dict) else None
+        if not isinstance(contrat, dict):
+            liaison_ko.append("item %d sans contrat" % rang)
+            continue
+        integrite = contrat.get("integrity") or {}
+        identite = contrat.get("identity") or {}
+        request_id = identite.get("request_id")
+        if request_id in vus:
+            doublons.append(str(request_id))
+        vus.add(request_id)
+
+        calculee = _empreinte_canonique(contrat)
+        if calculee != integrite.get("payload_hash"):
+            liaison_ko.append(str(request_id))
+
+        jws = integrite.get("signature")
+        if not isinstance(jws, str) or jws.count(".") != 2:
+            sans_signature += 1
+            continue
+        entete_b64, charge_b64, signature_b64 = jws.split(".")
+        try:
+            entete = json.loads(_b64url(entete_b64))
+            charge_signee = json.loads(_b64url(charge_b64))
+        except (ValueError, TypeError):
+            charge_ko.append(str(request_id))
+            continue
+        if charge_signee.get("payload_hash") != calculee:
+            charge_ko.append(str(request_id))
+        if charge_signee.get("request_id") != request_id:
+            rid_ko.append(str(request_id))
+        kid = entete.get("kid")
+        if not confiance:
+            continue
+        x = confiance.get(kid)
+        if x is None:
+            kid_inconnus.add(str(kid))
+            continue
+        if not _ED25519:
+            continue
+        try:
+            Ed25519PublicKey.from_public_bytes(_b64url(x)).verify(
+                _b64url(signature_b64), ("%s.%s" % (entete_b64, charge_b64)).encode("ascii")
+            )
+            sig_ok += 1
+        except InvalidSignature:
+            sig_ko += 1
+        except (ValueError, TypeError):
+            sig_ko += 1
+
+    total = len(items)
+
+    # 1. la liaison contenu -> empreinte declaree. Bibliotheque standard seule.
+    if liaison_ko:
+        bilan.dire(
+            FAIL,
+            "empreinte canonique recalculee depuis l archive",
+            "%d item(s) sur %d ne concordent pas ; premiers : %s"
+            % (len(liaison_ko), total, liaison_ko[:3]),
+        )
+    else:
+        bilan.dire(
+            PASS,
+            "empreinte canonique recalculee depuis l archive",
+            "%d/%d items : le contenu livre produit l empreinte declaree" % (total, total),
+        )
+
+    # 2. la liaison empreinte declaree -> charge SIGNEE. Bibliotheque standard seule.
+    if charge_ko:
+        bilan.dire(
+            FAIL,
+            "empreinte presente dans la charge signee",
+            "%d item(s) sur %d : la charge signee porte une autre empreinte ; premiers : %s"
+            % (len(charge_ko), total, charge_ko[:3]),
+        )
+    elif sans_signature == total:
+        bilan.dire(
+            NOT_TESTED,
+            "empreinte presente dans la charge signee",
+            "aucun item ne porte de signature",
+        )
+    else:
+        bilan.dire(
+            PASS,
+            "empreinte presente dans la charge signee",
+            "%d/%d items" % (total - sans_signature, total),
+        )
+
+    if rid_ko:
+        bilan.dire(
+            FAIL,
+            "identifiant de requete concordant",
+            "%d item(s) : le JWS nomme une autre requete ; premiers : %s"
+            % (len(rid_ko), rid_ko[:3]),
+        )
+    else:
+        bilan.dire(PASS, "identifiant de requete concordant", "%d items" % total)
+
+    if doublons:
+        bilan.dire(
+            FAIL,
+            "aucun item en double",
+            "%d doublon(s) ; premiers : %s" % (len(doublons), doublons[:3]),
+        )
+    else:
+        bilan.dire(PASS, "aucun item en double", "%d identifiants distincts" % len(vus))
+
+    # 3. la signature elle-meme. Exige une cle venue d AILLEURS.
+    if dans_archive:
+        bilan.dire(
+            NOT_TESTED,
+            "cle de confiance hors de l archive",
+            "l archive porte %s : REFUSE comme racine de confiance. Une cle "
+            "livree avec ce qu elle atteste n atteste rien. Fournir --jwks."
+            % dans_archive[:2],
+        )
+    if not confiance:
+        bilan.dire(
+            NOT_TESTED,
+            "signatures Ed25519 des items",
+            "aucun trousseau de confiance fourni. Le procurer INDEPENDAMMENT, "
+            "puis le passer avec --jwks <fichier>. Sans lui, les liaisons "
+            "ci-dessus tiennent, mais aucune ORIGINE n est etablie.",
+            requis=True,
+        )
+    elif not _ED25519:
+        bilan.dire(
+            NOT_TESTED,
+            "signatures Ed25519 des items",
+            "`cryptography` n est pas installee ; "
+            "l extra [attestations] l apporte",
+            requis=True,
+        )
+    elif kid_inconnus and sig_ok == 0:
+        bilan.dire(
+            FAIL,
+            "signatures Ed25519 des items",
+            "aucune cle du trousseau ne correspond ; kid vus : %s" % sorted(kid_inconnus)[:3],
+        )
+    elif sig_ko or kid_inconnus:
+        bilan.dire(
+            FAIL,
+            "signatures Ed25519 des items",
+            "%d valide(s), %d INVALIDE(s), %d kid inconnu(s), trousseau %s"
+            % (sig_ok, sig_ko, len(kid_inconnus), source_cle),
+        )
+    else:
+        bilan.dire(
+            PASS,
+            "signatures Ed25519 des items",
+            "%d/%d verifiees avec une cle hors de l archive (%s)"
+            % (sig_ok, total, source_cle),
+        )
+
+
+def controle_dossier_referentiels(
+    bilan: Bilan, archive: zipfile.ZipFile, noms: list[str]
+) -> None:
+    """Le referentiel et les correspondances livres sont-ils ceux declares.
+
+    Le dossier declare le `sha256` de `referential.yaml` et de `mapping.yaml`.
+    Ce controle les recalcule : une correspondance reglementaire retouchee
+    change l empreinte du fichier, et le dossier la dementit.
+
+    🔴 Ce qu il n etablit PAS. Ces deux empreintes sont DECLAREES dans
+    `dossier.json`, qu aucune signature ne couvre. Un adversaire qui retouche
+    `mapping.yaml` ET les deux lignes qui l annoncent passe -- c est la meme
+    limite que les decomptes, et c est la meme fermeture qui manque : une
+    signature au niveau du dossier. Ce controle hausse le cout, il ne clot pas.
+
+    🔴 Et il ne dit rien de la VALIDITE JURIDIQUE d une correspondance. Le
+    dossier publie `relecture_juridique` : sur le dossier de demonstration,
+    `not_reviewed: 30`, `reviewed: 0`. Une correspondance intacte et non relue
+    reste une correspondance non relue.
+    """
+    dossier = _dossier(archive, noms)
+    if dossier is None:
+        bilan.dire(NOT_TESTED, "referentiels livres conformes aux declares",
+                   "dossier.json illisible")
+        return
+    paires = (
+        ("referential.yaml", (dossier.get("referentiel") or {}).get("sha256"), "referentiel"),
+        ("mapping.yaml", (dossier.get("correspondances") or {}).get("sha256"), "correspondances"),
+    )
+    ecarts, verifies, sans_declaration = [], 0, []
+    for membre, declare, quoi in paires:
+        if membre not in noms:
+            sans_declaration.append("%s absent de l archive" % membre)
+            continue
+        if not isinstance(declare, str) or len(declare) != 64:
+            sans_declaration.append("%s n annonce aucune empreinte" % quoi)
+            continue
+        reel = sha256(archive.read(membre))
+        if reel != declare:
+            ecarts.append("%s : declare %s, livre %s" % (membre, declare[:16], reel[:16]))
+        else:
+            verifies += 1
+    if ecarts:
+        bilan.dire(FAIL, "referentiels livres conformes aux declares", "; ".join(ecarts))
+        return
+    if verifies == 0:
+        bilan.dire(NOT_TESTED, "referentiels livres conformes aux declares",
+                   "; ".join(sans_declaration) or "aucune empreinte declaree")
+        return
+    detail = "%d empreinte(s) recalculee(s)" % verifies
+    if sans_declaration:
+        detail += " ; non eprouve : %s" % "; ".join(sans_declaration)
+    bilan.dire(PASS, "referentiels livres conformes aux declares", detail)
+
+
+def controle_dossier_relecture(
+    bilan: Bilan, archive: zipfile.ZipFile, noms: list[str]
+) -> None:
+    """🔴 L etat de la relecture juridique, dit tel qu il est.
+
+    Une correspondance dont l empreinte concorde n est pas une correspondance
+    valide en droit. Le dossier publie le decompte ; ce controle le REPETE a
+    cote des PASS, pour qu aucun lecteur ne prenne l integrite pour un avis.
+    """
+    dossier = _dossier(archive, noms)
+    relecture = ((dossier or {}).get("correspondances") or {}).get("relecture_juridique")
+    if not isinstance(relecture, dict):
+        bilan.dire(NOT_TESTED, "relecture juridique des correspondances",
+                   "le dossier n en declare aucune")
+        return
+    relues = relecture.get("reviewed") or 0
+    total = sum(v for v in relecture.values() if isinstance(v, int) and not isinstance(v, bool))
+    bilan.dire(
+        NOT_TESTED,
+        "relecture juridique des correspondances",
+        "%d relue(s) sur %d. Hors de portee de toute verification technique : "
+        "une empreinte qui concorde n etablit AUCUNE validite juridique."
+        % (relues, total),
+    )
+
+
+def controle_dossier_signature_globale(
+    bilan: Bilan, archive: zipfile.ZipFile, noms: list[str]
+) -> None:
+    """L ancrage au niveau du DOSSIER : dit tel qu il est, jamais suppose."""
+    dossier = _dossier(archive, noms)
+    signature = (dossier or {}).get("signature") or {}
+    if signature.get("dossier_signe") is True:
+        bilan.dire(
+            NOT_TESTED,
+            "ancrage au niveau du dossier",
+            "le dossier se declare signe, et ce verificateur ne sait pas "
+            "encore verifier cette signature. Ne pas lire cette ligne comme "
+            "une validation.",
+        )
+        return
+    bilan.dire(
+        NOT_TESTED,
+        "ancrage au niveau du dossier",
+        "`dossier_signe: false` -- AUCUNE signature ne couvre l ENSEMBLE des "
+        "items. Chaque item est ancre individuellement ; la COMPLETUDE de "
+        "l ensemble ne l est pas. Une observation retiree laisse les autres "
+        "signatures valides, et seuls les decomptes declares la trahissent. "
+        "Cette garantie appartient au producteur, pas au destinataire.",
+    )
+
+
 def controle_origine(bilan: Bilan) -> None:
     bilan.dire(
         NOT_TESTED,
@@ -1121,9 +1601,35 @@ def deroule(bilan: Bilan, arguments: argparse.Namespace) -> None:
         # ajouter une decalerait les decomptes publies (21 lignes sur
         # GROUNDED-S1, 18 sur MED) que des documents figes citent.
 
-        if execute(bilan, "schema d'export reconnu", controle_schema, manifeste, noms) is None:
+        schema = execute(bilan, "schema d'export reconnu", controle_schema, manifeste, noms)
+        if schema is None:
             return
         execute(bilan, "empreintes des membres", controle_checksums, archive, noms)
+
+        # 🔴 Un dossier n est pas un export de campagne. Les controles Station
+        # qui suivent portent sur des membres qu il n a pas : les faire tourner
+        # rendrait huit NOT TESTED qui n apprennent rien, et noieraient les
+        # quatre lignes qui portent reellement l ancrage. La sequence BIFURQUE,
+        # et les deux branches gardent les trois controles communs deja faits :
+        # chemins abusifs, integrite du ZIP, empreintes des membres.
+        if schema == "neomundi.evidence.dossier/1":
+            execute(bilan, "concordance manifeste / dossier",
+                    controle_dossier_forme, archive, noms, manifeste)
+            execute(bilan, "coherence des decomptes declares",
+                    controle_dossier_decomptes, archive, noms, manifeste)
+            execute(bilan, "referentiels livres conformes aux declares",
+                    controle_dossier_referentiels, archive, noms)
+            execute(bilan, "ancrage cryptographique des items",
+                    controle_dossier_ancrage, archive, noms, arguments.jwks)
+            execute(bilan, "relecture juridique des correspondances",
+                    controle_dossier_relecture, archive, noms)
+            execute(bilan, "ancrage au niveau du dossier",
+                    controle_dossier_signature_globale, archive, noms)
+            execute(bilan, "absence de secrets et de chemins",
+                    controle_confidentialite, archive, noms)
+            execute(bilan, "origine de l archive", controle_origine)
+            return
+
         execute(bilan, "cardinalites", controle_cardinalites, archive, noms, manifeste)
         execute(bilan, "absences declarees", controle_absences, archive, noms, manifeste)
         execute(bilan, "coherence des signaux nuls", controle_nulls, archive, noms)
@@ -1156,6 +1662,17 @@ def main() -> int:
         help="repertoire du corpus d entree, pour verifier les empreintes des entrees rejouees",
     )
     analyseur.add_argument(
+        "--jwks",
+        type=Path,
+        default=None,
+        metavar="FICHIER",
+        help="trousseau de cles publiques au format JWKS, obtenu INDEPENDAMMENT "
+        "de l archive. 🔴 Une cle livree dans l archive n est jamais acceptee : "
+        "elle n atteste rien. Sans cet argument, les liaisons entre le contenu, "
+        "son empreinte et la charge signee sont verifiees, mais aucune ORIGINE "
+        "n est etablie.",
+    )
+    analyseur.add_argument(
         "--json",
         type=Path,
         default=None,
@@ -1166,8 +1683,9 @@ def main() -> int:
     analyseur.add_argument(
         "--strict",
         action="store_true",
-        help="sortir en code 2 si une garantie REQUISE n est pas demontree. Ici une "
-        "seule l est : les empreintes des entrees rejouees, qui exigent --corpus. "
+        help="sortir en code 2 si une garantie REQUISE n est pas demontree. Deux "
+        "le sont : les empreintes des entrees rejouees, qui exigent --corpus, et "
+        "les signatures des items d un dossier, qui exigent --jwks. "
         "Ne change AUCUN verdict.",
     )
     arguments = analyseur.parse_args()
