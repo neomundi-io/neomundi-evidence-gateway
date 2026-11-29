@@ -164,14 +164,24 @@ jobs:
       # le contenu, son empreinte et la charge signee doivent tenir en
       # bibliotheque standard seule, et les lignes de signature doivent dire
       # NOT TESTED -- jamais PASS.
-      - name: GARDE-FOU -- sans trousseau, aucune origine n est affirmee
+      # ⚠ Ce garde-fou epinglait la chaine `dossier_signe: false`, et
+      # l ajout de l ancrage l a casse -- la ligne ne cite plus ce drapeau,
+      # parce que ce n est plus lui qui compte : c est l ABSENCE
+      # d attestation. La CI a eu raison de rougir, et le remede n est pas de
+      # restaurer l ancien mot. Un garde-fou qui epingle une FORMULATION
+      # rougit a chaque reformulation et ne mesure rien de plus ; celui-ci
+      # epingle desormais la PROPRIETE : la ligne d ancrage n est jamais
+      # PASS sans attestation, et elle dit ce qui manque.
+      - name: GARDE-FOU -- sans trousseau ni attestation, aucune origine n est affirmee
         run: |
           set -eu
           python verifier/verify.py             docs/demo/artifacts/evidence-pack-248-original.zip > sortie.txt
           grep -q "aucun trousseau de confiance fourni" sortie.txt
           ! grep -E "^\[PASS *\] signatures Ed25519" sortie.txt
-          grep -q "dossier_signe: false" sortie.txt
-          echo "OK : aucune origine affirmee sans trousseau"
+          ! grep -E "^\[PASS *\] ancrage au niveau du dossier" sortie.txt
+          grep -q "aucune attestation fournie" sortie.txt
+          grep -q "la COMPLETUDE de l ensemble ne l est pas" sortie.txt
+          echo "OK : ni origine ni composition affirmees sans trousseau ni attestation"
 
       - name: La demonstration joue ses deux scenarios sans moteur
         run: sh demo/demo.sh --no-engine
