@@ -39,6 +39,7 @@ from __future__ import annotations
 import argparse
 import base64
 import csv
+import contextlib
 import hashlib
 import io
 import json
@@ -1412,29 +1413,168 @@ def controle_dossier_relecture(
     )
 
 
+#: LA FAILLE QUE CETTE LIGNE EXISTE POUR FERMER, ET ELLE A ETE MESUREE.
+#:
+#: Le 2026-11-29, le pack public de 248 observations a ete ampute de DIX
+#: observations reelles. Puis, un a un, tous les comptes qui les trahissent
+#: ont ete REPARES -- `observations.collectees`, `verifiables`,
+#: `non_mesurees`, `signature.items_total`, `items_signes`, les trois
+#: compteurs de `provenance.collecte`, `registre.enregistrements`,
+#: `registre.enregistrements_exportes`, `decomptes.items`, et les
+#: identifiants de preuve cites par chaque ligne de couverture. Enfin
+#: `checksums.sha256` a ete recalcule.
+#:
+#: Resultat : 14 PASS, 0 FAIL, code 0. Indiscernable de l artefact
+#: authentique.
+#:
+#: Aucun de ces gestes n est hors de portee : TOUT ce qui compte les items
+#: voyage DANS l archive. Les signatures des items restants, elles, demeurent
+#: parfaitement valides -- elles attestent chacune UNE observation, et aucune
+#: n atteste la COLLECTION.
+#:
+#: Le remede ne cree aucune infrastructure : une attestation DETACHEE
+#: Ed25519/JWS sur les OCTETS de l archive, deja specifiee par
+#: `neomundi.evidence.attestation/1`, deja produite par `sign.py attest`,
+#: deja verifiee par `verify_attestation.py`, et deja rattachee a une
+#: identite par `trust/trust-store.json`. Retirer une observation change les
+#: octets de l archive, donc rompt l attestation.
+#:
+#: Pourquoi les octets de l ARCHIVE, et non un manifeste recalcule : les
+#: octets couvrent d un seul geste l identite du dossier, son schema, sa
+#: version, le manifeste canonique, l ENSEMBLE EXACT des observations, les
+#: empreintes des artefacts, le referentiel et les correspondances EMBARQUES
+#: avec leur version, les rapports livres, et le perimetre declare. Un
+#: manifeste recalcule par le verificateur n aurait couvert que ce que le
+#: verificateur sait recalculer.
+#:
+#: CE QUE L ATTESTATION N ETABLIT PAS, et la distinction doit rester visible
+#: partout : ni l EXHAUSTIVITE des interactions du systeme observe, ni la
+#: VERITE des reponses, ni la pertinence juridique des correspondances, ni
+#: une conformite, ni une certification. Elle etablit l integrite et
+#: l authenticite d une COMPOSITION, et rien de plus.
+INTITULE_ANCRAGE_DOSSIER = "ancrage au niveau du dossier"
+
+
 def controle_dossier_signature_globale(
-    bilan: Bilan, archive: zipfile.ZipFile, noms: list[str]
+    bilan: Bilan, archive: zipfile.ZipFile, noms: list[str],
+    attestation: object = None, trust_store: object = None,
+    allow_test_keys: bool = False, chemin_archive: object = None,
 ) -> None:
-    """L ancrage au niveau du DOSSIER : dit tel qu il est, jamais suppose."""
+    """L ancrage au niveau du DOSSIER : dit tel qu il est, jamais suppose.
+
+    AUCUNE LOGIQUE DE VERIFICATION N EST REECRITE ICI. Les trois piliers --
+    la signature, l identite de confiance et la concordance avec l archive --
+    appartiennent a `verify_attestation.py`, qui les tient deja et qui expose
+    `arguments_de_verification()` precisement pour un appelant interne. Les
+    reimplementer creerait un second moteur de verification, et deux moteurs
+    divergent.
+    """
     dossier = _dossier(archive, noms)
     signature = (dossier or {}).get("signature") or {}
-    if signature.get("dossier_signe") is True:
+
+    if attestation is None:
+        # Chemin INCHANGE, et il reste exact : sans attestation fournie,
+        # aucune signature ne couvre l ensemble. Marque `requis` parce que ce
+        # NOT TESTED est CONTINGENT -- l appelant peut le lever en fournissant
+        # l attestation, contrairement aux limites permanentes.
+        if signature.get("dossier_signe") is True:
+            bilan.dire(
+                NOT_TESTED,
+                INTITULE_ANCRAGE_DOSSIER,
+                "le dossier se declare signe, et aucune attestation n a ete "
+                "fournie. La fournir avec --attestation <fichier.jws> et "
+                "--trust-store <magasin>. Ne pas lire cette ligne comme une "
+                "validation.",
+                requis=True,
+            )
+            return
         bilan.dire(
             NOT_TESTED,
-            "ancrage au niveau du dossier",
-            "le dossier se declare signe, et ce verificateur ne sait pas "
-            "encore verifier cette signature. Ne pas lire cette ligne comme "
-            "une validation.",
+            INTITULE_ANCRAGE_DOSSIER,
+            "aucune attestation fournie -- AUCUNE signature ne couvre donc "
+            "l ENSEMBLE des items. Chaque item est ancre individuellement ; "
+            "la COMPLETUDE de l ensemble ne l est pas. Une observation "
+            "retiree laisse les autres signatures valides, et des decomptes "
+            "declares REPARES ne la trahissent plus. Fournir "
+            "--attestation <fichier.jws> et --trust-store <magasin> pour "
+            "eprouver la composition.",
+            requis=True,
         )
         return
+
+    try:
+        import verify_attestation as att
+    except ImportError as erreur:  # pragma: no cover - chemin de degradation
+        bilan.dire(
+            NOT_TESTED,
+            INTITULE_ANCRAGE_DOSSIER,
+            "`verify_attestation.py` n est pas importable (%s) : "
+            "l attestation fournie n a PAS ete eprouvee. Jamais lue comme "
+            "valide." % type(erreur).__name__,
+            requis=True,
+        )
+        return
+
+    arguments = att.arguments_de_verification(
+        attestation=Path(str(attestation)),
+        archive=Path(str(chemin_archive)) if chemin_archive else None,
+        trust_store=Path(str(trust_store)) if trust_store else None,
+        allow_test_keys=bool(allow_test_keys),
+        lang=bilan.langue,
+    )
+    # La sortie de l autre outil est CAPTUREE, et non melee a celle-ci : ses
+    # quinze lignes au milieu d un rapport de dossier rendraient les deux
+    # illisibles. Le rapport complet reste obtenable en lancant
+    # `verify_attestation.py` directement, et la documentation le dit.
+    tampon = io.StringIO()
+    with contextlib.redirect_stdout(tampon):
+        bilan_attestation, niveau, _ = att.verifier(arguments)
+
+    echecs = [
+        intitule for etat, intitule, _ in bilan_attestation.lignes
+        if etat == FAIL
+    ]
+    if echecs:
+        bilan.dire(
+            FAIL,
+            INTITULE_ANCRAGE_DOSSIER,
+            "l attestation fournie ne tient pas : %s. La composition du "
+            "dossier n est donc PAS etablie, et les signatures des items, "
+            "meme toutes valides, n y changent rien : elles attestent chacune "
+            "UNE observation, jamais la COLLECTION. Rapport detaille : "
+            "`verify_attestation.py <jws> --archive <zip> "
+            "--trust-store <magasin>`." % ", ".join(echecs),
+        )
+        return
+
+    if niveau == att.ATTESTE:
+        bilan.dire(
+            PASS,
+            INTITULE_ANCRAGE_DOSSIER,
+            "attestation detachee Ed25519/JWS verifiee : la signature, "
+            "l identite de confiance et la concordance avec les octets de "
+            "l archive sont les trois PASS. La COMPOSITION du dossier est "
+            "donc etablie -- retirer, substituer ou ajouter une observation "
+            "change les octets de l archive et rompt cette attestation, quels "
+            "que soient les decomptes declares. N etablit NI l exhaustivite "
+            "des interactions du systeme observe, NI la verite des reponses, "
+            "NI la validite juridique des correspondances, NI aucune "
+            "conformite ou certification.",
+        )
+        return
+
+    non_eprouves = [
+        intitule for etat, intitule, _ in bilan_attestation.lignes
+        if etat == NOT_TESTED
+    ]
     bilan.dire(
         NOT_TESTED,
-        "ancrage au niveau du dossier",
-        "`dossier_signe: false` -- AUCUNE signature ne couvre l ENSEMBLE des "
-        "items. Chaque item est ancre individuellement ; la COMPLETUDE de "
-        "l ensemble ne l est pas. Une observation retiree laisse les autres "
-        "signatures valides, et seuls les decomptes declares la trahissent. "
-        "Cette garantie appartient au producteur, pas au destinataire.",
+        INTITULE_ANCRAGE_DOSSIER,
+        "l attestation fournie n a FAILLI sur aucun controle, et les trois "
+        "piliers ne sont pas tous demontres : %s. Ne pas lire cette ligne "
+        "comme une validation. Rapport detaille : `verify_attestation.py`."
+        % ("; ".join(non_eprouves[:4]) or "aucun detail"),
+        requis=True,
     )
 
 
@@ -1624,7 +1764,9 @@ def deroule(bilan: Bilan, arguments: argparse.Namespace) -> None:
             execute(bilan, "relecture juridique des correspondances",
                     controle_dossier_relecture, archive, noms)
             execute(bilan, "ancrage au niveau du dossier",
-                    controle_dossier_signature_globale, archive, noms)
+                    controle_dossier_signature_globale, archive, noms,
+                    arguments.attestation, arguments.trust_store,
+                    arguments.allow_test_keys, arguments.archive)
             execute(bilan, "absence de secrets et de chemins",
                     controle_confidentialite, archive, noms)
             execute(bilan, "origine de l archive", controle_origine)
@@ -1673,6 +1815,37 @@ def main() -> int:
         "n est etablie.",
     )
     analyseur.add_argument(
+        "--attestation",
+        type=Path,
+        default=None,
+        metavar="FICHIER.jws",
+        help="attestation DETACHEE Ed25519/JWS sur les octets de l archive. "
+        "C est elle qui ancre la COMPOSITION du dossier : sans elle, chaque "
+        "observation est signee individuellement et retirer l une d elles, "
+        "en reparant les decomptes declares et en recalculant "
+        "`checksums.sha256`, ne se detecte PAS. Mesure du 2026-11-29 sur le "
+        "pack public : dix observations retirees, 14 PASS, 0 FAIL, code 0. "
+        "Exige --trust-store pour etablir une origine.",
+    )
+    analyseur.add_argument(
+        "--trust-store",
+        type=Path,
+        default=None,
+        metavar="FICHIER",
+        help="magasin de confiance public, obtenu INDEPENDAMMENT de "
+        "l archive. Une cle livree dans l archive n atteste rien : elle "
+        "repond a la question qu elle pose. Confronter aussi son empreinte "
+        "par un second canal -- `verify_attestation.py --store-digest`.",
+    )
+    analyseur.add_argument(
+        "--allow-test-keys",
+        action="store_true",
+        help="accepter un magasin ou une cle declares `test`. Pour eprouver "
+        "le mecanisme, JAMAIS pour juger un dossier reel : la politique du "
+        "magasin les refuse par defaut (`on_test_key: "
+        "untrusted_unless_allowed`).",
+    )
+    analyseur.add_argument(
         "--json",
         type=Path,
         default=None,
@@ -1683,10 +1856,11 @@ def main() -> int:
     analyseur.add_argument(
         "--strict",
         action="store_true",
-        help="sortir en code 2 si une garantie REQUISE n est pas demontree. Deux "
-        "le sont : les empreintes des entrees rejouees, qui exigent --corpus, et "
-        "les signatures des items d un dossier, qui exigent --jwks. "
-        "Ne change AUCUN verdict.",
+        help="sortir en code 2 si une garantie REQUISE n est pas demontree. "
+        "TROIS le sont : les empreintes des entrees rejouees, qui exigent "
+        "--corpus ; les signatures des items d un dossier, qui exigent "
+        "--jwks ; et l ancrage de la COMPOSITION du dossier, qui exige "
+        "--attestation et --trust-store. Ne change AUCUN verdict.",
     )
     arguments = analyseur.parse_args()
 

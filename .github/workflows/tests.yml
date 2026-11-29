@@ -124,6 +124,20 @@ jobs:
       - name: La demonstration publique ne publie rien qu elle n ait suivi
         run: python tests/test_demo_publique.py
 
+      # 🔴 L ANCRAGE DE LA COMPOSITION, ET SEIZE FALSIFICATIONS CONTRE LUI.
+      #
+      # Avant cette garantie, le pack public ampute de DIX observations --
+      # tous les decomptes declares repares, `checksums.sha256` recalcule --
+      # rendait 14 PASS, 0 FAIL, code 0. Indiscernable de l authentique, et
+      # les 238 signatures restantes etaient parfaitement valides : elles
+      # attestent chacune UNE observation, jamais la COLLECTION.
+      #
+      # ⚠ La cle de ce cas est engendree A L EXECUTION et perdue avec le
+      # processus : aucune cle privee n entre dans ce depot, c est la meme
+      # regle que pour le corpus fige.
+      - name: GARDE-FOU -- l ancrage de la composition tient contre 16 falsifications
+        run: python tests/test_ancrage_dossier.py
+
       # 🔴 LE GARDE-FOU CROISE. C est la reparation durable de EVPACK-001 et
       # EVPACK-P0-01, qui ont la MEME cause a six jours d intervalle : aucune
       # integration continue ne soumettait un artefact FRAIS au verificateur
