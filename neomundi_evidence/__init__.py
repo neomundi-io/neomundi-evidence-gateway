@@ -85,7 +85,63 @@ __all__ = ["__version__", "VERSION_DU_CORPUS", "REVISION_DU_PROTOCOLE"]
 #: `A-05-archive-valid` rend 17 PASS / 0 FAIL / 4 NOT TESTED et le code 0,
 #: `D-10-archive-member-tampered` 16 PASS / 1 FAIL et le code 1 -- les deux
 #: identiques a la 0.2.1.
-__version__ = "0.3.0"
+#: 0.4.0 -- EVPACK : l ancrage de la COMPOSITION du dossier.
+#:
+#: 🔴 LA FAILLE FERMEE, ET ELLE A ETE MESUREE AVANT D ETRE FERMEE.
+#:
+#: La 0.3.0 etablissait que chaque observation est ancree individuellement.
+#: Elle disait aussi, dans sa propre ligne NOT TESTED, que la COMPLETUDE de
+#: l ensemble ne l etait pas. Le 2026-11-29, cette phrase a ete mise a
+#: l epreuve : le pack public de 248 observations a ete ampute de DIX
+#: observations reelles, tous les comptes qui les trahissent ont ete REPARES
+#: un par un, et `checksums.sha256` recalcule.
+#:
+#:     14 PASS, 0 FAIL, code 0. Indiscernable de l authentique.
+#:
+#: Et les 238 signatures restantes demeuraient parfaitement valides : elles
+#: attestent chacune UNE observation, jamais la COLLECTION.
+#:
+#: 🟢 AUCUNE CRYPTOGRAPHIE NOUVELLE. Tout existait -- le schema
+#: `neomundi.evidence.attestation/1`, le signataire, `verify_attestation.py`,
+#: le magasin de confiance et sa politique, le profil de canonicalisation. Il
+#: manquait que `verify.py` les CONSOMME. C est fait par DELEGATION a
+#: `verify_attestation.verifier()` : aucune logique de verification n est
+#: reecrite, parce que deux moteurs divergent.
+#:
+#: Trois arguments s ajoutent : `--attestation`, `--trust-store` -- obtenu
+#: INDEPENDAMMENT de l archive -- et `--allow-test-keys`. Et `--strict`
+#: compte desormais TROIS garanties requises au lieu de deux.
+#:
+#: 🔴 MINEURE, MAIS AVEC UNE CORRECTION DE VERDICT, et il faut la nommer.
+#:
+#: Un seul verdict change sur un format deja pris en charge : la ligne
+#: `signatures Ed25519 des items` rendait PASS avec le detail
+#: « 0/N verifiees » quand AUCUN item ne portait de signature -- ni signature
+#: invalide, ni kid inconnu, donc aucune branche de refus ne tirait. Un
+#: dossier entierement NON SIGNE etait rendu au vert. Elle rend desormais
+#: NOT TESTED, et la raison nomme la source.
+#:
+#: ⚠ Qui est concerne : un dossier dont la source ne porte aucun contrat RGC
+#: signe -- une archive de campagne Station, par exemple. Le pack EU AI Act
+#: publie porte 248/248 contrats signes : SES verdicts sont inchanges, et
+#: c est mesure.
+#:
+#: 🔴 Ce que l ancrage N ETABLIT PAS, et la distinction est gardee par un
+#: test : ni l exhaustivite des interactions du systeme observe, ni la verite
+#: des reponses, ni la pertinence juridique des correspondances, ni une
+#: conformite, ni une certification. Il etablit l integrite et l authenticite
+#: d une COMPOSITION, et rien de plus.
+#:
+#: Mesures de non-regression : les six scripts du depot, le corpus fige de
+#: 50 cas (PASS=40, AMBIGUOUS=10, 0 ecart de code) et les 11 vecteurs
+#: adversariaux du dossier, tous code 0. `A-05-archive-valid` et
+#: `D-10-archive-member-tampered` rendent les memes bilans qu en 0.3.0.
+#:
+#: ⚠ Le CORPUS FIGE n a PAS change : il reste en 1.3.0. Les 20 cas d ancrage
+#: vivent dans la suite de tests, pas dans le corpus -- y verser des fixtures
+#: demanderait de regenerer ses empreintes et sa version, et c est un geste
+#: distinct. Consigne comme suite a donner.
+__version__ = "0.4.0"
 
 #: Version du corpus de conformite dont les verificateurs embarques sont
 #: issus, et revision du protocole qu ils implementent. Ce sont les deux

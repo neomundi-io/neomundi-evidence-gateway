@@ -160,6 +160,23 @@ def commande_verify(args: argparse.Namespace) -> int:
         if not _fichier_present(args.jwks, "trousseau JWKS"):
             return CODE_EMPLOI_INCORRECT
         arguments += ["--jwks", str(Path(args.jwks).resolve())]
+    # 🔴 L ANCRAGE DE LA COMPOSITION, ATTEIGNABLE DEPUIS LA COMMANDE PUBLIEE.
+    #
+    # Sans ce cablage, la capacite existerait dans `verify.py` et serait
+    # INATTEIGNABLE par le paquet distribue -- exactement ce qu il est
+    # interdit d annoncer. Le defaut a ete constate en lancant la commande
+    # installee depuis la roue : `verify --help` ne nommait pas
+    # `--attestation`.
+    if getattr(args, "attestation", None):
+        if not _fichier_present(args.attestation, "attestation"):
+            return CODE_EMPLOI_INCORRECT
+        arguments += ["--attestation", str(Path(args.attestation).resolve())]
+    if getattr(args, "trust_store", None):
+        if not _fichier_present(args.trust_store, "magasin de confiance"):
+            return CODE_EMPLOI_INCORRECT
+        arguments += ["--trust-store", str(Path(args.trust_store).resolve())]
+    if getattr(args, "allow_test_keys", False):
+        arguments.append("--allow-test-keys")
     if args.json:
         arguments += ["--json", str(Path(args.json).resolve())]
     arguments += ["--lang", args.lang]
@@ -325,6 +342,19 @@ def construire_analyseur() -> argparse.ArgumentParser:
                         "INDEPENDAMMENT de l archive. Necessaire pour verifier "
                         "les signatures des items d un dossier Evidence. Une "
                         "cle livree dans l archive est toujours refusee.")
+    p.add_argument("--attestation", default=None, metavar="FICHIER.jws",
+                   help="attestation DETACHEE Ed25519/JWS sur les octets de "
+                        "l archive. Elle ancre la COMPOSITION du dossier : "
+                        "sans elle, retirer une observation en reparant les "
+                        "decomptes declares et en recalculant les sommes "
+                        "internes ne se detecte PAS. Exige --trust-store.")
+    p.add_argument("--trust-store", default=None, metavar="FICHIER",
+                   help="magasin de confiance public, obtenu INDEPENDAMMENT "
+                        "de l archive. Une cle livree dans l archive repond a "
+                        "la question qu elle pose.")
+    p.add_argument("--allow-test-keys", action="store_true",
+                   help="accepter une cle de statut `test`. Pour eprouver le "
+                        "mecanisme, JAMAIS pour juger un dossier reel.")
     communs(p)
     p.set_defaults(fonction=commande_verify)
 
