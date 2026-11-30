@@ -52,6 +52,37 @@ only one that anchors the pack's **composition**.** The other six are
 established by digest alone: anyone holding a file computes the same digest,
 which proves integrity and says nothing about where it came from.
 
+### 🔴 How to transfer the `.jws` — and why a text edit would destroy it
+
+Measured on the file: **1 939 bytes · exactly one `LF`, at the end · zero
+`CR` · zero byte above 127 · compact JWS, two dots, one line.**
+
+🔴 **If that single `LF` becomes a `CRLF`, the file is 1 940 bytes and its
+digest is no longer `6afe2787…`.** Your manifest would then declare a digest
+the served file does not produce, and your own page's drop-zone checker would
+report *altered*. The attestation would be useless for the dumbest possible
+reason.
+
+This is not hypothetical on that surface: the site serves bytes in `CRLF`
+where the repository copies are `LF`, and the editing channel refuses
+multi-line edits (`422`).
+
+- publish it as a **binary file upload** — never through a text edit;
+- **verify after deployment**:
+  `curl -s <url>/evidence-pack-248-original.zip.jws | sha256sum` must return
+  `6afe2787dc11d30651e51a7a9d9e8b80db33e613d7cb0746072e690c26e9367c`, and
+  `curl -sI` must announce **1939**;
+- 🔴 **if the channel cannot carry 1 939 bytes verbatim, do not publish the
+  file at all.** An altered `.jws` is **worse** than an absent one: absence
+  renders `NOT TESTED`, alteration renders `FAIL`, and a reader will conclude
+  the pack is forged.
+
+⚠ Same family as every line-ending trap in this chain: **a verifier can accuse
+the evidence because of the reader's platform.** In this repository it is
+closed by `.gitattributes` — `-text` on every digest-bearing tree, and
+measured: all **197** such files have a git object **byte-identical** to the
+working copy. On your surface the upload channel is the link to watch.
+
 ---
 
 ## 3. The revision to pin
@@ -66,6 +97,24 @@ which proves integrity and says nothing about where it came from.
 revision that carries **the seven artefacts and the corrected page text**.
 `v0.4.2` is the revision the **published wheel** was built from. Pin the first
 for your synchronisation; cite the second when you name a verifier version.
+
+🟢 **What re-pinning does NOT change, measured between the two revisions.**
+Compared as git objects, `154a88d3` → `main`:
+
+| file | |
+|---|---|
+| `data/coverage.json` | **unchanged** — same object |
+| `data/observations.json` | **unchanged** |
+| `data/integrations.json` | **unchanged** |
+| `data/manifest.json` | **changed** — and it is the only one, because it is where the 7ᵗʰ file is declared |
+
+So a consumer that reads the three data files and recomputes from them — the
+home page's indicator band does exactly that — **cannot be disturbed by this
+re-pin**. The only thing that moves is the file that declares the attestation.
+
+⚠ That is true of *this* re-pin, not of re-pinning in general. Keep the habit
+of looking at any page that recomputes from these files after a
+synchronisation: six missing indicators mean a data file moved.
 
 🔴 **Never pin a branch.** A branch moves, and your `sync-evidence.py` would
 no longer be able to demonstrate what it synchronised.
@@ -215,9 +264,11 @@ curl -s $B/ | grep -c "0.4.2"                 # expected >= 1
 ```
 
 **Checklist to close `EVPACK-074`:** seven files served · `7/7` digests
-concord · `.jws` digest is `6afe2787…` · the §5 command returns exit `0` with
-`15 PASS` · the stale sentences are **dated, not deleted** · the pinned
-revision is `0206b23` · no trust store mirrored on the site.
+concord · `.jws` digest is `6afe2787…` **and its size is exactly 1 939
+bytes** · the §5 command returns exit `0` with `15 PASS` · the stale sentences
+are **dated, not deleted** · the pinned revision is `0206b238` · no trust
+store mirrored on the site · and any page that recomputes from
+`data/*.json` still renders.
 
 ---
 
