@@ -23,7 +23,13 @@ sa **composition**. Les sept autres gardent leurs octets et leurs empreintes
 |---|---|
 | dépôt canonique | `neomundi-io/neomundi-evidence-gateway` |
 | révision **épinglée par ta page actuelle** | `154a88d3100580ee176bfb4f322b7684733a0695` |
-| révision qui porte l'attestation | **la fusion de [PR #32](https://github.com/neomundi-io/neomundi-evidence-gateway/pull/32)** — à épingler après fusion |
+| révision à épingler désormais | 🟢 **`5cec57a690c291a5e7fc055c9264a0ebffe30b46`** — fusion de [PR #32](https://github.com/neomundi-io/neomundi-evidence-gateway/pull/32) sur `main`, CI verte en 3.11 / 3.12 / 3.13 |
+
+🟢 **Mise à jour du 30/11/2026.** La PR #32 est **fusionnée** ; le SHA ci-dessus
+est celui à épingler. ⚠ **Les quatre artefacts téléchargeables n'ont pas
+changé d'un octet** — le pack, ses deux PDF et le `.jws` ont les mêmes
+empreintes qu'au §3. Ce qui a changé est la **page de démonstration GitHub**
+(une cinquième commande y est documentée) et le **vérificateur**.
 
 ⚠ **N'épingle pas une branche.** Épingle le SHA de fusion : une branche bouge,
 et `sync-evidence.py` ne pourrait plus démontrer ce qu'il a synchronisé.
@@ -77,7 +83,8 @@ et renvoie-y par un lien.
 | | |
 |---|---|
 | **sur PyPI, aujourd'hui** | **`0.2.1`** |
-| dans le dépôt, après #32 | `0.4.0` |
+| sur **TestPyPI** | `0.4.0`, `0.4.1`, **`0.4.2`** |
+| sur `main` | **`0.4.2`** |
 
 🔴 **`0.2.1` NE SAIT PAS lire ce format.** Elle rend
 `FAIL — schema 'neomundi.evidence.dossier/1' inconnu`, **code 1**, dès son
@@ -86,12 +93,31 @@ d'une vérification du pack **échoue aujourd'hui**, et ce n'est pas un défaut
 de l'archive.
 
 🔴 **Donc : n'annonce AUCUNE commande `pip install` pour vérifier ce pack tant
-que `0.4.0` n'est pas sur l'index.** C'est précisément le défaut que la PR #31
-a corrigé sur la page de démonstration GitHub ; ne le réintroduis pas.
+que la version qui sait le lire n'est pas sur l'index RÉEL.** C'est
+précisément le défaut que la PR #31 a corrigé sur la page de démonstration
+GitHub ; ne le réintroduis pas. **Au 30/11/2026 à l'écriture de cette ligne,
+PyPI sert toujours `0.2.1`.** Détail au §8.
 
-**La publication est bloquée** par une configuration de compte, pas par le
-code : TestPyPI n'a **aucun publieur de confiance** pour ce nom
-(`invalid-publisher`, mesuré le 2026-11-30). Détail au §8.
+### 🔴 Et une seconde condition, que j'ai moi-même ratée d'abord
+
+Quand `0.4.2` sera sur l'index, la commande d'ancrage exige **l'extra** :
+
+```sh
+pip install "neomundi-evidence-verify[attestations]"
+```
+
+**Sans `cryptography`, la même commande rend `13 PASS, 0 FAIL, 4 NOT TESTED`
+et le code `2`** — mesuré le 30/11/2026 avec `0.4.1` installée depuis l'index
+dans un environnement virtuel réellement vide. Rien ne mente : aucune
+signature ne peut être éprouvée, donc les deux lignes de signature rendent
+`NOT TESTED` **et nomment l'extra**. ⚠ Les chiffres annoncés au §5 et au §6
+sont les chiffres **de `[attestations]`**. N'annonce pas `15 PASS, code 0`
+à côté d'un `pip install` nu.
+
+⚠ Et la leçon de méthode, parce qu'elle vaut pour toi aussi : mon premier
+« environnement vierge » était un `pip install --target`, et il **héritait de
+la `cryptography` du poste**. Un environnement qui voit les paquets de la
+machine n'est pas vierge.
 
 ---
 
@@ -209,13 +235,26 @@ pack, pas à une retouche.
 
 | | |
 |---|---|
-| **publication de `0.4.0`** | 🔴 **TestPyPI n'a aucun publieur de confiance** pour `neomundi-evidence-verify` : `invalid-publisher`, mesuré. Les trois jobs précédents — garde, construction, vérification de l'artefact — ont **réussi** |
-| qui | le **propriétaire du compte**, sur `test.pypi.org` → *Publishing → Add a pending publisher* |
-| quoi, exactement | projet `neomundi-evidence-verify` · propriétaire `neomundi-io` · dépôt `neomundi-evidence-gateway` · workflow `publish.yml` · environnement **`testpypi`** |
+| ~~publieur de confiance TestPyPI~~ | 🟢 **CRÉÉ** par le propriétaire. TestPyPI sert `0.4.0`, `0.4.1` et `0.4.2` |
+| **publication sur l'index RÉEL** | 🔴 **en attente d'un geste humain.** L'environnement `pypi` porte une règle `required_reviewers` — relecteur `Neomundi-Labs`. Les **trois** jobs qui précèdent le téléversement sont verts sur `main` ; le job `publier sur pypi` est `waiting` |
+| qui | le **propriétaire**, sur le run [`46331813485`](https://github.com/neomundi-io/neomundi-evidence-gateway/actions/runs/46331813485) → *Review deployments → pypi → Approve* |
 
-⚠ `PUBLISHING.md` impose **TestPyPI d'abord**. Tant que ce publieur n'existe
-pas, cette condition de release n'est pas satisfaite, et **la publication sur
-l'index réel n'a pas été tentée**.
+🔴 **Cette approbation n'a pas été auto-accordée.** Une version PyPI est
+**définitive**, et la règle du dépôt veut ici un geste humain : la contourner
+avec le jeton du propriétaire aurait été un contournement de protection.
+
+🟢 **Ce qui a déjà été démontré avec la version qui sera publiée**, et qui ne
+dépend plus de personne : `0.4.2` installée **depuis l'index** dans un
+environnement vierge, les quatre codes de sortie `0 / 1 / 2 / 4`, la commande
+publiée sur l'artefact authentique (`15 PASS, 0 FAIL, 2 NOT TESTED`, code 0,
+mode strict intégralement satisfait) **et** sur une copie falsifiée
+(`[FAIL] ancrage au niveau du dossier`, code 1, les signatures d'items
+restant au vert). Ce n'est pas une promesse : c'est le job `index` de
+`publish.yml`, vert, et il rejouera les mêmes contrôles sur l'index réel
+**après** l'approbation.
+
+⚠ **Jusqu'à ce que ce job soit vert sur `pypi`, ne publie aucune commande
+`pip install` pour ce pack.**
 
 ---
 
