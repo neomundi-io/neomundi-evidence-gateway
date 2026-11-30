@@ -100,6 +100,64 @@ une direction de développement, sans date.
 format qu'il prend en charge : [un vecteur de conformité valide et un vecteur
 falsifié](#vérifier-une-preuve-en-trois-commandes).
 
+---
+
+<div align="center">
+
+## Independent Qualification
+
+**Externally reproduced. Publicly verifiable.**
+
+[![Reproduit en externe](https://img.shields.io/badge/Reproduit_en_externe-8%2F8_contr%C3%B4les-0f766e?style=flat-square)](references/REVIEWS.fr.md#farzad-abbasi--aegis--réplication-externe-du-protocole-de-qualification) [![Rapport](https://img.shields.io/badge/Rapport-publi%C3%A9_sans_modification-475569?style=flat-square)](references/AEGIS_Independent_Qualification_Replay_0.4.2.md) [![Rejouer](https://img.shields.io/badge/Rejouer-20_minutes%2C_sans_compte-2563eb?style=flat-square)](references/INDEPENDENT_QUALIFICATION_PROTOCOL.md)
+
+**November 30, 2026 — Farzad Abbasi, AEGIS — Independent of NeoMundi.**
+
+</div>
+
+| Résultat | |
+| --- | --- |
+| Contrôles du protocole indépendant | **8 / 8 reproduits** |
+| Intégrité du corpus figé | **172 / 172** |
+| Codes de sortie contractuels | **tous reproduits** — 0, 1, 2 et 4, chacun cohérent avec sa sortie imprimée |
+| Intégrité du manifeste d'artefacts | **7 / 7** |
+| Divergences signalées | **0** |
+
+🔴 **Libellé approuvé, cité en anglais tel qu'il a été convenu** — une
+traduction serait un libellé de plus, et c'est ce que l'accord écarte.
+
+> **First known external replay of the published NeoMundi Evidence
+> verification protocol — all eight controls.**
+>
+> Farzad Abbasi — AEGIS — 30 November 2026. Replayed at our invitation, on his
+> own machine, from the public package and the public artefacts. Every verdict
+> and every exit code reproduced, including the falsification contrast, which
+> he rebuilt from scratch. No disagreement reported. Establishes integrity and
+> authenticity within the scope tested — not exhaustiveness, not the truth of
+> any answer, not compliance.
+
+🔴 **For clarity, the replay establishes verification by an external party, not
+independence of the signing authority: the trust root remains a NeoMundi key
+with experimental attestation capacity.**
+
+**[Lire le rapport complet →](references/AEGIS_Independent_Qualification_Replay_0.4.2.md)** · **[Rejouer l'expérience →](references/INDEPENDENT_QUALIFICATION_PROTOCOL.md)** · **[Télécharger le vérificateur →](https://pypi.org/project/neomundi-evidence-verify/)**
+
+🔴 **Ce que ce n'est pas.** Ce n'est **pas** une certification, ni une
+déclaration de conformité, ni un avis juridique — ni au titre du règlement
+européen sur l'IA, ni d'ISO 42001, ni de quelque autre référentiel. C'est une
+réplication **sollicitée** d'un protocole **publié** : donc ni une adoption
+spontanée par un tiers, ni une validation scientifique de la méthode. **0 des
+30 correspondances n'a été relue par un juriste**, et ce contrôle reste
+`NOT TESTED`. « Première » veut dire **première à notre connaissance**.
+
+⚠ **Une divergence a été trouvée dans le rapport, et elle est consignée, pas
+corrigée** : une empreinte d'objet d'étiquette donnée sur 41 caractères
+hexadécimaux au lieu de 40. Elle est détectablement mal formée, le pointeur qui
+fait autorité — le commit — est exact, et le rapport est publié **tel que
+reçu**. Détail complet et empreinte dans
+[`references/REVIEWS.fr.md`](references/REVIEWS.fr.md#farzad-abbasi--aegis--réplication-externe-du-protocole-de-qualification).
+
+---
+
 ## Des observations IA aux preuves vérifiables indépendamment
 
 <p align="center">

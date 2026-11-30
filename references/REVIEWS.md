@@ -169,6 +169,125 @@ and not presented as approved.
 
 ---
 
+## Farzad Abbasi — AEGIS — external replay of the qualification protocol
+
+> **First known external replay of the published NeoMundi Evidence
+> verification protocol — all eight controls.**
+>
+> Farzad Abbasi — AEGIS — 30 November 2026. Replayed at our invitation, on his
+> own machine, from the public package and the public artefacts. Every verdict
+> and every exit code reproduced, including the falsification contrast, which
+> he rebuilt from scratch. No disagreement reported. Establishes integrity and
+> authenticity within the scope tested — not exhaustiveness, not the truth of
+> any answer, not compliance.
+
+🔴 **For clarity, the replay establishes verification by an external party, not
+independence of the signing authority: the trust root remains a NeoMundi key
+with experimental attestation capacity.**
+
+**The report, as received.** Published here unmodified, with its digest, so the
+citation has something to point at:
+
+| | |
+| --- | --- |
+| Report | **[`AEGIS_Independent_Qualification_Replay_0.4.2.md`](AEGIS_Independent_Qualification_Replay_0.4.2.md)** |
+| Bytes | **3 899** |
+| SHA-256 | **`4b57473eff2662de5630934f6750566fc48cc232a665624a245fe03e3b617585`** |
+| Line endings | **CRLF**, 61 — preserved by `-text` in `.gitattributes`, because normalising them would change the digest above |
+| Modifications | **none** — not reformatted, not corrected, not normalised |
+
+**What was replayed.** The published qualification protocol of
+`neomundi-evidence-verify` **0.4.2** (protocol `1.0.0-rc.1`, corpus `1.3.0`),
+on **30 November 2026**, at NeoMundi's invitation. Windows, Python 3.12.0,
+clean virtual environment, installed from PyPI with the `[attestations]`
+extra. No network call to NeoMundi, no API key, no access to any private
+repository. The protocol he followed is
+[`INDEPENDENT_QUALIFICATION_PROTOCOL.md`](INDEPENDENT_QUALIFICATION_PROTOCOL.md);
+the surface it exercises is frozen by
+[`FUNCTIONAL_FREEZE_VERIFIER_0.4.2.md`](FUNCTIONAL_FREEZE_VERIFIER_0.4.2.md).
+
+**All eight controls reproduced, each matching the protocol's stated
+expectations.**
+
+| # | Control | Result |
+| --- | --- | --- |
+| 1 | frozen corpus integrity | `SHA256SUMS` 172/172, 0 failed |
+| 2 | conformance bench | 40 PASS, 10 AMBIGUOUS, 0 code-versus-verdict discrepancy |
+| 3 | contractual exit codes | 0, 1, 2 and 4, each agreeing with its printed output |
+| 4 | published pack, `--strict` | 15 PASS, 0 FAIL, 2 NOT TESTED, exit 0 |
+| 5 | key-free observation check | `valid`, `payload_hash_match`, `signature_valid` all true |
+| 6 | nothing supplied | 13 PASS, 0 FAIL, 4 NOT TESTED, exit 0; `does_not_establish` 6 |
+| 7 | falsification contrast | without the anchor exit 0; with it exit 1 |
+| 8 | artefact digests | three digests exact; manifest 7 declared / 7 OK |
+
+**The control that matters most is number 7, and he rebuilt it himself.** Ten
+observations removed from a 248-item dossier, every declared count repaired,
+every internal checksum recomputed. The forgery then passes **every per-item
+control** — exit 0, and all 238 remaining item signatures still valid — and is
+refused **only** by the dossier-level anchor. A per-item signature attests one
+record; it never attests the collection. That is the whole reason the detached
+attestation exists, and it has now been exercised by a hand that did not write
+it.
+
+**Disagreements reported: none. No issue opened.**
+
+**What NeoMundi did with it.** The report was not taken on trust. All eight
+controls were replayed internally on the same day, in a separate clean
+environment (Python 3.12.10), and every figure matched. Both PyPI digests —
+sizes included — the three artefact digests, and the `v0.4.2` commit were
+re-verified against their public sources.
+
+⚠ **One divergence was found in the report, and it is recorded here rather
+than corrected.** The tag-object hash is given with **41 hex characters**
+instead of 40: `4c21ce3d573abe5d36dcb0eceeb0f5c42b02b8d76`. The repository
+value is `4c21ce3d573abe5d36dcb0eceb0f5c42b02b8d76`. 🟢 The error is
+*detectably* malformed — a 41-character string is not a valid object name, so
+`git rev-parse --verify` refuses it instead of resolving it silently — and the
+pointer that carries authority, the commit
+`5cec57a690c291a5e7fc055c9264a0ebffe30b46`, is exact. ⚠ A substitution of
+**one character in forty** would have been well-formed, and would have failed
+in silence; a wrong *length* is the better failure mode. The divergence was
+reported for correction at source. **We do not edit a third party's document:
+the file above is the report as received.**
+
+Read the revision for yourself, by command rather than by copying a digest:
+
+```sh
+git ls-remote https://github.com/neomundi-io/neomundi-evidence-gateway "refs/tags/v0.4.2*"
+```
+
+**Limits — part of the attribution, not a disclaimer appended to it.**
+
+- this is a **solicited** replay of a **published protocol**. It is not
+  spontaneous third-party adoption, it is not a scientific validation of the
+  method, and it is **not** a certification under the EU AI Act, ISO 42001 or
+  any other scheme;
+- it establishes **integrity and authenticity** within the scope tested. It
+  does not establish exhaustiveness of the observed scope, the truth of any
+  answer, or the legal validity of the 30 requirement mappings — **0 of 30
+  have been legally reviewed**, and that control remains `NOT TESTED`;
+- it establishes **no issuer independence**. The documented requirement is
+  that the keyring and the trust store come from **elsewhere than the
+  archive**, and that requirement is fully met. But three of the four inputs
+  are served by NeoMundi infrastructure, and the trust root is a NeoMundi key
+  whose own store declares `legal_capacity_to_attest: experimental` and records
+  that its powers were never verified. Hosting the trust store on GitHub
+  changes the host, not the issuer;
+- the wheel is **not byte-reproducible**, as the protocol declares: the anchor
+  for the package is the digest the index publishes, not a local rebuild;
+- "first" means **first known to us**. We cannot prove no one else has run it.
+
+**Attribution status.** 🟢 **Approved by Farzad Abbasi** — his name, the
+AEGIS attribution, the hosting of his report on NeoMundi infrastructure, and
+the wording quoted above.
+
+**Reproduce it yourself.** Twenty minutes, no account, no key, no access to any
+private repository: [`INDEPENDENT_QUALIFICATION_PROTOCOL.md`](INDEPENDENT_QUALIFICATION_PROTOCOL.md).
+🟢 **A disagreeing result is as publishable as an agreeing one**, and the
+protocol is written to say so.
+
+---
+
 ## What this page is not
 
 - it is **not** a certification, an endorsement, or a partnership claim by or

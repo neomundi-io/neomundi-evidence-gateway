@@ -98,6 +98,60 @@ Support for the dossier schema is a development direction, with no date.
 🟢 **The verifier is real, and it is easy to see it work** — on a format it
 supports: [a valid and a tampered conformance vector](#verify-a-proof-in-three-commands).
 
+---
+
+<div align="center">
+
+## Independent Qualification
+
+**Externally reproduced. Publicly verifiable.**
+
+[![Externally reproduced](https://img.shields.io/badge/Externally_reproduced-8%2F8_controls-0f766e?style=flat-square)](references/REVIEWS.md#farzad-abbasi--aegis--external-replay-of-the-qualification-protocol) [![Report](https://img.shields.io/badge/Report-published_unmodified-475569?style=flat-square)](references/AEGIS_Independent_Qualification_Replay_0.4.2.md) [![Reproduce](https://img.shields.io/badge/Reproduce-20_minutes%2C_no_account-2563eb?style=flat-square)](references/INDEPENDENT_QUALIFICATION_PROTOCOL.md)
+
+**November 30, 2026 — Farzad Abbasi, AEGIS — Independent of NeoMundi.**
+
+</div>
+
+| Result | |
+| --- | --- |
+| Independent protocol controls | **8 / 8 reproduced** |
+| Frozen corpus integrity | **172 / 172** |
+| Contractual exit codes | **all reproduced** — 0, 1, 2 and 4, each agreeing with its printed output |
+| Artefact manifest integrity | **7 / 7** |
+| Reported discrepancies | **0** |
+
+> **First known external replay of the published NeoMundi Evidence
+> verification protocol — all eight controls.**
+>
+> Farzad Abbasi — AEGIS — 30 November 2026. Replayed at our invitation, on his
+> own machine, from the public package and the public artefacts. Every verdict
+> and every exit code reproduced, including the falsification contrast, which
+> he rebuilt from scratch. No disagreement reported. Establishes integrity and
+> authenticity within the scope tested — not exhaustiveness, not the truth of
+> any answer, not compliance.
+
+🔴 **For clarity, the replay establishes verification by an external party, not
+independence of the signing authority: the trust root remains a NeoMundi key
+with experimental attestation capacity.**
+
+**[Read the full report →](references/AEGIS_Independent_Qualification_Replay_0.4.2.md)** · **[Reproduce the experiment →](references/INDEPENDENT_QUALIFICATION_PROTOCOL.md)** · **[Download the verifier →](https://pypi.org/project/neomundi-evidence-verify/)**
+
+🔴 **What this is not.** It is **not** a certification, a declaration of
+conformity or a legal opinion — not under the EU AI Act, not under ISO 42001,
+not under any other scheme. It is a **solicited** replay of a **published**
+protocol, so it is not spontaneous third-party adoption and not a scientific
+validation of the method. **0 of the 30 requirement mappings have been legally
+reviewed**, and that control remains `NOT TESTED`. "First" means **first known
+to us**.
+
+⚠ **One divergence was found in the report and is recorded, not corrected**: a
+tag-object hash given with 41 hex characters instead of 40. It is detectably
+malformed, the authoritative pointer — the commit — is exact, and the report is
+published **as received**. Full detail, and its digest, in
+[`references/REVIEWS.md`](references/REVIEWS.md#farzad-abbasi--aegis--external-replay-of-the-qualification-protocol).
+
+---
+
 ## From an AI observation to independently checkable evidence
 
 <p align="center">
