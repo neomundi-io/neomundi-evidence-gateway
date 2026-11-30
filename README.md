@@ -238,14 +238,18 @@ neomundi-evidence verify pack.zip --jwks jwks.json
 echo $?        # 0
 ```
 
-🔴 **PyPI serves `0.2.1`, which does NOT read this format yet.** Dossier support
-is `0.3.0`, merged here and measured below, **not yet published** — publication
-is subject to authorisation. Until it is on the index, run it from this
-repository:
+🟢 **PyPI serves `0.4.2` since 2026-11-30, and it reads this format.** The
+command above was executed with that package, installed from the index in an
+empty virtualenv, on the archive downloaded from the public demonstration:
+`248/248` signatures verified with a key obtained outside the archive.
+
+🔴 **Anything before `0.3.0` does not read it.** A pinned `0.2.1` returns
+`FAIL — schema inconnu` and exit `1` on its very first control — a verifier
+refusing to vouch for a format it cannot read, which is the correct answer and
+not a defect of the archive. Check what you installed:
 
 ```sh
-git clone https://github.com/neomundi-io/neomundi-evidence-gateway
-python neomundi-evidence-gateway/verifier/verify.py pack.zip --jwks jwks.json
+neomundi-evidence --version     # neomundi-evidence 0.4.2 (protocole 1.0.0-rc.1, corpus 1.3.0)
 ```
 
 Measured on 2026-11-29, from the built package in a clean environment:

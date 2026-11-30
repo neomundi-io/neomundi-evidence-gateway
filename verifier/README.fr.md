@@ -41,6 +41,13 @@ qui est ici ne fait jamais que *lire et juger*.
 
 ## Contrôler nos chiffres — les quatre commandes
 
+> **Version publiée : `0.4.2`** sur PyPI depuis le 2026-11-30 — roue 128 683 o,
+> `sha256 ea727289a3a7472f619874962645279759927c4cbebbea8ad33a86ff6cb08a64`,
+> construite depuis `main` à `5cec57a690c291a5e7fc055c9264a0ebffe30b46` et
+> étiquetée `v0.4.2`. Installez-la avec
+> `pip install "neomundi-evidence-verify[attestations]"` ;
+> `neomundi-evidence --version` dit ce que vous avez réellement.
+
 ```sh
 # 1. le corpus est intact, a l'octet
 cd conformance && sha256sum --check SHA256SUMS      # 172/172 OK attendu
@@ -82,7 +89,7 @@ Aucune n'atteste la collection.**
 
 ```sh
 # 🔴 l extra n est PAS optionnel pour cette commande -- voir plus bas
-pip install "neomundi-evidence-verify[attestations]"
+pip install "neomundi-evidence-verify[attestations]"   # 0.4.2 sur PyPI
 
 # le trousseau et le magasin viennent d AILLEURS que de l archive
 curl -o jwks.json        https://api.neomundi.io/v1/rgc/jwks
@@ -217,11 +224,13 @@ Les 3 `GAP` et les 3 `UNKNOWN` sont déclarés, pas cachés.
   [`../references/LIMITS.fr.md`](../references/LIMITS.fr.md) ;
 - le corpus est **gelé**. Il est une preuve sur les cas qu'il contient, et
   muet sur tous ceux qu'il ne contient pas.
-- 🔴 **la version de l'index n'est pas celle de cet arbre.** PyPI sert
-  `0.2.1`, qui ne connaît **pas** `neomundi.evidence.dossier/1` et rend
-  `FAIL — schema inconnu`, code `1`, dès son premier contrôle. Vérifiez ce que
-  vous avez réellement installé — `neomundi-evidence --version` — avant de
-  conclure quoi que ce soit sur une archive.
+- 🔴 **la version de l'index n'est pas forcément celle que vous avez.** PyPI
+  sert **`0.4.2`** depuis le 2026-11-30, et elle lit
+  `neomundi.evidence.dossier/1`. Tout ce qui précède la **`0.3.0`** ne le lit
+  pas : une `0.2.1` épinglée rend `FAIL — schema inconnu`, code `1`, dès son
+  premier contrôle — et ce refus est juste, ce n'est pas un défaut de
+  l'archive. Vérifiez ce que vous avez réellement installé —
+  `neomundi-evidence --version` — avant de conclure.
 
 ## Une conséquence du fait de republier sans modifier
 

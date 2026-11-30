@@ -41,6 +41,12 @@ reports. What is here only ever *reads and judges*.
 
 ## Verify our figures — the four commands
 
+> **Published version: `0.4.2`** on PyPI since 2026-11-30 — wheel 128 683 B,
+> `sha256 ea727289a3a7472f619874962645279759927c4cbebbea8ad33a86ff6cb08a64`,
+> built from `main` at `5cec57a690c291a5e7fc055c9264a0ebffe30b46` and tagged
+> `v0.4.2`. Install it with `pip install "neomundi-evidence-verify[attestations]"`;
+> `neomundi-evidence --version` tells you what you actually have.
+
 ```sh
 # 1. the corpus is intact, byte for byte
 cd conformance && sha256sum --check SHA256SUMS      # 172/172 OK expected
@@ -81,7 +87,7 @@ None attests the collection.**
 
 ```sh
 # 🔴 the extra is NOT optional for this command -- see below
-pip install "neomundi-evidence-verify[attestations]"
+pip install "neomundi-evidence-verify[attestations]"   # 0.4.2 on PyPI
 
 # the keyring and the trust store come from ELSEWHERE than the archive
 curl -o jwks.json        https://api.neomundi.io/v1/rgc/jwks
@@ -211,11 +217,13 @@ and the 3 `UNKNOWN` are declared, not hidden.
   [`../references/LIMITS.md`](../references/LIMITS.md);
 - the corpus is **frozen**. It is evidence about the cases it contains, and
   silent about every case it does not.
-- 🔴 **the version on the index is not the version in this tree.** PyPI serves
-  `0.2.1`, which does **not** know `neomundi.evidence.dossier/1` and returns
-  `FAIL — schema inconnu`, exit `1`, on its very first control. Check what you
-  actually installed — `neomundi-evidence --version` — before concluding
-  anything about an archive.
+- 🔴 **the version on the index is not necessarily the version you have.**
+  PyPI serves **`0.4.2`** since 2026-11-30, and it reads
+  `neomundi.evidence.dossier/1`. Anything **before `0.3.0`** does not: a
+  pinned `0.2.1` returns `FAIL — schema inconnu`, exit `1`, on its very first
+  control, and that refusal is correct rather than a defect of the archive.
+  Check what you actually installed — `neomundi-evidence --version` — before
+  concluding anything.
 
 ## One consequence of republishing unmodified
 
