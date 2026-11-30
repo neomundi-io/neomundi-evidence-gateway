@@ -327,7 +327,8 @@ def attester(archive: Path, privee: object, kid: str, *,
 # ------------------------------------------------------------- le controle
 def lancer(archive: Path, *, attestation: Path | None = None,
            trust_store: Path | None = None, jwks: Path | None = None,
-           cles_de_test: bool = True) -> tuple[int, str]:
+           cles_de_test: bool = True,
+           json_sortie: Path | None = None) -> tuple[int, str]:
     commande = [sys.executable, str(VERIFY), str(archive)]
     if jwks:
         commande += ["--jwks", str(jwks)]
@@ -337,6 +338,8 @@ def lancer(archive: Path, *, attestation: Path | None = None,
         commande += ["--trust-store", str(trust_store)]
     if cles_de_test:
         commande += ["--allow-test-keys"]
+    if json_sortie:
+        commande += ["--json", str(json_sortie)]
     rendu = subprocess.run(  # noqa: S603
         commande, capture_output=True, text=True, encoding="utf-8",
         errors="replace", check=False,
@@ -418,11 +421,15 @@ def main() -> int:
                        "absent de la sortie : %s" % ", ".join(manquants))
 
         # ---- 3. la famille COMPOSITION : seul l ancrage la detecte
-        for intitule, transforme in VECTEURS_COMPOSITION:
+        for rang, (intitule, transforme) in enumerate(VECTEURS_COMPOSITION):
             noms, contenu = membres(authentique)
             transforme(noms, contenu)
             recalculer_sommes(noms, contenu)
-            vecteur = t / ("compose-%s.zip" % abs(hash(intitule)))
+            # 🔴 L INDEX, et jamais `hash(intitule)` : `hash()` d une chaine
+            # est RANDOMISE par processus, donc deux executions donnaient deux
+            # noms. Inoffensif ici, et c est le genre de non-determinisme que
+            # ce depot refuse partout ailleurs.
+            vecteur = t / ("compose-%02d.zip" % rang)
             ecrire(vecteur, noms, contenu)
             code, sortie = lancer(
                 vecteur, attestation=jws, trust_store=store, jwks=arguments.jwks
@@ -499,6 +506,85 @@ def main() -> int:
                 "exige --jwks : sans trousseau la ligne est deja NOT TESTED "
                 "pour une autre raison, et le cas ne prouverait rien.",
             )
+
+        # ---- 4 ter. le mode strict ne rassure JAMAIS sur un dossier refuse
+        #
+        # 🔴 Mesure du 2026-11-30, avec le paquet installe depuis TestPyPI :
+        # la DERNIERE ligne d un dossier refuse etait « MODE STRICT : toutes
+        # les garanties requises sont demontrees ». Vraie -- les garanties ont
+        # bien ete eprouvees, et l une a echoue -- et lue a l envers par qui
+        # s arrete a la fin.
+        noms, contenu = membres(authentique)
+        _retirer_une(noms, contenu)
+        recalculer_sommes(noms, contenu)
+        refuse = t / "refuse-pour-strict.zip"
+        ecrire(refuse, noms, contenu)
+        import subprocess as _sp
+
+        rendu = _sp.run(  # noqa: S603
+            [sys.executable, str(VERIFY), str(refuse), "--attestation", str(jws),
+             "--trust-store", str(store), "--allow-test-keys", "--strict"]
+            + (["--jwks", str(arguments.jwks)] if arguments.jwks else []),
+            capture_output=True, text=True, encoding="utf-8",
+            errors="replace", check=False,
+        )
+        derniere = [l for l in rendu.stdout.strip().splitlines() if l.strip()][-1]
+        if "sans objet" in derniere and rendu.returncode == 1:
+            bilan.dire(PASS, "mode strict : aucune ligne rassurante apres un FAIL",
+                       "derniere ligne = « sans objet », code 1")
+        else:
+            bilan.dire(FAIL, "mode strict : aucune ligne rassurante apres un FAIL",
+                       "derniere ligne : %r, code %d" % (derniere[:70], rendu.returncode))
+
+        # ---- 4 quater. le rapport MACHINE ne nie pas ce qu il demontre
+        #
+        # 🔴 Mesure du 2026-11-30 : `does_not_establish` portait, EN DUR,
+        # « authenticity: no signature is verified by this tool ». Vrai en
+        # 0.2.1, qui n avait aucun Ed25519 ; FAUX depuis la 0.3.0, et personne
+        # n avait mis la ligne a jour.
+        #
+        # ⚠ L erreur allait dans le sens de la SOUS-ESTIMATION, et restait une
+        # erreur : un consommateur automatique ecartait une garantie
+        # reellement detenue. La liste est desormais CALCULEE.
+        import json as _json
+
+        rapport = t / "rapport.json"
+        lancer(authentique, attestation=jws, trust_store=store,
+               jwks=arguments.jwks, json_sortie=rapport)
+        limites = _json.loads(rapport.read_text(encoding="utf-8"))
+        textes = " ".join(limites["does_not_establish"]).lower()
+        fautes = []
+        if "no signature is verified by this tool" in textes:
+            fautes.append("nie les signatures qu il vient de verifier")
+        if "exhaustiveness" not in textes:
+            fautes.append("ne nomme pas l exhaustivite")
+        if "composition" in textes:
+            fautes.append("nie la composition alors qu elle est ancree")
+        anc = [c for c in limites["controls"]
+               if c["control"] == LIGNE_ANCRAGE]
+        if not anc or anc[0]["state"] != PASS:
+            fautes.append("la ligne d ancrage manque au rapport machine")
+        if not fautes:
+            bilan.dire(PASS, "le rapport machine ne nie pas ce qu il demontre",
+                       "%d limites, calculees sur la course"
+                       % len(limites["does_not_establish"]))
+        else:
+            bilan.dire(FAIL, "le rapport machine ne nie pas ce qu il demontre",
+                       " ; ".join(fautes))
+
+        # Et la reciproque : sans attestation, la composition DOIT etre niee.
+        rapport_nu = t / "rapport-nu.json"
+        lancer(authentique, jwks=arguments.jwks, json_sortie=rapport_nu)
+        nu = " ".join(
+            _json.loads(rapport_nu.read_text(encoding="utf-8"))
+            ["does_not_establish"]
+        ).lower()
+        if "composition" in nu:
+            bilan.dire(PASS, "sans attestation, le rapport NIE la composition",
+                       "la limite reapparait")
+        else:
+            bilan.dire(FAIL, "sans attestation, le rapport NIE la composition",
+                       "la limite est absente -- liste figee ?")
 
         # ---- 5. le mode strict exige l ancrage
         code, _ = lancer(authentique, jwks=arguments.jwks)

@@ -1613,6 +1613,48 @@ def controle_origine(bilan: Bilan) -> None:
     )
 
 
+def _ce_qui_n_est_pas_etabli(bilan: Bilan) -> list[str]:
+    """Ce que CETTE course n a pas etabli -- calcule, jamais fige.
+
+    Trois limites sont PERMANENTES : aucune horloge de confiance, aucun
+    ancrage exterieur, et rien ici n etablit qu une execution a eu lieu ni
+    que les interactions observees soient EXHAUSTIVES.
+
+    Les deux autres sont CONDITIONNELLES, et c est tout l interet : elles
+    disparaissent quand la course les a demontrees, et reapparaissent quand
+    l appelant n a pas fourni de quoi les eprouver. Une liste figee aurait
+    continue de nier une garantie reellement detenue -- ce qu elle a fait
+    pendant une version entiere.
+    """
+    limites = [
+        "exhaustiveness: nothing here establishes that the observed "
+        "interactions are all of them, nor what share of real use they "
+        "represent",
+        "origin and date: no trusted clock, no external anchor -- declared "
+        "timestamps stay declared",
+        "that the execution took place, and that any answer was true",
+        "legal validity of the regulatory mappings -- a matching digest "
+        "establishes none",
+    ]
+    def _au_vert(intitule: str) -> bool:
+        return any(e == PASS and c == intitule for e, c, _ in bilan.lignes)
+
+    if not _au_vert("signatures Ed25519 des items"):
+        limites.insert(
+            0,
+            "authenticity of the individual observations: their signatures "
+            "were not verified in this run",
+        )
+    if not _au_vert(INTITULE_ANCRAGE_DOSSIER):
+        limites.insert(
+            0,
+            "the COMPOSITION of the dossier: no attestation covers this exact "
+            "set of observations in this run, so removing one of them -- with "
+            "the declared counts repaired -- would not be detected",
+        )
+    return limites
+
+
 def membre_abusif(nom: str) -> bool:
     r"""Le nom de ce membre d archive sort-il du repertoire cible ?
 
@@ -1917,6 +1959,31 @@ def main() -> int:
                 print("  - %s" % i18n.traduire(m, bilan.langue))
             _dis(bilan.langue,
                  "Aucun verdict n a change : seul le code de sortie en tient compte (2).")
+        elif bilan.compte(FAIL):
+            # 🔴 UNE LIGNE RASSURANTE EN DERNIERE POSITION, SUR UN DOSSIER
+            # REFUSE. Mesure du 2026-11-30, avec le paquet installe depuis
+            # TestPyPI, sur le pack ampute de dix observations :
+            #
+            #     BILAN : 14 PASS, 1 FAIL, 2 NOT TESTED
+            #     Ce dossier ne doit pas etre presente comme verifie.
+            #
+            #     MODE STRICT : toutes les garanties requises sont demontrees.
+            #
+            # La phrase etait VRAIE -- les garanties requises ont bien ete
+            # eprouvees, et l une d elles a echoue -- et elle etait la
+            # DERNIERE LIGNE. Un lecteur qui s arrete a la fin lit l inverse
+            # du verdict.
+            #
+            # ⚠ Le defaut est ANTERIEUR a l ancrage ; l ancrage l a seulement
+            # rendu courant, en ajoutant une garantie requise de plus.
+            #
+            # Le mode strict ne decide que du code de sortie, et un FAIL rend
+            # deja 1 : son verdict est donc SANS OBJET ici, et le dire est
+            # plus juste que de le taire.
+            print()
+            _dis(bilan.langue,
+                 "MODE STRICT : sans objet -- un controle a ECHOUE, et c est "
+                 "lui qui decide du code de sortie (1).")
         else:
             print()
             _dis(bilan.langue,
@@ -1945,11 +2012,26 @@ def main() -> int:
             "strict": bool(arguments.strict),
             "required_not_demonstrated": manquantes,
             "exit_code": bilan.code_de_sortie(arguments.strict),
-            "does_not_establish": [
-                "authenticity: no signature is verified by this tool",
-                "origin: no trusted clock, no external anchor",
-                "that the execution took place",
-            ],
+            # 🔴 CETTE LISTE AFFIRMAIT UNE CHOSE FAUSSE, DANS UN RAPPORT
+            # MACHINE, ET PERSONNE NE L AVAIT VUE.
+            #
+            # Elle portait, en dur : « authenticity: no signature is verified
+            # by this tool ». C etait vrai en 0.2.1, qui n avait aucun
+            # Ed25519. C est devenu FAUX en 0.3.0, quand les signatures des
+            # items sont arrivees, et personne n a mis la ligne a jour.
+            #
+            # ⚠ L erreur va dans le sens de la SOUS-ESTIMATION, et elle reste
+            # une erreur : un consommateur automatique qui lit ce champ
+            # ecartait une garantie que l outil detient reellement -- 248
+            # signatures verifiees avec une cle hors de l archive, plus
+            # l ancrage de la composition.
+            #
+            # 🔴 Une liste FIGEE de « ce que nous n etablissons pas » se
+            # perime des que l outil gagne une capacite. Celle-ci est donc
+            # CALCULEE sur ce que la course a reellement demontre, et elle
+            # nomme en plus l EXHAUSTIVITE -- que rien ici n etablit, et qui
+            # est la limite la plus souvent lue a l envers.
+            "does_not_establish": _ce_qui_n_est_pas_etabli(bilan),
         }
         arguments.json.write_text(
             json.dumps(rapport, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
