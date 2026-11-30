@@ -339,9 +339,11 @@ jobs:
       - name: Aucun CRLF dans les sources suivies
         run: |
           python - <<'PY'
-          import pathlib, subprocess, sys
+          import hashlib, pathlib, subprocess, sys
+
           suivis = subprocess.run(["git", "ls-files"], capture_output=True, text=True,
                                   check=True).stdout.split()
+
           # Les fixtures du corpus sont des ZIP, des JWS et des OTS : un
           # CRLF y est un octet compresse, pas une fin de ligne. Les
           # confronter rendrait un faux positif sur 14 fichiers.
@@ -353,21 +355,100 @@ jobs:
           # et les « corriger » casserait leur sha256, donc le manifeste
           # publie qui les annonce.
           BINAIRES = (".zip", ".jws", ".ots", ".bin", ".lock", ".pdf")
+
+          # LE CAS QUE L EXTENSION NE SAIT PAS DIRE -- ajoute le 2026-11-30.
+          #
+          # Un document de TIERS peut etre du texte, porter des CRLF, et voir
+          # son sha256 PUBLIE et cite. Le rapport de rejeu externe d AEGIS est
+          # exactement cela : un `.md` recu en CRLF, dont l empreinte est
+          # annoncee dans `references/REVIEWS.md` et dans le README. Le
+          # normaliser changerait cette empreinte, donc la citation -- c est la
+          # meme faute que « corriger » un PDF, et l extension ne la detecte
+          # pas puisque le fichier est un `.md`.
+          #
+          # L exemption n est donc PAS accordee a une extension, et pas non
+          # plus a l attribut seul. Elle est NOMMEE, et elle est VERIFIEE :
+          # un fichier n est tolere que si les TROIS conditions tiennent.
+          #   1. il figure ici, nommement ;
+          #   2. git le declare `-text` -- sans quoi git le normaliserait au
+          #      prochain passage et l empreinte publiee ne decrirait plus le
+          #      fichier servi ;
+          #   3. ses octets rendent TOUJOURS l empreinte epinglee.
+          # Normaliser le fichier, retirer son `-text`, ou le modifier d un
+          # octet fait echouer cette etape. L exemption n est donc pas un
+          # laisser-passer : c est une obligation de plus.
+          PORTEURS_D_EMPREINTE = {
+              "references/AEGIS_Independent_Qualification_Replay_0.4.2.md":
+                  "4b57473eff2662de5630934f6750566fc48cc232a665624a245fe03e3b617585",
+          }
+
+          # Les surfaces qui ANNONCENT ces empreintes. Si la valeur epinglee
+          # ci-dessus et la valeur publiee divergent, la citation est fausse
+          # quelque part : on refuse avant de le decouvrir dehors.
+          SURFACES = ("references/REVIEWS.md", "references/REVIEWS.fr.md")
+
+          def attribut_text(nom):
+              """Ce que git declare pour ce chemin : `-text` ou autre."""
+              sortie = subprocess.run(["git", "check-attr", "text", "--", nom],
+                                      capture_output=True, text=True,
+                                      check=True).stdout.strip()
+              return sortie.rsplit(":", 1)[-1].strip()
+
+          echec = 0
+
+          # 1. Les porteurs d empreinte : nommes, declares, et verifies.
+          for nom, attendu in sorted(PORTEURS_D_EMPREINTE.items()):
+              chemin = pathlib.Path(nom)
+              if not chemin.is_file():
+                  print(f"FAIL {nom} : exempte mais absent du depot")
+                  echec = 1
+                  continue
+              if nom not in suivis:
+                  print(f"FAIL {nom} : exempte mais non suivi par git")
+                  echec = 1
+                  continue
+              attr = attribut_text(nom)
+              if attr != "unset":
+                  print(f"FAIL {nom} : git declare text={attr}, il faut `-text` "
+                        f"-- sans lui git normalise et l empreinte publiee ne "
+                        f"decrit plus le fichier servi")
+                  echec = 1
+              octets = chemin.read_bytes()
+              obtenu = hashlib.sha256(octets).hexdigest()
+              if obtenu != attendu:
+                  print(f"FAIL {nom} : sha256 {obtenu}, attendu {attendu}")
+                  echec = 1
+              else:
+                  print(f"OK   {nom} : sha256 confirme, {octets.count(bytes([13, 10]))} "
+                        f"CRLF conserves a dessein")
+              for surface in SURFACES:
+                  texte = pathlib.Path(surface).read_text(encoding="utf-8")
+                  if attendu not in texte:
+                      print(f"FAIL {surface} : n annonce pas l empreinte de {nom}")
+                      echec = 1
+
+          # 2. Tout le reste : aucun CRLF tolere.
           fautifs = []
           ignores = 0
           for nom in suivis:
               chemin = pathlib.Path(nom)
               if not chemin.is_file():
                   continue
+              if nom in PORTEURS_D_EMPREINTE:
+                  continue
               if chemin.suffix.lower() in BINAIRES:
                   ignores += 1
                   continue
-              if chemin.read_bytes().count(b"\r\n"):
+              if chemin.read_bytes().count(bytes([13, 10])):
                   fautifs.append(nom)
           for nom in fautifs:
               print(f"FAIL {nom} : porte des CRLF")
-          print(f"{len(suivis)} fichier(s) suivi(s), {ignores} binaire(s) ecarte(s)")
-          sys.exit(1 if fautifs else 0)
+          if fautifs:
+              echec = 1
+
+          print(f"{len(suivis)} fichier(s) suivi(s), {ignores} binaire(s) ecarte(s), "
+                f"{len(PORTEURS_D_EMPREINTE)} porteur(s) d empreinte verifie(s)")
+          sys.exit(echec)
           PY
 
   moteur:

@@ -178,6 +178,147 @@ approuvée, et non présentée comme approuvée.
 
 ---
 
+## Farzad Abbasi — AEGIS — réplication externe du protocole de qualification
+
+🔴 **Libellé approuvé, cité en anglais tel qu'il a été convenu.** Il n'est pas
+traduit : une traduction serait un libellé de plus, et c'est précisément ce que
+l'accord écarte. La traduction française qui suit est fournie à titre de
+lecture, et le texte qui fait foi est l'anglais.
+
+> **First known external replay of the published NeoMundi Evidence
+> verification protocol — all eight controls.**
+>
+> Farzad Abbasi — AEGIS — 30 November 2026. Replayed at our invitation, on his
+> own machine, from the public package and the public artefacts. Every verdict
+> and every exit code reproduced, including the falsification contrast, which
+> he rebuilt from scratch. No disagreement reported. Establishes integrity and
+> authenticity within the scope tested — not exhaustiveness, not the truth of
+> any answer, not compliance.
+
+🔴 **For clarity, the replay establishes verification by an external party, not
+independence of the signing authority: the trust root remains a NeoMundi key
+with experimental attestation capacity.**
+
+*Lecture française, non normative : première réplication externe connue du
+protocole de vérification NeoMundi Evidence tel que publié — les huit
+contrôles. Rejoué à notre invitation, sur son propre poste, depuis le paquet
+public et les artefacts publics. Tous les verdicts et tous les codes de sortie
+reproduits, y compris le contraste de falsification, qu'il a reconstruit de
+zéro. Aucun désaccord signalé. Établit l'intégrité et l'authenticité dans le
+périmètre testé — ni l'exhaustivité, ni la vérité d'une réponse, ni la
+conformité. Et pour être clair : le rejeu établit une vérification par un
+tiers, pas une indépendance de l'autorité de signature — la racine de confiance
+reste une clé NeoMundi, de capacité d'attestation expérimentale.*
+
+**Le rapport, tel que reçu.** Publié ici sans modification, avec son empreinte,
+pour que la citation ait quelque chose à désigner :
+
+| | |
+| --- | --- |
+| Rapport | **[`AEGIS_Independent_Qualification_Replay_0.4.2.md`](AEGIS_Independent_Qualification_Replay_0.4.2.md)** |
+| Octets | **3 899** |
+| SHA-256 | **`4b57473eff2662de5630934f6750566fc48cc232a665624a245fe03e3b617585`** |
+| Fins de ligne | **CRLF**, 61 — préservées par `-text` dans `.gitattributes`, parce que les normaliser changerait l'empreinte ci-dessus |
+| Modifications | **aucune** — ni reformaté, ni corrigé, ni normalisé |
+
+**Ce qui a été rejoué.** Le protocole de qualification publié de
+`neomundi-evidence-verify` **0.4.2** (protocole `1.0.0-rc.1`, corpus `1.3.0`),
+le **30 novembre 2026**, à l'invitation de NeoMundi. Windows, Python 3.12.0,
+environnement virtuel neuf, installé depuis PyPI avec l'extra
+`[attestations]`. Aucun appel réseau vers NeoMundi, aucune clé d'API, aucun
+accès à un dépôt privé. Le protocole qu'il a suivi est
+[`INDEPENDENT_QUALIFICATION_PROTOCOL.md`](INDEPENDENT_QUALIFICATION_PROTOCOL.md) ;
+la surface qu'il éprouve est gelée par
+[`FUNCTIONAL_FREEZE_VERIFIER_0.4.2.md`](FUNCTIONAL_FREEZE_VERIFIER_0.4.2.md).
+
+**Les huit contrôles reproduits, chacun conforme aux attentes énoncées par le
+protocole.**
+
+| # | Contrôle | Résultat |
+| --- | --- | --- |
+| 1 | intégrité du corpus figé | `SHA256SUMS` 172/172, 0 échec |
+| 2 | banc de conformité | 40 PASS, 10 AMBIGUOUS, 0 discordance code/verdict |
+| 3 | codes de sortie contractuels | 0, 1, 2 et 4, chacun cohérent avec sa sortie imprimée |
+| 4 | pack publié, `--strict` | 15 PASS, 0 FAIL, 2 NOT TESTED, sortie 0 |
+| 5 | contrôle d'observation sans clé | `valid`, `payload_hash_match`, `signature_valid` vrais |
+| 6 | rien de fourni | 13 PASS, 0 FAIL, 4 NOT TESTED, sortie 0 ; `does_not_establish` 6 |
+| 7 | contraste de falsification | sans l'ancrage sortie 0 ; avec lui sortie 1 |
+| 8 | empreintes des artefacts | trois empreintes exactes ; manifeste 7 déclarés / 7 OK |
+
+**Le contrôle qui compte le plus est le septième, et il l'a reconstruit
+lui-même.** Dix observations retirées d'un dossier de 248 items, chaque
+décompte déclaré réparé, chaque somme interne recalculée. Le faux passe alors
+**tous les contrôles par item** — sortie 0, et les 238 signatures restantes
+toutes valides — et n'est refusé **que** par l'ancrage au niveau du dossier.
+Une signature par item atteste **un** enregistrement ; elle n'atteste jamais
+la **collection**. C'est toute la raison d'être de l'attestation détachée, et
+elle vient d'être éprouvée par une main qui ne l'a pas écrite.
+
+**Désaccords signalés : aucun. Aucun ticket ouvert.**
+
+**Ce que NeoMundi en a fait.** Le rapport n'a pas été cru sur parole. Les huit
+contrôles ont été rejoués en interne le même jour, dans un environnement neuf
+distinct (Python 3.12.10), et chaque chiffre a concordé. Les deux empreintes
+PyPI — tailles comprises —, les trois empreintes d'artefacts et le commit
+`v0.4.2` ont été revérifiés sur leurs sources publiques.
+
+⚠ **Une divergence a été trouvée dans le rapport, et elle est consignée ici
+plutôt que corrigée.** L'empreinte de l'objet d'étiquette y est donnée sur
+**41 caractères hexadécimaux** au lieu de 40 :
+`4c21ce3d573abe5d36dcb0eceeb0f5c42b02b8d76`. La valeur du dépôt est
+`4c21ce3d573abe5d36dcb0eceb0f5c42b02b8d76`. 🟢 L'erreur est
+**détectablement** mal formée — une chaîne de 41 caractères n'est pas un nom
+d'objet valide, donc `git rev-parse --verify` la refuse au lieu de la résoudre
+en silence — et le pointeur qui fait autorité, le commit
+`5cec57a690c291a5e7fc055c9264a0ebffe30b46`, est exact. ⚠ Une substitution
+d'**un caractère sur quarante** aurait été bien formée et aurait échoué en
+silence ; une longueur fausse est le **bon** mode de défaillance. La divergence
+a été signalée pour correction à la source. **Nous ne retouchons pas le
+document d'un tiers : le fichier ci-dessus est le rapport tel que reçu.**
+
+Lire la révision soi-même, par commande plutôt qu'en recopiant une empreinte :
+
+```sh
+git ls-remote https://github.com/neomundi-io/neomundi-evidence-gateway "refs/tags/v0.4.2*"
+```
+
+**Limites — elles font partie de l'attribution, elles n'y sont pas ajoutées en
+avertissement.**
+
+- c'est une réplication **sollicitée** d'un protocole **publié**. Ce n'est pas
+  une adoption spontanée par un tiers, ce n'est pas une validation
+  scientifique de la méthode, et ce n'est **aucune** certification au titre du
+  règlement européen sur l'IA, d'ISO 42001 ou de tout autre référentiel ;
+- elle établit l'**intégrité** et l'**authenticité** dans le périmètre testé.
+  Elle n'établit ni l'exhaustivité du périmètre observé, ni la vérité d'une
+  réponse, ni la validité juridique des 30 correspondances — **0 relue sur
+  30**, et ce contrôle reste `NOT TESTED` ;
+- elle n'établit **aucune indépendance d'émetteur**. L'exigence documentée est
+  que le trousseau et le magasin de confiance viennent **d'ailleurs que
+  l'archive**, et cette exigence est pleinement satisfaite. Mais trois des
+  quatre entrées sont servies par de l'infrastructure NeoMundi, et la racine
+  de confiance est une clé NeoMundi dont le magasin déclare lui-même
+  `legal_capacity_to_attest: experimental` et consigne que ses pouvoirs n'ont
+  jamais été vérifiés. Héberger le magasin sur GitHub change l'hôte, pas
+  l'émetteur ;
+- la roue n'est **pas reproductible octet pour octet**, comme le protocole le
+  déclare : l'ancre du paquet est l'empreinte publiée par l'index, pas une
+  reconstruction locale ;
+- « première » veut dire **première à notre connaissance**. Nous ne pouvons
+  pas prouver que personne d'autre ne l'a fait.
+
+**État de l'attribution.** 🟢 **Approuvée par Farzad Abbasi** — son nom,
+l'attribution AEGIS, l'hébergement de son rapport sur l'infrastructure
+NeoMundi, et le libellé cité ci-dessus.
+
+**Le rejouer soi-même.** Vingt minutes, aucun compte, aucune clé, aucun accès à
+un dépôt privé :
+[`INDEPENDENT_QUALIFICATION_PROTOCOL.md`](INDEPENDENT_QUALIFICATION_PROTOCOL.md).
+🟢 **Un résultat en désaccord est aussi publiable qu'un résultat en accord**, et
+le protocole est écrit pour le dire.
+
+---
+
 ## Ce que cette page n'est pas
 
 - ce n'est **pas** une certification, une approbation ni une revendication de

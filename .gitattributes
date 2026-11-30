@@ -31,3 +31,10 @@ verifier/conformance/** -text
 # preuve `.ots` s engage sur le sha256 EXACT du `.jws`. Une fin de ligne
 # reecrite romprait la liaison, et la demonstration des quatre etats avec.
 verifier/examples/** -text
+
+# 🔴 Le rapport de rejeu externe porte une empreinte PUBLIEE (sha256
+# 4b57473eff2662de5630934f6750566fc48cc232a665624a245fe03e3b617585). Il a ete
+# recu en CRLF et doit rester tel quel : `text=auto eol=lf` reecrirait ses 61
+# fins de ligne et changerait son empreinte, donc la citation. C est le
+# document d un TIERS : il n est pas normalise, il n est pas reformate.
+references/AEGIS_Independent_Qualification_Replay_0.4.2.md -text
