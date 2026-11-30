@@ -87,6 +87,36 @@ A=verifier/conformance/fixtures/D-tampered/D-10-archive-member-tampered/archive.
 ../v/bin/neomundi-evidence verify absent.zip    ; echo "expect 4 -> $?"
 ```
 
+⚠ **Two things you will see, and neither is a problem.**
+
+`git clone --branch v0.4.2` prints `warning: refs/tags/v0.4.2 … is not a
+commit!` — `v0.4.2` is an **annotated** tag, so the ref points at a tag object
+(`4c21ce3d…`) which points at the commit (`5cec57a…`). The clone lands on the
+right commit; `git rev-parse HEAD` confirms it.
+
+🔴 **And line endings cannot forge a digest here, which matters because on
+Windows they usually can.** A `core.autocrlf=true` checkout rewrites text
+files and changes their `sha256`, so a digest check fails on intact evidence —
+a verifier accusing the proof because of the reader's platform. This
+repository closes that by design: `.gitattributes` carries `* text=auto
+eol=lf` and `-text` on every digest-bearing file (`docs/demo/artifacts/**`,
+`trust/trust-store.json`, `*.pdf`, `*.zip`). **Measured**: cloned with
+`core.autocrlf=true`, the corpus check still returns **172/172 OK, 0 FAILED**,
+and **0 of 152** text files carry a CRLF on disk. So if a digest fails for
+you, it is **not** a line-ending artefact — it is a finding. Belt and braces
+if you want them:
+
+```sh
+git -c core.autocrlf=false -c core.eol=lf clone --depth 1 --branch v0.4.2 \
+    https://github.com/neomundi-io/neomundi-evidence-gateway g
+```
+
+⚠ The verifier's own output is **pure ASCII** in both languages and in
+`doctor` — measured, 0 bytes above 127 — so it cannot crash a cp1252 console.
+If your own wrapper prints non-ASCII, set `PYTHONIOENCODING=utf-8`; a report
+that dies at control 93 of 150 has rendered **no verdict**, and an absent
+verdict must never be read as a pass.
+
 🔴 **Check the codes against what is printed, not just against this table.**
 Code `0` must come with **zero** `[FAIL]` lines; `1` with **at least one**;
 `2` with zero `[FAIL]` but a named missing guarantee; `4` with **no `BILAN`

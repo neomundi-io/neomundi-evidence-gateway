@@ -218,6 +218,17 @@ independence. An independent replay remains open.
 
 ## 10. Reproduce this freeze yourself
 
+🔴 **A freeze that names a version number freezes nothing — a number can be
+republished.** Every byte this procedure fetches is pinned below, and the four
+digests in §1 and §5 are what "frozen" means here.
+
+| what you fetch | bytes | sha256 |
+|---|---|---|
+| the wheel | 128 683 | `ea727289a3a7472f619874962645279759927c4cbebbea8ad33a86ff6cb08a64` |
+| the pack | 1 831 471 | `9912647a59df83b0ecf9969c216e4e4e244fc3b5005a9e51b94a3fe2477d0d1d` |
+| the attestation | 1 939 | `6afe2787dc11d30651e51a7a9d9e8b80db33e613d7cb0746072e690c26e9367c` |
+| the trust store | 3 038 | `dac94e8ad4baf0a48fe94b8006a238d970d242cdc52b8d9dd51294777751598d` |
+
 ```sh
 python -m venv v && v/bin/pip install "neomundi-evidence-verify[attestations]==0.4.2"
 v/bin/neomundi-evidence --version
