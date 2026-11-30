@@ -80,13 +80,29 @@ signatures were still perfectly valid. **They each attest one observation.
 None attests the collection.**
 
 ```sh
+# 🔴 the extra is NOT optional for this command -- see below
+pip install "neomundi-evidence-verify[attestations]"
+
 # the keyring and the trust store come from ELSEWHERE than the archive
 curl -o jwks.json        https://api.neomundi.io/v1/rgc/jwks
 curl -o trust-store.json https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/<SHA>/trust/trust-store.json
 
-python3 verify.py evidence-pack-248-original.zip   --jwks jwks.json   --attestation evidence-pack-248-original.zip.jws   --trust-store trust-store.json   --strict
+python3 verify.py evidence-pack-248-original.zip \
+  --jwks jwks.json \
+  --attestation evidence-pack-248-original.zip.jws \
+  --trust-store trust-store.json \
+  --strict
 # 15 PASS, 0 FAIL, 2 NOT TESTED — exit 0, and strict is fully satisfied
 ```
+
+🔴 **Without `cryptography`, that exact command returns `13 PASS, 0 FAIL,
+4 NOT TESTED` and exit `2`** — measured on 2026-11-30 with `0.4.1` installed
+from the index into a genuinely empty virtualenv. Nothing lies: no signature
+can be checked, so both signature lines read `NOT TESTED` and **name the extra
+that would make them testable**. ⚠ The figures above are the
+`[attestations]` figures. The plain `pip install neomundi-evidence-verify`
+does not produce them, and we do not print a result an empty environment
+cannot reproduce.
 
 Run the same command on the amputated copy and the contrast **is** the
 demonstration:

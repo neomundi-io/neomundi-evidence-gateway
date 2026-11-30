@@ -1593,6 +1593,33 @@ def controle_dossier_signature_globale(
         intitule for etat, intitule, _ in bilan_attestation.lignes
         if etat == NOT_TESTED
     ]
+    # 🔴 LA CAUSE PREMIERE, QUAND C EST UNE BIBLIOTHEQUE QUI MANQUE.
+    #
+    # Mesure du 2026-11-30, avec le paquet 0.4.1 installe depuis TestPyPI dans
+    # un environnement VRAIMENT vierge -- un venv, pas un `--target` qui
+    # heritait de la `cryptography` du poste :
+    #
+    #     [NOT TESTED] signatures Ed25519 des items - `cryptography` n est pas
+    #                  installee ; l extra [attestations] l apporte
+    #     [NOT TESTED] ancrage au niveau du dossier - ... les trois piliers ne
+    #                  sont pas tous demontres : empreinte du magasin
+    #                  confrontee; signature cryptographique; ...
+    #
+    # La premiere ligne dit QUOI INSTALLER. La seconde enumerait des piliers
+    # et laissait le lecteur deviner. Deux lignes, la MEME cause, et une seule
+    # la nommait. Une cause enoncee une fois sur deux est une cause qu on
+    # cherche ailleurs.
+    if not _ED25519:
+        bilan.dire(
+            NOT_TESTED,
+            INTITULE_ANCRAGE_DOSSIER,
+            "`cryptography` n est pas installee ; l extra [attestations] "
+            "l apporte. Sans elle, AUCUNE signature n est eprouvee : "
+            "l attestation est lue, et la composition du dossier reste "
+            "NON ETABLIE.",
+            requis=True,
+        )
+        return
     bilan.dire(
         NOT_TESTED,
         INTITULE_ANCRAGE_DOSSIER,
@@ -1957,9 +1984,23 @@ def main() -> int:
                 # `self.lignes` les stocke ainsi. Ils se traduisent ici,
                 # comme a l impression d une ligne de controle.
                 print("  - %s" % i18n.traduire(m, bilan.langue))
-            _dis(bilan.langue,
-                 "Aucun verdict n a change : seul le code de sortie en tient compte (2).")
-        elif bilan.compte(FAIL):
+            # 🔴 CETTE LIGNE ANNONCAIT « (2) » EN DERNIERE POSITION PENDANT QUE
+            # LE PROCESSUS RENDAIT 1. Mesure du 2026-11-30 : un dossier ampute
+            # d une observation, eprouve SANS `--jwks`, porte a la fois un FAIL
+            # (l ancrage) et une garantie requise non demontree (les
+            # signatures). Les deux etaient vrais, et la derniere ligne
+            # nommait le code que `code_de_sortie` ne rend PAS -- un FAIL
+            # l emporte toujours.
+            #
+            # ⚠ Ce defaut a survecu a ma propre verification des trois
+            # branches, parce que je les avais eprouvees avec `--jwks` : le
+            # chemin favorable ne porte jamais les deux etats a la fois.
+            # L epreuve qui l a trouve est celle qui n a PAS fourni le
+            # trousseau.
+            if not bilan.compte(FAIL):
+                _dis(bilan.langue,
+                     "Aucun verdict n a change : seul le code de sortie en tient compte (2).")
+        if bilan.compte(FAIL):
             # 🔴 UNE LIGNE RASSURANTE EN DERNIERE POSITION, SUR UN DOSSIER
             # REFUSE. Mesure du 2026-11-30, avec le paquet installe depuis
             # TestPyPI, sur le pack ampute de dix observations :
@@ -1984,7 +2025,7 @@ def main() -> int:
             _dis(bilan.langue,
                  "MODE STRICT : sans objet -- un controle a ECHOUE, et c est "
                  "lui qui decide du code de sortie (1).")
-        else:
+        elif not manquantes:
             print()
             _dis(bilan.langue,
                  "MODE STRICT : toutes les garanties requises sont demontrees.")

@@ -81,13 +81,29 @@ Indiscernable de l'artefact authentique — et les 238 signatures restantes
 Aucune n'atteste la collection.**
 
 ```sh
+# 🔴 l extra n est PAS optionnel pour cette commande -- voir plus bas
+pip install "neomundi-evidence-verify[attestations]"
+
 # le trousseau et le magasin viennent d AILLEURS que de l archive
 curl -o jwks.json        https://api.neomundi.io/v1/rgc/jwks
 curl -o trust-store.json https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/<SHA>/trust/trust-store.json
 
-python3 verify.py evidence-pack-248-original.zip   --jwks jwks.json   --attestation evidence-pack-248-original.zip.jws   --trust-store trust-store.json   --strict
+python3 verify.py evidence-pack-248-original.zip \
+  --jwks jwks.json \
+  --attestation evidence-pack-248-original.zip.jws \
+  --trust-store trust-store.json \
+  --strict
 # 15 PASS, 0 FAIL, 2 NOT TESTED — code 0, et le mode strict est entièrement satisfait
 ```
+
+🔴 **Sans `cryptography`, cette commande exacte rend `13 PASS, 0 FAIL,
+4 NOT TESTED` et le code `2`** — mesuré le 2026-11-30, avec la `0.4.1`
+installée depuis l'index dans un environnement virtuel réellement vide. Rien
+ne mente : aucune signature ne peut être éprouvée, donc les deux lignes de
+signature rendent `NOT TESTED` et **nomment l'extra** qui les rendrait
+éprouvables. ⚠ Les chiffres ci-dessus sont ceux de `[attestations]`. Le
+`pip install neomundi-evidence-verify` nu ne les produit pas, et nous
+n'affichons pas un résultat qu'un environnement vide ne peut pas reproduire.
 
 Lancez la même commande sur la copie amputée, et le contraste **est** la
 démonstration :

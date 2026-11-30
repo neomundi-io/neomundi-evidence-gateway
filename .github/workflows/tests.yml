@@ -224,6 +224,59 @@ jobs:
           /tmp/vierge/bin/neomundi-evidence --version
           /tmp/vierge/bin/neomundi-evidence doctor
 
+      # 🔴 LES DEUX GARDE-FOUS DE LA PHASE 10, et ils jugent ce que la roue
+      # DISTRIBUE -- pas ce que le depot contient. Les trois defauts de la
+      # 0.4.2 etaient chacun invisible a une suite verte.
+      - name: GARDE-FOU -- toute option documentee existe dans la ROUE
+        # Le juge est le script de console de l environnement VIERGE. Sans
+        # `--cli`, ce fichier rend NOT TESTED et le dit : juger le module du
+        # depot n etablit rien sur ce qu un tiers installe. C est exactement
+        # EVPACK-063 -- l ancrage etait documente, eprouve, et absent du
+        # `--help` de la roue.
+        run: python tests/test_options_documentees.py --cli /tmp/vierge/bin/neomundi-evidence
+
+      - name: GARDE-FOU -- la CINQUIEME commande publiee, depuis la ROUE
+        # 🔴 La commande d ancrage que les trois surfaces publient, jouee avec
+        # le paquet reellement installe, sur l artefact reellement publie.
+        # Mesure du 2026-11-30 : sans `cryptography`, cette commande rend
+        # `13 PASS, 0 FAIL, 4 NOT TESTED` et le code 2 -- pas les `15 PASS`
+        # annonces. L extra n est donc PAS optionnel pour elle, et ce pas
+        # l installe explicitement pour juger la commande telle qu elle est
+        # publiee.
+        run: |
+          set -eu
+          /tmp/vierge/bin/python -m pip install --quiet "cryptography>=42"
+          curl -sS --fail --max-time 30 \
+               -A "neomundi-evidence-gateway CI" \
+               https://api.neomundi.io/v1/rgc/jwks -o jwks-pub.json
+          P=docs/demo/artifacts/evidence-pack-248-original.zip
+          set +e
+          /tmp/vierge/bin/neomundi-evidence verify "$P" \
+            --jwks jwks-pub.json \
+            --attestation "$P.jws" \
+            --trust-store trust/trust-store.json \
+            --strict > publiee.txt
+          code=$?
+          set -e
+          cat publiee.txt
+          test "$code" = "0" || { echo "FAIL code $code au lieu de 0"; exit 1; }
+          grep -E "^\[PASS *\] ancrage au niveau du dossier" publiee.txt
+          grep -q "MODE STRICT : toutes les garanties requises sont demontrees" publiee.txt
+          echo "OK : la commande publiee rend ce que les surfaces annoncent"
+
+      - name: GARDE-FOU -- le CLIQUET, aucune epreuve ne disparait en silence
+        # 🔴 Toutes les autres portes rougissent quand un cas ECHOUE. Aucune
+        # ne remarque sa propre DISPARITION : supprimez un cas, la suite reste
+        # verte avec un cas de moins. Mesure de la reciproque le 2026-11-30 :
+        # un cas retire de `test_trust_store.py` laissait la suite a
+        # `5 PASS, 0 FAIL` -- verte -- et le cliquet rend `5 cas < plancher 6`.
+        run: |
+          set -eu
+          curl -sS --fail --max-time 30 \
+               -A "neomundi-evidence-gateway CI" \
+               https://api.neomundi.io/v1/rgc/jwks -o jwks-cliquet.json
+          python tests/planchers.py --jwks jwks-cliquet.json
+
       - name: Les codes de sortie du paquet, depuis l environnement vierge
         run: |
           set +e

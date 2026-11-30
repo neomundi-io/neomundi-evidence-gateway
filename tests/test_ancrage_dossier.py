@@ -536,6 +536,48 @@ def main() -> int:
             bilan.dire(FAIL, "mode strict : aucune ligne rassurante apres un FAIL",
                        "derniere ligne : %r, code %d" % (derniere[:70], rendu.returncode))
 
+        # ---- 4 ter bis. LES DEUX ETATS A LA FOIS -- un FAIL *et* une
+        # garantie requise non demontree.
+        #
+        # 🔴 C est la combinaison qui a echappe a ma propre verification des
+        # trois branches du mode strict : je les avais eprouvees avec
+        # `--jwks`, et le chemin favorable ne porte jamais les deux etats
+        # ensemble. Sans trousseau, le meme dossier refuse portait un FAIL
+        # (l ancrage) ET une garantie non demontree (les signatures), et la
+        # DERNIERE ligne annoncait « (2) » pendant que le processus rendait 1.
+        #
+        # ⚠ Ce cas ne propage DELIBEREMENT pas `--jwks`, quel que soit
+        # l environnement : c est son absence qui fabrique la combinaison. Un
+        # cas qui emprunterait le trousseau quand il est disponible
+        # redeviendrait aveugle exactement la ou le defaut vivait.
+        rendu2 = _sp.run(  # noqa: S603
+            [sys.executable, str(VERIFY), str(refuse), "--attestation", str(jws),
+             "--trust-store", str(store), "--allow-test-keys", "--strict"],
+            capture_output=True, text=True, encoding="utf-8",
+            errors="replace", check=False,
+        )
+        lignes2 = [l for l in rendu2.stdout.strip().splitlines() if l.strip()]
+        derniere2 = lignes2[-1]
+        nomme_le_manquant = any("garantie(s) requise(s) non demontree(s)" in l for l in lignes2)
+        if (
+            "sans objet" in derniere2
+            and rendu2.returncode == 1
+            and nomme_le_manquant
+            and not any("en tient compte (2)" in l for l in lignes2)
+        ):
+            bilan.dire(
+                PASS, "mode strict : un FAIL et une garantie manquante ensemble",
+                "les garanties manquantes sont NOMMEES, la derniere ligne dit "
+                "« sans objet » et annonce le code 1 -- celui qui est "
+                "reellement rendu",
+            )
+        else:
+            bilan.dire(
+                FAIL, "mode strict : un FAIL et une garantie manquante ensemble",
+                "derniere ligne : %r, code %d, manquantes nommees : %s"
+                % (derniere2[:70], rendu2.returncode, nomme_le_manquant),
+            )
+
         # ---- 4 quater. le rapport MACHINE ne nie pas ce qu il demontre
         #
         # 🔴 Mesure du 2026-11-30 : `does_not_establish` portait, EN DUR,

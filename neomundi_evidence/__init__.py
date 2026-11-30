@@ -168,7 +168,54 @@ __all__ = ["__version__", "VERSION_DU_CORPUS", "REVISION_DU_PROTOCOLE"]
 #: 🔴 Et 0.4.1 et non une republication de 0.4.0 : la 0.4.0 est deja sur
 #: TestPyPI. Une version publiee ne se reecrit pas, meme sur un index
 #: d epreuve.
-__version__ = "0.4.1"
+#: 0.4.2 -- CORRECTIVE. La 0.4.1 a ete installee depuis l index dans un
+#: environnement REELLEMENT vierge -- un `venv`, et non un `pip --target` qui
+#: heritait de la `cryptography` du poste. Trois choses s y sont vues, et
+#: aucune ne se voyait autrement.
+#:
+#: 🔴 (1) LA DERNIERE LIGNE DU MODE STRICT ANNONCAIT UN CODE QUE LE PROCESSUS
+#: NE RENDAIT PAS. Quand un dossier porte A LA FOIS un FAIL et une garantie
+#: requise non demontree -- le cas courant : un pack ampute, eprouve SANS
+#: `--jwks` -- la sortie se terminait par « seul le code de sortie en tient
+#: compte (2) » pendant que `code_de_sortie` rendait 1, parce qu un FAIL
+#: l emporte toujours.
+#:
+#: ⚠ Ce defaut a survecu a la verification des trois branches faite en 0.4.1 :
+#: elles avaient ete eprouvees AVEC `--jwks`, et le chemin favorable ne porte
+#: jamais les deux etats a la fois. L epreuve qui l a trouve est celle qui n a
+#: PAS fourni le trousseau. Les garanties manquantes restent NOMMEES ; c est
+#: la derniere ligne qui suit desormais le code reellement rendu.
+#:
+#: 🔴 (2) SUR LA MEME CAUSE, DEUX LIGNES DISAIENT DEUX CHOSES. Sans
+#: `cryptography`, la ligne des signatures d items nommait l extra
+#: `[attestations]` -- donc QUOI INSTALLER -- et la ligne d ancrage enumerait
+#: des piliers non demontres en laissant deviner. Une cause enoncee une fois
+#: sur deux est une cause qu on cherche ailleurs. L ancrage nomme desormais
+#: la cause premiere quand c est la bibliotheque qui manque.
+#:
+#: 🔴 (3) LES COMMANDES PUBLIEES PROMETTAIENT UN RESULTAT QU UN ENVIRONNEMENT
+#: VIERGE NE PRODUIT PAS. Les trois surfaces -- les deux README du
+#: verificateur et la page de demonstration -- annoncaient
+#: `15 PASS, 0 FAIL, 2 NOT TESTED` et le code 0 apres un
+#: `pip install neomundi-evidence-verify` nu. Mesure : `13 PASS, 0 FAIL,
+#: 4 NOT TESTED`, code 2. Rien n etait casse et rien ne mentait dans l outil ;
+#: c est la DOCUMENTATION qui omettait `[attestations]`. Les trois surfaces le
+#: nomment, et publient le chiffre reel sans lui.
+#:
+#: ⚠ AUCUN verdict ne change, aucun code de sortie ne change, aucune option
+#: n est ajoutee. Deux details de ligne changent de TEXTE : la derniere ligne
+#: du mode strict quand un FAIL coexiste avec une garantie manquante, et le
+#: detail de la ligne d ancrage quand `cryptography` est absente.
+#:
+#: 🟢 Et deux garde-fous permanents entrent avec cette version, parce que les
+#: trois defauts ci-dessus etaient chacun invisible a une suite verte :
+#: `tests/planchers.py` -- un controle ne peut plus passer au vert par
+#: SUPPRESSION de son epreuve : chaque suite a un plancher de cas, mesure, et
+#: la supprimer fait rougir le compte ; et `tests/test_options_documentees.py`
+#: -- toute option citee par une surface publique doit exister dans l outil
+#: reellement DISTRIBUE, et toute surface qui publie une commande de signature
+#: doit nommer l extra dont elle depend.
+__version__ = "0.4.2"
 
 #: Version du corpus de conformite dont les verificateurs embarques sont
 #: issus, et revision du protocole qu ils implementent. Ce sont les deux

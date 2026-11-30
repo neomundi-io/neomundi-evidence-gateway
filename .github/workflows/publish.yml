@@ -221,6 +221,39 @@ jobs:
           python -m pip install --disable-pip-version-check --quiet jsonschema
           python tests/test_paquet_pip.py
 
+      # 🔴 UNE COMMANDE PUBLIQUE DOIT AVOIR ETE EXECUTEE AVANT D ETRE
+      # PUBLIEE. Ce pas joue, avec la roue qui va etre televersee, la
+      # commande d ancrage que les trois surfaces publient, sur l artefact
+      # reellement publie.
+      - name: La commande publiee, jouee avec la roue qui va etre televersee
+        run: |
+          set -eu
+          /tmp/vierge/bin/python -m pip install --quiet "cryptography>=42"
+          curl -sS --fail --max-time 30 \
+               -A "neomundi-evidence-gateway publication" \
+               https://api.neomundi.io/v1/rgc/jwks -o jwks-pub.json
+          P=docs/demo/artifacts/evidence-pack-248-original.zip
+          set +e
+          /tmp/vierge/bin/neomundi-evidence verify "$P" \
+            --jwks jwks-pub.json --attestation "$P.jws" \
+            --trust-store trust/trust-store.json --strict > publiee.txt
+          code=$?
+          set -e
+          cat publiee.txt
+          test "$code" = "0" || { echo "FAIL code $code au lieu de 0"; exit 1; }
+          grep -E "^\[PASS *\] ancrage au niveau du dossier" publiee.txt
+
+      - name: Toute option documentee existe dans la roue a televerser
+        run: python tests/test_options_documentees.py --cli /tmp/vierge/bin/neomundi-evidence
+
+      - name: Le cliquet, aucune epreuve n a disparu
+        run: |
+          set -eu
+          curl -sS --fail --max-time 30 \
+               -A "neomundi-evidence-gateway publication" \
+               https://api.neomundi.io/v1/rgc/jwks -o jwks-cliquet.json
+          python tests/planchers.py --jwks jwks-cliquet.json
+
   # -------------------------------------------------------------------------
   publier:
     name: publier sur ${{ inputs.index }}
@@ -258,20 +291,163 @@ jobs:
         with:
           print-hash: true
 
-      - name: Comment confronter ce qui vient d etre publie
+      - name: Ce qui vient d etre publie
         env:
           INDEX: ${{ inputs.index }}
         run: |
-          echo "Publie sur $INDEX. A confronter depuis un environnement VIERGE :"
+          echo "Publie sur $INDEX. Le job suivant ne le CROIT pas : il"
+          echo "l installe depuis l index et le rejoue."
           echo ""
+          echo "Si testpypi : relancer ce workflow avec index=pypi, mais"
+          echo "SEULEMENT apres que le job `index` soit vert."
+
+  # -------------------------------------------------------------------------
+  # 🔴 UNE PUBLICATION DOIT DECLENCHER LA VERIFICATION DE CE QUI EST
+  # REELLEMENT DISTRIBUE. Tout ce qui precede juge la roue CONSTRUITE ICI.
+  # Ce job-ci jette cette roue et prend celle que l INDEX sert, parce que ce
+  # n est pas la meme affirmation : l une parle d un fichier, l autre de ce
+  # qu un tiers obtient en tapant `pip install`.
+  #
+  # ⚠ Ce job est le dernier, et il n empeche rien : la version est deja
+  # publiee, et une version publiee ne se reecrit pas. Il ne previent pas,
+  # il CONSTATE -- et un constat rouge ici interdit d annoncer la version.
+  index:
+    name: eprouver ce que l index ${{ inputs.index }} sert REELLEMENT
+    needs: publier
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        # Le depot n est la que pour l ARTEFACT publie et le magasin de
+        # confiance. Le code du verificateur, lui, vient de l index.
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: distributions
+          path: dist
+
+      - name: La version a confronter se LIT sur la roue construite
+        id: v
+        run: |
+          set -eu
+          V=$(ls dist/*.whl | head -1 | sed -E 's/.*verify-([0-9.]+)-py3.*/\1/')
+          test -n "$V"
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+          echo "version a confronter : $V"
+
+      - name: Installer DEPUIS L INDEX, dans un environnement vierge
+        env:
+          INDEX: ${{ inputs.index }}
+          V: ${{ steps.v.outputs.version }}
+        run: |
+          set -eu
+          python -m venv /tmp/index
           if [ "$INDEX" = "testpypi" ]; then
-            echo "  python -m venv /tmp/t && /tmp/t/bin/pip install \\"
-            echo "    --index-url https://test.pypi.org/simple/ \\"
-            echo "    --extra-index-url https://pypi.org/simple/ \\"
-            echo "    neomundi-evidence-verify"
+            URL="--index-url https://test.pypi.org/simple/ --extra-index-url https://pypi.org/simple/"
           else
-            echo "  python -m venv /tmp/t && /tmp/t/bin/pip install neomundi-evidence-verify"
+            URL=""
           fi
-          echo "  /tmp/t/bin/neomundi-evidence doctor"
-          echo ""
-          echo "Puis seulement, si testpypi : relancer ce workflow avec index=pypi."
+          # 🔴 L index met du temps a servir une version fraiche. Une attente
+          # bornee, et un ECHEC si elle s epuise : conclure << absent >> au
+          # premier essai serait un faux rouge, et attendre sans borne
+          # masquerait un vrai.
+          for i in 1 2 3 4 5 6 7 8 9 10; do
+            if /tmp/index/bin/pip install --quiet $URL \
+                 "neomundi-evidence-verify[attestations]==$V"; then
+              echo "installe au bout de $i tentative(s)"
+              break
+            fi
+            if [ "$i" = "10" ]; then
+              echo "FAIL : l index ne sert pas $V au bout de 10 tentatives"
+              exit 1
+            fi
+            sleep 20
+          done
+          /tmp/index/bin/neomundi-evidence --version
+          /tmp/index/bin/neomundi-evidence doctor
+
+      - name: La version servie est bien celle qui vient d etre publiee
+        env:
+          V: ${{ steps.v.outputs.version }}
+        run: |
+          set -eu
+          /tmp/index/bin/neomundi-evidence --version | grep -q "$V"
+          echo "OK : l index sert $V"
+
+      - name: Les quatre codes de sortie, depuis l index
+        run: |
+          set +e
+          NE=/tmp/index/bin/neomundi-evidence
+          V=verifier/conformance/fixtures/A-valid/A-05-archive-valid/archive.zip
+          A=verifier/conformance/fixtures/D-tampered/D-10-archive-member-tampered/archive.zip
+          echec=0
+          attendre() {
+            "$NE" "${@:2}" > /dev/null 2>&1
+            obtenu=$?
+            if [ "$obtenu" != "$1" ]; then
+              echo "FAIL code $obtenu au lieu de $1 : ${*:2}"; echec=1
+            else
+              echo "PASS code $1 : ${*:2}"
+            fi
+          }
+          attendre 0 verify "$V"
+          attendre 1 verify "$A"
+          attendre 2 verify "$V" --strict
+          attendre 4 verify n-existe-pas.zip
+          exit $echec
+
+      - name: La commande PUBLIEE, jouee avec ce que l index sert
+        run: |
+          set -eu
+          curl -sS --fail --max-time 30 \
+               -A "neomundi-evidence-gateway publication" \
+               https://api.neomundi.io/v1/rgc/jwks -o jwks-index.json
+          P=docs/demo/artifacts/evidence-pack-248-original.zip
+          set +e
+          /tmp/index/bin/neomundi-evidence verify "$P" \
+            --jwks jwks-index.json --attestation "$P.jws" \
+            --trust-store trust/trust-store.json --strict > depuis-index.txt
+          code=$?
+          set -e
+          cat depuis-index.txt
+          test "$code" = "0" || { echo "FAIL code $code au lieu de 0"; exit 1; }
+          grep -E "^\[PASS *\] ancrage au niveau du dossier" depuis-index.txt
+          grep -q "MODE STRICT : toutes les garanties requises sont demontrees" depuis-index.txt
+
+      - name: Et la COPIE FALSIFIEE doit etre refusee par le paquet de l index
+        # 🔴 Le contraste est la demonstration : dix observations retirees,
+        # TOUS les decomptes repares, `checksums.sha256` recalcule. Les
+        # controles d item restent au vert, et seul l ancrage refuse.
+        run: |
+          set -eu
+          python -m pip install --quiet cryptography
+          python - <<'PY'
+          import sys
+          sys.path.insert(0, "tests")
+          from pathlib import Path
+          import test_dossier_adversarial as adv
+          adv.fabrique(Path("falsifie.zip"), adv.v_supprimee)
+          print("copie falsifiee ecrite")
+          PY
+          P=docs/demo/artifacts/evidence-pack-248-original.zip
+          set +e
+          /tmp/index/bin/neomundi-evidence verify falsifie.zip \
+            --jwks jwks-index.json --attestation "$P.jws" \
+            --trust-store trust/trust-store.json --strict > falsifie.txt
+          code=$?
+          set -e
+          cat falsifie.txt
+          test "$code" = "1" || { echo "FAIL code $code au lieu de 1"; exit 1; }
+          grep -E "^\[FAIL *\] ancrage au niveau du dossier" falsifie.txt
+          grep -E "^\[PASS *\] signatures Ed25519 des items" falsifie.txt
+          echo "OK : seul l ancrage refuse, et les signatures d items restent au vert"
+
+      - name: CE QUI N A PAS ETE EPROUVE ICI
+        run: |
+          echo "- la parite avec les verificateurs Rust : non eprouvee depuis"
+          echo "  l index, qui ne distribue que le verificateur Python."
+          echo "- l extra [timestamps] : son epreuve vit dans le job contrat."
+          echo "- rien de ce qui precede n etablit une conformite."
