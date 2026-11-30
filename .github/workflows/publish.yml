@@ -443,7 +443,15 @@ jobs:
           test "$code" = "1" || { echo "FAIL code $code au lieu de 1"; exit 1; }
           grep -E "^\[FAIL *\] ancrage au niveau du dossier" falsifie.txt
           grep -E "^\[PASS *\] signatures Ed25519 des items" falsifie.txt
-          echo "OK : seul l ancrage refuse, et les signatures d items restent au vert"
+          echo "OK : l ancrage refuse, et les 247 signatures d items restent"
+          echo "    toutes valides -- elles attestent chacune UNE observation."
+          # ⚠ Ce vecteur-ci fait aussi rougir un controle de DECOMPTE : il
+          # retire un item et repare `signature.items_total`, mais pas les
+          # listes d identifiants de preuve des lignes de couverture. D ou
+          # 2 FAIL, et non 1 -- mesure du 2026-11-30 depuis l index.
+          # Le vecteur ou l ancrage est le SEUL a refuser est celui ou TOUS
+          # les decomptes sont repares : il vit dans
+          # `tests/test_ancrage_dossier.py`, qui le construit en entier.
 
       - name: CE QUI N A PAS ETE EPROUVE ICI
         run: |
