@@ -303,6 +303,33 @@ store mirrored on the site · and any page that recomputes from
 | “tamper-proof” | the correct claim is **tamper-evident**: falsification is **detected**, not prevented |
 | a timestamp presented as trusted | `attested_at` and `genere_le` are **declared by us**; there is no third-party clock |
 
+### 🟢 One thing the list does NOT forbid: a denial
+
+A **denial is not a claim**, and it does real work — it blocks the wrong
+reading instead of inviting it. « *Not compliance: 10 of 18 are documented in
+part* » is allowed, and better than silence, because a decision maker who is
+not told will assume.
+
+🔴 **Two conditions, and they are what makes it safe.** A hostile or careless
+reader quotes half a sentence.
+
+1. **The word must never be severable from its negation.** Not in a heading,
+   not in an `alt`, not in an `aria-label` or `title` attribute, not in a
+   bullet that ends before the negation, not in a `meta` tag or a social
+   preview. If a `<b>` wraps it, the bold must contain the negation too — so
+   that an excerpt keeping only the bold is still a denial.
+2. **Put the negation first.** « *Not compliance: 10 of 18 are documented in
+   part* » rather than « *10 of 18 are documented in part, not compliant* ».
+   A sentence whose first word is the negation **cannot be truncated into a
+   claim**.
+
+⚠ And check it rather than intend it: sweep the whole template for the family
+*conforme / conformité / compliant / compliance / conformidad* and confirm
+every occurrence carries its negation **in the same clause**. On the official
+demonstration that sweep found **seven** occurrences across three languages,
+all negation-first, none in a heading or an attribute — measured on
+2026-11-30, not assumed.
+
 The full EN/FR/ES wording set is in
 [`HANDOVER_NEOMUNDI_IO_2026-11-30.md`](HANDOVER_NEOMUNDI_IO_2026-11-30.md) §10,
 unchanged by this handover.
