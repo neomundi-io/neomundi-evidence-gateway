@@ -9,6 +9,47 @@
 
 ---
 
+## 0. 🟢 MISE À JOUR DU 30/11/2026 — c'est publié, et l'interdiction est levée
+
+| | |
+|---|---|
+| PyPI sert | **`0.4.2`** — roue 128 683 o, `sha256 ea727289a3a7472f619874962645279759927c4cbebbea8ad33a86ff6cb08a64` |
+| étiquette | **`v0.4.2`** sur `5cec57a690c291a5e7fc055c9264a0ebffe30b46` — la révision **dont la roue est construite** |
+| gel fonctionnel | [`references/FUNCTIONAL_FREEZE_VERIFIER_0.4.2.md`](FUNCTIONAL_FREEZE_VERIFIER_0.4.2.md) — surface gelée, dix-sept lignes de contrôle, cinq codes de sortie |
+
+🟢 **Tu peux désormais publier une commande `pip install`** pour ce pack. Elle
+a été exécutée, mot pour mot, avec le paquet installé **depuis l'index** dans
+un environnement virtuel vide, sur l'archive téléchargée de **ta** surface :
+
+```sh
+pip install "neomundi-evidence-verify[attestations]"
+neomundi-evidence verify evidence-pack-248-original.zip --jwks jwks.json
+# 14 PASS, 0 FAIL, 3 NOT TESTED -- code 0
+```
+
+🔴 **L'extra n'est pas optionnel.** Sans `cryptography` : `13 PASS, 0 FAIL,
+4 NOT TESTED` et le code `2`. N'annonce jamais un chiffre à côté d'un
+`pip install` nu.
+
+🔴 **Et trois choses de TA surface ne sont plus justes** — mesurées le
+30/11/2026 sur `https://neomundi.io/demo-euai-act/` :
+
+| ce que ta page porte | ce qui est vrai |
+|---|---|
+| « *The published package does not yet verify the pack above* » et `0.2.1` cité **trois fois** | PyPI sert `0.4.2`, **et elle lit ce format**. La phrase était vraie ; elle ne l'est plus. ⚠ Ne l'efface pas sans la **dater** : une `0.2.1` épinglée refuse toujours ce format, et ce refus est **juste** |
+| révision épinglée `154a88d3…` | épingler **`5cec57a6…`** (ou l'étiquette `v0.4.2`) |
+| ton manifeste déclare **6** fichiers, et `artifacts/evidence-pack-248-original.zip.jws` rend **404** | l'attestation **existe et est publique** (1939 o, `sha256 6afe2787…`). Sans elle, **l'étape 4 ne peut pas être jouée depuis neomundi.io** : la synchronisation doit la récupérer, et ton manifeste la déclarer. La démonstration GitHub en déclare **7**, et **7/7** concordent |
+
+🟢 **Ce qui est déjà bon chez toi** : le pack que tu sers est **identique à
+l'octet** à celui de la démonstration GitHub (`9912647a…`), et les **6/6**
+empreintes de ton manifeste concordent avec les octets servis — taille **et**
+empreinte. Rien à corriger de ce côté.
+
+⚠ **Je n'ai rien modifié sur NeoMundi.io**, conformément à la consigne. Ce
+tableau est la liste de ce qui reste à faire **chez toi**.
+
+---
+
 ## 1. Ce qui change pour toi, en une ligne
 
 **Un huitième artefact à servir** : l'attestation détachée du pack, qui ancre
@@ -82,9 +123,10 @@ et renvoie-y par un lien.
 
 | | |
 |---|---|
-| **sur PyPI, aujourd'hui** | **`0.2.1`** |
-| sur **TestPyPI** | `0.4.0`, `0.4.1`, **`0.4.2`** |
-| sur `main` | **`0.4.2`** |
+| **sur PyPI** | 🟢 **`0.4.2`** depuis le 2026-11-30 — elle **lit** ce format |
+| sur **TestPyPI** | `0.4.0`, `0.4.1`, `0.4.2` |
+| sur `main` | **`0.4.2`**, étiquetée `v0.4.2` |
+| 🔴 avant la `0.3.0` | **refuse** `neomundi.evidence.dossier/1` — `FAIL — schema inconnu`, code `1` |
 
 🔴 **`0.2.1` NE SAIT PAS lire ce format.** Elle rend
 `FAIL — schema 'neomundi.evidence.dossier/1' inconnu`, **code 1**, dès son
@@ -92,11 +134,13 @@ premier contrôle. Une commande `pip install neomundi-evidence-verify` suivie
 d'une vérification du pack **échoue aujourd'hui**, et ce n'est pas un défaut
 de l'archive.
 
-🔴 **Donc : n'annonce AUCUNE commande `pip install` pour vérifier ce pack tant
-que la version qui sait le lire n'est pas sur l'index RÉEL.** C'est
-précisément le défaut que la PR #31 a corrigé sur la page de démonstration
-GitHub ; ne le réintroduis pas. **Au 30/11/2026 à l'écriture de cette ligne,
-PyPI sert toujours `0.2.1`.** Détail au §8.
+🟢 **L'interdiction est LEVÉE** — voir le §0. Elle a tenu jusqu'à ce que
+l'index serve réellement une version capable de lire ce format, et elle a été
+levée sur **mesures**, pas sur principe : la commande publiée a été exécutée
+avec le paquet de l'index.
+
+🔴 **Ce qui reste interdit** : annoncer un chiffre sans nommer l'extra dont il
+dépend, et laisser croire qu'une version antérieure à `0.3.0` lit ce format.
 
 ### 🔴 Et une seconde condition, que j'ai moi-même ratée d'abord
 
@@ -235,26 +279,23 @@ pack, pas à une retouche.
 
 | | |
 |---|---|
-| ~~publieur de confiance TestPyPI~~ | 🟢 **CRÉÉ** par le propriétaire. TestPyPI sert `0.4.0`, `0.4.1` et `0.4.2` |
-| **publication sur l'index RÉEL** | 🔴 **en attente d'un geste humain.** L'environnement `pypi` porte une règle `required_reviewers` — relecteur `Neomundi-Labs`. Les **trois** jobs qui précèdent le téléversement sont verts sur `main` ; le job `publier sur pypi` est `waiting` |
-| qui | le **propriétaire**, sur le run [`46331813485`](https://github.com/neomundi-io/neomundi-evidence-gateway/actions/runs/46331813485) → *Review deployments → pypi → Approve* |
+| ~~publieur de confiance TestPyPI~~ | 🟢 **CRÉÉ**. TestPyPI sert `0.4.0`, `0.4.1`, `0.4.2` |
+| ~~publication sur l'index RÉEL~~ | 🟢 **FAITE le 2026-11-30.** Le propriétaire a approuvé le déploiement `pypi` ; les **cinq** jobs sont verts, dont `eprouver ce que l index pypi sert REELLEMENT` |
+| **ce qui reste bloqué, et c'est chez toi** | 🔴 l'attestation `.jws` **n'est pas servie** par neomundi.io (404). Tant qu'elle ne l'est pas, **l'étape 4 ne peut pas être jouée depuis ta surface**, et il ne faut donc pas l'y publier |
 
-🔴 **Cette approbation n'a pas été auto-accordée.** Une version PyPI est
-**définitive**, et la règle du dépôt veut ici un geste humain : la contourner
-avec le jeton du propriétaire aurait été un contournement de protection.
+🟢 **L'approbation est venue du propriétaire**, et elle n'a pas été
+auto-accordée : une version PyPI est **définitive**, et la règle du dépôt veut
+là un geste humain.
 
-🟢 **Ce qui a déjà été démontré avec la version qui sera publiée**, et qui ne
-dépend plus de personne : `0.4.2` installée **depuis l'index** dans un
-environnement vierge, les quatre codes de sortie `0 / 1 / 2 / 4`, la commande
-publiée sur l'artefact authentique (`15 PASS, 0 FAIL, 2 NOT TESTED`, code 0,
-mode strict intégralement satisfait) **et** sur une copie falsifiée
-(`[FAIL] ancrage au niveau du dossier`, code 1, les signatures d'items
-restant au vert). Ce n'est pas une promesse : c'est le job `index` de
-`publish.yml`, vert, et il rejouera les mêmes contrôles sur l'index réel
-**après** l'approbation.
-
-⚠ **Jusqu'à ce que ce job soit vert sur `pypi`, ne publie aucune commande
-`pip install` pour ce pack.**
+🟢 **Ce qui a été démontré avec la version réellement publiée** :
+`0.4.2` installée **depuis PyPI** dans un environnement virtuel vide, les
+quatre codes de sortie `0 / 1 / 2 / 4` **concordants avec les verdicts
+affichés**, la commande publiée sur l'artefact authentique téléchargé de **ta
+surface** (`15 PASS, 0 FAIL, 2 NOT TESTED`, code 0, mode strict intégralement
+satisfait) **et** sur une copie falsifiée dont **tous** les décomptes sont
+réparés (`14 PASS, 1 FAIL`, code 1, 238/238 signatures au vert, seul l'ancrage
+refuse). Le job `index` de `publish.yml` rejoue exactement cela à chaque
+publication.
 
 ---
 
