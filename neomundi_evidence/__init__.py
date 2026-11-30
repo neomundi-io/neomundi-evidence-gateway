@@ -141,7 +141,34 @@ __all__ = ["__version__", "VERSION_DU_CORPUS", "REVISION_DU_PROTOCOLE"]
 #: vivent dans la suite de tests, pas dans le corpus -- y verser des fixtures
 #: demanderait de regenerer ses empreintes et sa version, et c est un geste
 #: distinct. Consigne comme suite a donner.
-__version__ = "0.4.0"
+#: 0.4.1 -- CORRECTIVE. Deux lignes disaient le contraire de ce qui s etait
+#: passe, et la relecture adversariale des lots de la 0.4.0 les a trouvees.
+#:
+#: 🔴 (1) En mode strict, la DERNIERE ligne d un dossier REFUSE etait
+#: « MODE STRICT : toutes les garanties requises sont demontrees ». Vraie --
+#: les garanties ont bien ete eprouvees, et l une a echoue -- et lue a
+#: l envers par qui s arrete a la fin. Le mode strict ne decide que du code de
+#: sortie, et un FAIL rend deja 1 : son verdict est SANS OBJET, et le dire
+#: vaut mieux que le taire. ⚠ Defaut ANTERIEUR a l ancrage ; l ancrage l a
+#: rendu courant.
+#:
+#: 🔴 (2) Le rapport JSON portait EN DUR « authenticity: no signature is
+#: verified by this tool ». Vrai en 0.2.1, qui n avait aucun Ed25519. FAUX
+#: depuis la 0.3.0. ⚠ L erreur allait dans le sens de la SOUS-ESTIMATION et
+#: restait une erreur : un consommateur automatique ecartait une garantie
+#: reellement detenue. `does_not_establish` est desormais CALCULE sur ce que
+#: la course a demontre -- 4 limites quand tout est etabli, 6 quand rien n est
+#: fourni -- et il nomme l EXHAUSTIVITE, qui manquait.
+#:
+#: ⚠ AUCUN verdict ne change, aucun code de sortie ne change. Le champ
+#: `does_not_establish` change de CONTENU : un consommateur qui comparait sa
+#: liste a une constante doit la relire. Le schema du rapport,
+#: `neomundi.evidence.verification-report/1`, est inchange.
+#:
+#: 🔴 Et 0.4.1 et non une republication de 0.4.0 : la 0.4.0 est deja sur
+#: TestPyPI. Une version publiee ne se reecrit pas, meme sur un index
+#: d epreuve.
+__version__ = "0.4.1"
 
 #: Version du corpus de conformite dont les verificateurs embarques sont
 #: issus, et revision du protocole qu ils implementent. Ce sont les deux
