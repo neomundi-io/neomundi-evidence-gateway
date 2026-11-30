@@ -64,6 +64,60 @@ The last pair is the point of the product: **four different situations return
 testable". The control lines are **byte-identical** with and without the flag
 — strict mode changes the exit code, never a verdict.
 
+### A fifth command — anchoring the **composition** of a dossier
+
+Each observation in a dossier is signed individually. **That does not protect
+the set.** Measured on 2026-11-29, on our own published pack of 248
+observations: ten were removed, every declared count repaired one by one, and
+`checksums.sha256` recomputed.
+
+```
+14 PASS, 0 FAIL, 3 NOT TESTED                                        exit 0
+```
+
+Indistinguishable from the authentic artefact — and the 238 remaining
+signatures were still perfectly valid. **They each attest one observation.
+None attests the collection.**
+
+```sh
+# the keyring and the trust store come from ELSEWHERE than the archive
+curl -o jwks.json        https://api.neomundi.io/v1/rgc/jwks
+curl -o trust-store.json https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/<SHA>/trust/trust-store.json
+
+python3 verify.py evidence-pack-248-original.zip   --jwks jwks.json   --attestation evidence-pack-248-original.zip.jws   --trust-store trust-store.json   --strict
+# 15 PASS, 0 FAIL, 2 NOT TESTED — exit 0, and strict is fully satisfied
+```
+
+Run the same command on the amputated copy and the contrast **is** the
+demonstration:
+
+```
+[PASS] coherence des decomptes declares - 238 items, et 5 decompte(s) concordent
+[PASS] signatures Ed25519 des items     - 238/238 verifiees
+[FAIL] ancrage au niveau du dossier     - concordance avec l archive
+                                                                     exit 1
+```
+
+**Every item-level control stays green. Only the anchor refuses.**
+
+🔴 **A key delivered inside the archive is never a root of trust** — it would
+answer the question it poses. `--jwks` and `--trust-store` both name files you
+obtained elsewhere, and the trust store's digest is confirmed by a
+[second channel](../trust/README.md).
+
+🔴 **What the anchor establishes, and what it does not.** It establishes the
+**integrity** and the **authenticity of a composition**: this exact set of
+observations, this manifest, this referential, these mappings, these reports,
+this declared scope. It establishes **neither** the exhaustiveness of the
+observed system's interactions, **nor** the truth of the answers, **nor** the
+legal relevance of the mappings, **nor** compliance, **nor** certification.
+
+The machine-readable report says the same thing, and it is **computed, not
+frozen**: `does_not_establish` lists four permanent limits when everything is
+demonstrated, and six when nothing was supplied. ⚠ Until `0.4.0` that list
+claimed *"no signature is verified by this tool"* — true of `0.2.1`, false
+from `0.3.0`, and nobody had updated it.
+
 ### The two Rust verifiers
 
 ```sh
@@ -141,6 +195,11 @@ and the 3 `UNKNOWN` are declared, not hidden.
   [`../references/LIMITS.md`](../references/LIMITS.md);
 - the corpus is **frozen**. It is evidence about the cases it contains, and
   silent about every case it does not.
+- 🔴 **the version on the index is not the version in this tree.** PyPI serves
+  `0.2.1`, which does **not** know `neomundi.evidence.dossier/1` and returns
+  `FAIL — schema inconnu`, exit `1`, on its very first control. Check what you
+  actually installed — `neomundi-evidence --version` — before concluding
+  anything about an archive.
 
 ## One consequence of republishing unmodified
 
