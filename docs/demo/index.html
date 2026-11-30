@@ -385,31 +385,30 @@ cd pack &amp;&amp; sha256sum -c checksums.sha256</code></pre>
       detail panel links straight to its verification URL.</p>
       <div class="hr"></div>
       <div class="lbl">3 · The independent verifier — and what it does not cover</div>
-      <pre class="mono" style="overflow-x:auto"><code>pip install neomundi-evidence-verify
-neomundi-evidence doctor</code></pre>
+      <pre class="mono" style="overflow-x:auto"><code>pip install "neomundi-evidence-verify[attestations]"
+neomundi-evidence doctor
+neomundi-evidence verify evidence-pack-248-original.zip --jwks jwks.json</code></pre>
       <p class="small">A separate package, with its own
       <a href="https://github.com/neomundi-io/neomundi-evidence-gateway/blob/main/references/LIMITS.md" rel="noopener">documented
       limits</a>. The engine that produces a pack and the verifier that checks
       one are deliberately not the same software.</p>
-            <p class="small"><b>The published package does not yet verify the pack
-      above, and we will not pretend otherwise.</b> PyPI serves
-      <code>0.2.1</code>, which reads Evidence <i>archives</i> &mdash;
-      <code>station.export.campagne/1</code> to <code>/4</code> and
-      <code>neomundi.evidence.med-demo/1</code>. This dossier declares
-      <code>neomundi.evidence.dossier/1</code>, which <code>0.2.1</code> does
-      not know, so it returns <code>FAIL &middot; schema unknown</code> and exit
-      code <code>1</code> on it. That is the verifier refusing to vouch for a
-      format it cannot read &mdash; the correct answer.</p>
-      <p class="small">🟢 <b>Support is written, measured and merged</b> &mdash;
-      <code>0.3.0</code> in
-      <a href="https://github.com/neomundi-io/neomundi-evidence-gateway/blob/main/verifier/verify.py" rel="noopener"><code>verifier/verify.py</code></a>.
-      It verifies, on the 248 items of this pack: the canonical digest
-      <b>recomputed from the archive</b>, its match with the digest
-      <b>inside the signed payload</b>, and the <b>Ed25519 signature</b> of each
-      item against a key obtained <b>independently</b> of the archive &mdash;
-      <code>248/248</code> on all three. 🔴 <b>It is not on PyPI yet</b>, and
-      until it is, the commands above are what a third party can run. Steps 1
-      and 2 remain the reproducible checks for this artifact today.</p>
+      <p class="small">🟢 <b>The published package verifies this pack.</b> PyPI
+      serves <code>0.4.2</code> since 2026-11-30. On the 248 items of this
+      artifact it checks the canonical digest <b>recomputed from the
+      archive</b>, its match with the digest <b>inside the signed payload</b>,
+      and the <b>Ed25519 signature</b> of each item against a key obtained
+      <b>independently</b> of the archive &mdash; <code>248/248</code> on all
+      three &mdash; and, with step 4, the <b>anchoring of the whole
+      composition</b>.</p>
+      <p class="small">⚠ <b>Until 2026-11-30 this page said the opposite</b>,
+      and it was true then: PyPI served <code>0.2.1</code>, which does not know
+      <code>neomundi.evidence.dossier/1</code> and returns
+      <code>FAIL &middot; schema unknown</code> with exit code <code>1</code> on
+      this dossier &mdash; a verifier refusing to vouch for a format it cannot
+      read, which is the correct answer. 🔴 <b>So check what you installed</b>:
+      <code>neomundi-evidence --version</code>. A pinned
+      <code>0.2.1</code> still refuses this archive, and that refusal is not a
+      defect of the archive.</p>
       <p class="small">🔴 <b>What no per-item signature can establish:
       completeness.</b> Remove an observation and the others stay valid; only
       the <i>declared</i> counts betray it &mdash; and a forger repairs those.
@@ -428,7 +427,7 @@ pip install "neomundi-evidence-verify[attestations]"
 curl -o jwks.json        https://api.neomundi.io/v1/rgc/jwks
 curl -o trust-store.json https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/main/trust/trust-store.json
 
-python3 verify.py evidence-pack-248-original.zip \
+neomundi-evidence verify evidence-pack-248-original.zip \
   --jwks jwks.json \
   --attestation evidence-pack-248-original.zip.jws \
   --trust-store trust-store.json \
@@ -457,18 +456,22 @@ python3 verify.py evidence-pack-248-original.zip \
       legal relevance of the mappings, compliance, certification. 🔴 And
       <code>attested_at_declared</code> is a date <b>we declare</b>: there is no
       third-party timestamp.</p>
-      <p class="small">⚠ <b>This step runs from the repository, not from
-      PyPI</b>, which still serves <code>0.2.1</code>. The command above names
-      <code>verify.py</code> for that reason, and it will say
-      <code>neomundi-evidence verify</code> once the index serves a version that
-      carries <code>--attestation</code> &mdash; not before.</p>
+      <p class="small">🟢 <b>This command was executed, exactly as written
+      above, with the package installed from PyPI</b> &mdash;
+      <code>0.4.2</code>, wheel <code>ea727289&hellip;</code>, in an empty
+      virtualenv &mdash; on the archive downloaded from this page. It returned
+      <code>15 PASS, 0 FAIL, 2 NOT TESTED</code> and exit <code>0</code>. The
+      falsified copy, with <b>all</b> declared counts repaired, returned
+      <code>14 PASS, 1 FAIL</code> and exit <code>1</code>.</p>
       <p class="small">To see the verifier actually work, run it on a format it
       supports — a frozen conformance vector, valid and tampered:</p>
       <pre class="mono" style="overflow-x:auto"><code>neomundi-evidence verify verifier/conformance/fixtures/A-valid/A-05-archive-valid/archive.zip
 neomundi-evidence verify verifier/conformance/fixtures/D-tampered/D-10-archive-member-tampered/archive.zip</code></pre>
       <p class="small">The first returns <code>17 PASS, 0 FAIL, 4 NOT TESTED</code>
       and exit <code>0</code>; the second <code>16 PASS, 1 FAIL</code> and exit
-      <code>1</code>. Both measured on <code>0.2.1</code> on 2026-11-29. The four
+      <code>1</code>. Both measured on <code>0.4.2</code> from PyPI on
+      2026-11-30, and on <code>0.2.1</code> on 2026-11-29 &mdash; the frozen
+      corpus returns the same verdicts on both. The four
       <code>NOT TESTED</code> lines are not a shortfall — they name what no local
       check can establish.</p>
     </div>
