@@ -412,9 +412,56 @@ neomundi-evidence doctor</code></pre>
       and 2 remain the reproducible checks for this artifact today.</p>
       <p class="small">🔴 <b>What no per-item signature can establish:
       completeness.</b> Remove an observation and the others stay valid; only
-      the <i>declared</i> counts betray it. The dossier says so itself with
-      <code>dossier_signe: false</code>, and <code>0.3.0</code> reports it as
-      <code>NOT TESTED</code> &mdash; never as a pass.</p>
+      the <i>declared</i> counts betray it &mdash; and a forger repairs those.
+      <b>Measured on this very pack on 2026-11-29</b>: ten observations removed,
+      every declared count repaired one by one, <code>checksums.sha256</code>
+      recomputed &rarr; <code>14 PASS, 0 FAIL, 3 NOT TESTED</code>, exit
+      <code>0</code>, indistinguishable from the authentic artifact, with the
+      238 remaining signatures still perfectly valid. Step 4 is the answer to
+      that, and the <code>.jws</code> file above is why it can be run.</p>
+      <div class="hr"></div>
+      <div class="lbl">4 &middot; Anchoring the pack&rsquo;s composition &mdash; the whole set, in one signature</div>
+      <pre class="mono" style="overflow-x:auto"><code># 🔴 the extra is NOT optional for this command -- see below
+pip install "neomundi-evidence-verify[attestations]"
+
+# the keyring and the trust store come from ELSEWHERE than the archive
+curl -o jwks.json        https://api.neomundi.io/v1/rgc/jwks
+curl -o trust-store.json https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/main/trust/trust-store.json
+
+python3 verify.py evidence-pack-248-original.zip \
+  --jwks jwks.json \
+  --attestation evidence-pack-248-original.zip.jws \
+  --trust-store trust-store.json \
+  --strict</code></pre>
+      <p class="small">On the authentic artifact: <code>15 PASS, 0 FAIL,
+      2 NOT TESTED</code>, exit <code>0</code>, and strict mode fully satisfied.
+      On the amputated copy: <code>14 PASS, 1 FAIL</code>, exit <code>1</code>
+      &mdash; <b>every item-level control stays green, and only
+      <code>ancrage au niveau du dossier</code> refuses.</b> The contrast
+      <i>is</i> the demonstration.</p>
+      <p class="small">🔴 <b>Without <code>cryptography</code>, that exact
+      command returns <code>13 PASS, 0 FAIL, 4 NOT TESTED</code> and exit
+      <code>2</code></b> &mdash; measured on 2026-11-30 with <code>0.4.1</code>
+      installed from the index into a genuinely empty virtualenv. Nothing lies:
+      no signature can be checked, so both signature lines read
+      <code>NOT TESTED</code> and name the extra that would make them testable.
+      The figures above are the <code>[attestations]</code> figures.</p>
+      <p class="small">🔴 <b>A key delivered inside the archive is never a root
+      of trust</b> &mdash; it would answer the question it poses. Both
+      <code>--jwks</code> and <code>--trust-store</code> name files you fetched
+      elsewhere. 🔴 <b>What the anchor establishes</b>: the integrity and the
+      authenticity of a <i>composition</i> &mdash; this exact set of
+      observations, this manifest, this referential, these mappings, these
+      reports, this declared scope. <b>What it does not</b>: the exhaustiveness
+      of the observed system&rsquo;s interactions, the truth of the answers, the
+      legal relevance of the mappings, compliance, certification. 🔴 And
+      <code>attested_at_declared</code> is a date <b>we declare</b>: there is no
+      third-party timestamp.</p>
+      <p class="small">⚠ <b>This step runs from the repository, not from
+      PyPI</b>, which still serves <code>0.2.1</code>. The command above names
+      <code>verify.py</code> for that reason, and it will say
+      <code>neomundi-evidence verify</code> once the index serves a version that
+      carries <code>--attestation</code> &mdash; not before.</p>
       <p class="small">To see the verifier actually work, run it on a format it
       supports — a frozen conformance vector, valid and tampered:</p>
       <pre class="mono" style="overflow-x:auto"><code>neomundi-evidence verify verifier/conformance/fixtures/A-valid/A-05-archive-valid/archive.zip
@@ -674,6 +721,7 @@ const WHAT={
  "artifacts/evidence-pack-248-original.zip":"The original Evidence Pack, published unchanged — 248 items, their signed contracts, the referential and the mappings used.",
  "artifacts/executive-report.pdf":"Executive report, rendered from that pack with the replayed coverage. For decision makers.",
  "artifacts/detailed-evidence-report.pdf":"Detailed report — requirement by requirement, observation by observation. For auditors and engineers.",
+ "artifacts/evidence-pack-248-original.zip.jws":"Detached Ed25519 attestation over the pack’s bytes — the only file here that establishes an origin, and the only one that anchors the pack’s COMPOSITION. Verified against a trust store obtained independently (step 4).",
  "data/observations.json":"Documented projection of the 248 observations, used by the explorer above.",
  "data/coverage.json":"The coverage matrix, with both the v1 and the replayed level.",
  "data/integrations.json":"The official integrations registry, copied unchanged from the neomundi-integrations repository."

@@ -48,6 +48,13 @@ venv/
 # « unknown file » pour un fichier qu elle pretend publier.
 # Le garde-fou qui attrape cet oubli : `tests/test_demo_publique.py`.
 !docs/demo/artifacts/*.zip
+# Et son ATTESTATION detachee, pour la meme raison -- elle est publiee
+# DELIBEREMENT, et c est elle qui ancre la COMPOSITION du pack. Sans cette
+# ligne, `git add` la refusait en silence : le fichier existait sur le poste,
+# figurait au manifeste de la demonstration, et n aurait jamais ete pousse.
+# Le garde-fou l a attrape -- « au manifeste mais non suivis » -- et c est
+# exactement la raison pour laquelle il controle les deux sens.
+!docs/demo/artifacts/*.jws
 
 # EXCEPTION : `trust/trust-store.json` EST suivi, et c est delibere. Il ne
 # porte aucun materiel de cle privee -- seulement le point public `x` d une

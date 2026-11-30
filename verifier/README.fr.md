@@ -65,6 +65,78 @@ de « non éprouvable ». Les lignes de contrôle sont **identiques à l'octet**
 avec et sans le drapeau — le mode strict change le code de sortie, jamais un
 verdict.
 
+### Une cinquième commande — ancrer la **composition** d'un dossier
+
+Chaque observation d'un dossier est signée individuellement. **Cela ne protège
+pas l'ensemble.** Mesuré le 2026-11-29, sur notre propre pack publié de 248
+observations : dix ont été retirées, chaque décompte déclaré réparé un par un,
+et `checksums.sha256` recalculé.
+
+```
+14 PASS, 0 FAIL, 3 NOT TESTED                                        code 0
+```
+
+Indiscernable de l'artefact authentique — et les 238 signatures restantes
+étaient parfaitement valides. **Elles attestent chacune une observation.
+Aucune n'atteste la collection.**
+
+```sh
+# 🔴 l extra n est PAS optionnel pour cette commande -- voir plus bas
+pip install "neomundi-evidence-verify[attestations]"
+
+# le trousseau et le magasin viennent d AILLEURS que de l archive
+curl -o jwks.json        https://api.neomundi.io/v1/rgc/jwks
+curl -o trust-store.json https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/<SHA>/trust/trust-store.json
+
+python3 verify.py evidence-pack-248-original.zip \
+  --jwks jwks.json \
+  --attestation evidence-pack-248-original.zip.jws \
+  --trust-store trust-store.json \
+  --strict
+# 15 PASS, 0 FAIL, 2 NOT TESTED — code 0, et le mode strict est entièrement satisfait
+```
+
+🔴 **Sans `cryptography`, cette commande exacte rend `13 PASS, 0 FAIL,
+4 NOT TESTED` et le code `2`** — mesuré le 2026-11-30, avec la `0.4.1`
+installée depuis l'index dans un environnement virtuel réellement vide. Rien
+ne mente : aucune signature ne peut être éprouvée, donc les deux lignes de
+signature rendent `NOT TESTED` et **nomment l'extra** qui les rendrait
+éprouvables. ⚠ Les chiffres ci-dessus sont ceux de `[attestations]`. Le
+`pip install neomundi-evidence-verify` nu ne les produit pas, et nous
+n'affichons pas un résultat qu'un environnement vide ne peut pas reproduire.
+
+Lancez la même commande sur la copie amputée, et le contraste **est** la
+démonstration :
+
+```
+[PASS] coherence des decomptes declares - 238 items, et 5 decompte(s) concordent
+[PASS] signatures Ed25519 des items     - 238/238 verifiees
+[FAIL] ancrage au niveau du dossier     - concordance avec l archive
+                                                                     code 1
+```
+
+**Tous les contrôles d'item restent au vert. Seul l'ancrage refuse.**
+
+🔴 **Une clé livrée DANS l'archive n'est jamais une racine de confiance** —
+elle répondrait à la question qu'elle pose. `--jwks` et `--trust-store`
+désignent tous deux des fichiers que vous vous êtes procurés ailleurs, et
+l'empreinte du magasin est confirmée par un
+[second canal](../trust/README.fr.md).
+
+🔴 **Ce que l'ancrage établit, et ce qu'il n'établit pas.** Il établit
+l'**intégrité** et l'**authenticité d'une composition** : cet ensemble exact
+d'observations, ce manifeste, ce référentiel, ces correspondances, ces
+rapports, ce périmètre déclaré. Il n'établit **ni** l'exhaustivité des
+interactions du système observé, **ni** la vérité des réponses, **ni** la
+pertinence juridique des correspondances, **ni** une conformité, **ni** une
+certification.
+
+Le rapport lisible par machine dit la même chose, et il est **calculé, pas
+figé** : `does_not_establish` porte quatre limites permanentes quand tout est
+démontré, et six quand rien n'a été fourni. ⚠ Jusqu'à la `0.4.0`, cette liste
+affirmait *« no signature is verified by this tool »* — vrai de la `0.2.1`,
+faux depuis la `0.3.0`, et personne ne l'avait mise à jour.
+
 ### Les deux vérificateurs Rust
 
 ```sh
@@ -145,6 +217,11 @@ Les 3 `GAP` et les 3 `UNKNOWN` sont déclarés, pas cachés.
   [`../references/LIMITS.fr.md`](../references/LIMITS.fr.md) ;
 - le corpus est **gelé**. Il est une preuve sur les cas qu'il contient, et
   muet sur tous ceux qu'il ne contient pas.
+- 🔴 **la version de l'index n'est pas celle de cet arbre.** PyPI sert
+  `0.2.1`, qui ne connaît **pas** `neomundi.evidence.dossier/1` et rend
+  `FAIL — schema inconnu`, code `1`, dès son premier contrôle. Vérifiez ce que
+  vous avez réellement installé — `neomundi-evidence --version` — avant de
+  conclure quoi que ce soit sur une archive.
 
 ## Une conséquence du fait de republier sans modifier
 
