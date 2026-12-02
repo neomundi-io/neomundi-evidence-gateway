@@ -1169,6 +1169,16 @@ def controle_dossier_ancrage(
             return
 
     liaison_ko: list = []
+    #: 🔴 Une empreinte OBLIGATOIRE et manquante. Elle l est des que l item
+    #: porte une signature : le JWS signe une charge qui CONTIENT l empreinte,
+    #: donc une signature sans empreinte est un artefact incoherent.
+    #: ⚠ A ne jamais confondre avec le cas ci-dessous.
+    liaison_obligatoire_absente: list = []
+    #: 🟢 Une empreinte LEGITIMEMENT absente : aucun item ne porte ni empreinte
+    #: ni signature. C est l etat normal d un dossier assemble depuis une
+    #: campagne SANS mesure -- l empreinte canonique et le JWS sont emis par
+    #: l API de mesure, et rien ne les remplace.
+    sans_empreinte = 0
     charge_ko: list = []
     rid_ko: list = []
     doublons: list = []
@@ -1190,11 +1200,32 @@ def controle_dossier_ancrage(
         vus.add(request_id)
 
         calculee = _empreinte_canonique(contrat)
-        if calculee != integrite.get("payload_hash"):
+        declaree = integrite.get("payload_hash")
+        jws = integrite.get("signature")
+        signe = isinstance(jws, str) and jws.count(".") == 2
+
+        # 🔴 TROIS cas, et les confondre est le defaut que ce bloc corrige.
+        #
+        # ⚠ La premiere version n en connaissait que DEUX -- concordante ou non --
+        # et une empreinte ABSENTE tombait donc dans « non concordante », puisque
+        # toute empreinte differe de `None`. Un dossier sain sortait `FAIL`.
+        if declaree is None:
+            if signe:
+                # 🔴 Obligatoire et manquante : le JWS signe une charge qui
+                # CONTIENT l empreinte. Une signature sans empreinte declaree est
+                # un artefact incoherent, et c est bien un FAIL.
+                liaison_obligatoire_absente.append(str(request_id))
+            else:
+                # 🟢 Legitimement absente : ni empreinte, ni signature. Rien n a
+                # ete mesure, donc rien ne pouvait en emettre.
+                sans_empreinte += 1
+        elif calculee != declaree:
+            # 🔴 Declaree ET divergente : le contenu livre ne produit pas
+            # l empreinte annoncee. C est le seul cas qui puisse signaler une
+            # ALTERATION, et c est pour lui que ce controle existe.
             liaison_ko.append(str(request_id))
 
-        jws = integrite.get("signature")
-        if not isinstance(jws, str) or jws.count(".") != 2:
+        if not signe:
             sans_signature += 1
             continue
         entete_b64, charge_b64, signature_b64 = jws.split(".")
@@ -1230,12 +1261,49 @@ def controle_dossier_ancrage(
     total = len(items)
 
     # 1. la liaison contenu -> empreinte declaree. Bibliotheque standard seule.
+    #
+    # 🔴 QUATRE issues, et le premier correctif de ce fichier n en rendait que
+    # deux. L ordre compte : une divergence est plus grave qu une absence
+    # obligatoire, qui est elle-meme plus grave qu une absence legitime.
     if liaison_ko:
         bilan.dire(
             FAIL,
             "empreinte canonique recalculee depuis l archive",
-            "%d item(s) sur %d ne concordent pas ; premiers : %s"
+            "%d item(s) sur %d DIVERGENT : le contenu livre ne produit pas "
+            "l empreinte declaree ; premiers : %s"
             % (len(liaison_ko), total, liaison_ko[:3]),
+        )
+    elif liaison_obligatoire_absente:
+        bilan.dire(
+            FAIL,
+            "empreinte canonique recalculee depuis l archive",
+            "%d item(s) sur %d portent une SIGNATURE sans empreinte declaree. "
+            "🔴 Le JWS signe une charge qui contient l empreinte : une signature "
+            "sans elle est un artefact incoherent ; premiers : %s"
+            % (len(liaison_obligatoire_absente), total,
+               liaison_obligatoire_absente[:3]),
+        )
+    elif sans_empreinte == total:
+        # 🟢 Le traitement juste, deja applique deux controles plus bas aux
+        # signatures. ⚠ Une absence legitime rendue `FAIL` fait conclure a un
+        # tiers que l artefact est fautif -- l inverse exact de ce que ce paquet
+        # existe pour etablir.
+        bilan.dire(
+            NOT_TESTED,
+            "empreinte canonique recalculee depuis l archive",
+            "aucun item ne porte d empreinte declaree. 🔴 Ce n est PAS une "
+            "divergence : l empreinte canonique est emise par l API de mesure, et "
+            "ce dossier n en porte aucune. La liaison contenu -> empreinte n est "
+            "donc ni tenue ni rompue -- elle est SANS OBJET.",
+        )
+    elif sans_empreinte:
+        bilan.dire(
+            PASS,
+            "empreinte canonique recalculee depuis l archive",
+            "%d/%d items concordent ; %d sans empreinte declaree, et leur "
+            "liaison est SANS OBJET -- aucun ne porte de signature qui "
+            "l exigerait"
+            % (total - sans_empreinte, total, sans_empreinte),
         )
     else:
         bilan.dire(
