@@ -37,6 +37,8 @@ import zipfile
 from pathlib import Path
 
 RACINE = Path(__file__).resolve().parents[1]
+#: 🔴 Le dossier PUBLIE reste le defaut : le banc existait pour eprouver
+#: l artefact reellement distribue, et `--archive` ne doit pas affaiblir cela.
 PACK = RACINE / "docs" / "demo" / "artifacts" / "evidence-pack-248-original.zip"
 VERIFY = RACINE / "verifier" / "verify.py"
 
@@ -46,6 +48,13 @@ try:
     CRYPTO = True
 except ImportError:  # pragma: no cover
     CRYPTO = False
+
+
+#: La source que `fabrique` recopie. 🔴 Une cellule, et non un parametre de
+#: plus : `fabrique` est appelee par des lambdas fermees sur leurs resultats,
+#: et lui ajouter un parametre obligerait a retoucher chaque appel -- un
+#: perimetre de correction plus large que le defaut lui-meme.
+_SOURCE: list[Path] = [PACK]
 
 
 def b64e(octets: bytes) -> str:
@@ -63,7 +72,7 @@ def empreinte_canonique(contrat: dict) -> str:
 
 def fabrique(destination: Path, transforme, membre_en_plus: tuple | None = None) -> Path:
     """Ecrit une archive falsifiee, checksums internes INTEGRALEMENT recalcules."""
-    with zipfile.ZipFile(PACK) as entree:
+    with zipfile.ZipFile(_SOURCE[0]) as entree:
         contenus = {i.filename: entree.read(i.filename) for i in entree.infolist()}
     dossier = transforme(json.loads(contenus["dossier.json"].decode("utf-8")))
     contenus["dossier.json"] = json.dumps(dossier, ensure_ascii=False, indent=2).encode()
@@ -100,7 +109,11 @@ def v_empreinte(d: dict) -> dict:
 
 
 def v_supprimee(d: dict) -> dict:
-    d["items"].pop(5)
+    # 🔴 Le DERNIER, et non le sixieme : `pop(5)` etait ecrit pour les 248
+    # items du pack publie et levait `IndexError` sur un dossier de 4. Un
+    # index fige dans un vecteur de falsification est un FAIT dans le
+    # vecteur, et il perime des que le banc sert ailleurs.
+    d["items"].pop()
     d["signature"]["items_total"] = len(d["items"])
     d["signature"]["items_signes"] = len(d["items"])
     return d
@@ -113,7 +126,9 @@ def v_dupliquee(d: dict) -> dict:
 
 def v_substituee(d: dict) -> dict:
     """Une observation remplacee par une autre du meme dossier, rang conserve."""
-    d["items"][3] = copy.deepcopy(d["items"][9])
+    # 🔴 Le premier prend la place du dernier : deux index distincts qui
+    # existent des qu il y a DEUX items, la ou 3 et 9 exigeaient dix.
+    d["items"][-1] = copy.deepcopy(d["items"][0])
     return d
 
 
@@ -203,23 +218,38 @@ def joue(chemin: Path, jwks: Path | None) -> tuple[int, str]:
 def main() -> int:
     analyseur = argparse.ArgumentParser()
     analyseur.add_argument("--jwks", type=Path, default=None)
+    analyseur.add_argument(
+        "--archive",
+        type=Path,
+        default=None,
+        help=(
+            "dossier a eprouver. 🔴 Defaut : l artefact PUBLIE. Le banc existe "
+            "pour eprouver ce qui est reellement distribue, et un autre "
+            "dossier ne remplace pas cette epreuve -- il s y ajoute."
+        ),
+    )
     arguments = analyseur.parse_args()
 
-    if not PACK.is_file():
-        print("[FAIL      ] le pack publie est present - %s introuvable" % PACK)
+    archive = arguments.archive or PACK
+    _SOURCE[0] = archive
+    if not archive.is_file():
+        print("[FAIL      ] le dossier a eprouver est present - %s introuvable" % archive)
         return 1
+    if arguments.archive is not None:
+        # ⚠ Le dire : un verdict lu sans savoir SUR QUOI il porte ne vaut rien.
+        print("⚠ Banc lance sur %s, et NON sur l artefact publie." % archive.name)
 
     atelier = RACINE / ".adversarial"
     atelier.mkdir(exist_ok=True)
     pass_, fail, non_eprouves = 0, 0, 0
 
     # 1. l artefact authentique doit PASSER
-    code, sortie = joue(PACK, arguments.jwks)
+    code, sortie = joue(archive, arguments.jwks)
     if code == 0 and "0 FAIL" in sortie:
-        print("[PASS      ] le dossier publie est accepte - code 0, aucun FAIL")
+        print("[PASS      ] le dossier soumis est accepte - code 0, aucun FAIL")
         pass_ += 1
     else:
-        print("[FAIL      ] le dossier publie est accepte - code %d" % code)
+        print("[FAIL      ] le dossier soumis est accepte - code %d" % code)
         fail += 1
 
     # 2. chaque falsification doit etre REFUSEE, et par le bon controle
@@ -233,7 +263,7 @@ def main() -> int:
             non_eprouves += 1
             continue
         cible = atelier / ("%s.zip" % intitule.replace(" ", "-").replace(",", ""))
-        resultat = transforme(json.loads(zipfile.ZipFile(PACK).read("dossier.json").decode()))
+        resultat = transforme(json.loads(zipfile.ZipFile(archive).read("dossier.json").decode()))
         if isinstance(resultat, tuple):
             fabrique(cible, lambda _d, r=resultat[0]: r, resultat[1])
         else:
@@ -256,7 +286,7 @@ def main() -> int:
 
     # 3. 🔴 la cle de l archive ne doit JAMAIS servir de racine de confiance
     if CRYPTO:
-        resultat = v_cle_substituee(json.loads(zipfile.ZipFile(PACK).read("dossier.json").decode()))
+        resultat = v_cle_substituee(json.loads(zipfile.ZipFile(archive).read("dossier.json").decode()))
         cible = fabrique(
             atelier / "cle-dans-l-archive.zip", lambda _d, r=resultat[0]: r, resultat[1]
         )
