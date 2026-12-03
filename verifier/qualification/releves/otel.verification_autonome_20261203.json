@@ -1,0 +1,114 @@
+{
+ "proof": "verification_autonome",
+ "dry_run": false,
+ "topologie": "TOPO-OTEL-INTERACTION-DECLAREE",
+ "archive": {
+  "fichier": "dossier-otel.zip",
+  "sha256": "0dbfc1ef3d7a56288ee68677f49e35e80e546c41a19b8cab9c33386062460c09",
+  "octets": 158301
+ },
+ "racine_de_confiance": {
+  "fichier": "jwks-items.json",
+  "sha256": "35bff3919ee4c68e93edba0f94da2abe555da1d71de0cbee9fc3e242528e12c3",
+  "origine_declaree": "GET https://api.neomundi.io/v1/rgc/jwks -- route PUBLIQUE, aucune cle d API, HTTP 200, 145 octets, sha256 35bff391…",
+  "materiel": "public seulement -- absence de `d` et de bloc PRIVATE KEY verifiee"
+ },
+ "verificateur": {
+  "programme": "verifier/verify.py",
+  "depot": "neomundi-io/neomundi-evidence-gateway",
+  "independance": "🔴 INDEPENDANT DE L ASSEMBLEUR : le dossier est assemble par `neomundi-evidence-dossiers`, et verifie par ce programme-ci. ⚠ Les deux depots sont sous la gouvernance de NeoMundi : l independance est celle des PROGRAMMES, pas celle des parties."
+ },
+ "criteres": [
+  {
+   "phase": "dossier bati depuis les observations de la topologie",
+   "critere": "C1",
+   "submitted": true,
+   "detail": {
+    "releve_source": "preuves/otel.e2_qualification_20261126T210719Z.json",
+    "phases": [
+     "declared 1",
+     "declared 2",
+     "declared 3",
+     "declared 4"
+    ]
+   },
+   "⚠": "C1 est DECLARE ici et resolu AILLEURS : c est le chargeur de la matrice qui confronte ces phases aux `records` du relevé source. 🔴 Ce programme ne peut pas le trancher, et ne doit pas le paraitre."
+  },
+  {
+   "phase": "verificateur independant sans FAIL",
+   "critere": "C2",
+   "submitted": true,
+   "detail": {
+    "pass": 14,
+    "fail": 0,
+    "non_teste": 3
+   }
+  },
+  {
+   "phase": "racine de confiance hors de l archive",
+   "critere": "C3",
+   "submitted": true,
+   "detail": {
+    "origine_declaree": "GET https://api.neomundi.io/v1/rgc/jwks -- route PUBLIQUE, aucune cle d API, HTTP 200, 145 octets, sha256 35bff391…"
+   }
+  },
+  {
+   "phase": "signatures des items verifiees",
+   "critere": "C4",
+   "submitted": true,
+   "detail": {}
+  },
+  {
+   "phase": "falsifications refusees",
+   "critere": "C5",
+   "submitted": true,
+   "detail": {
+    "pass": 11,
+    "fail": 0,
+    "non_teste": 0
+   }
+  },
+  {
+   "phase": "aucun secret exige du verificateur",
+   "critere": "C6",
+   "submitted": true,
+   "detail": {}
+  }
+ ],
+ "records": [
+  {
+   "phase": "dossier bati depuis les observations de la topologie",
+   "submitted": true
+  },
+  {
+   "phase": "verificateur independant sans FAIL",
+   "submitted": true
+  },
+  {
+   "phase": "racine de confiance hors de l archive",
+   "submitted": true
+  },
+  {
+   "phase": "signatures des items verifiees",
+   "submitted": true
+  },
+  {
+   "phase": "falsifications refusees",
+   "submitted": true
+  },
+  {
+   "phase": "aucun secret exige du verificateur",
+   "submitted": true
+  }
+ ],
+ "verdict": "qualifie",
+ "criteres_non_satisfaits": [],
+ "ce_que_ce_releve_N_ETABLIT_PAS": [
+  "l exactitude METROLOGIQUE des mesures : une empreinte qui concorde ne dit RIEN de la justesse d un decompte. Une signature valide sur un decompte faux reste une signature valide.",
+  "la validite JURIDIQUE des correspondances reglementaires, hors de portee de toute verification technique.",
+  "l ancrage de la COMPOSITION du dossier : sans attestation detachee, une observation RETIREE laisse les autres signatures valides et des decomptes declares REPARES ne la trahissent plus.",
+  "l ancrage EXTERNE de l origine et de l horodatage : `recorded_at` est declare par l appelant, et aucune signature tierce ne le couvre.",
+  "l EXHAUSTIVITE des interactions du systeme observe : le dossier porte les identifiants qu on lui a donnes, et il le declare.",
+  "que les DEUX canaux de la racine de confiance soient independants de NeoMundi : ils protegent d un fichier substitue en transit, et leur propre README dit qu ils ne font pas de NeoMundi un tiers independant de lui-meme."
+ ]
+}
