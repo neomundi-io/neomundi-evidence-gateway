@@ -1032,9 +1032,20 @@ def controle_completude(
 # signature d item ne dit que l ensemble est entier. Une observation retiree
 # laisse les autres signatures valides. Seuls les decomptes DECLARES la
 # trahissent, et un adversaire qui les corrige tous passe. Fermer cela exige
-# une signature au niveau du DOSSIER, que `signature.dossier_signe: false`
-# refuse aujourd hui pour une raison ecrite (EVPACK-009 : la cle d attestation
-# d archive est de statut `test` et ephemere).
+# une signature au niveau du DOSSIER -- une attestation DETACHEE, fournie
+# avec `--attestation` et `--trust-store`. Elle existe, et elle PASSE sur
+# l artefact publie.
+#
+# ⚠ `signature.dossier_signe: false` n est PAS ce qui l empeche, et la
+# justification precedente -- EVPACK-009, une cle de statut `test` -- etait
+# FAUSSE : la cle publiee est `active` dans un magasin `production`.
+#
+# 🔴 Ce champ vaut `false` par necessite STRUCTURELLE : l attestation
+# s engage sur `bundle_sha256`, donc un `true` ecrit DANS le dossier
+# changerait les octets de l archive apres la signature et romprait
+# l attestation. Mesure le 2026-12-03 : 9912647a… devient 3c75530d….
+# L attestation se fournit donc TOUJOURS hors de l archive, et une
+# attestation livree DEDANS est refusee.
 
 #: Le champ du contrat NON couvert par l empreinte canonique signee :
 #: `integrity`, qui porte l empreinte et la signature elles-memes.
