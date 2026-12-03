@@ -10,7 +10,7 @@
  "racine_de_confiance": {
   "fichier": "jwks-items.json",
   "sha256": "35bff3919ee4c68e93edba0f94da2abe555da1d71de0cbee9fc3e242528e12c3",
-  "origine_declaree": "GET https://api.neomundi.io/v1/rgc/jwks -- route PUBLIQUE, aucune cle d API, HTTP 200, 145 octets, sha256 35bff391…",
+  "origine_declaree": "GET https://api.neomundi.io/v1/rgc/jwks -- route PUBLIQUE, aucune cle d API, HTTP 200, sha256 35bff391…",
   "materiel": "public seulement -- absence de `d` et de bloc PRIVATE KEY verifiee"
  },
  "verificateur": {
@@ -49,7 +49,7 @@
    "critere": "C3",
    "submitted": true,
    "detail": {
-    "origine_declaree": "GET https://api.neomundi.io/v1/rgc/jwks -- route PUBLIQUE, aucune cle d API, HTTP 200, 145 octets, sha256 35bff391…"
+    "origine_declaree": "GET https://api.neomundi.io/v1/rgc/jwks -- route PUBLIQUE, aucune cle d API, HTTP 200, sha256 35bff391…"
    }
   },
   {
@@ -78,27 +78,33 @@
  "records": [
   {
    "phase": "dossier bati depuis les observations de la topologie",
-   "submitted": true
+   "submitted": true,
+   "status": "critere_satisfait"
   },
   {
    "phase": "verificateur independant sans FAIL",
-   "submitted": true
+   "submitted": true,
+   "status": "critere_satisfait"
   },
   {
    "phase": "racine de confiance hors de l archive",
-   "submitted": true
+   "submitted": true,
+   "status": "critere_satisfait"
   },
   {
    "phase": "signatures des items verifiees",
-   "submitted": true
+   "submitted": true,
+   "status": "critere_satisfait"
   },
   {
    "phase": "falsifications refusees",
-   "submitted": true
+   "submitted": true,
+   "status": "critere_satisfait"
   },
   {
    "phase": "aucun secret exige du verificateur",
-   "submitted": true
+   "submitted": true,
+   "status": "critere_satisfait"
   }
  ],
  "verdict": "qualifie",
