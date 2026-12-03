@@ -273,7 +273,19 @@ def main() -> int:
         # decorative : la matrice resout `phase` + `submitted`, et inventer un
         # second mecanisme de resolution serait le moteur parallele qu on refuse.
         "records": [
-            {"phase": libelle, "submitted": bool(resultats[code_critere]["satisfait"])}
+            {
+                "phase": libelle,
+                "submitted": bool(resultats[code_critere]["satisfait"]),
+                # 🔴 `status` est EXIGE par le chargeur de la matrice : « une
+                # phase sans statut, ou a statuts divergents, ne dit ni un
+                # succes ni un refus ». Il a refuse une premiere version de ce
+                # relevé qui n en portait pas -- et il avait raison.
+                "status": (
+                    "critere_satisfait"
+                    if resultats[code_critere]["satisfait"]
+                    else "critere_non_satisfait"
+                ),
+            }
             for code_critere, libelle in CRITERES
         ],
         "verdict": verdict,
