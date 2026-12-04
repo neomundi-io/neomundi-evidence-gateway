@@ -1,0 +1,814 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evidence Pack EU AI Act — démonstration interactive | NeoMundi</title>
+<meta name="description" content="Explorez 248 observations réellement mesurées, leur couverture réglementaire, et vérifiez la preuve vous-même. Sans compte, sans clé d'API.">
+<style>
+:root{
+  --night:#0A1628; --surface:#0F2037; --surface-2:#13263F;
+  --line:#1E3350; --line-soft:#182B47;
+  --ink:#E9EFF7; --ink-2:#AFC1D8; --muted:#8095B0;
+  --accent:#FF7A1A; --accent-soft:#FFA559; --accent-dim:rgba(255,122,26,.14);
+  --ok:#5BC98C; --warn:#E8B33D; --off:#6B7F99;
+  --r:14px; --r-s:9px;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:64px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--night); color:var(--ink);
+  font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1140px;margin:0 auto;padding:0 var(--s5)}
+a{color:var(--accent-soft)}
+a:hover{color:var(--accent)}
+code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86em}
+
+header{border-bottom:1px solid var(--line);background:var(--night);
+  position:sticky;top:0;z-index:40}
+.bar{display:flex;align-items:center;gap:var(--s4);padding:var(--s4) 0;flex-wrap:wrap}
+.brand{font-weight:800;letter-spacing:-.02em;font-size:1.05rem}
+.brand span{color:var(--accent)}
+.bar nav{margin-left:auto;display:flex;gap:var(--s1);flex-wrap:wrap}
+.bar nav a{color:var(--ink-2);text-decoration:none;font-size:.82rem;font-weight:600;
+  padding:var(--s2) var(--s3);border-radius:99px;white-space:nowrap}
+.bar nav a:hover,.bar nav a.on{background:var(--accent-dim);color:var(--accent-soft)}
+
+.hero{padding:var(--s8) 0 var(--s7)}
+.kicker{color:var(--accent);font-weight:700;font-size:.74rem;letter-spacing:.16em;
+  text-transform:uppercase;margin-bottom:var(--s3)}
+h1{font-size:clamp(2rem,5vw,3.1rem);line-height:1.08;letter-spacing:-.03em;margin:0 0 var(--s4);font-weight:800}
+h1 u{text-decoration:none;border-bottom:4px solid var(--accent);padding-bottom:2px}
+.lede{font-size:1.1rem;color:var(--ink-2);max-width:62ch;margin:0 0 var(--s5)}
+.sig{display:flex;gap:var(--s5);flex-wrap:wrap;font-weight:700;font-size:.92rem;color:var(--ink-2)}
+.sig b{color:var(--ink);display:block;font-size:1rem}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:var(--s4);margin-top:var(--s7)}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:var(--s5);
+  text-decoration:none;color:inherit;display:block;transition:border-color .15s,transform .15s}
+.step:hover{border-color:var(--accent);transform:translateY(-2px)}
+.step .n{color:var(--accent);font-weight:800;font-size:.76rem;letter-spacing:.14em}
+.step h3{margin:var(--s2) 0 var(--s2);font-size:1.12rem;letter-spacing:-.01em}
+.step p{margin:0;color:var(--muted);font-size:.9rem}
+
+section{padding:var(--s8) 0;border-top:1px solid var(--line-soft)}
+.sec-head{margin-bottom:var(--s6)}
+h2{font-size:clamp(1.5rem,3.4vw,2.1rem);letter-spacing:-.025em;margin:var(--s2) 0 var(--s3);font-weight:800}
+.sec-head p{color:var(--ink-2);max-width:68ch;margin:0}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:var(--s5)}
+.note{background:var(--surface-2);border:1px solid var(--line);border-left:3px solid var(--accent);
+  border-radius:0 var(--r-s) var(--r-s) 0;padding:var(--s4) var(--s5);margin:var(--s5) 0}
+.note b{color:var(--accent-soft)}
+.note p{margin:0 0 var(--s2)} .note p:last-child{margin:0}
+.lbl{font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+
+.grid{display:grid;gap:var(--s4)}
+.g3{grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(330px,1fr))}
+.stat{display:flex;gap:var(--s6);flex-wrap:wrap;margin:var(--s5) 0}
+.stat div{min-width:120px}
+.stat .v{font-size:2rem;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.stat .v.acc{color:var(--accent)}
+
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:.7rem;font-weight:700;
+  letter-spacing:.03em;border:1px solid transparent;white-space:normal;
+  max-width:100%;line-height:1.45}
+.p-ok{background:rgba(91,201,140,.13);color:var(--ok);border-color:rgba(91,201,140,.3)}
+.p-warn{background:rgba(232,179,61,.13);color:var(--warn);border-color:rgba(232,179,61,.3)}
+.p-off{background:rgba(107,127,153,.13);color:var(--off);border-color:rgba(107,127,153,.3)}
+.p-acc{background:var(--accent-dim);color:var(--accent-soft);border-color:rgba(255,122,26,.32)}
+
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:.86rem;min-width:620px}
+th{text-align:left;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+  font-weight:800;padding:var(--s3);border-bottom:1px solid var(--line)}
+td{padding:var(--s3);border-bottom:1px solid var(--line-soft);vertical-align:top}
+tbody tr:hover{background:rgba(255,122,26,.045)}
+
+.ctrls{display:flex;gap:var(--s3);flex-wrap:wrap;margin-bottom:var(--s4);align-items:center}
+select,input[type=search],button{font:inherit;font-size:.86rem;color:var(--ink);
+  background:var(--surface-2);border:1px solid #39506E;border-radius:var(--r-s);padding:9px 12px}
+button{cursor:pointer;font-weight:700}
+button:hover{border-color:var(--accent);color:var(--accent-soft)}
+button.primary{background:var(--accent);border-color:var(--accent);color:#1A0C02}
+button.primary:hover{background:var(--accent-soft);color:#1A0C02}
+label.lbl{display:block;margin-bottom:5px}
+
+.obs-wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:var(--s4)}
+@media(max-width:900px){.obs-wrap{grid-template-columns:1fr}}
+.obs-list{max-height:560px;overflow:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+.obs{padding:var(--s3) var(--s4);border-bottom:1px solid var(--line-soft);cursor:pointer;display:flex;
+  gap:var(--s3);align-items:center;justify-content:space-between}
+.obs:hover{background:rgba(255,122,26,.06)}
+.obs.sel{background:var(--accent-dim);border-left:3px solid var(--accent)}
+.obs .id{font-family:ui-monospace,monospace;font-size:.78rem;color:var(--ink-2)}
+.obs .meta{font-size:.72rem;color:var(--muted)}
+.dots{display:flex;gap:3px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--off)}
+.dot.m{background:var(--ok)} .dot.n{background:var(--warn)} .dot.i{background:#8B4A4A}
+.kv{display:grid;grid-template-columns:minmax(110px,auto) 1fr;gap:var(--s2) var(--s4);font-size:.85rem}
+.kv dt{color:var(--muted);font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;font-weight:700}
+.kv dd{margin:0;word-break:break-word}
+
+.drop{border:2px dashed #39506E;border-radius:var(--r);padding:var(--s6);text-align:center;
+  background:var(--surface-2);transition:border-color .15s,background .15s}
+.drop.hot{border-color:var(--accent);background:rgba(255,122,26,.07)}
+.drop p{margin:var(--s2) 0;color:var(--ink-2)}
+.res{margin-top:var(--s4);font-size:.86rem}
+.res .ln{display:flex;gap:var(--s3);padding:var(--s2) 0;border-bottom:1px solid var(--line-soft);flex-wrap:wrap}
+
+footer{border-top:1px solid var(--line);padding:var(--s7) 0 var(--s8);color:var(--muted);font-size:.85rem}
+footer a{color:var(--ink-2)}
+.hr{height:1px;background:var(--line-soft);margin:var(--s5) 0}
+ul.tight{margin:var(--s2) 0;padding-left:var(--s5)} ul.tight li{margin-bottom:var(--s2)}
+.small{font-size:.8rem;color:var(--muted)}
+.bar-lang{display:flex;gap:6px;margin-left:8px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <div class="brand">Neo<span>Mundi</span> · Evidence Pack</div>
+    <nav>
+      <a href="#connect">1 · Connecter</a>
+      <a href="#measure">2 · Mesurer</a>
+      <a href="#evidence">3 · Preuve</a>
+      <a href="#verify">Vérifier</a>
+      <a href="#limits">Limites</a>
+      <span class="bar-lang"><a href="index.html" id="lang-en-link">EN</a> · <a href="index.fr.html" class="on" aria-current="true">FR</a></span>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <!-- ====================== HERO ====================== -->
+  <div class="hero">
+    <div class="kicker">Evidence Pack EU AI Act · démonstration interactive</div>
+    <h1>Votre IA a produit une sortie.<br><u>Pouvez-vous prouver ce qui s'est passé ?</u></h1>
+    <p class="lede">
+      Cette page fonctionne sur <b>248 observations réelles</b> mesurées par
+      l'API de mesure NeoMundi, chacune portant un contrat signé que
+      n'importe qui peut vérifier sans compte et sans clé. Explorez-les,
+      lisez ce qu'elles documentent contre le EU AI Act, et vérifiez la
+      preuve vous-même.
+    </p>
+    <div class="sig">
+      <div><b>Technologie sophistiquée.</b></div>
+      <div><b>Expérience simple.</b></div>
+      <div><b>Preuve vérifiable.</b></div>
+    </div>
+
+    <div class="note">
+      <p><b>À lire avant tout nombre de cette page.</b> Un Evidence Pack
+      n'est <b>pas une certification</b>, pas une déclaration de conformité,
+      et pas un avis juridique. Il énonce ce qui a été mesuré sur un
+      périmètre et une période, ce qui ne l'a pas été, et ce que la mesure
+      n'établit pas.</p>
+      <p>Aucun niveau de couverture ne signifie « conforme ». Les niveaux
+      décrivent <b>la contribution de preuve de NeoMundi</b> — jamais le
+      statut de conformité d'une organisation.</p>
+    </div>
+
+    <div class="steps">
+      <a class="step" href="#connect"><div class="n">ÉTAPE 1</div>
+        <h3>Connectez votre pile d'IA existante.</h3>
+        <p>Neuf intégrations, depuis le registre officiel — avec leur
+        maturité réelle et la preuve derrière chaque affirmation.</p></a>
+      <a class="step" href="#measure"><div class="n">ÉTAPE 2</div>
+        <h3>Mesurez le comportement de l'IA en continu.</h3>
+        <p>248 observations, cinq signaux chacune, avec ce qui a été mesuré
+        et ce qui ne l'a <em>pas</em> été — et pourquoi.</p></a>
+      <a class="step" href="#evidence"><div class="n">ÉTAPE 3</div>
+        <h3>Générez une preuve vérifiable à la demande.</h3>
+        <p>Deux rapports, une archive signée, une matrice de couverture, et
+        un vérificateur que vous pouvez exécuter vous-même.</p></a>
+    </div>
+  </div>
+
+  <!-- ====================== CONNECT ====================== -->
+  <section id="connect">
+    <div class="sec-head">
+      <div class="kicker">Étape 1 · Connecter</div>
+      <h2>NeoMundi ajoute une couche de mesure. Il ne remplace rien.</h2>
+      <p>Gardez vos modèles, votre orchestration et la pile de traçage que
+      vous utilisez déjà. Ces intégrations viennent du
+      <a href="https://github.com/neomundi-io/neomundi-integrations" rel="noopener">registre
+      officiel</a> — avec leur maturité et le niveau de preuve derrière
+      chacune.</p>
+    </div>
+    <div class="stat" id="int-stats"></div>
+    <div class="note">
+      <p><b>Les niveaux de preuve ne sont pas des étiquettes marketing.</b>
+      <span class="mono">e0</span> rien de probant encore ·
+      <span class="mono">e1</span> tests hors ligne, verts sur toutes les
+      plateformes · <span class="mono">e2</span> plus une exécution réelle
+      contre la production, preuve commitée · <span class="mono">e3</span>
+      plus reproduit de façon indépendante par un tiers.</p>
+      <p class="small">Aucune intégration ne revendique
+      <span class="mono">e3</span>. Nous le disons plutôt que d'arrondir à
+      la hausse.</p>
+    </div>
+    <div class="grid g3" id="integrations"></div>
+  </section>
+
+  <!-- ====================== MEASURE ====================== -->
+  <section id="measure">
+    <div class="sec-head">
+      <div class="kicker">Étape 2 · Mesurer</div>
+      <h2>248 observations. Cinq signaux. Et les absences, nommées.</h2>
+      <p>Chaque observation porte ce qui a été mesuré, ce qui ne l'a pas
+      été, et la cause quand un signal manque. Sélectionnez-en une pour voir
+      sa provenance, son contrat signé et son lien de vérification public.</p>
+    </div>
+
+    <div class="note">
+      <p><b>Ce sont des observations historiques, pas un flux en direct.</b>
+      Elles ont été mesurées entre le 24 et le 26 novembre 2026 sous la
+      version de mesure <span class="mono">3.5.0</span>, et sont montrées
+      exactement comme enregistrées. Rien sur cette page n'est mesuré en ce
+      moment.</p>
+    </div>
+
+    <div class="stat" id="obs-stats"></div>
+
+    <div class="ctrls">
+      <div><label class="lbl" for="f-sig">Signal</label>
+        <select id="f-sig"><option value="">Tous les signaux</option></select></div>
+      <div><label class="lbl" for="f-st">Statut de ce signal</label>
+        <select id="f-st">
+          <option value="">Tout statut</option>
+          <option value="measured">mesuré</option>
+          <option value="not_measured">non mesuré</option>
+          <option value="insufficient_coverage">couverture insuffisante</option>
+        </select></div>
+      <div><label class="lbl" for="f-model">Modèle</label>
+        <select id="f-model"><option value="">Tous les modèles</option></select></div>
+      <div><label class="lbl" for="f-q">Chercher un request id</label>
+        <input type="search" id="f-q" placeholder="ex. 17a0007a" size="18"></div>
+      <div style="align-self:flex-end"><button id="f-reset">Réinitialiser</button></div>
+    </div>
+
+    <div class="obs-wrap">
+      <div class="obs-list" id="obs-list"></div>
+      <div class="card" id="obs-detail"><p class="small">Sélectionnez une observation.</p></div>
+    </div>
+    <p class="small" style="margin-top:var(--s3)">
+      <span class="dot m" style="display:inline-block"></span> mesuré ·
+      <span class="dot n" style="display:inline-block"></span> non mesuré ·
+      <span class="dot i" style="display:inline-block"></span> couverture insuffisante
+    </p>
+  </section>
+
+  <!-- ====================== EVIDENCE ====================== -->
+  <section id="evidence">
+    <div class="sec-head">
+      <div class="kicker">Étape 3 · Preuve</div>
+      <h2>Trente exigences. Ce qui est documenté, ce qui manque, et qui peut le produire.</h2>
+      <p>La matrice de couverture ci-dessous est calculée depuis ces mêmes
+      248 observations, contre un référentiel EU AI Act versionné. Chaque
+      ligne dit ce que la mesure apporte — et ce qu'elle n'apporte pas.</p>
+    </div>
+
+    <div class="stat" id="cov-stats"></div>
+
+    <div class="note">
+      <p><b>Zéro exigence est entièrement documentée par la mesure, et c'est
+      le résultat.</b> La mesure en exécution contribue à une exigence ;
+      elle ne l'acquitte jamais seule. Un pack qui montrerait mieux
+      mentirait.</p>
+    </div>
+
+    <div class="note">
+      <p><b>Deux chiffres de couverture, et les deux sont publiés.</b>
+      <span class="pill p-off">v1</span> est ce que l'archive d'origine a
+      publié le 28 novembre 2026. <span class="pill p-acc">replay</span> est
+      le même corpus recalculé le 29 novembre par le moteur corrigé
+      (<span class="mono">EVPACK-046</span>) : cinq exigences avaient été
+      rapportées « preuve manquante » alors que la preuve était présente.
+      <b>Aucune mesure n'a été refaite.</b> L'archive d'origine est publiée
+      inchangée ci-dessous.</p>
+    </div>
+
+    <div class="ctrls">
+      <div><label class="lbl" for="f-lvl">Niveau de couverture</label>
+        <select id="f-lvl"><option value="">Tous les niveaux</option></select></div>
+      <div><label class="lbl" for="f-moved">Changé dans le replay</label>
+        <select id="f-moved"><option value="">Tous</option>
+          <option value="1">Seulement ceux qui ont changé</option></select></div>
+    </div>
+    <div class="tw card" style="padding:0">
+      <table id="cov-table">
+        <thead><tr><th>Exigence</th><th>v1</th><th>Replay</th>
+          <th>Ce que la mesure documente</th><th>Relecture juridique</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div id="cov-detail" style="margin-top:var(--s4)"></div>
+  </section>
+
+  <!-- ====================== VERIFY ====================== -->
+  <section id="verify">
+    <div class="sec-head">
+      <div class="kicker">Vérifier</div>
+      <h2>Quatre choses que « vérifié » confond habituellement.</h2>
+      <p>Elles ne se substituent pas l'une à l'autre, et cette démonstration
+      les garde séparées.</p>
+    </div>
+
+    <div class="grid g2">
+      <div class="card"><div class="lbl">Intégrité</div>
+        <h3 style="margin:var(--s2) 0">Les octets que vous avez reçus sont les octets publiés.</h3>
+        <p class="small">Établie par le manifeste SHA-256 ci-dessous —
+        recalculable par vous, dans votre navigateur. <b>Elle n'établit
+        aucune origine</b> : quiconque détient le fichier calcule la même
+        empreinte.</p></div>
+      <div class="card"><div class="lbl">Authenticité</div>
+        <h3 style="margin:var(--s2) 0">L'enregistrement vient réellement de l'instrument NeoMundi.</h3>
+        <p class="small">Établie par la signature Ed25519 sur chaque
+        contrat RGC, vérifiable sans clé et sans compte. <b>Elle n'établit
+        pas qu'une réponse d'IA était vraie.</b></p></div>
+      <div class="card"><div class="lbl">Provenance</div>
+        <h3 style="margin:var(--s2) 0">D'où vient la mesure.</h3>
+        <p class="small">Adaptateur, version de mesure, version du
+        normaliseur, contrats résolus. <b>Elle n'établit pas quel texte a
+        été mesuré</b> — l'API ne publie aucune empreinte de son entrée.</p></div>
+      <div class="card"><div class="lbl">Couverture réglementaire</div>
+        <h3 style="margin:var(--s2) 0">Quelle part d'un référentiel la mesure documente.</h3>
+        <p class="small"><b>Ce n'est pas un taux de conformité</b>, et il ne
+        le devient pas en étant élevé.</p></div>
+    </div>
+
+    <h3 style="margin-top:var(--s7)">Télécharger les artefacts</h3>
+    <div class="tw card" style="padding:0;margin-top:var(--s3)">
+      <table id="dl-table">
+        <thead><tr><th>Artefact</th><th>Ce que c'est</th><th>Taille</th><th>SHA-256</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <h3 style="margin-top:var(--s7)">Vérifiez l'intégrité vous-même, ici</h3>
+    <p class="small">Téléchargez un fichier ci-dessus, puis déposez-le ici.
+    Votre navigateur calcule son SHA-256 localement avec l'API Web Crypto et
+    le compare au manifeste publié. <b>Rien n'est envoyé où que ce soit.</b></p>
+    <div class="drop" id="drop">
+      <p><b>Déposez un artefact téléchargé ici</b></p>
+      <p class="small">ou</p>
+      <p><input type="file" id="file" multiple></p>
+    </div>
+    <div class="res" id="vres"></div>
+
+    <h3 style="margin-top:var(--s7)">Reproduire les contrôles depuis un terminal</h3>
+    <div class="card">
+      <div class="lbl">1 · Intégrité des membres de l'archive</div>
+      <pre class="mono" style="overflow-x:auto"><code>unzip -o evidence-pack-248-original.zip -d pack
+cd pack &amp;&amp; sha256sum -c checksums.sha256</code></pre>
+      <p class="small"><b>Ce que cela ne détecte pas.</b> <code>checksums.sha256</code>
+      voyage à l'intérieur de l'archive. Altérez un membre <i>et</i>
+      recalculez ce fichier, et ce contrôle passe — mesuré. La cohérence
+      interne n'est pas un ancrage : l'ancrage est le SHA-256 publié sur
+      cette page, hors de l'archive, et la signature Ed25519 sur chaque
+      observation à l'étape 2.</p>
+      <div class="hr"></div>
+      <div class="lbl">2 · Authenticité d'une observation — publique, sans clé</div>
+      <pre class="mono" style="overflow-x:auto"><code>curl -s https://api.neomundi.io/v1/rgc/verify/&lt;REQUEST_ID&gt;</code></pre>
+      <p class="small">Les request ids sont dans l'explorateur ci-dessus.
+      Chaque panneau de détail d'observation renvoie directement vers son
+      URL de vérification.</p>
+      <div class="hr"></div>
+      <div class="lbl">3 · Le vérificateur indépendant — et ce qu'il ne couvre pas</div>
+      <pre class="mono" style="overflow-x:auto"><code>pip install "neomundi-evidence-verify[attestations]"
+neomundi-evidence doctor
+neomundi-evidence verify evidence-pack-248-original.zip --jwks jwks.json</code></pre>
+      <p class="small">Un paquet séparé, avec ses propres
+      <a href="https://github.com/neomundi-io/neomundi-evidence-gateway/blob/main/references/LIMITS.md" rel="noopener">limites
+      documentées</a>. Le moteur qui produit un pack et le vérificateur qui
+      en contrôle un sont délibérément deux logiciels différents.</p>
+      <p class="small">🟢 <b>Le paquet publié vérifie ce pack.</b> PyPI sert
+      <code>0.4.2</code> depuis le 2026-11-30. Sur les 248 items de cet
+      artefact, il contrôle l'empreinte canonique <b>recalculée depuis
+      l'archive</b>, sa correspondance avec l'empreinte <b>à l'intérieur de
+      la charge signée</b>, et la <b>signature Ed25519</b> de chaque item
+      contre une clé obtenue <b>indépendamment</b> de l'archive —
+      <code>248/248</code> sur les trois — et, avec l'étape 4,
+      l'<b>ancrage de la composition entière</b>.</p>
+      <p class="small">⚠ <b>Jusqu'au 2026-11-30 cette page disait
+      l'inverse</b>, et c'était vrai alors : PyPI servait <code>0.2.1</code>,
+      qui ne connaît pas <code>neomundi.evidence.dossier/1</code> et rend
+      <code>FAIL · schéma inconnu</code> avec le code de sortie <code>1</code>
+      sur ce dossier — un vérificateur qui refuse de se prononcer sur un
+      format qu'il ne peut pas lire, ce qui est la bonne réponse. 🔴
+      <b>Vérifiez donc ce que vous avez installé</b> :
+      <code>neomundi-evidence --version</code>. Un <code>0.2.1</code> épinglé
+      refuse toujours cette archive, et ce refus n'est pas un défaut de
+      l'archive.</p>
+      <p class="small">🔴 <b>Ce qu'aucune signature par item ne peut
+      établir : la complétude.</b> Retirez une observation et les autres
+      restent valides ; seuls les décomptes <i>déclarés</i> la trahissent —
+      et un faussaire les répare. <b>Mesuré sur ce pack même le
+      2026-11-29</b> : dix observations retirées, chaque décompte déclaré
+      réparé un par un, <code>checksums.sha256</code> recalculé →
+      <code>14 PASS, 0 FAIL, 3 NOT TESTED</code>, code <code>0</code>,
+      indiscernable de l'artefact authentique, avec les 238 signatures
+      restantes toujours parfaitement valides. L'étape 4 est la réponse à
+      cela, et le fichier <code>.jws</code> ci-dessus est ce qui permet de
+      l'exécuter.</p>
+      <div class="hr"></div>
+      <div class="lbl">4 · Ancrer la composition du pack — l'ensemble entier, en une seule signature</div>
+      <pre class="mono" style="overflow-x:auto"><code># 🔴 l extra n est PAS optionnel pour cette commande -- voir ci-dessous
+pip install "neomundi-evidence-verify[attestations]"
+
+# le trousseau et le magasin de confiance viennent d AILLEURS que l archive
+curl -o jwks.json        https://api.neomundi.io/v1/rgc/jwks
+curl -o trust-store.json https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/main/trust/trust-store.json
+
+neomundi-evidence verify evidence-pack-248-original.zip \
+  --jwks jwks.json \
+  --attestation evidence-pack-248-original.zip.jws \
+  --trust-store trust-store.json \
+  --strict</code></pre>
+      <p class="small">Sur l'artefact authentique : <code>15 PASS, 0 FAIL,
+      2 NOT TESTED</code>, code <code>0</code>, et le mode strict pleinement
+      satisfait. Sur la copie amputée : <code>14 PASS, 1 FAIL</code>, code
+      <code>1</code> — <b>chaque contrôle au niveau de l'item reste vert, et
+      seul <code>ancrage au niveau du dossier</code> refuse.</b> Le contraste
+      <i>est</i> la démonstration.</p>
+      <p class="small">🔴 <b>Sans <code>cryptography</code>, cette même
+      commande rend <code>13 PASS, 0 FAIL, 4 NOT TESTED</code> et le code
+      <code>2</code></b> — mesuré le 2026-11-30 avec <code>0.4.1</code>
+      installé depuis l'index dans un virtualenv réellement vide. Rien ne
+      ment : aucune signature ne peut être contrôlée, donc les deux lignes
+      de signature rendent <code>NOT TESTED</code> et nomment l'extra qui
+      les rendrait testables. Les chiffres ci-dessus sont ceux de
+      <code>[attestations]</code>.</p>
+      <p class="small">🔴 <b>Une clé livrée à l'intérieur de l'archive n'est
+      jamais une racine de confiance</b> — elle répondrait à la question
+      qu'elle pose. <code>--jwks</code> et <code>--trust-store</code> nomment
+      tous deux des fichiers récupérés ailleurs. 🔴 <b>Ce que l'ancrage
+      établit</b> : l'intégrité et l'authenticité d'une <i>composition</i> —
+      cet ensemble exact d'observations, ce manifeste, ce référentiel, ces
+      correspondances, ces rapports, ce périmètre déclaré. <b>Ce qu'il
+      n'établit pas</b> : l'exhaustivité des interactions du système
+      observé, la vérité des réponses, la pertinence juridique des
+      correspondances, la conformité, la certification. 🔴 Et
+      <code>attested_at_declared</code> est une date <b>que nous
+      déclarons</b> : il n'existe aucun horodatage tiers.</p>
+      <p class="small">🟢 <b>Cette commande a été exécutée, exactement comme
+      écrite ci-dessus, avec le paquet installé depuis PyPI</b> —
+      <code>0.4.2</code>, roue <code>ea727289…</code>, dans un virtualenv
+      vide — sur l'archive téléchargée depuis cette page. Elle a rendu
+      <code>15 PASS, 0 FAIL, 2 NOT TESTED</code> et le code <code>0</code>.
+      La copie falsifiée, avec <b>tous</b> les décomptes déclarés réparés, a
+      rendu <code>14 PASS, 1 FAIL</code> et le code <code>1</code>.</p>
+      <p class="small">Pour voir le vérificateur réellement fonctionner,
+      exécutez-le sur un format qu'il supporte — un vecteur de conformité
+      gelé, valide et altéré :</p>
+      <pre class="mono" style="overflow-x:auto"><code>neomundi-evidence verify verifier/conformance/fixtures/A-valid/A-05-archive-valid/archive.zip
+neomundi-evidence verify verifier/conformance/fixtures/D-tampered/D-10-archive-member-tampered/archive.zip</code></pre>
+      <p class="small">Le premier rend <code>17 PASS, 0 FAIL, 4 NOT TESTED</code>
+      et le code <code>0</code> ; le second <code>16 PASS, 1 FAIL</code> et
+      le code <code>1</code>. Les deux mesurés sur <code>0.4.2</code> depuis
+      PyPI le 2026-11-30, et sur <code>0.2.1</code> le 2026-11-29 — le corpus
+      gelé rend les mêmes verdicts sur les deux. Les quatre lignes
+      <code>NOT TESTED</code> ne sont pas un manque — elles nomment ce
+      qu'aucun contrôle local ne peut établir.</p>
+    </div>
+  </section>
+
+  <!-- ====================== LIMITS ====================== -->
+  <section id="limits">
+    <div class="sec-head">
+      <div class="kicker">Limites</div>
+      <h2>Ce que cette démonstration n'établit pas.</h2>
+      <p>Les énoncer n'est pas un exercice de clause de non-responsabilité.
+      Chacune change la façon de lire un nombre de cette page.</p>
+    </div>
+    <div class="card">
+      <ul class="tight">
+        <li><b>Aucun verdict de conformité.</b> Rien ici ne dit qu'une
+          organisation est conforme au EU AI Act, et rien ici ne le
+          pourrait.</li>
+        <li><b>Le référentiel et ses correspondances sont
+          <span class="mono">proposed</span>, et 30 / 30 correspondances ne
+          sont pas relues par un juriste.</b> Leur forme est arrêtée ; leur
+          contenu est provisoire.</li>
+        <li><b>Le périmètre n'est pas établi.</b> Aucune route accessible
+          avec une clé d'API n'énumère les observations d'une période, donc
+          ce pack ne peut pas affirmer les couvrir toutes. Il dit
+          <span class="mono">attendu : non établi</span> plutôt que de
+          montrer un zéro rassurant.</li>
+        <li><b>Les signaux ne mesurent pas la vérité.</b> Un score de
+          cohérence élevé ne rend pas une réponse correcte — mesuré sur une
+          campagne réelle, les mauvaises réponses ont obtenu 0,814 et les
+          bonnes 0,806.</li>
+        <li><b>La vérification atteste l'émission et l'intégrité</b> d'un
+          enregistrement, jamais la véracité d'une sortie d'IA.</li>
+        <li><b>Version de mesure <span class="mono">3.5.0</span>.</b> Un
+          pack produit sous une version ultérieure n'est pas comparable en
+          couverture ou en statut de signal. Une requalification est exigée
+          après tout changement de version.</li>
+        <li><b>Le moteur qui a produit ce pack est privé.</b> Ce qui est
+          public est la preuve, son manifeste, et le vérificateur
+          indépendant.</li>
+      </ul>
+    </div>
+
+    <div class="note" style="margin-top:var(--s5)">
+      <p><b>Le système de démonstration est celui de NeoMundi.</b>
+      « Assistant RH — démonstration NeoMundi » est un système de
+      démonstration que nous exploitons nous-mêmes. Aucune donnée client,
+      aucun prompt, aucune réponse et aucun identifiant de compte
+      n'apparaît dans un artefact publié — chacun a été contrôlé avant
+      publication.</p>
+    </div>
+  </section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>NeoMundi · Evidence Pack EU AI Act</b> — démonstration interactive,
+    publiée depuis le dépôt
+    <a href="https://github.com/neomundi-io/neomundi-evidence-gateway" rel="noopener">Evidence
+    Gateway</a>. Sans compte, sans clé d'API, sans traçage.</p>
+    <p class="small">Preuve générée le 2026-11-28 · couverture rejouée le
+    2026-11-29 · version de mesure 3.5.0 ·
+    <a href="data/manifest.json">manifeste publié</a> ·
+    <a href="https://neomundi.io/" rel="noopener">neomundi.io</a></p>
+  </div>
+</footer>
+
+<script>
+window.NEOMUNDI_LANG = "fr";
+window.NEOMUNDI_I18N_BASE = "../assets/i18n/";
+document.getElementById("lang-en-link").onclick=function(){try{localStorage.setItem("neomundi-lang","en");}catch(e){}};
+</script>
+<script src="../assets/i18n.js"></script>
+<script>initLanguageBanner("index.html");</script>
+<script>
+(function(){
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s==null?"—":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num=n=>new Intl.NumberFormat("fr").format(n);
+const bytes=n=>n>=1048576?(n/1048576).toFixed(1)+" Mo":n>=1024?(n/1024).toFixed(0)+" ko":n+" o";
+const SIG=["coherence_score","factual_hallucination_score","semantic_instability_score","semantic_risk","stability_score"];
+const SIG_LABEL={coherence_score:"score de cohérence",factual_hallucination_score:"score d'hallucination factuelle",
+  semantic_instability_score:"score d'instabilité sémantique",semantic_risk:"risque sémantique",stability_score:"score de stabilité"};
+const LEVEL={documented_by_measurement:"documentée par la mesure",partially_documented:"partiellement documentée",
+  evidence_missing:"preuve manquante",not_covered:"non couverte par la mesure",not_assessable:"non évaluable par la mesure"};
+const LEVEL_COURT={documented_by_measurement:"documentée",partially_documented:"partielle",evidence_missing:"manquante",not_covered:"non couverte",not_assessable:"non évaluable"};
+const REVIEW={not_reviewed:"non relue par un juriste",reviewed:"relue",reviewed_with_reservations:"relue avec réserves",no_mapping_entry:"aucune correspondance"};
+const STATUS_LABEL={measured:"mesuré",not_measured:"non mesuré",insufficient_coverage:"couverture insuffisante"};
+const dotCls=s=>s==="measured"?"m":s==="insufficient_coverage"?"i":"n";
+
+const J=p=>fetch(p).then(r=>{if(!r.ok)throw new Error(p+" → "+r.status);return r.json()});
+
+/* ------------------------------------------------ CONNECT */
+function connect(reg){
+  const it=reg.integrations||[], c=reg.counts||{};
+  $("#int-stats").innerHTML=[
+    ["Intégrations",it.length,true],
+    ["Au niveau de preuve e2 ou mieux",c.evidence_e2_or_better??"—",false],
+    ["Paquets publiés",c.published??"—",false],
+    ["Revendiquant le niveau e3",0,false]
+  ].map(([k,v,a])=>`<div><div class="v${a?" acc":""}">${esc(v)}</div><div class="lbl">${esc(k)}</div></div>`).join("");
+
+  $("#integrations").innerHTML=it.map(i=>{
+    const ev=i.evidence||{}, cp=i.compatibility||{}, v=i.value||{};
+    const comp=(v.complements_not_replaces||[]).map(x=>`<span class="pill p-off">${esc(x)}</span>`).join(" ");
+    const desc = td(i.slug, "what_it_is", (i.technology||{}).what_it_is||"");
+    return `<div class="card">
+      <div style="display:flex;justify-content:space-between;gap:8px;align-items:start">
+        <h3 style="margin:0;font-size:1.05rem">${esc(i.name)}</h3>
+        <span class="pill ${i.maturity==="beta"?"p-acc":"p-warn"}">${esc(i.maturity)}</span>
+      </div>
+      <p class="small" style="margin:8px 0 12px">${esc(desc)}</p>
+      <div class="lbl">NeoMundi ajoute</div>
+      <p class="small" style="margin:4px 0 12px">${esc(v.neomundi_adds||"")}</p>
+      <dl class="kv">
+        <dt>Preuve</dt><dd><span class="pill ${ev.level==="e2"?"p-ok":"p-warn"}">${esc(ev.level)}</span>
+          <span class="small">${num(ev.offline_tests||0)} tests hors ligne · ${num(ev.real_observations||0)} observations réelles</span></dd>
+        <dt>Paquet</dt><dd class="mono">${esc((i.package||{}).name||"—")} ${esc((i.package||{}).version||"")}</dd>
+        <dt>Vérifié sur</dt><dd class="small">mesure ${esc(cp.measurement_version_verified||"—")} · SDK ${esc((cp.neomundi_sdk||{}).verified||"—")}</dd>
+      </dl>
+      ${comp?`<div class="lbl" style="margin-top:12px">Complète, ne remplace pas</div><div style="margin-top:6px">${comp}</div>`:""}
+    </div>`}).join("");
+}
+
+/* ------------------------------------------------ MEASURE */
+let OBS=[],SEL=null;
+function measure(d){
+  OBS=d.observations||[];
+  const withAll=OBS.filter(o=>SIG.every(s=>o.signals[s].status==="measured")).length;
+  const emitted=OBS.filter(o=>o.rgc_emitted).length;
+  const versions=[...new Set(OBS.map(o=>o.measurement_version))];
+  $("#obs-stats").innerHTML=[
+    ["Observations",num(OBS.length),true],
+    ["Cinq signaux mesurés",num(withAll),false],
+    ["Contrat signé émis",num(emitted)+" / "+num(OBS.length),false],
+    ["Versions de mesure",versions.join(", "),false]
+  ].map(([k,v,a])=>`<div><div class="v${a?" acc":""}">${esc(v)}</div><div class="lbl">${esc(k)}</div></div>`).join("");
+
+  $("#f-sig").insertAdjacentHTML("beforeend",SIG.map(s=>`<option value="${s}">${esc(SIG_LABEL[s]||s)}</option>`).join(""));
+  $("#f-model").insertAdjacentHTML("beforeend",
+    [...new Set(OBS.map(o=>o.model))].sort().map(m=>`<option>${esc(m)}</option>`).join(""));
+  ["#f-sig","#f-st","#f-model"].forEach(s=>$(s).addEventListener("change",renderObs));
+  $("#f-q").addEventListener("input",renderObs);
+  $("#f-reset").addEventListener("click",()=>{["#f-sig","#f-st","#f-model"].forEach(s=>$(s).value="");$("#f-q").value="";renderObs()});
+  renderObs();
+}
+function filtered(){
+  const sg=$("#f-sig").value,st=$("#f-st").value,md=$("#f-model").value,q=$("#f-q").value.trim().toLowerCase();
+  return OBS.filter(o=>{
+    if(md&&o.model!==md)return false;
+    if(q&&!String(o.request_id).toLowerCase().includes(q))return false;
+    if(st){ if(sg){ if(o.signals[sg].status!==st)return false; }
+            else if(!SIG.some(s=>o.signals[s].status===st))return false; }
+    else if(sg&&!o.signals[sg].status)return false;
+    return true;
+  });
+}
+let PAGE=60;
+function renderObs(reset){
+  if(reset!==false)PAGE=60;
+  const f=filtered();
+  $("#obs-list").innerHTML=f.length?f.slice(0,PAGE).map((o,i)=>`
+    <div class="obs${SEL===o.request_id?" sel":""}" data-id="${esc(o.request_id)}">
+      <div><div class="id">${esc(String(o.request_id).slice(0,13))}…</div>
+        <div class="meta">${esc(String(o.timestamp).slice(0,16).replace("T"," "))} · ${esc(o.model)}</div></div>
+      <div class="dots">${SIG.map(s=>`<span class="dot ${dotCls(o.signals[s].status)}" title="${s}: ${o.signals[s].status}"></span>`).join("")}</div>
+    </div>`).join("")+(f.length>PAGE?`<div class="obs" id="more"><span class="small">Affichage de ${num(PAGE)} sur ${num(f.length)} — <b>afficher 60 de plus</b></span></div>`:"")
+    : `<div class="obs"><span class="small">Aucune observation ne correspond à ces filtres.</span></div>`;
+  $$("#obs-list .obs[data-id]").forEach(e=>e.addEventListener("click",()=>{SEL=e.dataset.id;renderObs(false);detail()}));
+  const m=$("#more"); if(m)m.addEventListener("click",()=>{PAGE+=60;renderObs(false)});
+  if(f.length&&!f.some(o=>o.request_id===SEL)){SEL=f[0].request_id;renderObs(false);return;}
+  if(!f.length)SEL=null;
+  detail();
+}
+function detail(){
+  const o=OBS.find(x=>x.request_id===SEL);
+  if(!o){$("#obs-detail").innerHTML='<p class="small">Aucune observation ne correspond à ces filtres.</p>';return;}
+  const rows=SIG.map(s=>{const v=o.signals[s];
+    return `<tr><td>${esc(SIG_LABEL[s]||s)}</td>
+      <td><span class="pill ${v.status==="measured"?"p-ok":v.status==="insufficient_coverage"?"p-warn":"p-off"}">${esc(STATUS_LABEL[v.status]||v.status)}</span></td>
+      <td style="text-align:right;font-variant-numeric:tabular-nums">${v.value==null?'<span class="small">aucune valeur — et aucune n est inventée</span>':esc(v.value)}</td></tr>`}).join("");
+  const causes=Object.entries(o.absence_causes||{});
+  $("#obs-detail").innerHTML=`
+    <div class="lbl">Observation</div>
+    <div class="mono" style="font-size:.82rem;margin:4px 0 14px;word-break:break-all">${esc(o.request_id)}</div>
+    <dl class="kv">
+      <dt>Observée le</dt><dd>${esc(String(o.timestamp).replace("T"," ").slice(0,19))} UTC</dd>
+      <dt>Modèle</dt><dd class="mono">${esc(o.model)} <span class="small">(pseudonymisé)</span></dd>
+      <dt>Mesure</dt><dd>${esc(o.measurement_status)} · couverture ${esc(o.measurement_coverage)}</dd>
+      <dt>Versions</dt><dd class="small">mesure ${esc(o.measurement_version)} · normaliseur ${esc(o.normalizer_version)}</dd>
+      <dt>Contrat signé</dt><dd>${o.rgc_emitted?'<span class="pill p-ok">émis</span>':'<span class="pill p-off">non émis</span>'}</dd>
+      <dt>Empreinte de charge</dt><dd class="mono" style="font-size:.74rem;word-break:break-all">${esc(o.payload_hash)}</dd>
+      <dt>Clé de signature</dt><dd class="mono">${esc(o.key_id)}</dd>
+    </dl>
+    <div class="tw" style="margin-top:14px"><table style="min-width:0">
+      <thead><tr><th>Signal</th><th>Statut</th><th style="text-align:right">Valeur</th></tr></thead>
+      <tbody>${rows}</tbody></table></div>
+    ${causes.length?`<div class="note" style="margin:14px 0 0"><div class="lbl">Pourquoi un signal manque</div>
+      ${causes.map(([k,v])=>`<p class="small"><b>${esc(k)}</b> — ${esc(v)}</p>`).join("")}</div>`:""}
+    <div style="margin-top:16px">
+      <a href="${esc(o.verify_url)}" target="_blank" rel="noopener"><button class="primary">Vérifier cette observation — publique, sans clé</button></a>
+    </div>
+    <p class="small" style="margin-top:10px">Ouvre la route de vérification
+    publique. Elle atteste <b>l'émission et l'intégrité</b> de cet
+    enregistrement — jamais la véracité d'une sortie d'IA.</p>`;
+}
+
+/* ------------------------------------------------ EVIDENCE */
+let COV=null;
+function evidence(d){
+  COV=d;
+  const c3=d.counts_v3||{},c1=d.counts_v1||{};
+  $("#cov-stats").innerHTML=[
+    ["Exigences examinées",num((d.requirements||[]).length),true],
+    ["Entièrement documentées par la mesure",num(c3.documented_by_measurement||0),false],
+    ["Partiellement documentées",num(c3.partially_documented||0),false],
+    ["Rapportées manquantes en v1, présentes en replay",num((c1.evidence_missing||0)-(c3.evidence_missing||0)),false]
+  ].map(([k,v,a])=>`<div><div class="v${a?" acc":""}">${esc(v)}</div><div class="lbl">${esc(k)}</div></div>`).join("");
+  $("#f-lvl").insertAdjacentHTML("beforeend",
+    [...new Set(d.requirements.map(r=>r.level_v3))].map(l=>`<option value="${l}">${esc(LEVEL[l]||l)}</option>`).join(""));
+  ["#f-lvl","#f-moved"].forEach(s=>$(s).addEventListener("change",renderCov));
+  renderCov();
+}
+function renderCov(){
+  const lv=$("#f-lvl").value,mv=$("#f-moved").value;
+  const rows=COV.requirements.filter(r=>(!lv||r.level_v3===lv)&&(!mv||r.moved));
+  $("#cov-table tbody").innerHTML=rows.map(r=>{
+    const method = td(r.requirement, "method", r.method || "");
+    return `
+    <tr data-r="${esc(r.requirement)}" style="cursor:pointer">
+      <td class="mono"><b>${esc(r.requirement)}</b></td>
+      <td><span class="pill p-off" title="${esc(LEVEL[r.level_v1]||r.level_v1||"—")}">${esc(LEVEL_COURT[r.level_v1]||LEVEL[r.level_v1]||r.level_v1||"—")}</span></td>
+      <td><span class="pill ${r.moved?"p-acc":r.level_v3==="partially_documented"?"p-ok":"p-off"}">${esc(LEVEL[r.level_v3]||r.level_v3)}</span></td>
+      <td class="small">${esc((method||"—").slice(0,120))}${(method||"").length>120?"…":""}</td>
+      <td><span class="pill ${r.legal_review==="not_reviewed"?"p-warn":"p-ok"}">${esc(REVIEW[r.legal_review]||r.legal_review)}</span></td>
+    </tr>`}).join("")||`<tr><td colspan="5" class="small">Aucune exigence ne correspond.</td></tr>`;
+  $$("#cov-table tbody tr[data-r]").forEach(t=>t.addEventListener("click",()=>covDetail(t.dataset.r)));
+}
+function covDetail(id){
+  const r=COV.requirements.find(x=>x.requirement===id); if(!r)return;
+  const method = td(r.requirement, "method", r.method || "");
+  $("#cov-detail").innerHTML=`<div class="card">
+    <div class="lbl">Exigence</div><h3 style="margin:4px 0 12px">${esc(r.requirement)}</h3>
+    <dl class="kv">
+      <dt>Niveau</dt><dd>${esc(LEVEL[r.level_v3]||r.level_v3)}${r.moved?` <span class="pill p-acc">changé dans le replay — était ${esc(LEVEL[r.level_v1]||r.level_v1)}</span>`:""}</dd>
+      <dt>Méthode</dt><dd class="small">${esc(method)}</dd>
+      ${r.reason?`<dt>Raison</dt><dd class="small">${esc(r.reason)}</dd>`:""}
+      <dt>Observations citées</dt><dd>${num(r.evidence_count)}</dd>
+      <dt>Relecture juridique</dt><dd>${esc(REVIEW[r.legal_review]||r.legal_review)}</dd>
+    </dl>
+    ${r.limits.length?`<div class="lbl" style="margin-top:14px">Limites de cette contribution</div>
+      <ul class="tight small">${r.limits.map(l=>`<li>${esc(l)}</li>`).join("")}</ul>`:""}
+    ${r.complementary.length?`<div class="lbl" style="margin-top:12px">Ce qui reste à la charge de l'organisation</div>
+      <ul class="tight small">${r.complementary.map(l=>`<li>${esc(l)}</li>`).join("")}</ul>`:""}
+  </div>`;
+  $("#cov-detail").scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+
+/* ------------------------------------------------ DOWNLOADS + VERIFIER */
+let MAN=null;
+const WHAT={
+ "artifacts/evidence-pack-248-original.zip":"L'Evidence Pack d'origine, publié inchangé — 248 items, leurs contrats signés, le référentiel et les correspondances utilisées.",
+ "artifacts/executive-report.pdf":"Rapport exécutif, rendu depuis ce pack avec la couverture rejouée. Pour les décideurs.",
+ "artifacts/detailed-evidence-report.pdf":"Rapport détaillé — exigence par exigence, observation par observation. Pour les auditeurs et les ingénieurs.",
+ "artifacts/evidence-pack-248-original.zip.jws":"Attestation Ed25519 détachée sur les octets du pack — le seul fichier ici qui établit une origine, et le seul qui ancre la COMPOSITION du pack. Vérifiée contre un magasin de confiance obtenu indépendamment (étape 4).",
+ "data/observations.json":"Projection documentée des 248 observations, utilisée par l'explorateur ci-dessus.",
+ "data/coverage.json":"La matrice de couverture, avec le niveau v1 et le niveau rejoué.",
+ "data/integrations.json":"Le registre officiel des intégrations, copié inchangé depuis le dépôt neomundi-integrations."
+};
+function downloads(m){
+  MAN=m;
+  $("#dl-table tbody").innerHTML=m.files.map(f=>`<tr>
+    <td><a href="${esc(f.file)}" download>${esc(f.file.split("/").pop())}</a></td>
+    <td class="small">${esc(WHAT[f.file]||"")}</td>
+    <td class="small" style="white-space:nowrap">${bytes(f.bytes)}</td>
+    <td class="mono" style="font-size:.7rem;word-break:break-all">${esc(f.sha256)}</td></tr>`).join("");
+}
+async function sha256(file){
+  const b=await crypto.subtle.digest("SHA-256",await file.arrayBuffer());
+  return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");
+}
+async function check(files){
+  const out=$("#vres"); out.innerHTML=`<p class="small">Calcul en cours…</p>`;
+  const lines=[];
+  for(const f of files){
+    const h=await sha256(f);
+    const hit=(MAN?.files||[]).find(x=>x.sha256===h);
+    const named=(MAN?.files||[]).find(x=>x.file.endsWith("/"+f.name));
+    let verdict,cls;
+    if(hit){verdict=`correspond à <b>${esc(hit.file)}</b>`;cls="p-ok";}
+    else if(named){verdict=`<b>ne correspond pas</b> au fichier publié ${esc(named.file)}`;cls="p-warn";}
+    else {verdict="absent du manifeste publié";cls="p-off";}
+    lines.push(`<div class="ln"><span class="pill ${cls}">${hit?"intégrité confirmée":named?"altéré ou construction différente":"fichier inconnu"}</span>
+      <span>${esc(f.name)} — ${verdict}</span>
+      <span class="mono small" style="word-break:break-all">${esc(h)}</span></div>`);
+  }
+  out.innerHTML=lines.join("")+`<p class="small" style="margin-top:10px">
+    Cela établit <b>l'intégrité</b> seulement — que le fichier que vous
+    détenez est celui publié ici. Cela n'établit <b>aucune origine</b> :
+    quiconque détient le fichier calcule la même empreinte.</p>`;
+}
+function verifier(){
+  const d=$("#drop"),f=$("#file");
+  ["dragenter","dragover"].forEach(e=>d.addEventListener(e,ev=>{ev.preventDefault();d.classList.add("hot")}));
+  ["dragleave","drop"].forEach(e=>d.addEventListener(e,ev=>{ev.preventDefault();d.classList.remove("hot")}));
+  d.addEventListener("drop",ev=>check([...ev.dataTransfer.files]));
+  f.addEventListener("change",()=>check([...f.files]));
+}
+
+/* ------------------------------------------------ nav + boot */
+function nav(){
+  const ids=["connect","measure","evidence","verify","limits"];
+  const obs=new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting)$$(".bar nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id));
+  }),{rootMargin:"-45% 0px -50% 0px"});
+  ids.forEach(i=>{const el=document.getElementById(i); if(el)obs.observe(el)});
+}
+function fail(e){
+  document.querySelector("main .wrap").insertAdjacentHTML("afterbegin",
+    `<div class="note" style="margin-top:24px"><p><b>Cette démonstration n'a pas pu charger ses données.</b>
+     ${esc(e.message)}</p><p class="small">Rien n'est montré plutôt que
+     quelque chose d'approximatif.</p></div>`);
+}
+Promise.all([
+  loadDataTranslations(),
+  J("data/integrations.json"),J("data/observations.json"),
+  J("data/coverage.json"),J("data/manifest.json")
+])
+  .then(([_,i,o,c,m])=>{connect(i);measure(o);evidence(c);downloads(m);verifier();nav()})
+  .catch(fail);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Topologies — NeoMundi</title>
+<meta name="description" content="Chaque combinaison connecteur × hébergement que NeoMundi a qualifiée, avec son niveau de qualification et ses limites réels — pas seulement celles qui ont réussi.">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="../index.fr.html">Neo<span>Mundi</span></a>
+    <nav>
+      <a href="../overview/index.fr.html">Aperçu</a>
+      <a href="../topologies/index.fr.html" class="on">Topologies</a>
+      <a href="../capability-matrix/index.fr.html">Capacités</a>
+      <a href="../evidence-coverage/index.fr.html">Couverture</a>
+      <a href="../evidence-packs/index.fr.html">Packs</a>
+      <a href="../verify/index.fr.html">Vérifier</a>
+      <a href="../measure-runtime/index.fr.html">Exécution</a>
+      <a href="../connectors/index.fr.html">Connecteurs</a>
+      <a href="../quickstart/index.fr.html">Démarrage</a>
+      <span class="bar-lang"><a href="index.html" id="lang-en-link">EN</a> · <a href="index.fr.html" class="on" aria-current="true">FR</a></span>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <div class="hero compact">
+    <div class="kicker">02 · Topologies</div>
+    <h1 class="sm">Chaque topologie que NeoMundi a qualifiée — <u>à son niveau réel</u></h1>
+    <p class="lede">
+      Une topologie, c'est un connecteur fonctionnant d'une façon précise :
+      quel SDK, quel hébergement, quel point d'accroche. La décision D-PUB-2
+      est délibérée sur cette page : elle ne se limite pas à ce qui est
+      <em>démontré expérimentalement</em>. Une topologie architecturalement
+      supportée mais <code>non_teste</code>, ou une topologie essayée et
+      <code>non_supporte</code>, est montrée avec ce statut exact — jamais
+      masquée, jamais surclassée.
+    </p>
+  </div>
+
+  <div class="note">
+    <p><b>Comment lire un statut.</b> <code>demontre</code> signifie qu'une
+       exécution réelle a produit une observation persistée et relue, au
+       niveau de preuve indiqué (e1/e2). <code>non_supporte</code> signifie
+       que c'a été essayé et refusé — une limite, pas un bug.
+       <code>non_teste</code> signifie qu'aucune épreuve n'existe encore : ni
+       un échec, ni une capacité acquise. Aucun des trois n'est une promesse
+       sur une autre topologie.</p>
+  </div>
+
+  <div class="ctrls">
+    <div>
+      <label class="lbl" for="f-integration">Intégration</label>
+      <select id="f-integration"><option value="">Toutes</option></select>
+    </div>
+    <div>
+      <label class="lbl" for="f-etat">Statut</label>
+      <select id="f-etat"><option value="">Tous</option></select>
+    </div>
+    <div style="margin-left:auto" class="small" id="count">—</div>
+  </div>
+
+  <div id="list" class="loading">Chargement de topologies.json…</div>
+
+  <div class="note" style="margin-top:var(--s7)">
+    <p><b>Source.</b> Générée depuis le registre privé des capacités de
+       NeoMundi par <code>tools/generate_public_data.py</code>, une
+       projection par liste blanche — rien n'est retapé à la main ici, et
+       rien ne sort de cette liste blanche. Les environnements de sonde
+       internes (hôtes locaux, modèles locaux) et les références à des
+       documents privés sont délibérément exclus ; tout autre champ, y
+       compris chaque limitation, est repris mot pour mot.</p>
+  </div>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="hr"></div>
+    <p><a href="../index.fr.html">← Retour à l'aperçu</a> · <a href="../capability-matrix/index.fr.html">Capability Matrix →</a></p>
+  </div>
+</footer>
+
+<script>window.NEOMUNDI_LANG = "fr"; window.NEOMUNDI_I18N_BASE = "../assets/i18n/";</script>
+<script src="../assets/site.js"></script>
+<script src="../assets/i18n.js"></script>
+<script>
+(async function () {
+  initLanguageBanner("index.html");
+  document.getElementById("lang-en-link").onclick = () => rememberLanguageChoice("en");
+
+  const list = document.getElementById("list");
+  const count = document.getElementById("count");
+  const fInteg = document.getElementById("f-integration");
+  const fEtat = document.getElementById("f-etat");
+  let data;
+  try {
+    [data] = await Promise.all([fetchJSON("../data/topologies.json"), loadDataTranslations()]);
+  } catch (e) {
+    renderLoadError(list, "../data/topologies.json", e);
+    return;
+  }
+
+  const integrations = [...new Set(data.topologies.map(t => t.integration))].sort();
+  for (const i of integrations) fInteg.insertAdjacentHTML("beforeend", `<option value="${esc(i)}">${esc(i)}</option>`);
+  const etats = [...new Set(data.topologies.map(t => t.etat_de_qualification?.etat))].filter(Boolean).sort();
+  for (const e of etats) fEtat.insertAdjacentHTML("beforeend", `<option value="${esc(e)}">${esc(e)}</option>`);
+
+  function render() {
+    const integ = fInteg.value, etat = fEtat.value;
+    const rows = data.topologies.filter(t =>
+      (!integ || t.integration === integ) &&
+      (!etat || t.etat_de_qualification?.etat === etat)
+    );
+    count.textContent = `${rows.length} / ${data.topologies.length} topologies`;
+    if (!rows.length) { list.innerHTML = '<p class="small">Aucune topologie ne correspond à ces filtres.</p>'; return; }
+    list.innerHTML = `<div class="tw"><table>
+      <thead><tr><th>Intégration</th><th>Topologie</th><th>Statut</th><th>Niveau de preuve</th><th>Périmètre</th></tr></thead>
+      <tbody>${rows.map(t => {
+        const eq = t.etat_de_qualification || {};
+        return `<tr>
+          <td>${esc(t.integration)}</td>
+          <td><div style="font-weight:700">${esc(td(t.id, "libelle", t.libelle || t.id))}</div>
+              <div class="small mono">${esc(t.id)}</div></td>
+          <td>${pill(eq.etat)}</td>
+          <td class="small">${esc((eq.niveau_de_preuve || "").toUpperCase())}</td>
+          <td class="small" style="max-width:420px">${esc(td(t.id, "perimetre", eq.perimetre || ""))}</td>
+        </tr>`;
+      }).join("")}</tbody>
+    </table></div>`;
+  }
+
+  fInteg.onchange = render; fEtat.onchange = render;
+  render();
+})();
+</script>
+</body>
+</html>

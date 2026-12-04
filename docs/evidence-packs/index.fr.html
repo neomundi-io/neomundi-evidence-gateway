@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evidence Packs — NeoMundi</title>
+<meta name="description" content="Téléchargez, ouvrez et vérifiez un Evidence Pack NeoMundi réel — rapports exécutif et détaillé, manifeste et attestation inclus.">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="../index.fr.html">Neo<span>Mundi</span></a>
+    <nav>
+      <a href="../overview/index.fr.html">Aperçu</a>
+      <a href="../topologies/index.fr.html">Topologies</a>
+      <a href="../capability-matrix/index.fr.html">Capacités</a>
+      <a href="../evidence-coverage/index.fr.html">Couverture</a>
+      <a href="../evidence-packs/index.fr.html" class="on">Packs</a>
+      <a href="../verify/index.fr.html">Vérifier</a>
+      <a href="../measure-runtime/index.fr.html">Exécution</a>
+      <a href="../connectors/index.fr.html">Connecteurs</a>
+      <a href="../quickstart/index.fr.html">Démarrage</a>
+      <span class="bar-lang"><a href="index.html" id="lang-en-link">EN</a> · <a href="index.fr.html" class="on" aria-current="true">FR</a></span>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <div class="hero compact">
+    <div class="kicker">05 · Evidence Packs</div>
+    <h1 class="sm">Un Evidence Pack réel, <u>pas une maquette</u></h1>
+    <p class="lede">
+      Chaque fichier ci-dessous est l'artefact exact qu'un pilote recevrait —
+      à l'octet. Ouvrez la démonstration interactive pour l'explorer, ou
+      allez directement aux téléchargements et vérifiez-les vous-même.
+    </p>
+  </div>
+
+  <div class="card" style="margin-bottom:var(--s6)">
+    <div class="lbl">Produit de référence</div>
+    <h2 style="margin-top:6px">EU AI Act Evidence Pack · V1</h2>
+    <p class="lede" style="font-size:1rem;margin-bottom:var(--s4)">
+      Construit à partir de 248 observations instrumentées du dossier
+      <code>eu-ai-act-v1-2026-11</code>, mesurées sous la version de mesure
+      <code>3.5.0</code>. Sans compte, sans clé d'API, sans appel facturé
+      pour le consulter.
+    </p>
+    <div class="cta-row">
+      <a class="btn primary" href="../demo/index.fr.html">Ouvrir la démo interactive →</a>
+      <a class="btn ghost" href="../verify/index.fr.html">Vérifier ce pack →</a>
+    </div>
+  </div>
+
+  <div class="grid g2" style="margin-bottom:var(--s7)">
+    <a class="card link" href="../demo/artifacts/evidence-pack-248-original.zip">
+      <div class="lbl">Télécharger</div>
+      <h3 class="hd">Evidence Pack d'origine (.zip)</h3>
+      <p class="small">L'archive signée elle-même, non modifiée, avec son attestation détachée à ses côtés.</p>
+    </a>
+    <a class="card link" href="../demo/artifacts/executive-report.pdf">
+      <div class="lbl">Télécharger</div>
+      <h3 class="hd">Rapport exécutif (PDF)</h3>
+      <p class="small">Un résumé court et mis en page de la couverture et de la provenance — pour un lecteur non technique.</p>
+    </a>
+    <a class="card link" href="../demo/artifacts/detailed-evidence-report.pdf">
+      <div class="lbl">Télécharger</div>
+      <h3 class="hd">Rapport détaillé (PDF)</h3>
+      <p class="small">Exigence par exigence, la méthode complète et les limites derrière chaque niveau de couverture.</p>
+    </a>
+    <a class="card link" href="../demo/artifacts/evidence-pack-248-original.zip.jws">
+      <div class="lbl">Télécharger</div>
+      <h3 class="hd">Attestation détachée (.jws)</h3>
+      <p class="small">Une signature Ed25519 sur les octets du pack — le seul fichier ici qui établit une origine.</p>
+    </a>
+  </div>
+
+  <div class="note">
+    <p><b>Ce que ce pack n'est pas.</b> Ni une certification, ni une
+       déclaration de conformité, ni un avis juridique. Les observations sont
+       historiques, mesurées une fois sous <code>3.5.0</code> — pas un flux
+       en direct. La vérification atteste l'émission et l'intégrité, jamais
+       la véracité.</p>
+  </div>
+
+  <div class="note" style="border-left-color:var(--muted)">
+    <p><b>D'autres référentiels, le même mécanisme.</b> Cette architecture
+       est construite pour qu'un second Evidence Pack — un référentiel
+       différent, un pilote différent — s'insère dans le même catalogue sans
+       nouveau moteur. Aucun n'existe encore ; cette page le listera ici,
+       générée, le jour où l'un existera.</p>
+  </div>
+
+  <div class="note" style="border-left-color:var(--muted)">
+    <p><b>Les PDF restent en anglais pour le moment.</b> Le moteur privé qui
+       génère ces deux rapports n'a aujourd'hui aucun paramètre de langue —
+       voir <a href="https://github.com/neomundi-io/neomundi-evidence-gateway/blob/main/references/PDF_BILINGUE_DEPENDANCE.md">la
+       dépendance identifiée</a>. L'archive signée et son attestation, elles,
+       ne se traduisent jamais : traduire leurs octets romprait la
+       signature.</p>
+  </div>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="hr"></div>
+    <p><a href="../evidence-coverage/index.fr.html">← Evidence Coverage</a> · <a href="../verify/index.fr.html">Verify →</a></p>
+  </div>
+</footer>
+<script>window.NEOMUNDI_LANG = "fr";</script>
+<script src="../assets/i18n.js"></script>
+<script>
+initLanguageBanner("index.html");
+document.getElementById("lang-en-link").onclick=function(){try{localStorage.setItem("neomundi-lang","en");}catch(e){}};
+</script>
+</body>
+</html>

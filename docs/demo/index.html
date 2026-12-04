@@ -138,6 +138,7 @@ footer a{color:var(--ink-2)}
 .hr{height:1px;background:var(--line-soft);margin:var(--s5) 0}
 ul.tight{margin:var(--s2) 0;padding-left:var(--s5)} ul.tight li{margin-bottom:var(--s2)}
 .small{font-size:.8rem;color:var(--muted)}
+.bar-lang{display:flex;gap:6px;margin-left:8px}
 </style>
 </head>
 <body>
@@ -151,6 +152,7 @@ ul.tight{margin:var(--s2) 0;padding-left:var(--s5)} ul.tight li{margin-bottom:va
       <a href="#evidence">3 · Evidence</a>
       <a href="#verify">Verify</a>
       <a href="#limits">Limits</a>
+      <span class="bar-lang"><a href="index.html" class="on" aria-current="true">EN</a> · <a href="index.fr.html" id="lang-fr-link">FR</a></span>
     </nav>
   </div>
 </header>
@@ -534,6 +536,13 @@ neomundi-evidence verify verifier/conformance/fixtures/D-tampered/D-10-archive-m
 </footer>
 
 <script>
+window.NEOMUNDI_LANG = "en";
+window.NEOMUNDI_I18N_BASE = "../assets/i18n/";
+document.getElementById("lang-fr-link").onclick=function(){try{localStorage.setItem("neomundi-lang","fr");}catch(e){}};
+</script>
+<script src="../assets/i18n.js"></script>
+<script>initLanguageBanner("index.fr.html");</script>
+<script>
 (function(){
 "use strict";
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -689,23 +698,26 @@ function evidence(d){
 function renderCov(){
   const lv=$("#f-lvl").value,mv=$("#f-moved").value;
   const rows=COV.requirements.filter(r=>(!lv||r.level_v3===lv)&&(!mv||r.moved));
-  $("#cov-table tbody").innerHTML=rows.map(r=>`
+  $("#cov-table tbody").innerHTML=rows.map(r=>{
+    const method=td(r.requirement,"method",r.method||"");
+    return `
     <tr data-r="${esc(r.requirement)}" style="cursor:pointer">
       <td class="mono"><b>${esc(r.requirement)}</b></td>
       <td><span class="pill p-off" title="${esc(LEVEL[r.level_v1]||r.level_v1||"—")}">${esc(LEVEL_COURT[r.level_v1]||LEVEL[r.level_v1]||r.level_v1||"—")}</span></td>
       <td><span class="pill ${r.moved?"p-acc":r.level_v3==="partially_documented"?"p-ok":"p-off"}">${esc(LEVEL[r.level_v3]||r.level_v3)}</span></td>
-      <td class="small">${esc((r.method||"—").slice(0,120))}${(r.method||"").length>120?"…":""}</td>
+      <td class="small">${esc((method||"—").slice(0,120))}${(method||"").length>120?"…":""}</td>
       <td><span class="pill ${r.legal_review==="not_reviewed"?"p-warn":"p-ok"}">${esc(REVIEW[r.legal_review]||r.legal_review)}</span></td>
-    </tr>`).join("")||`<tr><td colspan="5" class="small">No requirement matches.</td></tr>`;
+    </tr>`}).join("")||`<tr><td colspan="5" class="small">No requirement matches.</td></tr>`;
   $$("#cov-table tbody tr[data-r]").forEach(t=>t.addEventListener("click",()=>covDetail(t.dataset.r)));
 }
 function covDetail(id){
   const r=COV.requirements.find(x=>x.requirement===id); if(!r)return;
+  const method=td(r.requirement,"method",r.method||"");
   $("#cov-detail").innerHTML=`<div class="card">
     <div class="lbl">Requirement</div><h3 style="margin:4px 0 12px">${esc(r.requirement)}</h3>
     <dl class="kv">
       <dt>Level</dt><dd>${esc(LEVEL[r.level_v3]||r.level_v3)}${r.moved?` <span class="pill p-acc">changed in replay — was ${esc(LEVEL[r.level_v1]||r.level_v1)}</span>`:""}</dd>
-      <dt>Method</dt><dd class="small">${esc(r.method)}</dd>
+      <dt>Method</dt><dd class="small">${esc(method)}</dd>
       ${r.reason?`<dt>Reason</dt><dd class="small">${esc(r.reason)}</dd>`:""}
       <dt>Observations cited</dt><dd>${num(r.evidence_count)}</dd>
       <dt>Legal review</dt><dd>${esc(REVIEW[r.legal_review]||r.legal_review)}</dd>
@@ -783,9 +795,9 @@ function fail(e){
      ${esc(e.message)}</p><p class="small">Nothing is shown rather than something
      approximate.</p></div>`);
 }
-Promise.all([J("data/integrations.json"),J("data/observations.json"),
+Promise.all([loadDataTranslations(),J("data/integrations.json"),J("data/observations.json"),
              J("data/coverage.json"),J("data/manifest.json")])
-  .then(([i,o,c,m])=>{connect(i);measure(o);evidence(c);downloads(m);verifier();nav()})
+  .then(([_,i,o,c,m])=>{connect(i);measure(o);evidence(c);downloads(m);verifier();nav()})
   .catch(fail);
 })();
 </script>

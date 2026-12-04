@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evidence Coverage — NeoMundi</title>
+<meta name="description" content="Quelles exigences du EU AI Act les mesures de NeoMundi peuvent documenter aujourd'hui — honnêtement bornées, sans verdict de conformité.">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="../index.fr.html">Neo<span>Mundi</span></a>
+    <nav>
+      <a href="../overview/index.fr.html">Aperçu</a>
+      <a href="../topologies/index.fr.html">Topologies</a>
+      <a href="../capability-matrix/index.fr.html">Capacités</a>
+      <a href="../evidence-coverage/index.fr.html" class="on">Couverture</a>
+      <a href="../evidence-packs/index.fr.html">Packs</a>
+      <a href="../verify/index.fr.html">Vérifier</a>
+      <a href="../measure-runtime/index.fr.html">Exécution</a>
+      <a href="../connectors/index.fr.html">Connecteurs</a>
+      <a href="../quickstart/index.fr.html">Démarrage</a>
+      <span class="bar-lang"><a href="index.html" id="lang-en-link">EN</a> · <a href="index.fr.html" class="on" aria-current="true">FR</a></span>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <div class="hero compact">
+    <div class="kicker">04 · Evidence Coverage</div>
+    <h1 class="sm">Couverture réglementaire, <u>honnêtement bornée</u></h1>
+    <p class="lede">
+      Cette page est construite depuis les mêmes données de couverture que
+      publie la démonstration Evidence Pack EU AI Act — elle ne recalcule
+      aucun nombre. Un niveau de couverture documente une
+      <em>contribution</em> à une exigence, jamais un verdict de conformité,
+      et cette distinction tient sur chaque ligne ci-dessous.
+    </p>
+  </div>
+
+  <div class="note">
+    <p><b>Trois choses que cette page ne dira jamais.</b> Aucun niveau de
+       couverture ne signifie « conforme ». Un statut de relecture juridique
+       <code>not_reviewed</code> n'est pas une formalité en attente — il
+       signifie qu'aucun juriste n'a encore lu cette correspondance. Et une
+       exigence marquée <code>not_assessable</code> n'est pas une lacune que
+       NeoMundi n'a pas su combler : elle nomme quelque chose qu'aucune
+       mesure en exécution ne peut établir — un processus organisationnel,
+       un jugement humain, une proportionnalité.</p>
+  </div>
+
+  <div class="grid g3" style="margin-bottom:var(--s6)">
+    <div class="card"><div class="stat"><div><span class="v acc" id="s-total">—</span><div class="small">exigences mises en correspondance</div></div></div></div>
+    <div class="card"><div class="stat"><div><span class="v acc" id="s-part">—</span><div class="small">partiellement documentées</div></div></div></div>
+    <div class="card"><div class="stat"><div><span class="v acc" id="s-rev">—</span><div class="small">relues par un juriste, sur le total</div></div></div></div>
+  </div>
+
+  <div class="tw">
+    <table id="tbl">
+      <thead><tr><th>Exigence</th><th>Couverture</th><th>Relecture juridique</th><th>Méthode</th></tr></thead>
+      <tbody><tr><td colspan="4" class="loading">Chargement de coverage.json…</td></tr></tbody>
+    </table>
+  </div>
+
+  <div class="note" style="margin-top:var(--s7)">
+    <p><b>Source.</b> <code>../demo/data/coverage.json</code>, exactement le
+       fichier que sert la démonstration Evidence Pack EU AI Act — réutilisé
+       ici, pas dupliqué. Le statut de ce référentiel est lui-même
+       <code>proposed</code> ; c'est l'hypothèse technique de NeoMundi sur ce
+       que ses capacités peuvent apporter, pas une lecture juridique du
+       texte.</p>
+    <p><b>Un seul référentiel aujourd'hui.</b> Cette architecture est
+       construite pour s'étendre à d'autres référentiels réglementaires
+       (ISO 42001 et d'autres) ; seule la correspondance EU AI Act est
+       peuplée à ce jour.</p>
+  </div>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="hr"></div>
+    <p><a href="../capability-matrix/index.fr.html">← Capability Matrix</a> · <a href="../evidence-packs/index.fr.html">Evidence Packs →</a></p>
+  </div>
+</footer>
+
+<script>window.NEOMUNDI_LANG = "fr"; window.NEOMUNDI_I18N_BASE = "../assets/i18n/";</script>
+<script src="../assets/site.js"></script>
+<script src="../assets/i18n.js"></script>
+<script>
+(async function () {
+  initLanguageBanner("index.html");
+  document.getElementById("lang-en-link").onclick = () => rememberLanguageChoice("en");
+
+  const tbody = document.querySelector("#tbl tbody");
+  let data;
+  try {
+    [data] = await Promise.all([fetchJSON("../demo/data/coverage.json"), loadDataTranslations()]);
+  } catch (e) {
+    tbody.innerHTML = `<tr><td colspan="4"></td></tr>`;
+    renderLoadError(tbody.closest("table").parentElement, "../demo/data/coverage.json", e);
+    return;
+  }
+
+  const reqs = data.requirements;
+  document.getElementById("s-total").textContent = reqs.length;
+  document.getElementById("s-part").textContent = data.counts_v3.partially_documented;
+  const reviewed = data.mapping.legal_review.reviewed + data.mapping.legal_review.reviewed_with_reservations;
+  document.getElementById("s-rev").textContent = `${reviewed} / ${reqs.length}`;
+
+  const LEVEL_LABEL = {
+    documented_by_measurement: "Documentée",
+    partially_documented: "Partiellement documentée",
+    not_covered: "Non couverte",
+    not_assessable: "Non évaluable",
+  };
+  const REVIEW_LABEL = {
+    not_reviewed: "Non relue",
+    reviewed: "Relue",
+    reviewed_with_reservations: "Relue avec réserves",
+    no_mapping_entry: "Aucune correspondance",
+  };
+
+  tbody.innerHTML = reqs.map(r => `<tr>
+    <td class="mono">${esc(r.requirement)}</td>
+    <td>${pill(r.level_v3, LEVEL_LABEL[r.level_v3] || r.level_v3)}</td>
+    <td>${pill(r.legal_review === "reviewed" ? "demontre" : "non_teste", REVIEW_LABEL[r.legal_review] || r.legal_review)}</td>
+    <td class="small" style="max-width:480px">${esc(td(r.requirement, "method", r.method || "").slice(0, 160))}${td(r.requirement, "method", r.method || "").length>160?"…":""}</td>
+  </tr>`).join("");
+})();
+</script>
+</body>
+</html>

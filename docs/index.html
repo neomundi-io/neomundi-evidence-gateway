@@ -22,6 +22,7 @@
       <a href="measure-runtime/">Runtime</a>
       <a href="connectors/">Connectors</a>
       <a href="quickstart/">Quickstart</a>
+      <span class="bar-lang"><a href="index.html" class="on" aria-current="true">EN</a> · <a href="index.fr.html" id="lang-fr-link">FR</a></span>
     </nav>
   </div>
 </header>
@@ -39,7 +40,7 @@
       can do today, where the proof lives, and the shortest path to trying it.
     </p>
     <div class="cta-row">
-      <a class="btn primary" href="../demo/">See the EU AI Act Evidence Pack demo</a>
+      <a class="btn primary" href="demo/">See the EU AI Act Evidence Pack demo</a>
       <a class="btn ghost" href="quickstart/">Developer quickstart →</a>
     </div>
   </div>
@@ -137,7 +138,7 @@
       <div class="card">
         <h3 class="hd">Open the demonstration</h3>
         <p class="small" style="margin-bottom:var(--s4)">Explore every observation, the coverage matrix, and download the original pack.</p>
-        <a class="btn primary" href="../demo/">Open the demo →</a>
+        <a class="btn primary" href="demo/">Open the demo →</a>
       </div>
       <div class="card">
         <h3 class="hd">Verify independently</h3>
@@ -196,6 +197,11 @@
     console.warn("stats unavailable:", e);
   }
 })();
+</script>
+<script src="assets/i18n.js"></script>
+<script>
+initLanguageBanner("index.fr.html");
+document.getElementById("lang-fr-link").onclick=function(){try{localStorage.setItem("neomundi-lang","fr");}catch(e){}};
 </script>
 </body>
 </html>

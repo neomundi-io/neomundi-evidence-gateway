@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connectors &amp; SDK — NeoMundi</title>
+<meta name="description" content="Connecteurs publiés pour LangChain, LiteLLM, MLflow, OpenTelemetry, Langfuse, Google ADK, OpenAI Agents, Microsoft Agent Framework et d'autres — avec des niveaux de preuve réels, pas des affirmations.">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="../index.fr.html">Neo<span>Mundi</span></a>
+    <nav>
+      <a href="../overview/index.fr.html">Aperçu</a>
+      <a href="../topologies/index.fr.html">Topologies</a>
+      <a href="../capability-matrix/index.fr.html">Capacités</a>
+      <a href="../evidence-coverage/index.fr.html">Couverture</a>
+      <a href="../evidence-packs/index.fr.html">Packs</a>
+      <a href="../verify/index.fr.html">Vérifier</a>
+      <a href="../measure-runtime/index.fr.html">Exécution</a>
+      <a href="../connectors/index.fr.html" class="on">Connecteurs</a>
+      <a href="../quickstart/index.fr.html">Démarrage</a>
+      <span class="bar-lang"><a href="index.html" id="lang-en-link">EN</a> · <a href="index.fr.html" class="on" aria-current="true">FR</a></span>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <div class="hero compact">
+    <div class="kicker">08 · Connectors &amp; SDK</div>
+    <h1 class="sm">Branchez-vous au point d'accroche <u>que vous avez déjà</u></h1>
+    <p class="lede">
+      Si votre application utilise déjà l'un de ces hôtes, vous n'avez pas à
+      parler vous-même le contrat de NeoMundi. Le niveau de preuve est
+      calculé par la CI contre une preuve commitée, pas affirmé dans un
+      README.
+    </p>
+    <div class="cta-row">
+      <a class="btn primary" href="https://github.com/neomundi-io/neomundi-integrations/blob/main/CATALOG.md">Catalogue complet →</a>
+      <a class="btn ghost" href="https://pypi.org/project/neomundi/">pip install neomundi →</a>
+    </div>
+  </div>
+
+  <div id="list" class="loading">Chargement des intégrations…</div>
+
+  <div class="note" style="margin-top:var(--s7)">
+    <p><b>Ce que E2 signifie réellement.</b> La CI ouvre un fichier de preuve
+       sous le répertoire <code>evidence/</code> de l'intégration et compare
+       ses nombres à ce que le manifeste affirme — des appels réels exécutés
+       contre cette API, relus comme persistés. E1 signifie des tests hors
+       ligne seulement : aucun appel réel encore.</p>
+    <p><b>Source.</b> Ce tableau réutilise
+       <code>../demo/data/integrations.json</code> — la même copie de
+       <code>neomundi-integrations/registry.json</code> que sert déjà la
+       démonstration EU AI Act. Ni dupliquée, ni retapée.</p>
+  </div>
+
+  <div class="note" style="border-left-color:var(--muted)">
+    <p><b>n8n est documenté, pas encore installable.</b> Le connecteur n8n
+       est qualifié E2 contre la production, mais son paquet npm n'est pas
+       publié — l'installer aujourd'hui exige un clone local et une
+       construction. Voir le catalogue complet pour la commande exacte.</p>
+  </div>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="hr"></div>
+    <p><a href="../measure-runtime/index.fr.html">← Measure Runtime</a> · <a href="../quickstart/index.fr.html">Quickstart →</a></p>
+  </div>
+</footer>
+
+<script>window.NEOMUNDI_LANG = "fr"; window.NEOMUNDI_I18N_BASE = "../assets/i18n/";</script>
+<script src="../assets/site.js"></script>
+<script src="../assets/i18n.js"></script>
+<script>
+(async function () {
+  initLanguageBanner("index.html");
+  document.getElementById("lang-en-link").onclick = () => rememberLanguageChoice("en");
+
+  const list = document.getElementById("list");
+  let data;
+  try {
+    [data] = await Promise.all([fetchJSON("../demo/data/integrations.json"), loadDataTranslations()]);
+  } catch (e) {
+    renderLoadError(list, "../demo/data/integrations.json", e);
+    return;
+  }
+  const items = data.integrations || [];
+  const EVIDENCE_PILL = { e0: "p-off", e1: "p-warn", e2: "p-ok", e3: "p-ok" };
+  list.innerHTML = `<div class="grid g3">${items.map(i => {
+    const desc = td(i.slug, "what_it_is", i.technology?.what_it_is || "");
+    return `
+    <div class="card">
+      <div class="lbl">${esc((i.maturity || "").toUpperCase())}</div>
+      <h3 class="hd" style="margin-top:6px">${esc(i.name)}</h3>
+      <p class="small" style="margin:0 0 var(--s3)">${esc(desc.slice(0, 140))}${desc.length>140?"…":""}</p>
+      <div style="margin-bottom:var(--s3)">
+        <span class="pill ${EVIDENCE_PILL[i.evidence?.level] || "p-off"}">${esc((i.evidence?.level || "").toUpperCase())}</span>
+        ${i.package?.pypi_url ? `<span class="pill p-off">${esc(i.package.name)}</span>` : `<span class="pill p-off">non publié</span>`}
+      </div>
+      ${i.package?.pypi_url ? `<a class="btn ghost" style="padding:7px 12px;font-size:.8rem" href="${esc(i.package.pypi_url)}">Voir sur PyPI →</a>` : ""}
+    </div>`;
+  }).join("")}</div>`;
+})();
+</script>
+</body>
+</html>

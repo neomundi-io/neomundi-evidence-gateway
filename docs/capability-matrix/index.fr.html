@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capability Matrix — NeoMundi</title>
+<meta name="description" content="Le registre canonique des capacités de NeoMundi, par domaine et par niveau de qualification, avec la distinction déclaré / comptabilisé gardée visible.">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="../index.fr.html">Neo<span>Mundi</span></a>
+    <nav>
+      <a href="../overview/index.fr.html">Aperçu</a>
+      <a href="../topologies/index.fr.html">Topologies</a>
+      <a href="../capability-matrix/index.fr.html" class="on">Capacités</a>
+      <a href="../evidence-coverage/index.fr.html">Couverture</a>
+      <a href="../evidence-packs/index.fr.html">Packs</a>
+      <a href="../verify/index.fr.html">Vérifier</a>
+      <a href="../measure-runtime/index.fr.html">Exécution</a>
+      <a href="../connectors/index.fr.html">Connecteurs</a>
+      <a href="../quickstart/index.fr.html">Démarrage</a>
+      <span class="bar-lang"><a href="index.html" id="lang-en-link">EN</a> · <a href="index.fr.html" class="on" aria-current="true">FR</a></span>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <div class="hero compact">
+    <div class="kicker">03 · Capability Matrix</div>
+    <h1 class="sm">Ce que NeoMundi sait réellement faire — <u>et sur quoi chaque affirmation repose</u></h1>
+    <p class="lede">
+      C'est le registre que NeoMundi utilise lui-même pour décider ce qu'il
+      est honnête d'affirmer. Chaque capacité nomme ce qu'elle produit,
+      comment elle est qualifiée, et ses limites réelles. Une capacité
+      déclarée mais sans témoin résolvable est montrée comme
+      <code>non_qualifie</code> — gardée visible, exclue du total
+      comptabilisé.
+    </p>
+  </div>
+
+  <div class="grid g3" style="margin-bottom:var(--s6)">
+    <div class="card"><div class="stat"><div><span class="v acc" id="s-decl">—</span><div class="small">déclarées</div></div></div></div>
+    <div class="card"><div class="stat"><div><span class="v acc" id="s-cnt">—</span><div class="small">comptabilisées</div></div></div></div>
+    <div class="card"><div class="stat"><div><span class="v acc" id="s-dom">—</span><div class="small">domaines, tous occupés</div></div></div></div>
+  </div>
+
+  <div class="ctrls">
+    <div>
+      <label class="lbl" for="f-domaine">Domaine</label>
+      <select id="f-domaine"><option value="">Tous</option></select>
+    </div>
+    <div>
+      <label class="lbl" for="f-qual">Qualification</label>
+      <select id="f-qual"><option value="">Toutes</option></select>
+    </div>
+    <div style="margin-left:auto" class="small" id="count">—</div>
+  </div>
+
+  <div id="list" class="loading">Chargement de capabilities.json…</div>
+
+  <div class="note" style="margin-top:var(--s7)">
+    <p><b>Comment une capacité est qualifiée.</b>
+       <code>qualifie_sur_contrat_servi</code> — la surface est dans un
+       contrat que l'API sert réellement, surveillé par un test.
+       <code>qualifie_par_test</code> — un test nommé la surveille, sans
+       contrat servi derrière. <code>qualifie_par_cas_fige</code> — un cas de
+       test figé existe, avec son verdict attendu. <code>non_qualifie</code>
+       — aucun témoin résolvable : la capacité est déclarée pour être vue, et
+       elle n'est pas comptabilisée.</p>
+    <p><b>Source.</b> Projection par liste blanche du registre canonique, via
+       <code>tools/generate_public_data.py</code>. Les pointeurs de témoins
+       internes, le routage de production et les noms de service sont
+       exclus à dessein ; la description, le domaine, le niveau de
+       qualification, le niveau d'automatisation et chaque limitation ne le
+       sont pas.</p>
+  </div>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="hr"></div>
+    <p><a href="../topologies/index.fr.html">← Topologies</a> · <a href="../evidence-coverage/index.fr.html">Evidence Coverage →</a></p>
+  </div>
+</footer>
+
+<script>window.NEOMUNDI_LANG = "fr"; window.NEOMUNDI_I18N_BASE = "../assets/i18n/";</script>
+<script src="../assets/site.js"></script>
+<script src="../assets/i18n.js"></script>
+<script>
+(async function () {
+  initLanguageBanner("index.html");
+  document.getElementById("lang-en-link").onclick = () => rememberLanguageChoice("en");
+
+  const list = document.getElementById("list");
+  const count = document.getElementById("count");
+  const fDom = document.getElementById("f-domaine");
+  const fQual = document.getElementById("f-qual");
+  let data;
+  try {
+    [data] = await Promise.all([fetchJSON("../data/capabilities.json"), loadDataTranslations()]);
+  } catch (e) {
+    renderLoadError(list, "../data/capabilities.json", e);
+    return;
+  }
+
+  document.getElementById("s-decl").textContent = data.decomptes.declarees;
+  document.getElementById("s-cnt").textContent = data.decomptes.comptabilisees;
+  document.getElementById("s-dom").textContent = Object.keys(data.decomptes.par_domaine).length;
+
+  const domaines = Object.keys(data.decomptes.par_domaine).sort();
+  for (const d of domaines) fDom.insertAdjacentHTML("beforeend", `<option value="${esc(d)}">${esc(d)} (${data.decomptes.par_domaine[d]})</option>`);
+  const quals = Object.keys(data.decomptes.par_qualification).sort();
+  for (const q of quals) fQual.insertAdjacentHTML("beforeend", `<option value="${esc(q)}">${esc(q)} (${data.decomptes.par_qualification[q]})</option>`);
+
+  function render() {
+    const dom = fDom.value, qual = fQual.value;
+    const rows = data.capacites.filter(c =>
+      (!dom || c.domaine === dom) && (!qual || c.qualification === qual)
+    );
+    count.textContent = `${rows.length} / ${data.capacites.length} capacités`;
+    if (!rows.length) { list.innerHTML = '<p class="small">Aucune capacité ne correspond à ces filtres.</p>'; return; }
+    list.innerHTML = `<div class="grid g2">${rows.map(c => `
+      <div class="card">
+        <div class="lbl">${esc(c.domaine)} · <span class="mono">${esc(c.id)}</span></div>
+        <h3 class="hd" style="margin-top:6px">${esc(td(c.id, "libelle", c.libelle))}</h3>
+        <p class="small" style="margin:0 0 var(--s3)">${esc(td(c.id, "sait_faire", c.sait_faire || ""))}</p>
+        <div style="margin-bottom:var(--s3)">${pill(c.qualification)} <span class="pill p-off">${esc(c.automatisation || "")}</span></div>
+        ${(c.limites || []).length ? `<ul class="tight small">${c.limites.map((l, i) => `<li>${esc(td(c.id, `limites.${i}`, l))}</li>`).join("")}</ul>` : ""}
+      </div>`).join("")}</div>`;
+  }
+
+  fDom.onchange = render; fQual.onchange = render;
+  render();
+})();
+</script>
+</body>
+</html>
