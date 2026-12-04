@@ -139,6 +139,13 @@ jobs:
       - name: Le hub -- neuf rubriques, aucune fuite, aucun lien mort, manifeste a jour
         run: python tests/test_hub_publique.py
 
+      # 🔴 BILINGUE FR/EN, refonte 2026-12-04 -- deux controles neufs.
+      - name: Le dictionnaire bilingue ne diverge jamais de sa source canonique, dans aucune des deux langues
+        run: python tests/test_i18n_data.py
+
+      - name: Chaque page EN a son jumeau FR, le selecteur partout, la langue declaree avant le script partage
+        run: python tests/test_i18n_pages.py
+
       # 🔴 L ANCRAGE DE LA COMPOSITION, ET SEIZE FALSIFICATIONS CONTRE LUI.
       #
       # Avant cette garantie, le pack public ampute de DIX observations --
