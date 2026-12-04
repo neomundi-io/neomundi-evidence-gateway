@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verify — NeoMundi</title>
+<meta name="description" content="Vérifiez un Evidence Pack NeoMundi de façon indépendante — sans compte, sans clé, bibliothèque standard seule. Quatre commandes.">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="../index.fr.html">Neo<span>Mundi</span></a>
+    <nav>
+      <a href="../overview/index.fr.html">Aperçu</a>
+      <a href="../topologies/index.fr.html">Topologies</a>
+      <a href="../capability-matrix/index.fr.html">Capacités</a>
+      <a href="../evidence-coverage/index.fr.html">Couverture</a>
+      <a href="../evidence-packs/index.fr.html">Packs</a>
+      <a href="../verify/index.fr.html" class="on">Vérifier</a>
+      <a href="../measure-runtime/index.fr.html">Exécution</a>
+      <a href="../connectors/index.fr.html">Connecteurs</a>
+      <a href="../quickstart/index.fr.html">Démarrage</a>
+      <span class="bar-lang"><a href="index.html" id="lang-en-link">EN</a> · <a href="index.fr.html" class="on" aria-current="true">FR</a></span>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <div class="hero compact">
+    <div class="kicker">06 · Verify</div>
+    <h1 class="sm">Vérifiez notre preuve <u>vous-même</u></h1>
+    <p class="lede">
+      Le vérificateur est public, bibliothèque standard seule, et ne fait pas
+      confiance au moteur qui a produit ce qu'il vérifie. Il établit
+      l'intégrité et l'authenticité — jamais la vérité de ce qui a été
+      mesuré.
+    </p>
+    <div class="cta-row">
+      <a class="btn primary" href="https://pypi.org/project/neomundi-evidence-verify/">pip install neomundi-evidence-verify →</a>
+      <a class="btn ghost" href="https://github.com/neomundi-io/neomundi-evidence-gateway/tree/main/verifier">Lire la source →</a>
+    </div>
+  </div>
+
+  <div class="grid g2" style="margin-bottom:var(--s7)">
+    <div class="card">
+      <div class="lbl">Deux implémentations indépendantes</div>
+      <h3 class="hd">Python &amp; Rust</h3>
+      <p class="small">Le vérificateur Rust ne réimplémente pas Ed25519 — il utilise <code>ed25519-dalek</code> — et sa seule dépendance est vérifiable sans compiler.</p>
+    </div>
+    <div class="card">
+      <div class="lbl">Un corpus public gelé</div>
+      <h3 class="hd">50 cas, 7 familles, 172 entrées couvertes par empreinte</h3>
+      <p class="small">Un cas d'archive altérée et un cas valide, côte à côte, pour voir à la fois un PASS et un FAIL correctement refusé.</p>
+    </div>
+  </div>
+
+  <div class="sec-head">
+    <h2>Quatre commandes</h2>
+    <p>Exécutées contre le corpus publié. Aucun appel réseau hormis l'installation du paquet.</p>
+  </div>
+
+  <div class="card mono" style="white-space:pre-wrap;line-height:1.7;margin-bottom:var(--s6)">
+# 1. le corpus est intact, a l octet
+cd conformance &amp;&amp; sha256sum --check SHA256SUMS
+<span class="small" style="color:var(--muted)"># 172/172 OK attendu</span>
+
+# 2. executer le verificateur Python contre tout le corpus
+python3 runners/run.py --verifier python
+<span class="small" style="color:var(--muted)"># 40 PASS, 10 AMBIGUOUS attendus</span>
+
+# 3. un artefact valide passe
+cd .. &amp;&amp; python3 verify.py conformance/fixtures/A-valid/A-05-archive-valid/archive.zip
+<span class="small" style="color:var(--muted)"># code de sortie 0</span>
+
+# 4. un artefact altere est correctement refuse
+python3 verify.py conformance/fixtures/D-tampered/D-10-archive-member-tampered/archive.zip
+echo $?
+<span class="small" style="color:var(--muted)"># code de sortie 1 : un controle a ECHOUE, volontairement</span>
+  </div>
+
+  <div class="note">
+    <p><b>Ce qui reste privé, et pourquoi c'est la bonne frontière.</b> La
+       génération de clé, la signature, l'horodatage et la publication du
+       magasin de confiance vivent dans le moteur privé — rien ici ne peut
+       forger une signature. Ce qui est public est tout ce qui <em>lit et
+       juge</em> : la spécification, le corpus, et deux vérificateurs qui ne
+       font pas confiance au moteur qui a produit ce qu'ils vérifient.</p>
+  </div>
+
+  <div class="note" style="border-left-color:var(--muted)">
+    <p><b>Vérifier spécifiquement l'Evidence Pack publié.</b> Voir
+       <a href="../evidence-packs/index.fr.html">Evidence Packs</a> pour les
+       fichiers réels, ou directement le
+       <a href="https://neomundi-io.github.io/neomundi-evidence-gateway/demo/#verify">vérificateur dans le navigateur</a>
+       sur la page de démonstration.</p>
+  </div>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="hr"></div>
+    <p><a href="../evidence-packs/index.fr.html">← Evidence Packs</a> · <a href="../measure-runtime/index.fr.html">Measure Runtime →</a></p>
+  </div>
+</footer>
+<script>window.NEOMUNDI_LANG = "fr";</script>
+<script src="../assets/i18n.js"></script>
+<script>
+initLanguageBanner("index.html");
+document.getElementById("lang-en-link").onclick=function(){try{localStorage.setItem("neomundi-lang","en");}catch(e){}};
+</script>
+</body>
+</html>

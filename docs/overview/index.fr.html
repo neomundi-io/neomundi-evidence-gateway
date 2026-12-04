@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aperçu — NeoMundi</title>
+<meta name="description" content="L'architecture fonctionnelle de NeoMundi, en une page : mesure, provenance, Evidence Packs, vérification indépendante.">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="../index.fr.html">Neo<span>Mundi</span></a>
+    <nav>
+      <a href="../overview/index.fr.html" class="on">Aperçu</a>
+      <a href="../topologies/index.fr.html">Topologies</a>
+      <a href="../capability-matrix/index.fr.html">Capacités</a>
+      <a href="../evidence-coverage/index.fr.html">Couverture</a>
+      <a href="../evidence-packs/index.fr.html">Packs</a>
+      <a href="../verify/index.fr.html">Vérifier</a>
+      <a href="../measure-runtime/index.fr.html">Exécution</a>
+      <a href="../connectors/index.fr.html">Connecteurs</a>
+      <a href="../quickstart/index.fr.html">Démarrage</a>
+      <span class="bar-lang"><a href="index.html" id="lang-en-link">EN</a> · <a href="index.fr.html" class="on" aria-current="true">FR</a></span>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <div class="hero compact">
+    <div class="kicker">01 · Aperçu</div>
+    <h1 class="sm">Une seule couche de mesure. <u>Vérifiable à chaque étape.</u></h1>
+    <p class="lede">
+      NeoMundi se connecte aux systèmes d'IA que vous utilisez déjà, mesure
+      leur comportement en exécution, et transforme cette mesure en une
+      preuve qu'un tiers peut vérifier de façon indépendante — sans compte,
+      sans clé, et sans avoir à nous croire.
+    </p>
+  </div>
+
+  <div class="sec-head">
+    <h2>La chaîne, de bout en bout</h2>
+    <p>Chaque flèche ci-dessous est une page de ce site — suivez-la jusqu'à la preuve.</p>
+  </div>
+
+  <pre class="mermaid" style="margin-bottom:var(--s7)">
+flowchart LR
+  A[Votre pile d IA] -->|connecteur ou appel REST| B[API de mesure]
+  B -->|signaux + provenance| C[Evidence Pack]
+  C -->|correspondance de couverture| D[Couverture reglementaire]
+  C -->|attestation signee| E[Verificateur independant]
+  E -->|sans compte, sans cle| F[N importe qui]
+  </pre>
+
+  <div class="grid g2" style="margin-bottom:var(--s7)">
+    <div class="card">
+      <div class="lbl">Ce que NeoMundi mesure</div>
+      <h3 class="hd">Des signaux d'exécution, pas la logique applicative</h3>
+      <p class="small">Décompte de jetons, latence, signaux de stabilité et provenance — chacun avec son propre état de disponibilité. Un signal non mesuré n'est jamais publié comme un nombre. La politique et son application restent du côté de votre application.</p>
+    </div>
+    <div class="card">
+      <div class="lbl">Ce qu'est un Evidence Pack</div>
+      <h3 class="hd">Une contribution documentaire, jamais un verdict</h3>
+      <p class="small">Un artefact signé et téléchargeable qui met en correspondance des mesures observées avec les exigences d'un référentiel réglementaire — chaque lacune nommée, jamais masquée derrière un nombre arrondi.</p>
+    </div>
+  </div>
+
+  <div class="sec-head">
+    <h2>Où chaque affirmation est étayée</h2>
+  </div>
+  <div class="grid g3" style="margin-bottom:var(--s7)">
+    <a class="card link" href="../topologies/index.fr.html">
+      <h3 class="hd">Qualification, par topologie</h3>
+      <p class="small">Quelles combinaisons connecteur × hébergement sont démontrées, refusées, ou non testées — à leur niveau de preuve réel.</p>
+    </a>
+    <a class="card link" href="../capability-matrix/index.fr.html">
+      <h3 class="hd">Capacités, par domaine</h3>
+      <p class="small">Ce que NeoMundi sait faire aujourd'hui, et exactement quel témoin étaye chaque affirmation.</p>
+    </a>
+    <a class="card link" href="../verify/index.fr.html">
+      <h3 class="hd">Vérification indépendante</h3>
+      <p class="small">Deux implémentations, un corpus public gelé, une confiance nulle dans le moteur qui a produit ce qu'elles vérifient.</p>
+    </a>
+  </div>
+
+  <div class="note">
+    <p><b>Ce que NeoMundi n'est pas.</b> Ni un certificateur de conformité, ni
+       un moteur de politique, ni un substitut à une relecture juridique.
+       Chaque correspondance réglementaire de ce site documente une
+       contribution technique — jamais un verdict de conformité.</p>
+  </div>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="hr"></div>
+    <p><a href="../index.fr.html">← Accueil</a> · <a href="../topologies/index.fr.html">Topologies →</a></p>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: "dark" });</script>
+<script>window.NEOMUNDI_LANG = "fr";</script>
+<script src="../assets/i18n.js"></script>
+<script>
+initLanguageBanner("index.html");
+document.getElementById("lang-en-link").onclick=function(){try{localStorage.setItem("neomundi-lang","en");}catch(e){}};
+</script>
+</body>
+</html>

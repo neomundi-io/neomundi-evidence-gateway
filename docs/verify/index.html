@@ -22,6 +22,7 @@
       <a href="../measure-runtime/">Runtime</a>
       <a href="../connectors/">Connectors</a>
       <a href="../quickstart/">Quickstart</a>
+      <span class="bar-lang"><a href="index.html" class="on" aria-current="true">EN</a> · <a href="index.fr.html" id="lang-fr-link">FR</a></span>
     </nav>
   </div>
 </header>
@@ -106,5 +107,10 @@ echo $?
     <p><a href="../evidence-packs/">← Evidence Packs</a> · <a href="../measure-runtime/">Measure Runtime →</a></p>
   </div>
 </footer>
+<script src="../assets/i18n.js"></script>
+<script>
+initLanguageBanner("index.fr.html");
+document.getElementById("lang-fr-link").onclick=function(){try{localStorage.setItem("neomundi-lang","fr");}catch(e){}};
+</script>
 </body>
 </html>
