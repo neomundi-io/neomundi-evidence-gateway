@@ -76,6 +76,14 @@
        internes (hôtes locaux, modèles locaux) et les références à des
        documents privés sont délibérément exclus ; tout autre champ, y
        compris chaque limitation, est repris mot pour mot.</p>
+    <p><b>Correspondance réglementaire.</b> Chaque topologie nomme déjà les
+       capacités qu'elle exerce (<code>references.capacites</code>). Une ligne
+       ci-dessous n'affiche un article EU AI Act que si l'une de ces capacités
+       exactes est elle-même citée, pour cet article, par la page
+       <a href="../evidence-coverage/index.fr.html">Evidence Coverage</a> —
+       rien de nouveau n'est affirmé ici : qu'une topologie exerce une
+       capacité ne signifie pas, en soi, que cette topologie a servi à
+       produire la preuve réglementaire de cet article.</p>
   </div>
 
 </div>
@@ -108,6 +116,24 @@
     return;
   }
 
+  const capToArticles = {};
+  try {
+    const cov = await fetchJSON("../demo/data/coverage-113.json");
+    for (const a of cov.articles) {
+      if (a.categorie !== "vert") continue;
+      for (const c of a.capacites || []) {
+        (capToArticles[c] = capToArticles[c] || []).push(a.numero);
+      }
+    }
+  } catch (e) { /* enrichissement non bloquant */ }
+
+  function articlesFor(topo) {
+    const caps = (topo.references && topo.references.capacites) || [];
+    const arts = new Set();
+    for (const c of caps) for (const n of (capToArticles[c] || [])) arts.add(n);
+    return [...arts].sort((a, b) => a - b);
+  }
+
   const integrations = [...new Set(data.topologies.map(t => t.integration))].sort();
   for (const i of integrations) fInteg.insertAdjacentHTML("beforeend", `<option value="${esc(i)}">${esc(i)}</option>`);
   const etats = [...new Set(data.topologies.map(t => t.etat_de_qualification?.etat))].filter(Boolean).sort();
@@ -122,16 +148,18 @@
     count.textContent = `${rows.length} / ${data.topologies.length} topologies`;
     if (!rows.length) { list.innerHTML = '<p class="small">Aucune topologie ne correspond à ces filtres.</p>'; return; }
     list.innerHTML = `<div class="tw"><table>
-      <thead><tr><th>Intégration</th><th>Topologie</th><th>Statut</th><th>Niveau de preuve</th><th>Périmètre</th></tr></thead>
+      <thead><tr><th>Intégration</th><th>Topologie</th><th>Statut</th><th>Niveau de preuve</th><th>Périmètre</th><th>EU AI Act</th></tr></thead>
       <tbody>${rows.map(t => {
         const eq = t.etat_de_qualification || {};
+        const arts = articlesFor(t);
         return `<tr>
           <td>${esc(t.integration)}</td>
           <td><div style="font-weight:700">${esc(td(t.id, "libelle", t.libelle || t.id))}</div>
               <div class="small mono">${esc(t.id)}</div></td>
           <td>${pill(eq.etat)}</td>
           <td class="small">${esc((eq.niveau_de_preuve || "").toUpperCase())}</td>
-          <td class="small" style="max-width:420px">${esc(td(t.id, "perimetre", eq.perimetre || ""))}</td>
+          <td class="small" style="max-width:360px">${esc(td(t.id, "perimetre", eq.perimetre || ""))}</td>
+          <td class="small">${arts.length ? `art. ${arts.join(", ")}` : "—"}</td>
         </tr>`;
       }).join("")}</tbody>
     </table></div>`;

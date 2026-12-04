@@ -31,6 +31,13 @@ const ETAT_PILL = {
   non_supporte: "p-warn",
   non_teste: "p-off",
   non_qualifie: "p-off",
+  // 113-article sweep (coverage-113.json) and its experimental-proof split.
+  vert: "p-ok",
+  valide: "p-ok",
+  a_demontrer: "p-warn",
+  capacite_manquante: "p-warn",
+  demonstration_a_faire: "p-off",
+  hors_perimetre: "p-off",
 };
 
 function pill(value, label) {
