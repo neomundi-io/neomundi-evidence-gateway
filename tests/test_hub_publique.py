@@ -51,7 +51,15 @@ def controle_aucune_fuite_dans_le_hub() -> None:
 
 
 def controle_aucun_lien_interne_mort() -> None:
-    pages = [p for p in DOCS.rglob("index.html") if "demo" not in p.parts]
+    """GitHub Pages sert UNIQUEMENT docs/ comme racine. Un lien dont la
+    cible resolue existe sur le disque mais ECHAPPE a docs/ (via ../) est
+    mort en production meme si `.exists()` rend True -- piege reel paye le
+    2026-12-04 : le depot porte un demo/ A LA RACINE (demo.sh, sans rapport),
+    distinct de docs/demo/, et `href="../demo/"` depuis docs/index.html
+    resolvait vers CE demo/-la sans jamais etre scanne depuis le dehors.
+    """
+    docs_resolu = DOCS.resolve()
+    pages = list(DOCS.rglob("index*.html"))
     casses = []
     for page in pages:
         texte = page.read_text(encoding="utf-8")
@@ -60,10 +68,13 @@ def controle_aucun_lien_interne_mort() -> None:
             url = m.group(1)
             if url.startswith(("http://", "https://", "#", "mailto:")):
                 continue
-            if not (page.parent / url).resolve().exists():
-                casses.append(f"{page.relative_to(RACINE)} -> {url}")
+            cible = (page.parent / url).resolve()
+            if not cible.exists():
+                casses.append(f"{page.relative_to(RACINE)} -> {url} (absent)")
+            elif docs_resolu not in (cible, *cible.parents):
+                casses.append(f"{page.relative_to(RACINE)} -> {url} (hors de docs/, donc hors de ce que Pages sert)")
     _dire("FAIL" if casses else "PASS",
-          "aucun lien interne mort dans les pages du hub (hors liens externes, non sondes ici)",
+          "aucun lien interne mort dans les pages du hub, et aucun n echappe a la racine servie par Pages",
           "; ".join(casses) if casses else f"{len(pages)} page(s), tous les liens internes resolvent")
 
 
