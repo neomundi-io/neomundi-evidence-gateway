@@ -78,6 +78,14 @@
        exclus à dessein ; la description, le domaine, le niveau de
        qualification, le niveau d'automatisation et chaque limitation ne le
        sont pas.</p>
+    <p><b>Correspondance réglementaire.</b> 24 de ces 41 capacités sont citées
+       par au moins un des 8 articles de l'EU AI Act présentant une
+       correspondance technique — une carte ci-dessous dit lesquels,
+       exactement comme le consigne la page
+       <a href="../evidence-coverage/index.fr.html">Evidence Coverage</a>.
+       Aucune qualification de capacité n'est modifiée par cette
+       correspondance ; une capacité non citée là ne contribue simplement à
+       aucun article aujourd'hui.</p>
   </div>
 
 </div>
@@ -110,6 +118,17 @@
     return;
   }
 
+  const capToArticles = {};
+  try {
+    const cov = await fetchJSON("../demo/data/coverage-113.json");
+    for (const a of cov.articles) {
+      if (a.categorie !== "vert") continue;
+      for (const c of a.capacites || []) {
+        (capToArticles[c] = capToArticles[c] || []).push(a.numero);
+      }
+    }
+  } catch (e) { /* enrichissement non bloquant */ }
+
   document.getElementById("s-decl").textContent = data.decomptes.declarees;
   document.getElementById("s-cnt").textContent = data.decomptes.comptabilisees;
   document.getElementById("s-dom").textContent = Object.keys(data.decomptes.par_domaine).length;
@@ -133,6 +152,7 @@
         <p class="small" style="margin:0 0 var(--s3)">${esc(td(c.id, "sait_faire", c.sait_faire || ""))}</p>
         <div style="margin-bottom:var(--s3)">${pill(c.qualification)} <span class="pill p-off">${esc(c.automatisation || "")}</span></div>
         ${(c.limites || []).length ? `<ul class="tight small">${c.limites.map((l, i) => `<li>${esc(td(c.id, `limites.${i}`, l))}</li>`).join("")}</ul>` : ""}
+        ${capToArticles[c.id] ? `<p class="small" style="margin-top:var(--s3)"><b>EU AI Act :</b> art. ${capToArticles[c.id].sort((x,y)=>x-y).join(", ")} <a href="../evidence-coverage/index.fr.html">→</a></p>` : ""}
       </div>`).join("")}</div>`;
   }
 

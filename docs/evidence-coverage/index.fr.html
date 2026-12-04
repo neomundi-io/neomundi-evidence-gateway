@@ -53,6 +53,59 @@
        un jugement humain, une proportionnalité.</p>
   </div>
 
+  <div class="hero compact" style="padding-top:0">
+    <div class="kicker">Balayage exhaustif — 113 articles</div>
+    <h2 class="sm">Chaque article de l'acte de base, lu intégralement</h2>
+    <p class="lede">
+      Le tableau détaillé plus bas sur cette page documente les 41 exigences
+      extraites des 19 articles formellement instruits à ce jour. Cette
+      section se place au-dessus, pas à sa place : une relecture indépendante
+      des <b>113 articles</b> de l'acte de base, un par un, confrontés aux
+      <b>41 capacités</b> du registre — pas seulement les 19 déjà instruits.
+    </p>
+  </div>
+
+  <div class="grid g4" style="margin-bottom:var(--s3)">
+    <div class="card"><div class="stat"><div><span class="v acc" id="s113-vert">—</span><div class="small">articles avec correspondance technique, avec témoin</div></div></div></div>
+    <div class="card"><div class="stat"><div><span class="v acc" id="s113-exp">—</span><div class="small">appuyés par des données expérimentales réelles déjà mesurées</div></div></div></div>
+    <div class="card"><div class="stat"><div><span class="v acc" id="s113-pending">—</span><div class="small">capacité manquante ou démonstration restant à effectuer</div></div></div></div>
+    <div class="card"><div class="stat"><div><span class="v acc" id="s113-oos">—</span><div class="small">hors périmètre pour toute mesure en exécution</div></div></div></div>
+  </div>
+  <p class="small" id="s113-pct" style="margin:0 0 var(--s6)">—</p>
+
+  <div class="ctrls">
+    <div>
+      <label class="lbl" for="f113-cat">Catégorie</label>
+      <select id="f113-cat"><option value="">Toutes</option></select>
+    </div>
+    <div style="margin-left:auto" class="small" id="count113">—</div>
+  </div>
+
+  <div class="tw">
+    <table id="tbl113">
+      <thead><tr><th>Art.</th><th>Intitulé</th><th>Statut</th><th>Preuve expérimentale</th><th>Note</th></tr></thead>
+      <tbody><tr><td colspan="5" class="loading">Chargement de coverage-113.json…</td></tr></tbody>
+    </table>
+  </div>
+
+  <div id="cards113" style="margin-top:var(--s6)"></div>
+
+  <div class="note" style="margin-top:var(--s6)">
+    <p><b>Source.</b> <code>../demo/data/coverage-113.json</code>, un instantané
+       du fichier <code>EU_AI_ACT_NEOMUNDI.xlsx</code> (vérifié
+       indépendamment le 2026-12-04) — rien n'est recalculé sur cette page.
+       Cet instantané est natif en français ; la page anglaise affiche le
+       texte source français pour les 93 lignes hors périmètre (marquées
+       <code>[FR]</code>), plutôt qu'une cellule vide.</p>
+  </div>
+
+  <div class="note" style="margin-top:var(--s5)">
+    <p><b>Ci-dessous : la correspondance détaillée sur 19 articles.</b> 41
+       exigences, extraites et sourcées au paragraphe, avec leur propre statut
+       de relecture juridique — la couche plus fine sur laquelle s'appuie le
+       balayage ci-dessus.</p>
+  </div>
+
   <div class="grid g3" style="margin-bottom:var(--s6)">
     <div class="card"><div class="stat"><div><span class="v acc" id="s-total">—</span><div class="small">exigences mises en correspondance</div></div></div></div>
     <div class="card"><div class="stat"><div><span class="v acc" id="s-part">—</span><div class="small">partiellement documentées</div></div></div></div>
@@ -93,9 +146,96 @@
 <script src="../assets/site.js"></script>
 <script src="../assets/i18n.js"></script>
 <script>
+function pickLang113(entry, base) {
+  const en = entry[base + "_en"];
+  const fr = entry[base + "_fr"];
+  if (NEOMUNDI_LANG === "en") return en ? en : (fr ? fr + " [FR]" : "");
+  return fr || "";
+}
+
+async function render113() {
+  const tbody113 = document.querySelector("#tbl113 tbody");
+  const fCat = document.getElementById("f113-cat");
+  let data113;
+  try {
+    data113 = await fetchJSON("../demo/data/coverage-113.json");
+  } catch (e) {
+    tbody113.innerHTML = `<tr><td colspan="5"></td></tr>`;
+    renderLoadError(tbody113.closest("table").parentElement, "../demo/data/coverage-113.json", e);
+    return;
+  }
+  const d = data113.decomptes;
+  document.getElementById("s113-vert").textContent = d.vert;
+  document.getElementById("s113-exp").textContent = d.vert_preuve_experimentale_valide;
+  document.getElementById("s113-pending").textContent = d.demonstration_a_faire + d.capacite_manquante;
+  document.getElementById("s113-oos").textContent = d.hors_perimetre;
+  document.getElementById("s113-pct").textContent =
+    (NEOMUNDI_LANG === "en"
+      ? `${d.vert} / ${d.total_articles} articles (${d.pct_vert}%) show a technical match; ${d.vert_preuve_experimentale_valide} of those (${d.pct_vert_preuve_experimentale}%) are backed by real experimental data already measured.`
+      : `${d.vert} / ${d.total_articles} articles (${d.pct_vert}%) presentent une correspondance technique ; ${d.vert_preuve_experimentale_valide} d entre eux (${d.pct_vert_preuve_experimentale}%) s appuient sur des donnees experimentales reelles deja mesurees.`);
+
+  const CAT_LABEL = {};
+  for (const a of data113.articles) CAT_LABEL[a.categorie] = NEOMUNDI_LANG === "en" ? a.categorie_label_en : a.categorie_label_fr;
+  for (const c of Object.keys(CAT_LABEL)) fCat.insertAdjacentHTML("beforeend", `<option value="${esc(c)}">${esc(CAT_LABEL[c])}</option>`);
+
+  function renderTable() {
+    const cat = fCat.value;
+    const rows = data113.articles.filter(a => !cat || a.categorie === cat);
+    document.getElementById("count113").textContent = `${rows.length} / ${data113.articles.length} articles`;
+    tbody113.innerHTML = rows.map(a => {
+      const statusPill = pill(a.categorie, CAT_LABEL[a.categorie]);
+      const expPill = a.categorie === "vert"
+        ? pill(a.preuve_experimentale, a.preuve_experimentale === "valide"
+            ? (NEOMUNDI_LANG === "en" ? "Validated" : "Validée")
+            : (NEOMUNDI_LANG === "en" ? "To demonstrate" : "À démontrer"))
+        : "—";
+      const note = a.categorie === "vert"
+        ? (a.preuve_experimentale === "valide" ? pickLang113(a, "contribution") : pickLang113(a, "raison"))
+        : pickLang113(a, "justification");
+      return `<tr>
+        <td class="mono">${a.numero}</td>
+        <td>${esc(a.intitule_officiel)}</td>
+        <td>${statusPill}</td>
+        <td>${expPill}</td>
+        <td class="small" style="max-width:420px">${esc(note.slice(0, 200))}${note.length > 200 ? "…" : ""}</td>
+      </tr>`;
+    }).join("");
+  }
+  fCat.onchange = renderTable;
+  renderTable();
+
+  const green = data113.articles.filter(a => a.categorie === "vert").sort((a, b) => a.numero - b.numero);
+  document.getElementById("cards113").innerHTML = `
+    <h3 class="hd">${NEOMUNDI_LANG === "en" ? "The 8 technical matches, in detail" : "Les 8 correspondances techniques, en détail"}</h3>
+    <div class="grid g2" style="margin-top:var(--s4)">
+    ${green.map(a => {
+      const valid = a.preuve_experimentale === "valide";
+      const badge = pill(a.preuve_experimentale, valid
+        ? (NEOMUNDI_LANG === "en" ? "✓ Experimental proof" : "✓ Preuve expérimentale")
+        : (NEOMUNDI_LANG === "en" ? "△ To demonstrate" : "△ À démontrer"));
+      return `<div class="card">
+        <div class="lbl">Art. ${a.numero} · ${badge}</div>
+        <h3 class="hd" style="margin-top:6px">${esc(a.intitule_officiel)}</h3>
+        <p class="small" style="margin:var(--s2) 0"><b>Obligation :</b> ${esc(pickLang113(a, "obligation"))}</p>
+        ${valid ? `
+          <p class="small" style="margin:var(--s2) 0"><b>Contribution :</b> ${esc(pickLang113(a, "contribution"))}</p>
+          <p class="small" style="margin:var(--s2) 0"><b>Données mesurées :</b> ${esc(pickLang113(a, "donnees"))}</p>
+          <p class="small" style="margin:var(--s2) 0"><b>Exemple :</b> ${esc(pickLang113(a, "exemple"))}</p>
+          <p class="small mono" style="margin:var(--s2) 0;word-break:break-word">${esc(a.source || "")}</p>
+          ${a.limite_fr ? `<p class="small" style="margin:var(--s2) 0;color:var(--warn)"><b>Limite :</b> ${esc(pickLang113(a, "limite"))}</p>` : ""}
+        ` : `
+          <p class="small" style="margin:var(--s2) 0">${esc(pickLang113(a, "raison"))}</p>
+        `}
+      </div>`;
+    }).join("")}
+    </div>`;
+}
+
 (async function () {
   initLanguageBanner("index.html");
   document.getElementById("lang-en-link").onclick = () => rememberLanguageChoice("en");
+
+  render113();
 
   const tbody = document.querySelector("#tbl tbody");
   let data;

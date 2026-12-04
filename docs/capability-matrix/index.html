@@ -75,6 +75,12 @@
        production routing and service names are excluded on purpose; the
        description, domain, qualification level, automation level and every
        limitation are not.</p>
+    <p><b>Regulatory cross-reference.</b> 24 of these 41 capabilities are
+       cited by at least one of the 8 EU AI Act articles with a technical
+       match — a card below says which, exactly as the
+       <a href="../evidence-coverage/">Evidence Coverage</a> page records it.
+       No capability's qualification is changed by this cross-reference; a
+       capability not cited there simply contributes to no article today.</p>
   </div>
 
 </div>
@@ -107,6 +113,21 @@
     return;
   }
 
+  // Regulatory cross-reference: which EU AI Act articles (with a technical
+  // match, per Evidence Coverage) each capability contributes to. Best
+  // effort -- if coverage-113.json is unreachable, cards simply omit the
+  // line rather than failing the whole page.
+  const capToArticles = {};
+  try {
+    const cov = await fetchJSON("../demo/data/coverage-113.json");
+    for (const a of cov.articles) {
+      if (a.categorie !== "vert") continue;
+      for (const c of a.capacites || []) {
+        (capToArticles[c] = capToArticles[c] || []).push(a.numero);
+      }
+    }
+  } catch (e) { /* non-fatal: regulatory cross-reference is an enrichment, not core data */ }
+
   document.getElementById("s-decl").textContent = data.decomptes.declarees;
   document.getElementById("s-cnt").textContent = data.decomptes.comptabilisees;
   document.getElementById("s-dom").textContent = Object.keys(data.decomptes.par_domaine).length;
@@ -130,6 +151,7 @@
         <p class="small" style="margin:0 0 var(--s3)">${esc(td(c.id, "sait_faire", c.sait_faire || ""))}</p>
         <div style="margin-bottom:var(--s3)">${pill(c.qualification)} <span class="pill p-off">${esc(c.automatisation || "")}</span></div>
         ${(c.limites || []).length ? `<ul class="tight small">${c.limites.map((l, i) => `<li>${esc(td(c.id, `limites.${i}`, l))}</li>`).join("")}</ul>` : ""}
+        ${capToArticles[c.id] ? `<p class="small" style="margin-top:var(--s3)"><b>EU AI Act:</b> art. ${capToArticles[c.id].sort((x,y)=>x-y).join(", ")} <a href="../evidence-coverage/">→</a></p>` : ""}
       </div>`).join("")}</div>`;
   }
 
