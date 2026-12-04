@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verify — NeoMundi</title>
+<meta name="description" content="Verify a NeoMundi Evidence Pack independently — no account, no key, standard library only. Four commands.">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="../index.html">Neo<span>Mundi</span></a>
+    <nav>
+      <a href="../overview/">Overview</a>
+      <a href="../topologies/">Topologies</a>
+      <a href="../capability-matrix/">Capabilities</a>
+      <a href="../evidence-coverage/">Coverage</a>
+      <a href="../evidence-packs/">Packs</a>
+      <a href="../verify/" class="on">Verify</a>
+      <a href="../measure-runtime/">Runtime</a>
+      <a href="../connectors/">Connectors</a>
+      <a href="../quickstart/">Quickstart</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <div class="hero compact">
+    <div class="kicker">06 · Verify</div>
+    <h1 class="sm">Check our evidence <u>yourself</u></h1>
+    <p class="lede">
+      The verifier is public, standard-library-only, and does not trust the
+      engine that produced what it checks. It establishes integrity and
+      authenticity — never the truth of what was measured.
+    </p>
+    <div class="cta-row">
+      <a class="btn primary" href="https://pypi.org/project/neomundi-evidence-verify/">pip install neomundi-evidence-verify →</a>
+      <a class="btn ghost" href="https://github.com/neomundi-io/neomundi-evidence-gateway/tree/main/verifier">Read the source →</a>
+    </div>
+  </div>
+
+  <div class="grid g2" style="margin-bottom:var(--s7)">
+    <div class="card">
+      <div class="lbl">Two independent implementations</div>
+      <h3 class="hd">Python &amp; Rust</h3>
+      <p class="small">The Rust verifier does not reimplement Ed25519 — it uses <code>ed25519-dalek</code> — and its one dependency is checkable without compiling.</p>
+    </div>
+    <div class="card">
+      <div class="lbl">A frozen public corpus</div>
+      <h3 class="hd">50 cases, 7 families, 172 digest-covered entries</h3>
+      <p class="small">A tampered-archive case and a valid case, side by side, so you can see both a PASS and a correctly-rejected FAIL.</p>
+    </div>
+  </div>
+
+  <div class="sec-head">
+    <h2>Four commands</h2>
+    <p>Run against the published corpus. No network call except installing the package.</p>
+  </div>
+
+  <div class="card mono" style="white-space:pre-wrap;line-height:1.7;margin-bottom:var(--s6)">
+# 1. the corpus is intact, byte for byte
+cd conformance &amp;&amp; sha256sum --check SHA256SUMS
+<span class="small" style="color:var(--muted)"># 172/172 OK expected</span>
+
+# 2. run the Python verifier against the whole corpus
+python3 runners/run.py --verifier python
+<span class="small" style="color:var(--muted)"># 40 PASS, 10 AMBIGUOUS expected</span>
+
+# 3. a valid artefact passes
+cd .. &amp;&amp; python3 verify.py conformance/fixtures/A-valid/A-05-archive-valid/archive.zip
+<span class="small" style="color:var(--muted)"># exit code 0</span>
+
+# 4. a tampered one is correctly refused
+python3 verify.py conformance/fixtures/D-tampered/D-10-archive-member-tampered/archive.zip
+echo $?
+<span class="small" style="color:var(--muted)"># exit code 1 : one control FAILED, on purpose</span>
+  </div>
+
+  <div class="note">
+    <p><b>What stays private, and why that is the right line.</b> Key
+       generation, signing, timestamping and trust-store publication live in
+       the private engine — nothing here can forge a signature. What is
+       public is everything that <em>reads and judges</em>: the specification,
+       the corpus, and two verifiers that do not trust the engine that
+       produced what they check.</p>
+  </div>
+
+  <div class="note" style="border-left-color:var(--muted)">
+    <p><b>Verify the published Evidence Pack specifically.</b> See
+       <a href="../evidence-packs/">Evidence Packs</a> for the actual files,
+       or jump straight to the
+       <a href="https://neomundi-io.github.io/neomundi-evidence-gateway/demo/#verify">in-browser verifier</a>
+       on the demo page.</p>
+  </div>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="hr"></div>
+    <p><a href="../evidence-packs/">← Evidence Packs</a> · <a href="../measure-runtime/">Measure Runtime →</a></p>
+  </div>
+</footer>
+</body>
+</html>

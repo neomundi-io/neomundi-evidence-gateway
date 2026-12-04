@@ -124,6 +124,21 @@ jobs:
       - name: La demonstration publique ne publie rien qu elle n ait suivi
         run: python tests/test_demo_publique.py
 
+      # 🔴 LE HUB DE NAVIGATION PUBLIQUE, refonte 2026-12-04 -- quatre controles
+      # neufs, aucun ne rejuge docs/demo/ (deja garde ci-dessus). Chacun est
+      # standard-library-only, sans reseau.
+      - name: Le generateur de donnees publiques exclut les champs sensibles, garde le reste
+        run: python tests/test_generation_publique.py
+
+      - name: Le scanner de fuite trouve un secret seme, et ne confond jamais une signature JWS
+        run: python tests/test_fuite.py
+
+      - name: Le generateur de manifeste reproduit a l octet le manifeste demo REELLEMENT publie
+        run: python tests/test_generation_manifeste.py
+
+      - name: Le hub -- neuf rubriques, aucune fuite, aucun lien mort, manifeste a jour
+        run: python tests/test_hub_publique.py
+
       # 🔴 L ANCRAGE DE LA COMPOSITION, ET SEIZE FALSIFICATIONS CONTRE LUI.
       #
       # Avant cette garantie, le pack public ampute de DIX observations --

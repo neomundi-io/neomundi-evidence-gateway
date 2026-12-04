@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Measure Runtime — NeoMundi</title>
+<meta name="description" content="What the NeoMundi Measurement API observes at runtime, and how an account activates it.">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="../index.html">Neo<span>Mundi</span></a>
+    <nav>
+      <a href="../overview/">Overview</a>
+      <a href="../topologies/">Topologies</a>
+      <a href="../capability-matrix/">Capabilities</a>
+      <a href="../evidence-coverage/">Coverage</a>
+      <a href="../evidence-packs/">Packs</a>
+      <a href="../verify/">Verify</a>
+      <a href="../measure-runtime/" class="on">Runtime</a>
+      <a href="../connectors/">Connectors</a>
+      <a href="../quickstart/">Quickstart</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <div class="hero compact">
+    <div class="kicker">07 · Measure Runtime</div>
+    <h1 class="sm">Measurement <u>in production</u>, not in a demo</h1>
+    <p class="lede">
+      The Measurement API supplies traceable observations and signal
+      provenance for downstream audit, quality and Evidence Pack workflows.
+      Policy and enforcement stay with your application — NeoMundi measures,
+      it does not decide for you.
+    </p>
+    <div class="cta-row">
+      <a class="btn primary" href="https://controltower.neomundi.io/welcome">Create an account →</a>
+      <a class="btn ghost" href="https://github.com/neomundi-io/neomundi-runtime-measurement">Read the contracts →</a>
+    </div>
+  </div>
+
+  <div class="grid g2" style="margin-bottom:var(--s6)">
+    <div class="card">
+      <div class="lbl">Two attachment points</div>
+      <h3 class="hd">REST and SSE</h3>
+      <p class="small">Post-call REST measurements, or the SSE generation proxy, to inform operational decisions — the instrument publishes the contract, not a dashboard verdict.</p>
+    </div>
+    <div class="card">
+      <div class="lbl">The rule that holds everywhere</div>
+      <h3 class="hd">A signal not measured is never published as a number</h3>
+      <p class="small">An unavailable signal has its own state. It is never silently replaced with a zero or a guess.</p>
+    </div>
+  </div>
+
+  <div class="sec-head">
+    <h2>From an AI interaction to an inspectable measurement</h2>
+    <p>The same path, whichever hook you attach at.</p>
+  </div>
+
+  <pre class="mermaid" style="margin-bottom:var(--s7)">
+flowchart LR
+  A[Your AI stack] -->|hook| B(Connector or REST call)
+  B --> C{Measurement API}
+  C --> D[Signals + provenance]
+  D --> E[Evidence Pack]
+  E --> F[Independent verification]
+  </pre>
+
+  <div class="note">
+    <p><b>How to activate it today.</b> Create an account at
+       <a href="https://controltower.neomundi.io/welcome">controltower.neomundi.io</a>,
+       then follow the
+       <a href="https://github.com/neomundi-io/neomundi-runtime-measurement/blob/main/QUICKSTART.md">first-measurement guide</a>.
+       Attaching through a published connector (see
+       <a href="../connectors/">Connectors &amp; SDK</a>) needs no code beyond
+       the hook your framework already gives you; a direct REST or SSE
+       integration needs your own call site.</p>
+  </div>
+
+  <div class="note" style="border-left-color:var(--muted)">
+    <p><b>What this page does not claim.</b> This is documentation of the
+       measurement instrument, not a live status dashboard. For what has
+       actually been measured, qualified, topology by topology, see
+       <a href="../topologies/">Topologies</a>.</p>
+  </div>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="hr"></div>
+    <p><a href="../verify/">← Verify</a> · <a href="../connectors/">Connectors &amp; SDK →</a></p>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: "dark" });</script>
+</body>
+</html>

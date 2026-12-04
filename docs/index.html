@@ -1,8 +1,201 @@
 <!doctype html>
+<html lang="en">
+<head>
 <meta charset="utf-8">
-<title>NeoMundi Evidence Gateway</title>
-<meta http-equiv="refresh" content="0; url=demo/">
-<link rel="canonical" href="demo/">
-<body style="background:#0A1628;color:#E9EFF7;font:16px/1.6 system-ui,sans-serif;padding:48px">
-<p>Redirecting to the <a href="demo/" style="color:#FFA559">EU AI Act Evidence Pack demonstration</a>…</p>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeoMundi — AI Measurement &amp; Verifiable Evidence Infrastructure</title>
+<meta name="description" content="Connect your AI systems. Measure their behavior. Generate independently verifiable evidence. Explore capabilities, topologies, regulatory coverage and Evidence Packs — no account, no key.">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="index.html">Neo<span>Mundi</span></a>
+    <nav>
+      <a href="overview/">Overview</a>
+      <a href="topologies/">Topologies</a>
+      <a href="capability-matrix/">Capabilities</a>
+      <a href="evidence-coverage/">Coverage</a>
+      <a href="evidence-packs/">Packs</a>
+      <a href="verify/">Verify</a>
+      <a href="measure-runtime/">Runtime</a>
+      <a href="connectors/">Connectors</a>
+      <a href="quickstart/">Quickstart</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <div class="hero">
+    <div class="kicker">AI Measurement &amp; Verifiable Evidence Infrastructure</div>
+    <h1>Connect your AI systems.<br><u>Generate verifiable evidence.</u></h1>
+    <p class="lede">
+      NeoMundi measures AI behavior at runtime and turns that measurement into
+      evidence an independent third party can check — without an account, a
+      key, or trusting our word for it. This page is the map: what NeoMundi
+      can do today, where the proof lives, and the shortest path to trying it.
+    </p>
+    <div class="cta-row">
+      <a class="btn primary" href="../demo/">See the EU AI Act Evidence Pack demo</a>
+      <a class="btn ghost" href="quickstart/">Developer quickstart →</a>
+    </div>
+  </div>
+
+  <div class="grid g4" style="margin-bottom:var(--s7)">
+    <div class="card">
+      <div class="stat"><div><span class="v acc" id="stat-topo">—</span><div class="small">topologies qualified</div></div></div>
+    </div>
+    <div class="card">
+      <div class="stat"><div><span class="v acc" id="stat-cap">—</span><div class="small">capabilities declared</div></div></div>
+    </div>
+    <div class="card">
+      <div class="stat"><div><span class="v acc">10</span><div class="small">published connectors</div></div></div>
+    </div>
+    <div class="card">
+      <div class="stat"><div><span class="v acc">248</span><div class="small">observations in the demo</div></div></div>
+    </div>
+  </div>
+
+  <section class="tight" style="border-top:none;padding-top:0">
+    <div class="sec-head">
+      <div class="kicker">Explore</div>
+      <h2>Nine ways in, one source of truth</h2>
+      <p>Every page below is generated from — or links directly to — the same
+         canonical data NeoMundi runs on. Nothing here is retyped by hand.</p>
+    </div>
+    <div class="grid g3">
+
+      <a class="card link" href="overview/">
+        <div class="lbl">01 · Overview</div>
+        <h3 class="hd">How NeoMundi works</h3>
+        <p class="small">The functional architecture, in one page: measurement, provenance, Evidence Packs, verification.</p>
+      </a>
+
+      <a class="card link" href="topologies/">
+        <div class="lbl">02 · Topologies</div>
+        <h3 class="hd">What's qualified, and how</h3>
+        <p class="small">Every connector × hosting topology NeoMundi has qualified — demonstrated, not supported, or not yet tested, each labelled honestly.</p>
+      </a>
+
+      <a class="card link" href="capability-matrix/">
+        <div class="lbl">03 · Capability Matrix</div>
+        <h3 class="hd">What NeoMundi can actually do</h3>
+        <p class="small">The canonical capability registry, by domain and qualification level — with a declared-vs-counted distinction kept visible, not flattened.</p>
+      </a>
+
+      <a class="card link" href="evidence-coverage/">
+        <div class="lbl">04 · Evidence Coverage</div>
+        <h3 class="hd">Regulatory coverage, honestly scoped</h3>
+        <p class="small">What EU AI Act requirements NeoMundi's measurements can document today — and what remains out of technical reach.</p>
+      </a>
+
+      <a class="card link" href="evidence-packs/">
+        <div class="lbl">05 · Evidence Packs</div>
+        <h3 class="hd">Download, open, verify</h3>
+        <p class="small">The EU AI Act Evidence Pack V1 — a real, signed, downloadable pack with executive and detailed reports.</p>
+      </a>
+
+      <a class="card link" href="verify/">
+        <div class="lbl">06 · Verify</div>
+        <h3 class="hd">Check our evidence yourself</h3>
+        <p class="small">The independent verifier: three commands, no account, run against the public verification route.</p>
+      </a>
+
+      <a class="card link" href="measure-runtime/">
+        <div class="lbl">07 · Measure Runtime</div>
+        <h3 class="hd">Measurement in production</h3>
+        <p class="small">What the Measurement API observes at runtime, and how an account activates it.</p>
+      </a>
+
+      <a class="card link" href="connectors/">
+        <div class="lbl">08 · Connectors &amp; SDK</div>
+        <h3 class="hd">Plug into your existing stack</h3>
+        <p class="small">LangChain, LiteLLM, MLflow, OpenTelemetry, Langfuse, Google ADK, OpenAI Agents, Microsoft Agent Framework — and more.</p>
+      </a>
+
+      <a class="card link" href="quickstart/">
+        <div class="lbl">09 · Quickstart</div>
+        <h3 class="hd">The shortest path in</h3>
+        <p class="small">Install, connect, measure, verify — in that order, in under five minutes.</p>
+      </a>
+
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <div class="kicker">See it work</div>
+      <h2>EU AI Act Evidence Pack — live demonstration</h2>
+      <p>A real Evidence Pack built from 248 instrumented observations, with
+         its regulatory coverage, its signed attestation, and a verifier you
+         can run yourself. No account, no API key, no billed call.</p>
+    </div>
+    <div class="grid g2">
+      <div class="card">
+        <h3 class="hd">Open the demonstration</h3>
+        <p class="small" style="margin-bottom:var(--s4)">Explore every observation, the coverage matrix, and download the original pack.</p>
+        <a class="btn primary" href="../demo/">Open the demo →</a>
+      </div>
+      <div class="card">
+        <h3 class="hd">Verify independently</h3>
+        <p class="small" style="margin-bottom:var(--s4)">Three commands, no account: integrity, signature, and composition of the same pack.</p>
+        <a class="btn ghost" href="verify/">Go to Verify →</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <div class="kicker">For developers</div>
+      <h2>Already running LangChain, LiteLLM, MLflow or OpenTelemetry?</h2>
+      <p>The observations this site is about can be produced from the hook
+         your framework already gives you.</p>
+    </div>
+    <div class="card" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86rem">
+      <div class="small" style="margin-bottom:var(--s3)"># one of ten published packages — see Connectors &amp; SDK</div>
+      pip install langchain-neomundi
+    </div>
+    <div class="cta-row">
+      <a class="btn ghost" href="connectors/">Browse all connectors →</a>
+      <a class="btn ghost" href="quickstart/">Full quickstart →</a>
+    </div>
+  </section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="hr"></div>
+    <p>
+      <a href="https://neomundi.io/">neomundi.io</a> ·
+      <a href="https://controltower.neomundi.io/welcome">Create an account</a> ·
+      <a href="https://github.com/neomundi-io/neomundi-runtime-measurement">Measurement API</a> ·
+      <a href="https://github.com/neomundi-io/.github/blob/main/docs/PRODUCT_ARCHITECTURE.md">Product architecture</a> ·
+      <a href="https://github.com/orgs/neomundi-io/repositories">All components</a>
+    </p>
+    <p class="small">NeoMundi Evidence Gateway. An Evidence Pack is not a certification, not a declaration of conformity, not legal advice.</p>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+<script>
+(async function () {
+  try {
+    const [topo, cap] = await Promise.all([
+      fetchJSON("data/topologies.json"),
+      fetchJSON("data/capabilities.json"),
+    ]);
+    document.getElementById("stat-topo").textContent = topo.decomptes.total;
+    document.getElementById("stat-cap").textContent = `${cap.decomptes.comptabilisees} / ${cap.decomptes.declarees}`;
+  } catch (e) {
+    // Non-fatal on the homepage: the stat tiles just stay at the dash.
+    console.warn("stats unavailable:", e);
+  }
+})();
+</script>
 </body>
+</html>

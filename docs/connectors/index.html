@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connectors &amp; SDK — NeoMundi</title>
+<meta name="description" content="Published connectors for LangChain, LiteLLM, MLflow, OpenTelemetry, Langfuse, Google ADK, OpenAI Agents, Microsoft Agent Framework and more — with real evidence levels, not claims.">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="../index.html">Neo<span>Mundi</span></a>
+    <nav>
+      <a href="../overview/">Overview</a>
+      <a href="../topologies/">Topologies</a>
+      <a href="../capability-matrix/">Capabilities</a>
+      <a href="../evidence-coverage/">Coverage</a>
+      <a href="../evidence-packs/">Packs</a>
+      <a href="../verify/">Verify</a>
+      <a href="../measure-runtime/">Runtime</a>
+      <a href="../connectors/" class="on">Connectors</a>
+      <a href="../quickstart/">Quickstart</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <div class="hero compact">
+    <div class="kicker">08 · Connectors &amp; SDK</div>
+    <h1 class="sm">Attach at the hook <u>you already have</u></h1>
+    <p class="lede">
+      If your application already runs one of these hosts, you do not have
+      to speak NeoMundi's contract yourself. Evidence level is computed by
+      CI against a committed proof, not asserted in a README.
+    </p>
+    <div class="cta-row">
+      <a class="btn primary" href="https://github.com/neomundi-io/neomundi-integrations/blob/main/CATALOG.md">Full catalogue →</a>
+      <a class="btn ghost" href="https://pypi.org/project/neomundi/">pip install neomundi →</a>
+    </div>
+  </div>
+
+  <div id="list" class="loading">Loading integrations…</div>
+
+  <div class="note" style="margin-top:var(--s7)">
+    <p><b>What E2 actually means.</b> CI opens a proof file under the
+       integration's <code>evidence/</code> directory and compares its
+       numbers to what the manifest asserts — real calls executed against
+       this API, re-read as persisted. E1 means offline tests only: no real
+       call yet.</p>
+    <p><b>Source.</b> This table reuses
+       <code>../demo/data/integrations.json</code> — the same copy of
+       <code>neomundi-integrations/registry.json</code> the EU AI Act demo
+       already serves. Not duplicated, not retyped.</p>
+  </div>
+
+  <div class="note" style="border-left-color:var(--muted)">
+    <p><b>n8n is documented, not yet installable.</b> The n8n connector is
+       qualified E2 against production, but its npm package is not published
+       — installing it today means a local clone and build. See the full
+       catalogue for the exact command.</p>
+  </div>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="hr"></div>
+    <p><a href="../measure-runtime/">← Measure Runtime</a> · <a href="../quickstart/">Quickstart →</a></p>
+  </div>
+</footer>
+
+<script src="../assets/site.js"></script>
+<script>
+(async function () {
+  const list = document.getElementById("list");
+  let data;
+  try {
+    data = await fetchJSON("../demo/data/integrations.json");
+  } catch (e) {
+    renderLoadError(list, "../demo/data/integrations.json", e);
+    return;
+  }
+  const items = data.integrations || [];
+  const EVIDENCE_PILL = { e0: "p-off", e1: "p-warn", e2: "p-ok", e3: "p-ok" };
+  list.innerHTML = `<div class="grid g3">${items.map(i => `
+    <div class="card">
+      <div class="lbl">${esc((i.maturity || "").toUpperCase())}</div>
+      <h3 class="hd" style="margin-top:6px">${esc(i.name)}</h3>
+      <p class="small" style="margin:0 0 var(--s3)">${esc((i.technology?.what_it_is || "").slice(0, 140))}${(i.technology?.what_it_is||"").length>140?"…":""}</p>
+      <div style="margin-bottom:var(--s3)">
+        <span class="pill ${EVIDENCE_PILL[i.evidence?.level] || "p-off"}">${esc((i.evidence?.level || "").toUpperCase())}</span>
+        ${i.package?.pypi_url ? `<span class="pill p-off">${esc(i.package.name)}</span>` : `<span class="pill p-off">not published</span>`}
+      </div>
+      ${i.package?.pypi_url ? `<a class="btn ghost" style="padding:7px 12px;font-size:.8rem" href="${esc(i.package.pypi_url)}">View on PyPI →</a>` : ""}
+    </div>`).join("")}</div>`;
+})();
+</script>
+</body>
+</html>

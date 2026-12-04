@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capability Matrix — NeoMundi</title>
+<meta name="description" content="The canonical NeoMundi capability registry, by domain and qualification level, with a declared-vs-counted distinction kept visible.">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="../index.html">Neo<span>Mundi</span></a>
+    <nav>
+      <a href="../overview/">Overview</a>
+      <a href="../topologies/">Topologies</a>
+      <a href="../capability-matrix/" class="on">Capabilities</a>
+      <a href="../evidence-coverage/">Coverage</a>
+      <a href="../evidence-packs/">Packs</a>
+      <a href="../verify/">Verify</a>
+      <a href="../measure-runtime/">Runtime</a>
+      <a href="../connectors/">Connectors</a>
+      <a href="../quickstart/">Quickstart</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <div class="hero compact">
+    <div class="kicker">03 · Capability Matrix</div>
+    <h1 class="sm">What NeoMundi can actually do — <u>and what each claim rests on</u></h1>
+    <p class="lede">
+      This is the registry NeoMundi itself uses to decide what it is honest to
+      claim. Every capability names what it produces, how it is qualified, and
+      its real limits. A capability declared but with no resolvable witness is
+      shown as <code>non_qualifie</code> — kept visible, excluded from the
+      counted total.
+    </p>
+  </div>
+
+  <div class="grid g3" style="margin-bottom:var(--s6)">
+    <div class="card"><div class="stat"><div><span class="v acc" id="s-decl">—</span><div class="small">declared</div></div></div></div>
+    <div class="card"><div class="stat"><div><span class="v acc" id="s-cnt">—</span><div class="small">counted</div></div></div></div>
+    <div class="card"><div class="stat"><div><span class="v acc" id="s-dom">—</span><div class="small">domains, all occupied</div></div></div></div>
+  </div>
+
+  <div class="ctrls">
+    <div>
+      <label class="lbl" for="f-domaine">Domain</label>
+      <select id="f-domaine"><option value="">All</option></select>
+    </div>
+    <div>
+      <label class="lbl" for="f-qual">Qualification</label>
+      <select id="f-qual"><option value="">All</option></select>
+    </div>
+    <div style="margin-left:auto" class="small" id="count">—</div>
+  </div>
+
+  <div id="list" class="loading">Loading capabilities.json…</div>
+
+  <div class="note" style="margin-top:var(--s7)">
+    <p><b>How a capability is qualified.</b>
+       <code>qualifie_sur_contrat_servi</code> — the surface is in a contract
+       the API actually serves, watched by a test. <code>qualifie_par_test</code>
+       — a named test watches it, with no served contract behind it.
+       <code>qualifie_par_cas_fige</code> — a frozen test case exists, with its
+       expected verdict. <code>non_qualifie</code> — no resolvable witness: the
+       capability is declared so it can be seen, and it is not counted.</p>
+    <p><b>Source.</b> Allow-list projection of the canonical registry, via
+       <code>tools/generate_public_data.py</code>. Internal witness pointers,
+       production routing and service names are excluded on purpose; the
+       description, domain, qualification level, automation level and every
+       limitation are not.</p>
+  </div>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="hr"></div>
+    <p><a href="../topologies/">← Topologies</a> · <a href="../evidence-coverage/">Evidence Coverage →</a></p>
+  </div>
+</footer>
+
+<script src="../assets/site.js"></script>
+<script>
+(async function () {
+  const list = document.getElementById("list");
+  const count = document.getElementById("count");
+  const fDom = document.getElementById("f-domaine");
+  const fQual = document.getElementById("f-qual");
+  let data;
+  try {
+    data = await fetchJSON("../data/capabilities.json");
+  } catch (e) {
+    renderLoadError(list, "../data/capabilities.json", e);
+    return;
+  }
+
+  document.getElementById("s-decl").textContent = data.decomptes.declarees;
+  document.getElementById("s-cnt").textContent = data.decomptes.comptabilisees;
+  document.getElementById("s-dom").textContent = Object.keys(data.decomptes.par_domaine).length;
+
+  const domaines = Object.keys(data.decomptes.par_domaine).sort();
+  for (const d of domaines) fDom.insertAdjacentHTML("beforeend", `<option value="${esc(d)}">${esc(d)} (${data.decomptes.par_domaine[d]})</option>`);
+  const quals = Object.keys(data.decomptes.par_qualification).sort();
+  for (const q of quals) fQual.insertAdjacentHTML("beforeend", `<option value="${esc(q)}">${esc(q)} (${data.decomptes.par_qualification[q]})</option>`);
+
+  function render() {
+    const dom = fDom.value, qual = fQual.value;
+    const rows = data.capacites.filter(c =>
+      (!dom || c.domaine === dom) && (!qual || c.qualification === qual)
+    );
+    count.textContent = `${rows.length} / ${data.capacites.length} capabilities`;
+    if (!rows.length) { list.innerHTML = '<p class="small">No capability matches these filters.</p>'; return; }
+    list.innerHTML = `<div class="grid g2">${rows.map(c => `
+      <div class="card">
+        <div class="lbl">${esc(c.domaine)} · <span class="mono">${esc(c.id)}</span></div>
+        <h3 class="hd" style="margin-top:6px">${esc(c.libelle)}</h3>
+        <p class="small" style="margin:0 0 var(--s3)">${esc(c.sait_faire || "")}</p>
+        <div style="margin-bottom:var(--s3)">${pill(c.qualification)} <span class="pill p-off">${esc(c.automatisation || "")}</span></div>
+        ${(c.limites || []).length ? `<ul class="tight small">${c.limites.map(l => `<li>${esc(l)}</li>`).join("")}</ul>` : ""}
+      </div>`).join("")}</div>`;
+  }
+
+  fDom.onchange = render; fQual.onchange = render;
+  render();
+})();
+</script>
+</body>
+</html>

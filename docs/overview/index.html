@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overview — NeoMundi</title>
+<meta name="description" content="NeoMundi's functional architecture, in one page: measurement, provenance, Evidence Packs, independent verification.">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="../index.html">Neo<span>Mundi</span></a>
+    <nav>
+      <a href="../overview/" class="on">Overview</a>
+      <a href="../topologies/">Topologies</a>
+      <a href="../capability-matrix/">Capabilities</a>
+      <a href="../evidence-coverage/">Coverage</a>
+      <a href="../evidence-packs/">Packs</a>
+      <a href="../verify/">Verify</a>
+      <a href="../measure-runtime/">Runtime</a>
+      <a href="../connectors/">Connectors</a>
+      <a href="../quickstart/">Quickstart</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <div class="hero compact">
+    <div class="kicker">01 · Overview</div>
+    <h1 class="sm">One measurement layer. <u>Verifiable at every step.</u></h1>
+    <p class="lede">
+      NeoMundi connects to AI systems you already run, measures their
+      runtime behavior, and turns that measurement into evidence a third
+      party can check independently — without an account, without a key,
+      and without trusting our word for it.
+    </p>
+  </div>
+
+  <div class="sec-head">
+    <h2>The chain, end to end</h2>
+    <p>Each arrow below is a page on this site — click through to the proof.</p>
+  </div>
+
+  <pre class="mermaid" style="margin-bottom:var(--s7)">
+flowchart LR
+  A[Your AI stack] -->|connector or REST hook| B[Measurement API]
+  B -->|signals + provenance| C[Evidence Pack]
+  C -->|coverage mapping| D[Regulatory coverage]
+  C -->|signed attestation| E[Independent verifier]
+  E -->|no account, no key| F[Anyone]
+  </pre>
+
+  <div class="grid g2" style="margin-bottom:var(--s7)">
+    <div class="card">
+      <div class="lbl">What NeoMundi measures</div>
+      <h3 class="hd">Runtime signals, not application logic</h3>
+      <p class="small">Token counts, latency, stability signals and provenance — each with its own availability state. A signal not measured is never published as a number. Policy and enforcement stay with your application.</p>
+    </div>
+    <div class="card">
+      <div class="lbl">What an Evidence Pack is</div>
+      <h3 class="hd">A documentary contribution, never a verdict</h3>
+      <p class="small">A signed, downloadable artifact mapping observed measurements to a regulatory referential's requirements — with every gap named, never hidden behind a rounded number.</p>
+    </div>
+  </div>
+
+  <div class="sec-head">
+    <h2>Where each claim is backed</h2>
+  </div>
+  <div class="grid g3" style="margin-bottom:var(--s7)">
+    <a class="card link" href="../topologies/">
+      <h3 class="hd">Qualification, by topology</h3>
+      <p class="small">Which connector × hosting combinations are demonstrated, refused, or untested — at their real evidence level.</p>
+    </a>
+    <a class="card link" href="../capability-matrix/">
+      <h3 class="hd">Capabilities, by domain</h3>
+      <p class="small">What NeoMundi can do today, and exactly what witness backs each claim.</p>
+    </a>
+    <a class="card link" href="../verify/">
+      <h3 class="hd">Independent verification</h3>
+      <p class="small">Two implementations, a frozen public corpus, zero trust in the engine that produced what they check.</p>
+    </a>
+  </div>
+
+  <div class="note">
+    <p><b>What NeoMundi is not.</b> Not a compliance certifier, not a policy
+       engine, not a replacement for legal review. Every regulatory mapping
+       on this site documents a technical contribution — never a conformity
+       verdict.</p>
+  </div>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="hr"></div>
+    <p><a href="../index.html">← Home</a> · <a href="../topologies/">Topologies →</a></p>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: "dark" });</script>
+</body>
+</html>

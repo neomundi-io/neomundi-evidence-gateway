@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evidence Coverage — NeoMundi</title>
+<meta name="description" content="What EU AI Act requirements NeoMundi's measurements can document today — scoped honestly, with no compliance verdict.">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="../index.html">Neo<span>Mundi</span></a>
+    <nav>
+      <a href="../overview/">Overview</a>
+      <a href="../topologies/">Topologies</a>
+      <a href="../capability-matrix/">Capabilities</a>
+      <a href="../evidence-coverage/" class="on">Coverage</a>
+      <a href="../evidence-packs/">Packs</a>
+      <a href="../verify/">Verify</a>
+      <a href="../measure-runtime/">Runtime</a>
+      <a href="../connectors/">Connectors</a>
+      <a href="../quickstart/">Quickstart</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <div class="hero compact">
+    <div class="kicker">04 · Evidence Coverage</div>
+    <h1 class="sm">Regulatory coverage, <u>scoped honestly</u></h1>
+    <p class="lede">
+      This page is built from the same coverage data the EU AI Act Evidence
+      Pack demo publishes — it does not recompute a single number. A
+      coverage level documents a <em>contribution</em> to a requirement,
+      never a compliance verdict, and that distinction holds on every row
+      below.
+    </p>
+  </div>
+
+  <div class="note">
+    <p><b>Three things this page will never say.</b> No coverage level means
+       "compliant." A legal review status of <code>not_reviewed</code> is not
+       a pending formality — it means no lawyer has read this mapping yet.
+       And a requirement marked <code>not_assessable</code> is not a gap
+       NeoMundi failed to close: it names something no runtime measurement
+       can establish — organisational process, human judgment, proportionality.</p>
+  </div>
+
+  <div class="grid g3" style="margin-bottom:var(--s6)">
+    <div class="card"><div class="stat"><div><span class="v acc" id="s-total">—</span><div class="small">requirements mapped</div></div></div></div>
+    <div class="card"><div class="stat"><div><span class="v acc" id="s-part">—</span><div class="small">partially documented</div></div></div></div>
+    <div class="card"><div class="stat"><div><span class="v acc" id="s-rev">—</span><div class="small">reviewed by a lawyer, out of total</div></div></div></div>
+  </div>
+
+  <div class="tw">
+    <table id="tbl">
+      <thead><tr><th>Requirement</th><th>Coverage</th><th>Legal review</th><th>Method</th></tr></thead>
+      <tbody><tr><td colspan="4" class="loading">Loading coverage.json…</td></tr></tbody>
+    </table>
+  </div>
+
+  <div class="note" style="margin-top:var(--s7)">
+    <p><b>Source.</b> <code>../demo/data/coverage.json</code>, the exact file
+       the EU AI Act Evidence Pack demonstration serves — reused here, not
+       duplicated. This referential's own status is <code>proposed</code>;
+       it is NeoMundi's technical hypothesis about what its capabilities can
+       contribute, not a legal reading of the text.</p>
+    <p><b>One referential today.</b> This architecture is built to extend to
+       further regulatory referentials (ISO 42001 and others); only the EU AI
+       Act mapping is populated as of this page.</p>
+  </div>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="hr"></div>
+    <p><a href="../capability-matrix/">← Capability Matrix</a> · <a href="../evidence-packs/">Evidence Packs →</a></p>
+  </div>
+</footer>
+
+<script src="../assets/site.js"></script>
+<script>
+(async function () {
+  const tbody = document.querySelector("#tbl tbody");
+  let data;
+  try {
+    data = await fetchJSON("../demo/data/coverage.json");
+  } catch (e) {
+    tbody.innerHTML = `<tr><td colspan="4"></td></tr>`;
+    renderLoadError(tbody.closest("table").parentElement, "../demo/data/coverage.json", e);
+    return;
+  }
+
+  const reqs = data.requirements;
+  document.getElementById("s-total").textContent = reqs.length;
+  document.getElementById("s-part").textContent = data.counts_v3.partially_documented;
+  const reviewed = data.mapping.legal_review.reviewed + data.mapping.legal_review.reviewed_with_reservations;
+  document.getElementById("s-rev").textContent = `${reviewed} / ${reqs.length}`;
+
+  const LEVEL_LABEL = {
+    documented_by_measurement: "Documented",
+    partially_documented: "Partially documented",
+    not_covered: "Not covered",
+    not_assessable: "Not assessable",
+  };
+
+  tbody.innerHTML = reqs.map(r => `<tr>
+    <td class="mono">${esc(r.requirement)}</td>
+    <td>${pill(r.level_v3, LEVEL_LABEL[r.level_v3] || r.level_v3)}</td>
+    <td>${pill(r.legal_review === "reviewed" ? "demontre" : "non_teste", r.legal_review)}</td>
+    <td class="small" style="max-width:480px">${esc((r.method || "").slice(0, 160))}${(r.method||"").length>160?"…":""}</td>
+  </tr>`).join("");
+})();
+</script>
+</body>
+</html>
