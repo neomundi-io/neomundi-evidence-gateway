@@ -4,7 +4,7 @@
 **Source:** `docs/demo/` on `main`. GitHub Pages serves `/docs` from `main`.
 
 This page is **static**. No build step, no framework, no dependency, no
-tracking, no account. One HTML file, four JSON files, three downloadable
+tracking, no account. One HTML file, four JSON files, four downloadable
 artifacts.
 
 ---
@@ -19,11 +19,18 @@ artifacts.
 | `data/coverage.json` | the 30 requirements, with the **v1** level and the **replayed** level |
 | `data/manifest.json` | SHA-256 of every other published file |
 | `artifacts/evidence-pack-248-original.zip` | the **original** Evidence Pack, byte-for-byte |
+| `artifacts/evidence-pack-248-original.zip.jws` | detached **Ed25519** attestation over the pack's bytes — `EdDSA`, `kid nm-ev-recherche-202611-1`; the only file here that establishes an origin |
 | `artifacts/executive-report.pdf` | rendered from that pack's payload, replayed coverage |
 | `artifacts/detailed-evidence-report.pdf` | same, requirement by requirement |
 
 🔴 **`manifest.json` is absent from its own list.** A container does not
 contain its own digest.
+
+🟢 **The `.jws` is not optional cargo.** It is fingerprinted in
+`manifest.json` like every other file, and §2's regeneration script picks it
+up automatically (it globs `artifacts/*`). But nothing above told a maintainer
+it exists or why — a regeneration that lost it would go unnoticed until the
+in-page verifier reported the pack as unattested.
 
 ---
 
