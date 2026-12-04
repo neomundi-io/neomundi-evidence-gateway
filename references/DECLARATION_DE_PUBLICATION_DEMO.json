@@ -1,0 +1,30 @@
+{
+  "publiable": [
+    {
+      "objet": "artefacts de demonstration",
+      "depot": "neomundi-evidence-gateway",
+      "chemin": "artifacts/",
+      "raison": "dossier de demonstration publie sur decision ecrite -- references/AUTORISATION_DE_PUBLICATION_DEMO.md"
+    },
+    {
+      "objet": "donnees de la surface",
+      "depot": "neomundi-evidence-gateway",
+      "chemin": "data/",
+      "raison": "couverture, integrations et observations -- situations TYPES, aucune donnee de client reel"
+    }
+  ],
+
+  "format": "neomundi.restitution-1",
+
+  "provenance": {
+    "degre": "autoportant",
+    "pourquoi": "le coverage.json servi epingle son referentiel par une empreinte de CONTENU et ne cite aucune revision de depot. Zero empreinte de 40 caracteres hexadecimaux dans les octets servis.",
+    "mecanisme": "docs/demo/data/manifest.json -- {file, bytes, sha256} par objet, servi avec les objets"
+  },
+
+  "actualisation": {
+    "fraicheur_max_jours": 30,
+    "declare_le": "generated_on",
+    "pourquoi_30": "borne PROPOSEE, arbitrage du chantier publiant. Aucune cadence n'est observee : zero schedule dans .github/workflows de ce depot."
+  }
+}

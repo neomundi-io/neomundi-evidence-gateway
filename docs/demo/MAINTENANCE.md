@@ -46,19 +46,22 @@ python batir_demo.py <corpus>/dossier.zip . <output>
 It then copies `output/artifacts/*` and `output/data/*` into `docs/demo/`,
 and `registry.json` into `docs/demo/data/integrations.json`.
 
-🔴 **Regenerate the manifest last**, and never by hand:
+🔴 **Regenerate the manifest last**, and never by hand — this used to be a
+heredoc pasted here; it is now a tested, versioned script
+(`EVPUBSURF-AUDIT` named the asymmetry: *"the verification is an épreuve, the
+generation is prose"*):
 
 ```sh
-cd docs/demo && python - <<'PY'
-import hashlib, json, pathlib
-files=[{"file":f"{d}/{f.name}","bytes":f.stat().st_size,
-        "sha256":hashlib.sha256(f.read_bytes()).hexdigest()}
-       for d in ("artifacts","data")
-       for f in sorted(pathlib.Path(d).glob("*")) if f.name!="manifest.json"]
-p=pathlib.Path("data/manifest.json"); m=json.loads(p.read_text(encoding="utf-8"))
-m["files"]=files; p.write_text(json.dumps(m,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-PY
+python tools/generate_manifest.py \
+  --base docs/demo --include artifacts --include data \
+  --out docs/demo/data/manifest.json --generated-on <YYYY-MM-DD>
 ```
+
+`--generated-on` is required and never read from the clock: two runs against
+the same files, on two different days, must agree except on that one stamped
+field. `tests/test_generation_manifeste.py` checks that this tool reproduces
+the manifest actually published here, byte for byte — a standing regression
+test, not a one-time check.
 
 ⚠ **A published file missing from the manifest cannot be verified by its
 recipient.** The in-page verifier will report it as *unknown file* — which is
@@ -71,23 +74,33 @@ correct, and is the symptom to watch for after any update.
 Run the content audit. It is not optional: a public repository has already
 leaked pilot names once.
 
+🟢 **This is now two things, not a heredoc to paste.** `controle_aucun_secret`
+in `tests/test_demo_publique.py` already re-checks everything actually
+published here, in CI, on every push — it is the backstop, and it predates
+this mission. Before projecting a *new* dossier into `data/observations.json`
+in the first place, scan the raw `dossier.json` the same way, with the shared
+pattern library (`tools/fuite.py`) rather than a one-off regex pasted here:
+
 ```sh
-python - <<'PY'   # against the dossier.json you intend to project
-import json,re,zipfile,sys
-b=zipfile.ZipFile(sys.argv[1]).read("dossier.json").decode()
-for n,m in {"e-mail":r"[\w.%+-]+@[\w.-]+\.\w{2,}",
-            "api key":r"ct_(live|test|trial)_\w{6,}",
-            "prompt/response":r'"(llm_prompt|llm_response|prompt|response)"\s*:\s*"',
-            "external URL":r"https?://(?!api\.neomundi\.io|neomundi\.io)[\w.-]+"}.items():
-    print(f"{n:18}{len(re.findall(m,b))}")
-PY
+python -c "import zipfile,pathlib; pathlib.Path('dossier.json').write_bytes(
+    zipfile.ZipFile('<corpus>/dossier.zip').read('dossier.json'))"
+python tools/fuite.py dossier.json --check-external-urls
 ```
+
+`--check-external-urls` is deliberately opt-in everywhere else in this tool —
+see `tools/fuite.py`'s own docstring — but it is exactly right **here**: a
+freshly-extracted observations dossier is supposed to be self-contained
+measurement data, so any external URL in it is suspicious by construction.
+Running it against a catalog or a hand-authored page would be the wrong use
+of this flag; running it against a dossier about to be projected is the one
+case it was built for.
 
 **Expected: zero on every line.** The 248-observation corpus published here
 was audited this way on 2026-11-29 — zero on every line. The JWS strings that
 a naive scan flags are the **RGC signatures themselves**; their payload holds
 only `payload_hash`, `hash_algorithm`, `schema_version`, `request_id` and
-`timestamp`.
+`timestamp` — `tools/fuite.py` recognises the JWS compact form explicitly and
+skips it, so this no longer needs re-explaining per scan.
 
 🔴 `integrity.retention_reference` is **stripped** from the projection: it
 names an internal table and row (`governance_logs:<uuid>`), it sits outside

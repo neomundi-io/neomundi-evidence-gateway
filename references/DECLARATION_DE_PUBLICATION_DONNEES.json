@@ -1,0 +1,30 @@
+{
+  "publiable": [
+    {
+      "objet": "projection publique allow-listee des topologies qualifiees",
+      "depot": "neomundi-evidence-gateway",
+      "chemin": "topologies.json",
+      "raison": "generee par tools/generate_public_data.py depuis neomundi-capability-registry (prive), jamais editee a la main"
+    },
+    {
+      "objet": "projection publique allow-listee du registre des capacites",
+      "depot": "neomundi-evidence-gateway",
+      "chemin": "capabilities.json",
+      "raison": "generee par tools/generate_public_data.py depuis neomundi-capability-registry (prive), jamais editee a la main"
+    }
+  ],
+
+  "format": "neomundi.restitution-1",
+
+  "provenance": {
+    "degre": "autoportant",
+    "pourquoi": "ni topologies.json ni capabilities.json ne citent de revision de depot ou d'empreinte de 40 caracteres hexadecimaux -- verifie par tools/fuite.py en mode --check-external-urls, 0 match.",
+    "mecanisme": "docs/data/manifest.json -- {file, bytes, sha256} par objet, servi avec les objets"
+  },
+
+  "actualisation": {
+    "fraicheur_max_jours": 30,
+    "declare_le": "generated_on",
+    "pourquoi_30": "arbitrage du chantier publiant, pas une mesure. Aucune cadence n'est observee a ce jour : zero schedule dans .github/workflows de ce depot au moment de cette declaration."
+  }
+}
