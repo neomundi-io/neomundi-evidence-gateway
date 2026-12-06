@@ -56,10 +56,10 @@
     <h2 class="sm">Every article of the base act, read in full</h2>
     <p class="lede">
       The detailed table further down this page documents the 41 requirements
-      extracted from the 19 articles formally instructed so far. This section
+      extracted from the 28 articles formally instructed so far. This section
       sits above it, not in place of it: an independent re-read of all
       <b>113 articles</b> of the base act, one by one, against all
-      <b>41 capabilities</b> of the registry — not only the 19 already
+      <b>41 capabilities</b> of the registry — not only the 28 already
       instructed.
     </p>
   </div>
@@ -67,7 +67,7 @@
   <div class="grid g4" style="margin-bottom:var(--s3)">
     <div class="card"><div class="stat"><div><span class="v acc" id="s113-vert">—</span><div class="small">articles with a technical match, with witness</div></div></div></div>
     <div class="card"><div class="stat"><div><span class="v acc" id="s113-exp">—</span><div class="small">backed by real experimental data already measured</div></div></div></div>
-    <div class="card"><div class="stat"><div><span class="v acc" id="s113-pending">—</span><div class="small">missing capability or demonstration pending</div></div></div></div>
+    <div class="card"><div class="stat"><div><span class="v acc" id="s113-pending">—</span><div class="small">documented structural limits or negative findings</div></div></div></div>
     <div class="card"><div class="stat"><div><span class="v acc" id="s113-oos">—</span><div class="small">out of scope for any runtime measurement</div></div></div></div>
   </div>
   <p class="small" id="s113-pct" style="margin:0 0 var(--s6)">—</p>
@@ -90,16 +90,16 @@
   <div id="cards113" style="margin-top:var(--s6)"></div>
 
   <div class="note" style="margin-top:var(--s6)">
-    <p><b>Source.</b> <code>../demo/data/coverage-113.json</code>, a snapshot
-       of the independently re-verified <code>EU_AI_ACT_NEOMUNDI.xlsx</code>
-       (2026-12-04) — nothing is recomputed on this page. The detailed
-       rationale for the 93 out-of-scope rows is authored in French only as
+    <p><b>Source.</b> <code>../demo/data/coverage-113.json</code>, a projection
+       of the canonical mapping merged through Dossiers #34, Coverage #46
+       and Architecture #346 — nothing is recomputed on this page. The detailed
+       rationale for the out-of-scope rows is authored in French only as
        of this snapshot; the English page shows the French source rather than
        a blank cell, and says so.</p>
   </div>
 
   <div class="note" style="margin-top:var(--s5)">
-    <p><b>Below: the 19-article detailed mapping.</b> 41 requirements,
+    <p><b>Below: the 28-article detailed mapping.</b> 51 requirements,
        extracted and sourced at the paragraph, with their own legal-review
        status — the finer-grained layer the sweep above is built on.</p>
   </div>
@@ -170,7 +170,7 @@ async function render113() {
   const d = data113.decomptes;
   document.getElementById("s113-vert").textContent = d.vert;
   document.getElementById("s113-exp").textContent = d.vert_preuve_experimentale_valide;
-  document.getElementById("s113-pending").textContent = d.demonstration_a_faire + d.capacite_manquante;
+  document.getElementById("s113-pending").textContent = d.limite_structurelle;
   document.getElementById("s113-oos").textContent = d.hors_perimetre;
   document.getElementById("s113-pct").textContent =
     (NEOMUNDI_LANG === "en"

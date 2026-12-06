@@ -58,17 +58,17 @@
     <h2 class="sm">Chaque article de l'acte de base, lu intégralement</h2>
     <p class="lede">
       Le tableau détaillé plus bas sur cette page documente les 41 exigences
-      extraites des 19 articles formellement instruits à ce jour. Cette
+      extraites des 28 articles formellement instruits à ce jour. Cette
       section se place au-dessus, pas à sa place : une relecture indépendante
       des <b>113 articles</b> de l'acte de base, un par un, confrontés aux
-      <b>41 capacités</b> du registre — pas seulement les 19 déjà instruits.
+      <b>41 capacités</b> du registre — pas seulement les 28 déjà instruits.
     </p>
   </div>
 
   <div class="grid g4" style="margin-bottom:var(--s3)">
     <div class="card"><div class="stat"><div><span class="v acc" id="s113-vert">—</span><div class="small">articles avec correspondance technique, avec témoin</div></div></div></div>
     <div class="card"><div class="stat"><div><span class="v acc" id="s113-exp">—</span><div class="small">appuyés par des données expérimentales réelles déjà mesurées</div></div></div></div>
-    <div class="card"><div class="stat"><div><span class="v acc" id="s113-pending">—</span><div class="small">capacité manquante ou démonstration restant à effectuer</div></div></div></div>
+    <div class="card"><div class="stat"><div><span class="v acc" id="s113-pending">—</span><div class="small">limites structurelles ou résultats négatifs documentés</div></div></div></div>
     <div class="card"><div class="stat"><div><span class="v acc" id="s113-oos">—</span><div class="small">hors périmètre pour toute mesure en exécution</div></div></div></div>
   </div>
   <p class="small" id="s113-pct" style="margin:0 0 var(--s6)">—</p>
@@ -91,16 +91,16 @@
   <div id="cards113" style="margin-top:var(--s6)"></div>
 
   <div class="note" style="margin-top:var(--s6)">
-    <p><b>Source.</b> <code>../demo/data/coverage-113.json</code>, un instantané
-       du fichier <code>EU_AI_ACT_NEOMUNDI.xlsx</code> (vérifié
-       indépendamment le 2026-12-04) — rien n'est recalculé sur cette page.
+    <p><b>Source.</b> <code>../demo/data/coverage-113.json</code>, projection du
+       mapping canonique fusionné par Dossiers #34, Coverage #46 et
+       Architecture #346 — rien n'est recalculé sur cette page.
        Cet instantané est natif en français ; la page anglaise affiche le
-       texte source français pour les 93 lignes hors périmètre (marquées
+       texte source français pour les lignes hors périmètre (marquées
        <code>[FR]</code>), plutôt qu'une cellule vide.</p>
   </div>
 
   <div class="note" style="margin-top:var(--s5)">
-    <p><b>Ci-dessous : la correspondance détaillée sur 19 articles.</b> 41
+    <p><b>Ci-dessous : la correspondance détaillée sur 28 articles.</b> 51
        exigences, extraites et sourcées au paragraphe, avec leur propre statut
        de relecture juridique — la couche plus fine sur laquelle s'appuie le
        balayage ci-dessus.</p>
@@ -169,7 +169,7 @@ async function render113() {
   const d = data113.decomptes;
   document.getElementById("s113-vert").textContent = d.vert;
   document.getElementById("s113-exp").textContent = d.vert_preuve_experimentale_valide;
-  document.getElementById("s113-pending").textContent = d.demonstration_a_faire + d.capacite_manquante;
+  document.getElementById("s113-pending").textContent = d.limite_structurelle;
   document.getElementById("s113-oos").textContent = d.hors_perimetre;
   document.getElementById("s113-pct").textContent =
     (NEOMUNDI_LANG === "en"
