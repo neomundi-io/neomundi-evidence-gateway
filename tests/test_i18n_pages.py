@@ -198,6 +198,33 @@ def controle_matrice_a_un_instantane_statique_canonique() -> None:
           "; ".join(souci) if souci else f"EN / FR / ES : {len(ids)} cartes, compteurs {attendu}")
 
 
+def controle_dossier_est_une_seule_porte_d_entree_lisible() -> None:
+    souci = []
+    pages = [p for triple in TRIPLES for p in triple]
+    for rel in pages:
+        t = (DOCS / rel).read_text(encoding="utf-8")
+        if t.count("READER_GUIDE_START") != 1:
+            souci.append(f"{rel} : chapeau lecteur absent ou duplique")
+        for ancre in ("reader-guide", "Evidence Pack"):
+            if ancre not in t:
+                souci.append(f"{rel} : repere {ancre!r} absent")
+    for rel in ("index.html", "index.fr.html", "index.es.html"):
+        t = (DOCS / rel).read_text(encoding="utf-8")
+        if "demo/index" not in t or "dossier-journey" not in t:
+            souci.append(f"{rel} : la demonstration n est pas le premier chapitre visible du dossier")
+        if "Technical &amp; Documentation Portal</h1>" in t:
+            souci.append(f"{rel} : ancien portail technique encore presente comme porte d entree")
+    for rel in ("demo/index.html", "demo/index.fr.html"):
+        t = (DOCS / rel).read_text(encoding="utf-8")
+        if "../index" not in t:
+            souci.append(f"{rel} : aucun retour explicite vers le dossier")
+        if t.count("SECTION_EXPLAINER_START") != 5:
+            souci.append(f"{rel} : {t.count('SECTION_EXPLAINER_START')} chapeaux de partie au lieu de 5")
+    _dire("FAIL" if souci else "PASS",
+          "le Gateway a une seule porte d entree, la demo est un chapitre et chaque partie annonce son utilite",
+          "; ".join(souci) if souci else "30 pages guidees + 5 parties expliquees dans chaque demo")
+
+
 def main() -> int:
     controle_chaque_page_en_a_ses_jumeaux()
     controle_selecteur_present_sur_toutes_les_langues()
@@ -206,6 +233,7 @@ def main() -> int:
     controle_base_i18n_pointe_vers_un_dictionnaire_reel()
     controle_matrice_a_un_amorcage_resilient()
     controle_matrice_a_un_instantane_statique_canonique()
+    controle_dossier_est_une_seule_porte_d_entree_lisible()
 
     for etat, intitule, detail in BILAN:
         print(f"[{etat}] {intitule}" + (f" -- {detail}" if detail else ""))

@@ -139,6 +139,29 @@ footer a{color:var(--ink-2)}
 ul.tight{margin:var(--s2) 0;padding-left:var(--s5)} ul.tight li{margin-bottom:var(--s2)}
 .small{font-size:.8rem;color:var(--muted)}
 .bar-lang{display:flex;gap:6px;margin-left:8px}
+
+
+/* READABLE_DOSSIER_START */
+.reader-guide{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0 24px;max-width:920px}
+.reader-guide>div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.reader-guide span{display:block;color:var(--accent-soft);font-size:.68rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;margin-bottom:4px}
+.reader-guide p{margin:0;color:var(--ink-2);font-size:.92rem;line-height:1.5}
+.journey-list{list-style:none;padding:0;margin:0;display:grid;gap:12px;counter-reset:chapter}
+.journey-list li{counter-increment:chapter}
+.journey-list a{display:grid;grid-template-columns:minmax(210px,.8fr) minmax(280px,1.5fr) auto;gap:20px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;text-decoration:none;color:var(--ink)}
+.journey-list a:hover{border-color:var(--accent)}
+.journey-list b:before{content:counter(chapter) ". ";color:var(--accent)}
+.journey-list span{color:var(--ink-2)}
+.journey-list em{color:var(--muted);font-size:.75rem;font-style:normal;text-align:right}
+.technical-depth{margin-top:48px}
+.depth-links{display:flex;gap:10px;flex-wrap:wrap}
+.depth-links a{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:9px 14px;text-decoration:none;color:var(--ink-2)}
+.depth-links a:hover{border-color:var(--accent);color:var(--accent-soft)}
+.section-explainer{background:rgba(255,122,26,.07);border-left:3px solid var(--accent);padding:14px 18px;margin:0 0 28px;color:var(--ink-2)}
+.section-explainer p{margin:0 0 6px}.section-explainer p:last-child{margin:0}.section-explainer b{color:var(--ink)}
+.section-explainer .audience{color:var(--accent-soft);font-size:.76rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+@media(max-width:760px){.reader-guide{grid-template-columns:1fr}.journey-list a{grid-template-columns:1fr;gap:8px}.journey-list em{text-align:left}}
+/* READABLE_DOSSIER_END */
 </style>
 </head>
 <body>
@@ -146,14 +169,7 @@ ul.tight{margin:var(--s2) 0;padding-left:var(--s5)} ul.tight li{margin-bottom:va
 <header>
   <div class="wrap bar">
     <a class="brand" href="https://neomundi.io/" title="Back to the NeoMundi site">Neo<span>Mundi</span> · Evidence Pack</a>
-    <nav>
-      <a href="#connect">1 · Connect</a>
-      <a href="#measure">2 · Measure</a>
-      <a href="#evidence">3 · Evidence</a>
-      <a href="#verify">Verify</a>
-      <a href="#limits">Limits</a>
-      <span class="bar-lang"><a href="index.html" class="on" aria-current="true">EN</a> · <a href="index.fr.html" id="lang-fr-link">FR</a></span>
-    </nav>
+    <nav><a href="../index.html">The dossier</a><a href="#connect">Connect</a><a href="#measure">Measure</a><a href="#evidence">Evidence Pack</a><a href="#verify">Verify</a><a href="#limits">Limits</a><span class="bar-lang"><a href="index.html" class="on" aria-current="true">EN</a> · <a href="index.fr.html" id="lang-fr-link">FR</a></span></nav>
   </div>
 </header>
 
@@ -164,6 +180,7 @@ ul.tight{margin:var(--s2) 0;padding-left:var(--s5)} ul.tight li{margin-bottom:va
   <div class="hero">
     <div class="kicker">EU AI Act Evidence Pack · interactive demonstration</div>
     <h1>Your AI produced an output.<br><u>Can you prove what happened?</u></h1>
+    <!-- READER_GUIDE_START --><div class="reader-guide" aria-label="What you will discover"><div><span>What you will discover</span><p>A real example, followed from connection to verification of the Evidence Pack.</p></div><div><span>Why it matters</span><p>It makes NeoMundi’s role concrete before architecture and detailed tables.</p></div><div><span>At the end, you will know</span><p>Explain what is measured, what is produced and what a third party can verify.</p></div><div><span>Who this is for</span><p>Anyone discovering NeoMundi; detail remains available for audit, CIO and CTO teams.</p></div></div><!-- READER_GUIDE_END -->
     <p class="lede">
       This page runs on <b>248 real observations</b> measured by the NeoMundi
       Measurement API, each carrying a signed contract that anyone can verify
@@ -211,6 +228,7 @@ ul.tight{margin:var(--s2) 0;padding-left:var(--s5)} ul.tight li{margin-bottom:va
 
   <!-- ====================== CONNECT ====================== -->
   <section id="connect">
+    <!-- SECTION_EXPLAINER_START --><div class="section-explainer"><p><b>In this section:</b> You will understand how NeoMundi attaches to an existing AI stack without replacing it.</p><p><b>At the end:</b> You will be able to identify the right integration point and its evidence level.</p><p class="audience">Everyone · CIO · CTO · Integration</p></div><!-- SECTION_EXPLAINER_END -->
     <div class="sec-head">
       <div class="kicker">Step 1 · Connect</div>
       <h2>NeoMundi adds a measurement layer. It replaces nothing.</h2>
@@ -236,6 +254,7 @@ ul.tight{margin:var(--s2) 0;padding-left:var(--s5)} ul.tight li{margin-bottom:va
 
   <!-- ====================== MEASURE ====================== -->
   <section id="measure">
+    <!-- SECTION_EXPLAINER_START --><div class="section-explainer"><p><b>In this section:</b> You will see what is actually observed during a measurement campaign, signal by signal.</p><p><b>At the end:</b> You will distinguish a measured value, a missing measurement and insufficient coverage.</p><p class="audience">Everyone · Audit · AI teams</p></div><!-- SECTION_EXPLAINER_END -->
     <div class="sec-head">
       <div class="kicker">Step 2 · Measure</div>
       <h2>248 observations. Five signals. And the absences, named.</h2>
@@ -283,6 +302,7 @@ ul.tight{margin:var(--s2) 0;padding-left:var(--s5)} ul.tight li{margin-bottom:va
 
   <!-- ====================== EVIDENCE ====================== -->
   <section id="evidence">
+    <!-- SECTION_EXPLAINER_START --><div class="section-explainer"><p><b>In this section:</b> You will discover how observations become a structured Evidence Pack.</p><p><b>At the end:</b> You will know which files are produced, what they document and what remains to be supplied.</p><p class="audience">Decision-maker · Audit · Legal · CIO</p></div><!-- SECTION_EXPLAINER_END -->
     <div class="sec-head">
       <div class="kicker">Step 3 · Evidence</div>
       <h2>Thirty requirements. What is documented, what is missing, and who can produce it.</h2>
@@ -334,6 +354,7 @@ ul.tight{margin:var(--s2) 0;padding-left:var(--s5)} ul.tight li{margin-bottom:va
 
   <!-- ====================== VERIFY ====================== -->
   <section id="verify">
+    <!-- SECTION_EXPLAINER_START --><div class="section-explainer"><p><b>In this section:</b> You will understand the separate checks hidden behind the word “verified”.</p><p><b>At the end:</b> You will explain what is checked automatically and what still requires human review.</p><p class="audience">Audit · Security · CIO · CTO</p></div><!-- SECTION_EXPLAINER_END -->
     <div class="sec-head">
       <div class="kicker">Verify</div>
       <h2>Four things “verified” usually confuses.</h2>
@@ -493,6 +514,7 @@ neomundi-evidence verify verifier/conformance/fixtures/D-tampered/D-10-archive-m
 
   <!-- ====================== LIMITS ====================== -->
   <section id="limits">
+    <!-- SECTION_EXPLAINER_START --><div class="section-explainer"><p><b>In this section:</b> You will see clearly what this demonstration does not prove.</p><p><b>At the end:</b> You will share the dossier without presenting it as certification or legal advice.</p><p class="audience">Everyone · Decision-maker · Audit · Legal</p></div><!-- SECTION_EXPLAINER_END -->
     <div class="sec-head">
       <div class="kicker">Limits</div>
       <h2>What this demonstration does not establish.</h2>
