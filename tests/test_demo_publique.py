@@ -242,7 +242,9 @@ def controle_balayage_113_synchronise() -> None:
         "total_articles": 113,
         "capacites_confrontees": 41,
         "vert": 10,
-        "demonstration_a_faire": 6,
+        "demonstration_a_faire": 0,
+        "capacite_manquante": 0,
+        "limite_structurelle": 10,
         "pct_vert": 8.85,
     }.items():
         if d.get(cle) != attendu:
@@ -251,6 +253,13 @@ def controle_balayage_113_synchronise() -> None:
         fautes.append(f"{len(verts)} lignes vertes, attendu 10")
     if len(preuves) != 8 or d.get("vert_preuve_experimentale_valide") != 8:
         fautes.append("la preuve experimentale valide ne concorde pas a 8")
+    limites_structurelles = [
+        a for a in data["articles"] if a["categorie"] == "limite_structurelle"
+    ]
+    if len(limites_structurelles) != 10:
+        fautes.append(f"{len(limites_structurelles)} limites structurelles, attendu 10")
+    if articles[86].get("preuve_experimentale") != "negative_valide":
+        fautes.append("article 86 : la sonde negative reelle n est pas publiee")
     for numero in (16, 21):
         article = articles[numero]
         if article.get("categorie") != "vert":

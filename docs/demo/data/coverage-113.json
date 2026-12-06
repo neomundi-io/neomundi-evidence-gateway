@@ -2,8 +2,8 @@
  "document": "neomundi.coverage-113.public-1",
  "schema_version": 1,
  "generated_on": "2026-12-06",
- "source": "EU_AI_ACT_NEOMUNDI.xlsx (verification independante, corpus eu-ai-act@2026-07-27)",
- "ce_que_ce_fichier_est": "Balayage exhaustif des 113 articles de l'acte de base du reglement (UE) 2024/1689 (tel que modifie par (UE) 2026/1744), confrontes un par un aux 41 capacites du registre canonique NeoMundi -- et, pour les 10 correspondances techniques trouvees, verification independante de la preuve EXPERIMENTALE reelle disponible (campagnes executees, registre de production) par opposition a une correspondance seulement declaree.",
+ "source": "neomundi-evidence-dossiers@main:mappings/eu-ai-act/2026-07-27/v1/mapping.yaml (PR #34), projection consolidee par neomundi-evidence-coverage PR #46 et neomundi-technical-architecture PR #346",
+ "ce_que_ce_fichier_est": "Balayage exhaustif des 113 articles de l acte de base du reglement (UE) 2024/1689, confrontes aux 41 capacites du registre canonique NeoMundi. Il distingue 10 contributions techniques de 10 limites structurelles ou resultats negatifs documentes; aucun travail experimental ni aucune capacite nouvelle ne sont implicitement promis par ces limites.",
  "ce_que_ce_fichier_N_EST_PAS": [
   "Une conformite juridique : statut 'candidate', aucune relecture juridique a ce jour.",
   "Une recommandation de produit : un article 'hors perimetre' documente une limite du champ technique mesurable, jamais un defaut de NeoMundi."
@@ -14,12 +14,14 @@
   "vert": 10,
   "vert_preuve_experimentale_valide": 8,
   "vert_preuve_experimentale_a_demontrer": 0,
-  "demonstration_a_faire": 6,
-  "capacite_manquante": 4,
+  "demonstration_a_faire": 0,
+  "capacite_manquante": 0,
   "hors_perimetre": 93,
   "pct_vert": 8.85,
   "pct_vert_preuve_experimentale": 7.08,
-  "vert_preuve_experimentale_plafonnee_ou_partielle": 2
+  "vert_preuve_experimentale_plafonnee_ou_partielle": 2,
+  "articles_techniquement_pertinents": 20,
+  "limite_structurelle": 10
  },
  "articles": [
   {
@@ -116,11 +118,11 @@
    "numero": 10,
    "intitule_officiel": "Data and data governance",
    "chapitre": "HIGH-RISK AI SYSTEMS",
-   "categorie": "demonstration_a_faire",
-   "categorie_label_fr": "Démonstration restant à effectuer",
-   "categorie_label_en": "Demonstration pending",
-   "justification_fr": "Démonstration restant à effectuer : Les pratiques de gouvernance des jeux de donnees d entrainement, de validation et d essai DU SYSTEME. ⚠ Une bibliotheque de datasets existe chez NeoMundi -- manifeste, empreintes, licences, journal d acquisition -- mais elle n est PAS inscrite au registre canonique des capacites",
-   "justification_en": null
+   "categorie": "limite_structurelle",
+   "categorie_label_fr": "Limite structurelle documentee",
+   "categorie_label_en": "Documented structural limit",
+   "justification_fr": "La gouvernance des donnees d entrainement du tiers est hors de portee par nature. Une dataset_library existe, mais son temoin vit hors Git et son inscription ne changerait pas ce verdict.",
+   "justification_en": "Third-party training-data governance is structurally outside NeoMundi runtime evidence. A dataset_library exists, but its witness is outside Git and registering it would not change this finding."
   },
   {
    "numero": 11,
@@ -255,7 +257,9 @@
    "source_en": "neomundi-evidence-dossiers@main:mappings/eu-ai-act/2026-07-27/v1/mapping.yaml, AIA-ART16-K; request_id e037c3a8...",
    "limite_fr": "Contribution partielle uniquement : marquage, QMS, évaluation de conformité, CE, enregistrement, articles 9 et 10 et appréciation de suffisance par l'autorité restent hors de portée. Aucune conformité juridique n'est établie.",
    "limite_en": "Partial contribution only: marking, QMS, conformity assessment, CE marking, registration, Articles 9 and 10, and the authority's sufficiency assessment remain out of scope. No legal compliance is established.",
-   "capacites": ["CAP-EVIDENCE-ASSEMBLAGE-DE-DOSSIER"]
+   "capacites": [
+    "CAP-EVIDENCE-ASSEMBLAGE-DE-DOSSIER"
+   ]
   },
   {
    "numero": 17,
@@ -271,31 +275,31 @@
    "numero": 18,
    "intitule_officiel": "Documentation keeping",
    "chapitre": "HIGH-RISK AI SYSTEMS",
-   "categorie": "demonstration_a_faire",
-   "categorie_label_fr": "Démonstration restant à effectuer",
-   "categorie_label_en": "Demonstration pending",
-   "justification_fr": "Démonstration restant à effectuer : Conservation de la documentation : l article 18(1) lit « keep at the disposal of the national competent authorities » pour 10 ans la documentation technique, le QMS et la declaration UE. Cela recoupe le domaine 'conservation' du registre (CAP-CONSERVATION-ETABLIE, CAP-CONS-EFFACEMENT-SANS-RESIDU), mais ces capacites conservent les OBSERVATIONS de NeoMundi, pas la documentation du fournisseur lui-meme ; aucune exigence n a encore ete extraite et correlee pour cet article precis.",
-   "justification_en": null
+   "categorie": "limite_structurelle",
+   "categorie_label_fr": "Limite structurelle documentee",
+   "categorie_label_en": "Documented structural limit",
+   "justification_fr": "La conservation vise la documentation du fournisseur pendant dix ans, pas les observations NeoMundi. Les capacites de conservation du registre ne satisfont donc pas cet objet.",
+   "justification_en": "The retention duty concerns the provider documentation for ten years, not NeoMundi observations. Registry retention capabilities therefore do not satisfy this object."
   },
   {
    "numero": 19,
    "intitule_officiel": "Automatically generated logs",
    "chapitre": "HIGH-RISK AI SYSTEMS",
-   "categorie": "demonstration_a_faire",
-   "categorie_label_fr": "Démonstration restant à effectuer",
-   "categorie_label_en": "Demonstration pending",
-   "justification_fr": "Démonstration restant à effectuer : La conservation par le fournisseur des journaux generes automatiquement par ses systemes. Meme double raison qu a l article 26(6) : les observations NeoMundi ne sont pas ces journaux, et aucune conservation n est etablie de notre cote.",
-   "justification_en": null
+   "categorie": "limite_structurelle",
+   "categorie_label_fr": "Limite structurelle documentee",
+   "categorie_label_en": "Documented structural limit",
+   "justification_fr": "Les journaux automatiquement generes du systeme du fournisseur ne sont pas les observations NeoMundi; aucune politique de conservation de ces journaux tiers n est etablie.",
+   "justification_en": "The provider system automatically generated logs are not NeoMundi observations; no retention policy for those third-party logs is established."
   },
   {
    "numero": 20,
    "intitule_officiel": "Corrective actions and duty of information",
    "chapitre": "HIGH-RISK AI SYSTEMS",
-   "categorie": "demonstration_a_faire",
-   "categorie_label_fr": "Démonstration restant à effectuer",
-   "categorie_label_en": "Demonstration pending",
-   "justification_fr": "Démonstration restant à effectuer : Actions correctives et devoir d information : l article 20(1) lit « shall immediately take the necessary corrective actions to bring that system into conformity, to withdraw it, to disable it, or to recall it ». La garde de lignee de deploiement (CAP-API-GARDE-DE-LIGNEE-DE-DEPLOIEMENT, qui refuse un deploiement dont la lignee est dangereuse) est une piste technique plausible pour une PART de cette obligation (empecher le deploiement d une version a risque), non encore instruite en exigence/correspondance ; l investigation des causes et l information des autorites (20(2)) restent hors portee.",
-   "justification_en": null
+   "categorie": "limite_structurelle",
+   "categorie_label_fr": "Limite structurelle documentee",
+   "categorie_label_en": "Documented structural limit",
+   "justification_fr": "Une garde de lignee interne peut refuser un deploiement dangereux, mais elle ne constitue ni une action corrective du fournisseur ni son devoir d information.",
+   "justification_en": "An internal deployment-lineage guard can reject a dangerous deployment, but it is neither the provider corrective action nor its duty to inform."
   },
   {
    "numero": 21,
@@ -317,7 +321,9 @@
    "source_en": "neomundi-evidence-dossiers@main:mappings/eu-ai-act/2026-07-27/v1/mapping.yaml, AIA-ART21-1; request_id e037c3a8...",
    "limite_fr": "Contribution partielle uniquement : le dossier ne remplace ni la documentation technique complète, ni le QMS, ni la déclaration UE de conformité ; l'accès aux journaux du système visé au paragraphe 2 reste non couvert. Aucune conformité juridique n'est établie.",
    "limite_en": "Partial contribution only: the dossier replaces neither the complete technical documentation, the QMS, nor the EU declaration of conformity; access to the system logs under paragraph 2 remains uncovered. No legal compliance is established.",
-   "capacites": ["CAP-EVIDENCE-ASSEMBLAGE-DE-DOSSIER"]
+   "capacites": [
+    "CAP-EVIDENCE-ASSEMBLAGE-DE-DOSSIER"
+   ]
   },
   {
    "numero": 22,
@@ -546,11 +552,11 @@
    "numero": 43,
    "intitule_officiel": "Conformity assessment",
    "chapitre": "HIGH-RISK AI SYSTEMS",
-   "categorie": "capacite_manquante",
-   "categorie_label_fr": "Capacité manquante",
-   "categorie_label_en": "Missing capability",
-   "justification_fr": "Capacité manquante : Evaluation de la conformite : l article 43 organise une procedure d evaluation (controle interne Annexe VI, ou evaluation du QMS et de la documentation technique avec un organisme notifie, Annexe VII). Aucune capacite du registre ne produit ce dossier d evaluation reglementaire ; c est un role reserve au fournisseur et/ou a l organisme notifie.",
-   "justification_en": null
+   "categorie": "limite_structurelle",
+   "categorie_label_fr": "Limite structurelle documentee",
+   "categorie_label_en": "Documented structural limit",
+   "justification_fr": "L evaluation de conformite est une procedure juridique et administrative reservee au fournisseur et, selon le cas, a un organisme notifie. NeoMundi peut fournir des pieces techniques, jamais accomplir cette procedure.",
+   "justification_en": "Conformity assessment is a legal and administrative procedure reserved for the provider and, where applicable, a notified body. NeoMundi can supply technical evidence, never perform that procedure."
   },
   {
    "numero": 44,
@@ -586,11 +592,11 @@
    "numero": 47,
    "intitule_officiel": "EU declaration of conformity",
    "chapitre": "HIGH-RISK AI SYSTEMS",
-   "categorie": "capacite_manquante",
-   "categorie_label_fr": "Capacité manquante",
-   "categorie_label_en": "Missing capability",
-   "justification_fr": "Capacité manquante : Declaration UE de conformite : l article 47(1) exige un document « written machine readable, physical or electronically signed » attestant la conformite aux exigences de la section 2. Aucune capacite ne produit cet acte juridique d attestation ; un dossier de preuves NeoMundi (CAP-EVIDENCE-ASSEMBLAGE-DE-DOSSIER) peut au mieux en etre une piece annexe, jamais la declaration elle-meme.",
-   "justification_en": null
+   "categorie": "limite_structurelle",
+   "categorie_label_fr": "Limite structurelle documentee",
+   "categorie_label_en": "Documented structural limit",
+   "justification_fr": "La declaration UE de conformite est un acte juridique du fournisseur. Un Evidence Pack peut etre une piece annexe, jamais la declaration elle-meme.",
+   "justification_en": "The EU declaration of conformity is a legal act of the provider. An Evidence Pack may be supporting material, never the declaration itself."
   },
   {
    "numero": 48,
@@ -606,21 +612,21 @@
    "numero": 49,
    "intitule_officiel": "Registration",
    "chapitre": "HIGH-RISK AI SYSTEMS",
-   "categorie": "capacite_manquante",
-   "categorie_label_fr": "Capacité manquante",
-   "categorie_label_en": "Missing capability",
-   "justification_fr": "Capacité manquante : Enregistrement dans la base de donnees UE : l article 49 impose au fournisseur ou au deployeur de « register themselves and their system in the EU database referred to in Article 71 ». Aucune capacite n enregistre un systeme dans cette base ; cette action releve exclusivement du fournisseur ou du deployeur.",
-   "justification_en": null
+   "categorie": "limite_structurelle",
+   "categorie_label_fr": "Limite structurelle documentee",
+   "categorie_label_en": "Documented structural limit",
+   "justification_fr": "L enregistrement dans la base de donnees de l Union est une action administrative du fournisseur ou du deployeur. Aucune capacite NeoMundi ne doit se substituer a cet acteur.",
+   "justification_en": "Registration in the EU database is an administrative action by the provider or deployer. No NeoMundi capability should substitute for that actor."
   },
   {
    "numero": 50,
    "intitule_officiel": "Transparency obligations for providers and deployers of certain AI systems",
    "chapitre": "TRANSPARENCY OBLIGATIONS FOR PROVIDERS AND DEPLOYERS OF CERTAIN AI SYSTEMS",
-   "categorie": "capacite_manquante",
-   "categorie_label_fr": "Capacité manquante",
-   "categorie_label_en": "Missing capability",
-   "justification_fr": "Capacité manquante : L information de la personne qu elle interagit avec un systeme d IA, et le marquage LISIBLE PAR MACHINE des contenus generes.",
-   "justification_en": null
+   "categorie": "limite_structurelle",
+   "categorie_label_fr": "Limite structurelle documentee",
+   "categorie_label_en": "Documented structural limit",
+   "justification_fr": "Aucune des 41 capacites ne repond a l obligation d informer une personne qu elle interagit avec une IA ou de marquer les contenus d une facon lisible par machine.",
+   "justification_en": "None of the 41 capabilities satisfies the duty to inform a person that they interact with AI or to mark content in a machine-readable manner."
   },
   {
    "numero": 51,
@@ -740,11 +746,11 @@
    "numero": 60,
    "intitule_officiel": "Testing of high-risk AI systems in real world conditions outside AI regulatory sandboxes",
    "chapitre": "MEASURES IN SUPPORT OF INNOVATION",
-   "categorie": "demonstration_a_faire",
-   "categorie_label_fr": "Démonstration restant à effectuer",
-   "categorie_label_en": "Demonstration pending",
-   "justification_fr": "Démonstration restant à effectuer : Essais en conditions reelles hors bac a sable : l article 60 exige un 'real-world testing plan', un enregistrement et une supervision — structure proche du plan de surveillance de l art. 72 (deja vert), ou les memes capacites de campagne (CAP-STATION-CAMPAGNE-REPRENABLE, CAP-PROTO-CHAINE-SANS-NOMMER-DE-DATASET) seraient plausibles. Aucune exigence n a ete extraite specifiquement pour cet article, et le consentement eclaire (art. 61) reste hors portee.",
-   "justification_en": null
+   "categorie": "limite_structurelle",
+   "categorie_label_fr": "Limite structurelle documentee",
+   "categorie_label_en": "Documented structural limit",
+   "justification_fr": "Un essai reel protocolise exige consentement, autorisations, plan et supervision. Une campagne de mesure NeoMundi ne remplace pas ce dispositif reglementaire.",
+   "justification_en": "A protocolled real-world test requires consent, authorisations, a plan and supervision. A NeoMundi measurement campaign does not replace that regulatory arrangement."
   },
   {
    "numero": 61,
@@ -1024,11 +1030,13 @@
    "numero": 86,
    "intitule_officiel": "Right to explanation of individual decision-making",
    "chapitre": "POST-MARKET MONITORING, INFORMATION SHARING AND MARKET SURVEILLANCE",
-   "categorie": "demonstration_a_faire",
-   "categorie_label_fr": "Démonstration restant à effectuer",
-   "categorie_label_en": "Demonstration pending",
-   "justification_fr": "Démonstration restant à effectuer : Droit a l explication d une decision individuelle : l article 86(1) lit « clear and meaningful explanations of the role of the AI system in the decision-making procedure ». Les signaux mesures (stabilite, coherence, hallucination) pourraient alimenter une telle explication sur le ROLE du systeme, mais aucune capacite ne produit aujourd hui une explication adressee a une personne concernee — le lien reste faible et non instruit.",
-   "justification_en": null
+   "categorie": "limite_structurelle",
+   "categorie_label_fr": "Limite structurelle documentee",
+   "categorie_label_en": "Documented structural limit",
+   "justification_fr": "La sonde reelle 4d8339a5 etablit un resultat negatif: un signal technique n est pas une explication claire et significative d une decision individuelle.",
+   "justification_en": "Real probe 4d8339a5 establishes a negative result: a technical signal is not a clear and meaningful explanation of an individual decision.",
+   "preuve_experimentale": "negative_valide",
+   "source": "sonde reelle 4d8339a5"
   },
   {
    "numero": 87,
@@ -1305,5 +1313,10 @@
   "date": "2026-12-06",
   "portee": "articles 13, 16, 21 et 55 ; decomptes globaux",
   "raison": "Synchronisation sur le referentiel autoritaire neomundi-evidence-dossiers@main:mappings/eu-ai-act/2026-07-27/v1/mapping.yaml : 16(k) et 21(1) passent de demonstration_a_faire a contribution technique partielle avec temoin, sans nouvelle capacite (41 restent declarees), et reutilisent la preuve experimentale reelle du meme mecanisme execute pour l'article 13. Les limites structurelles, la preuve partielle et l'absence de validation juridique restent explicites."
+ },
+ "correction": {
+  "date": "2026-12-06",
+  "raison": "Alignement final sur les PR canoniques Dossiers #34, Coverage #46 et Architecture #346: les dix articles sans contribution sont des limites structurelles ou des resultats negatifs documentes, pas six demonstrations et quatre capacites restant a creer. Les 10 contributions, 8 preuves experimentales et 41 capacites restent inchangées.",
+  "legal_review": "not_reviewed"
  }
 }
