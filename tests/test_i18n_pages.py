@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import re
 import sys
+import json
 from pathlib import Path
 
 RACINE = Path(__file__).resolve().parent.parent
@@ -170,6 +171,33 @@ def controle_matrice_a_un_amorcage_resilient() -> None:
           "; ".join(souci) if souci else "EN / FR / ES")
 
 
+def controle_matrice_a_un_instantane_statique_canonique() -> None:
+    data = json.loads((DOCS / "data" / "capabilities.json").read_text(encoding="utf-8"))
+    ids = {c["id"] for c in data["capacites"]}
+    attendu = (
+        data["decomptes"]["declarees"],
+        data["decomptes"]["comptabilisees"],
+        len(data["decomptes"]["par_domaine"]),
+    )
+    souci = []
+    for rel in TRIPLES[3]:
+        t = (DOCS / rel).read_text(encoding="utf-8")
+        compteurs = tuple(
+            int(re.search(rf'id="{id_}">(\d+)', t).group(1))
+            for id_ in ("s-decl", "s-cnt", "s-dom")
+        )
+        cartes = set(re.findall(r'<span class="mono">(CAP-[^<]+)</span>', t))
+        if compteurs != attendu:
+            souci.append(f"{rel} : compteurs {compteurs} != {attendu}")
+        if cartes != ids:
+            souci.append(f"{rel} : cartes statiques divergentes ({len(cartes)} / {len(ids)})")
+        if 'id="list" class="loading"' in t:
+            souci.append(f"{rel} : etat de chargement vide encore publie")
+    _dire("FAIL" if souci else "PASS",
+          "la Capability Matrix publie un instantane statique complet derive du JSON canonique",
+          "; ".join(souci) if souci else f"EN / FR / ES : {len(ids)} cartes, compteurs {attendu}")
+
+
 def main() -> int:
     controle_chaque_page_en_a_ses_jumeaux()
     controle_selecteur_present_sur_toutes_les_langues()
@@ -177,6 +205,7 @@ def main() -> int:
     controle_non_anglais_declare_sa_langue_avant_i18n_js()
     controle_base_i18n_pointe_vers_un_dictionnaire_reel()
     controle_matrice_a_un_amorcage_resilient()
+    controle_matrice_a_un_instantane_statique_canonique()
 
     for etat, intitule, detail in BILAN:
         print(f"[{etat}] {intitule}" + (f" -- {detail}" if detail else ""))
