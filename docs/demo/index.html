@@ -145,7 +145,7 @@ ul.tight{margin:var(--s2) 0;padding-left:var(--s5)} ul.tight li{margin-bottom:va
 
 <header>
   <div class="wrap bar">
-    <div class="brand">Neo<span>Mundi</span> · Evidence Pack</div>
+    <a class="brand" href="../index.html">Neo<span>Mundi</span> · Evidence Pack</a>
     <nav>
       <a href="#connect">1 · Connect</a>
       <a href="#measure">2 · Measure</a>
@@ -186,11 +186,18 @@ ul.tight{margin:var(--s2) 0;padding-left:var(--s5)} ul.tight li{margin-bottom:va
       compliance status.</p>
     </div>
 
+    <div class="note">
+      <p><b>Historical data, not a live feed.</b> These are 248 real
+      observations from a dated, replayed archive (generated 2026-11-28,
+      coverage replayed 2026-11-29) — not a live measurement.</p>
+    </div>
+
     <div class="steps">
       <a class="step" href="#connect"><div class="n">STEP 1</div>
         <h3>Connect your existing AI stack.</h3>
-        <p>Nine integrations, from the official registry — with their real
-        maturity and the evidence behind each claim.</p></a>
+        <p>Nine of ten catalogued integrations, from the official registry,
+        meet evidence level E2 or better — with their real maturity and the
+        evidence behind each claim.</p></a>
       <a class="step" href="#measure"><div class="n">STEP 2</div>
         <h3>Measure AI behavior continuously.</h3>
         <p>248 observations, five signals each, with what was measured and what
@@ -279,6 +286,11 @@ ul.tight{margin:var(--s2) 0;padding-left:var(--s5)} ul.tight li{margin-bottom:va
     <div class="sec-head">
       <div class="kicker">Step 3 · Evidence</div>
       <h2>Thirty requirements. What is documented, what is missing, and who can produce it.</h2>
+      <p style="margin-bottom:var(--s3)">This is a frozen historical
+      referential (fixed before 2026-12-01), used because the
+      248-observation campaign below was measured against it — not the
+      live, larger requirements set now tracked separately. It is
+      deliberately not updated to match current counts.</p>
       <p>The coverage matrix below is computed from those same 248
       observations, against a versioned EU AI Act referential. Every line says
       what the measurement contributes — and what it does not.</p>
@@ -524,10 +536,10 @@ neomundi-evidence verify verifier/conformance/fixtures/D-tampered/D-10-archive-m
 
 <footer>
   <div class="wrap">
-    <p><b>NeoMundi · EU AI Act Evidence Pack</b> — interactive demonstration,
-    published from the
-    <a href="https://github.com/neomundi-io/neomundi-evidence-gateway" rel="noopener">Evidence
-    Gateway</a> repository. No account, no API key, no tracking.</p>
+    <p><b>NeoMundi · EU AI Act Evidence Pack</b> — interactive demonstration.
+    <a href="https://github.com/neomundi-io/neomundi-evidence-gateway" rel="noopener">Explore
+    the source code, verifier and technical documentation</a>. No account, no
+    API key, no tracking.</p>
     <p class="small">Evidence generated 2026-11-28 · coverage replayed
     2026-11-29 · measurement version 3.5.0 ·
     <a href="data/manifest.json">published manifest</a> ·
