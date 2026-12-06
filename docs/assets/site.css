@@ -1,64 +1,133 @@
 /* Shared visual system for the NeoMundi public navigation hub.
    Tokens and components extracted from docs/demo/index.html so every new
-   section matches the EU AI Act demo exactly -- one palette, not two. */
+   section matches the EU AI Act demo exactly -- one palette, not two.
+
+   2026-12-06 -- brand alignment with neomundi.io. The five colors below are
+   read VERBATIM from neomundi-v4/style.css (the theme's single source of
+   truth): navy, black, ivory, sand, orange, plus their two derived tokens
+   for text and non-text elements on a light surface. Nothing here is a
+   fresh choice -- it is the same five values, so the Gateway reads as the
+   same instrument as neomundi.io/fr/eu-ai-act/, not a cousin of it.
+
+   🔴 THE SAME CONTRAST RULE APPLIES HERE AS THERE: --orange fails contrast
+   on an ivory surface (2.14:1, measured on neomundi.io). --orange-ink is
+   for TEXT on light surfaces (4.93:1); --orange-line is for non-text
+   elements -- rules, borders, underlines (3.75:1, meets the 3:1 threshold
+   for non-text contrast). On a dark surface --orange itself is fine
+   (7.33:1) and carries text directly.
+
+   Typography: the three faces neomundi.io uses (Space Grotesk / Inter /
+   IBM Plex Mono) are self-hosted there as licensed woff2 files. Vendoring
+   those binaries into a repository that currently ships zero fonts would
+   be a new dependency this chantier does not introduce. The stacks below
+   name the same faces first -- a visitor who already has them (unlikely)
+   sees them -- and fall back to clean system equivalents everyone else
+   gets for free. Same intent, zero new files. */
 
 :root{
-  --night:#0A1628; --surface:#0F2037; --surface-2:#13263F;
-  --line:#1E3350; --line-soft:#182B47;
-  --ink:#E9EFF7; --ink-2:#AFC1D8; --muted:#8095B0;
-  --accent:#FF7A1A; --accent-soft:#FFA559; --accent-dim:rgba(255,122,26,.14);
+  /* ---- Brand palette, read from neomundi-v4/style.css, 2026-12-06 ---- */
+  --nm-navy:#101722; --nm-navy-2:#18212E; --nm-navy-3:#1E2836;
+  --nm-black:#191919;
+  --nm-ivory:#F4EFE6; --nm-ivory-2:#EFE8DC;
+  --nm-sand:#D4B58A;
+  --nm-orange:#F58A32; --nm-orange-lit:#FFA75C;
+  --nm-orange-ink:#A54F08;   /* text on light surfaces -- 4.93:1 */
+  --nm-orange-line:#C35D09;  /* rules/borders on light surfaces -- 3.75:1 */
+
+  /* ---- Dark surface (unchanged shape, brand hexes) ---- */
+  --night:var(--nm-navy); --surface:var(--nm-navy-2); --surface-2:var(--nm-navy-3);
+  --line:#28374C; --line-soft:#1F2C3D;
+  --ink:var(--nm-ivory); --ink-2:var(--nm-sand); --muted:#8095B0;
+  --accent:var(--nm-orange); --accent-soft:var(--nm-orange-lit); --accent-dim:rgba(245,138,50,.14);
   --ok:#5BC98C; --warn:#E8B33D; --off:#6B7F99;
+
+  /* ---- Light surface -- "blanc et beige", new 2026-12-06 ----
+     Same component classes, different surface: every .card, .note, table
+     etc. reads its colors from these custom properties, and a parent
+     section flips ALL of them at once by setting data-surface="light". */
+  --light-bg:var(--nm-ivory); --light-surface:#FFFFFF; --light-surface-2:var(--nm-ivory-2);
+  --light-line:#E3D9C8; --light-line-soft:#ECE4D6;
+  --light-ink:var(--nm-black); --light-ink-2:#4D4539; --light-muted:#6B6153;
+  --light-accent:var(--nm-orange-ink); --light-accent-line:var(--nm-orange-line);
+
   --r:14px; --r-s:9px;
   --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:64px;
+
+  --font-display:"Space Grotesk","Segoe UI",sans-serif;
+  --font-body:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
   margin:0; background:var(--night); color:var(--ink);
-  font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  font:16px/1.6 var(--font-body);
   -webkit-font-smoothing:antialiased;
 }
 .wrap{max-width:1140px;margin:0 auto;padding:0 var(--s5)}
 a{color:var(--accent-soft)}
 a:hover{color:var(--accent)}
-code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86em}
+code,.mono{font-family:var(--font-mono);font-size:.86em}
+
+/* ---------- light surface sections ----------
+   Set on a <section>/<div> ancestor; every token a child component reads
+   (--surface, --ink, --line, --accent...) is redefined for that subtree
+   only. Nothing below needs a second copy of its rules. */
+[data-surface="light"]{
+  background:var(--light-bg); color:var(--light-ink);
+  --surface:var(--light-surface); --surface-2:var(--light-surface-2);
+  --line:var(--light-line); --line-soft:var(--light-line-soft);
+  --ink:var(--light-ink); --ink-2:var(--light-ink-2); --muted:var(--light-muted);
+  --accent:var(--light-accent); --accent-soft:var(--nm-orange);
+}
+[data-surface="light"] a{color:var(--light-accent)}
+[data-surface="light"] a:hover{color:var(--nm-orange-ink)}
+/* The underlined-H1 trick and card borders use --accent as a RULE, not
+   text, on a light surface -- 3:1 is the right threshold, so they read
+   --accent-soft (full orange, 2.14:1 fails for text but the rule is a
+   non-text element) only where explicitly marked .acc-line. */
+[data-surface="light"] .acc-line{border-color:var(--nm-orange-line) !important}
 
 /* ---------- header / site nav ---------- */
 header{border-bottom:1px solid var(--line);background:var(--night);
   position:sticky;top:0;z-index:40}
 .bar{display:flex;align-items:center;gap:var(--s4);padding:var(--s4) 0;flex-wrap:wrap}
-.brand{font-weight:800;letter-spacing:-.02em;font-size:1.05rem;text-decoration:none;color:var(--ink)}
+.brand{font-family:var(--font-display);font-weight:800;letter-spacing:-.02em;font-size:1.05rem;text-decoration:none;color:var(--ink)}
 .brand span{color:var(--accent)}
-.bar nav{margin-left:auto;display:flex;gap:var(--s1);flex-wrap:wrap}
+.bar nav{margin-left:auto;display:flex;gap:var(--s1);flex-wrap:wrap;align-items:center}
 .bar nav a{color:var(--ink-2);text-decoration:none;font-size:.78rem;font-weight:600;
   padding:var(--s2) var(--s3);border-radius:99px;white-space:nowrap}
 .bar nav a:hover,.bar nav a.on{background:var(--accent-dim);color:var(--accent-soft)}
 .bar-lang{display:flex;gap:6px;margin-left:var(--s3)}
+.bar-back{color:var(--muted) !important;font-weight:600 !important;opacity:.85}
+.bar-back:hover{color:var(--accent-soft) !important;opacity:1}
 
 /* ---------- hero ---------- */
 .hero{padding:var(--s8) 0 var(--s7)}
 .hero.compact{padding:var(--s7) 0 var(--s6)}
-.kicker{color:var(--accent);font-weight:700;font-size:.74rem;letter-spacing:.16em;
+.kicker{font-family:var(--font-display);color:var(--accent);font-weight:700;font-size:.74rem;letter-spacing:.16em;
   text-transform:uppercase;margin-bottom:var(--s3)}
-h1{font-size:clamp(2rem,5vw,3.1rem);line-height:1.08;letter-spacing:-.03em;margin:0 0 var(--s4);font-weight:800}
+h1{font-family:var(--font-display);font-size:clamp(2rem,5vw,3.1rem);line-height:1.08;letter-spacing:-.03em;margin:0 0 var(--s4);font-weight:800}
 h1.sm{font-size:clamp(1.7rem,3.6vw,2.4rem)}
 h1 u{text-decoration:none;border-bottom:4px solid var(--accent);padding-bottom:2px}
 .lede{font-size:1.1rem;color:var(--ink-2);max-width:66ch;margin:0 0 var(--s5)}
 .sig{display:flex;gap:var(--s5);flex-wrap:wrap;font-weight:700;font-size:.92rem;color:var(--ink-2)}
 .sig b{color:var(--ink);display:block;font-size:1rem}
 .cta-row{display:flex;gap:var(--s3);flex-wrap:wrap;margin-top:var(--s5)}
-.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:.9rem;
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-family:var(--font-display);font-weight:700;font-size:.9rem;
   padding:11px 18px;border-radius:var(--r-s);border:1px solid var(--line)}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:#1A0C02}
-.btn.primary:hover{background:var(--accent-soft);color:#1A0C02}
+.btn.primary{background:var(--nm-orange);border-color:var(--nm-orange);color:var(--nm-navy)}
+.btn.primary:hover{background:var(--nm-orange-lit);border-color:var(--nm-orange-lit)}
+[data-surface="light"] .btn.ghost{color:var(--light-ink);background:var(--light-surface);border-color:var(--light-line)}
 .btn.ghost{color:var(--ink);background:var(--surface)}
 .btn.ghost:hover{border-color:var(--accent);color:var(--accent-soft)}
+[data-surface="light"] .btn.ghost:hover{color:var(--nm-orange-ink)}
 
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:var(--s4);margin-top:var(--s7)}
 .step{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:var(--s5);
   text-decoration:none;color:inherit;display:block;transition:border-color .15s,transform .15s}
 .step:hover{border-color:var(--accent);transform:translateY(-2px)}
-.step .n{color:var(--accent);font-weight:800;font-size:.76rem;letter-spacing:.14em}
+.step .n{font-family:var(--font-mono);color:var(--accent);font-weight:800;font-size:.76rem;letter-spacing:.14em}
 .step h3{margin:var(--s2) 0 var(--s2);font-size:1.12rem;letter-spacing:-.01em}
 .step p{margin:0;color:var(--muted);font-size:.9rem}
 
@@ -66,19 +135,43 @@ h1 u{text-decoration:none;border-bottom:4px solid var(--accent);padding-bottom:2
 section{padding:var(--s8) 0;border-top:1px solid var(--line-soft)}
 section.tight{padding:var(--s7) 0}
 .sec-head{margin-bottom:var(--s6)}
-h2{font-size:clamp(1.5rem,3.4vw,2.1rem);letter-spacing:-.025em;margin:var(--s2) 0 var(--s3);font-weight:800}
-h3.hd{font-size:1.1rem;letter-spacing:-.01em;margin:0 0 var(--s3)}
+h2{font-family:var(--font-display);font-size:clamp(1.5rem,3.4vw,2.1rem);letter-spacing:-.025em;margin:var(--s2) 0 var(--s3);font-weight:800}
+h3.hd{font-family:var(--font-display);font-size:1.1rem;letter-spacing:-.01em;margin:0 0 var(--s3)}
 .sec-head p{color:var(--ink-2);max-width:68ch;margin:0}
 
 /* ---------- cards / notices ---------- */
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:var(--s5)}
 .card.link{display:block;text-decoration:none;color:inherit;transition:border-color .15s,transform .15s}
 .card.link:hover{border-color:var(--accent);transform:translateY(-2px)}
-.note{background:var(--surface-2);border:1px solid var(--line);border-left:3px solid var(--accent);
+.note{background:var(--surface-2);border:1px solid var(--line);border-left:3px solid var(--nm-orange-line);
   border-radius:0 var(--r-s) var(--r-s) 0;padding:var(--s4) var(--s5);margin:var(--s5) 0}
+[data-surface="light"] .note{border-left-color:var(--nm-orange-line)}
+section:not([data-surface="light"]) .note{border-left-color:var(--accent)}
 .note b{color:var(--accent-soft)}
+[data-surface="light"] .note b{color:var(--light-accent)}
 .note p{margin:0 0 var(--s2)} .note p:last-child{margin:0}
-.lbl{font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.lbl{font-family:var(--font-display);font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+
+/* ---------- category columns (homepage, 2026-12-06) ----------
+   Three columns on desktop, one per CTO/DSI/Audit. Collapses to three
+   successive blocks under 900px via the SAME auto-fit mechanism the rest
+   of this sheet already uses -- no new media-query idiom introduced. */
+.cat-grid{display:grid;gap:var(--s6);grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  align-items:start;margin-top:var(--s6)}
+.cat{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
+  padding:var(--s6) var(--s5);display:flex;flex-direction:column;gap:var(--s2)}
+.cat-n{font-family:var(--font-mono);color:var(--accent);font-weight:700;font-size:.78rem;letter-spacing:.1em}
+.cat h3{font-family:var(--font-display);font-size:1.3rem;letter-spacing:-.01em;margin:var(--s1) 0 0;font-weight:800}
+.cat>p.lede-sm{color:var(--muted);font-size:.9rem;margin:0 0 var(--s4)}
+.cat-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.cat-list li{border-top:1px solid var(--line)}
+.cat-list li:first-child{border-top:none}
+.cat-list a{display:block;padding:var(--s4) 0;text-decoration:none;color:inherit}
+.cat-list a:hover .cat-item-h{color:var(--accent-soft)}
+[data-surface="light"] .cat-list a:hover .cat-item-h{color:var(--light-accent)}
+.cat-item-h{font-family:var(--font-display);font-weight:700;font-size:.98rem;margin:0 0 3px;letter-spacing:-.005em;transition:color .15s}
+.cat-item-p{margin:0;font-size:.84rem;line-height:1.5;color:var(--muted)}
+.cat-item-ext{font-family:var(--font-mono);font-size:.68rem;color:var(--muted);letter-spacing:.04em}
 
 /* ---------- grids ---------- */
 .grid{display:grid;gap:var(--s4)}
@@ -87,7 +180,7 @@ h3.hd{font-size:1.1rem;letter-spacing:-.01em;margin:0 0 var(--s3)}
 .g4{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
 .stat{display:flex;gap:var(--s6);flex-wrap:wrap;margin:var(--s5) 0}
 .stat div{min-width:120px}
-.stat .v{font-size:2rem;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.stat .v{font-family:var(--font-mono);font-size:2rem;font-weight:500;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .stat .v.acc{color:var(--accent)}
 
 /* ---------- pills ---------- */
@@ -97,24 +190,24 @@ h3.hd{font-size:1.1rem;letter-spacing:-.01em;margin:0 0 var(--s3)}
 .p-ok{background:rgba(91,201,140,.13);color:var(--ok);border-color:rgba(91,201,140,.3)}
 .p-warn{background:rgba(232,179,61,.13);color:var(--warn);border-color:rgba(232,179,61,.3)}
 .p-off{background:rgba(107,127,153,.13);color:var(--off);border-color:rgba(107,127,153,.3)}
-.p-acc{background:var(--accent-dim);color:var(--accent-soft);border-color:rgba(255,122,26,.32)}
+.p-acc{background:var(--accent-dim);color:var(--accent-soft);border-color:rgba(245,138,50,.32)}
 
 /* ---------- tables ---------- */
 .tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
 table{width:100%;border-collapse:collapse;font-size:.86rem;min-width:620px}
-th{text-align:left;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+th{text-align:left;font-family:var(--font-display);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
   font-weight:800;padding:var(--s3);border-bottom:1px solid var(--line)}
 td{padding:var(--s3);border-bottom:1px solid var(--line-soft);vertical-align:top}
-tbody tr:hover{background:rgba(255,122,26,.045)}
+tbody tr:hover{background:rgba(245,138,50,.045)}
 
 /* ---------- controls ---------- */
 .ctrls{display:flex;gap:var(--s3);flex-wrap:wrap;margin-bottom:var(--s4);align-items:center}
 select,input[type=search],button{font:inherit;font-size:.86rem;color:var(--ink);
   background:var(--surface-2);border:1px solid #39506E;border-radius:var(--r-s);padding:9px 12px}
-button{cursor:pointer;font-weight:700}
+button{cursor:pointer;font-family:var(--font-display);font-weight:700}
 button:hover{border-color:var(--accent);color:var(--accent-soft)}
-button.primary{background:var(--accent);border-color:var(--accent);color:#1A0C02}
-button.primary:hover{background:var(--accent-soft);color:#1A0C02}
+button.primary{background:var(--nm-orange);border-color:var(--nm-orange);color:var(--nm-navy)}
+button.primary:hover{background:var(--nm-orange-lit);border-color:var(--nm-orange-lit)}
 label.lbl{display:block;margin-bottom:5px}
 
 /* ---------- key/value ---------- */
@@ -132,3 +225,12 @@ footer a{color:var(--ink-2)}
 .hr{height:1px;background:var(--line-soft);margin:var(--s5) 0}
 ul.tight{margin:var(--s2) 0;padding-left:var(--s5)} ul.tight li{margin-bottom:var(--s2)}
 .small{font-size:.8rem;color:var(--muted)}
+
+@media (max-width:760px){
+  .cat-grid{gap:var(--s5)}
+  .cat{padding:var(--s5) var(--s4)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.001ms !important;animation-duration:.001ms !important}
+  .card.link:hover,.step:hover{transform:none}
+}
