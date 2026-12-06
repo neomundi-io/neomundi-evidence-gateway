@@ -116,6 +116,11 @@ const journey = {
   en: `<section class="tight dossier-journey" style="border-top:none;padding-top:0"><div class="sec-head"><div class="kicker">One dossier, one path</div><h2>Start simply. Go deeper only when needed.</h2><p>The same dossier supports understanding, decision, verification and integration. Every chapter states its purpose before the detail.</p></div><ol class="journey-list"><li><a href="demo/index.html"><b>See a complete example</b><span>Follow one AI output from measurement to a verifiable dossier. Start here if NeoMundi is new to you.</span><em>For everyone</em></a></li><li><a href="overview/"><b>Understand the evidence chain</b><span>See how observation, measurement, Evidence Pack and verification connect.</span><em>First-time reader · Decision-maker · CIO · CTO</em></a></li><li><a href="capability-matrix/"><b>Review what NeoMundi can actually do</b><span>Each capability is tied to its qualification level and limits.</span><em>Decision-maker · Audit · CIO · CTO</em></a></li><li><a href="evidence-coverage/"><b>Understand the EU AI Act contribution</b><span>All 113 articles, 10 technical contributions and the limits, without confusing them with legal compliance.</span><em>Decision-maker · Audit · Legal</em></a></li><li><a href="evidence-packs/"><b>Open the evidence dossier</b><span>Review the reports, files, manifests and downloads that actually exist.</span><em>For everyone</em></a></li><li><a href="verify/"><b>Verify independently</b><span>Check integrity and authenticity without an account or key.</span><em>Audit · Security · CIO · CTO</em></a></li></ol><div class="sec-head technical-depth"><div class="kicker">Go deeper</div><h2>Technical depth, when you need it.</h2><p>These appendices are not required to understand the dossier. They document integration, operations and qualified architectures.</p></div><div class="depth-links"><a href="topologies/">Qualified topologies</a><a href="measure-runtime/">Runtime measurement</a><a href="connectors/">Connectors</a><a href="quickstart/">First integration</a></div></section>`,
   es: `<section class="tight dossier-journey" style="border-top:none;padding-top:0"><div class="sec-head"><div class="kicker">Un dossier, un recorrido</div><h2>Empiece de forma sencilla. Profundice solo cuando sea necesario.</h2><p>El mismo dossier sirve para comprender, decidir, verificar e integrar. Cada capítulo anuncia su objetivo antes del detalle.</p></div><ol class="journey-list"><li><a href="demo/index.html"><b>Ver un ejemplo completo (EN)</b><span>Siga una salida de IA desde la medición hasta un dossier verificable.</span><em>Para todos</em></a></li><li><a href="overview/index.es.html"><b>Comprender la cadena de prueba</b><span>Vea cómo se conectan observación, medición, Evidence Pack y verificación.</span><em>Principiante · Decisión · DSI · CTO</em></a></li><li><a href="capability-matrix/index.es.html"><b>Examinar lo que NeoMundi puede hacer realmente</b><span>Cada capacidad está vinculada a su nivel de calificación y a sus límites.</span><em>Decisión · Auditoría · DSI · CTO</em></a></li><li><a href="evidence-coverage/index.es.html"><b>Comprender la contribución al EU AI Act</b><span>Los 113 artículos, las 10 contribuciones técnicas y los límites, sin confundirlos con la conformidad jurídica.</span><em>Decisión · Auditoría · Jurídico</em></a></li><li><a href="evidence-packs/index.es.html"><b>Abrir el dossier de pruebas</b><span>Consulte los informes, archivos, manifiestos y descargas existentes.</span><em>Para todos</em></a></li><li><a href="verify/index.es.html"><b>Verificar de forma independiente</b><span>Controle integridad y autenticidad sin cuenta ni clave.</span><em>Auditoría · Seguridad · DSI · CTO</em></a></li></ol><div class="sec-head technical-depth"><div class="kicker">Para profundizar</div><h2>La profundidad técnica, cuando la necesite.</h2><p>Estos anexos no son necesarios para comprender el dossier. Documentan integración, explotación y arquitecturas calificadas.</p></div><div class="depth-links"><a href="topologies/index.es.html">Topologías calificadas</a><a href="measure-runtime/index.es.html">Medición en producción</a><a href="connectors/index.es.html">Conectores</a><a href="quickstart/index.es.html">Primera integración</a></div></section>`,
 };
+const heroDemo = {
+  fr: '<!-- HERO_DEMO_START --><div class="hero-demo"><p><b>Découvrir avec un exemple concret</b>Suivez une sortie d’IA, de sa mesure jusqu’à son dossier de preuves vérifiable.</p><a href="demo/index.fr.html">Ouvrir la démonstration guidée</a></div><!-- HERO_DEMO_END -->',
+  en: '<!-- HERO_DEMO_START --><div class="hero-demo"><p><b>Start with a concrete example</b>Follow one AI output from measurement to its verifiable Evidence Pack.</p><a href="demo/index.html">Open the guided demonstration</a></div><!-- HERO_DEMO_END -->',
+  es: '<!-- HERO_DEMO_START --><div class="hero-demo"><p><b>Empiece con un ejemplo concreto</b>Siga una salida de IA desde la medición hasta su dossier de pruebas verificable.</p><a href="demo/index.html">Abrir la demostración guiada (EN)</a></div><!-- HERO_DEMO_END -->',
+};
 
 const cssPath = path.join(docs, 'assets', 'site.css');
 let css = fs.readFileSync(cssPath, 'utf8');
@@ -124,6 +129,11 @@ const cssBlock = `/* READABLE_DOSSIER_START */
 .reader-guide>div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
 .reader-guide span{display:block;color:var(--accent-soft);font-size:.68rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;margin-bottom:4px}
 .reader-guide p{margin:0;color:var(--ink-2);font-size:.92rem;line-height:1.5}
+.hero-demo{display:flex;align-items:center;justify-content:space-between;gap:22px;background:var(--accent-dim);border:1px solid rgba(255,122,26,.36);border-radius:12px;padding:18px 20px;margin:18px 0 20px;max-width:920px}
+.hero-demo p{margin:0;color:var(--ink-2)}
+.hero-demo b{display:block;color:var(--ink);font-size:1.05rem;margin-bottom:3px}
+.hero-demo a{flex:0 0 auto;background:var(--accent);border-radius:8px;color:#1A0C02;font-weight:800;text-decoration:none;padding:11px 16px}
+.hero-demo a:hover{background:var(--accent-soft);color:#1A0C02}
 .journey-list{list-style:none;padding:0;margin:0;display:grid;gap:12px;counter-reset:chapter}
 .journey-list li{counter-increment:chapter}
 .journey-list a{display:grid;grid-template-columns:minmax(210px,.8fr) minmax(280px,1.5fr) auto;gap:20px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;text-decoration:none;color:var(--ink)}
@@ -138,7 +148,7 @@ const cssBlock = `/* READABLE_DOSSIER_START */
 .section-explainer{background:rgba(255,122,26,.07);border-left:3px solid var(--accent);padding:14px 18px;margin:0 0 28px;color:var(--ink-2)}
 .section-explainer p{margin:0 0 6px}.section-explainer p:last-child{margin:0}.section-explainer b{color:var(--ink)}
 .section-explainer .audience{color:var(--accent-soft);font-size:.76rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
-@media(max-width:760px){.reader-guide{grid-template-columns:1fr}.journey-list a{grid-template-columns:1fr;gap:8px}.journey-list em{text-align:left}}
+@media(max-width:760px){.reader-guide{grid-template-columns:1fr}.hero-demo{align-items:flex-start;flex-direction:column}.hero-demo a{width:100%;text-align:center}.journey-list a{grid-template-columns:1fr;gap:8px}.journey-list em{text-align:left}}
 /* READABLE_DOSSIER_END */`;
 css = css.replace(/\/\* READABLE_DOSSIER_START \*\/[\s\S]*?\/\* READABLE_DOSSIER_END \*\//, '').trimEnd() + `\n\n${cssBlock}\n`;
 fs.writeFileSync(cssPath, css, 'utf8');
@@ -151,6 +161,7 @@ for (const dir of Object.keys(guides).filter((key) => key !== 'root')) {
     html = html.replace(/<nav>[\s\S]*?<\/nav>/, hubNav(lang, 1));
     html = html.replace(/\s*(?:<!-- READER_GUIDE_START -->)?<div class="reader-guide"[\s\S]*?(?:<!-- READER_GUIDE_END -->)?(?=\s*<p class="lede)/, '');
     html = html.replace(/(<h1[^>]*>[\s\S]*?<\/h1>)/, `$1\n    ${guide(lang, guides[dir][lang])}`);
+    html = html.replace(/[ \t]+$/gm, '');
     fs.writeFileSync(target, html, 'utf8');
   }
 }
@@ -163,8 +174,10 @@ for (const file of ['index.html', 'index.fr.html', 'index.es.html']) {
   html = html.replace(/<nav>[\s\S]*?<\/nav>/, hubNav(lang, 0));
   html = html.replace(/\s*(?:<!-- READER_GUIDE_START -->)?<div class="reader-guide"[\s\S]*?(?:<!-- READER_GUIDE_END -->)?(?=\s*<p class="lede)/, '');
   html = html.replace(/(<h1[^>]*>)[\s\S]*?(<\/h1>)/, `$1${lang === 'fr' ? 'Le dossier de preuves techniques EU AI Act' : lang === 'es' ? 'El dossier de pruebas técnicas EU AI Act' : 'The EU AI Act technical evidence dossier'}$2`);
-  html = html.replace(/(<h1[^>]*>[\s\S]*?<\/h1>)/, `$1\n    ${guide(lang, guides.root[lang])}`);
+  html = html.replace(/<!-- HERO_DEMO_START -->[\s\S]*?<!-- HERO_DEMO_END -->/, '');
+  html = html.replace(/(<h1[^>]*>[\s\S]*?<\/h1>)/, `$1\n    ${heroDemo[lang]}\n    ${guide(lang, guides.root[lang])}`);
   html = html.replace(/<section class="tight"[\s\S]*?<\/section>/, journey[lang]);
+  html = html.replace(/[ \t]+$/gm, '');
   fs.writeFileSync(target, html, 'utf8');
 }
 
@@ -204,6 +217,7 @@ for (const file of ['index.html', 'index.fr.html']) {
   }
   html = html.replace(/\/\* READABLE_DOSSIER_START \*\/[\s\S]*?\/\* READABLE_DOSSIER_END \*\//, '');
   html = html.replace('</style>', `${cssBlock}\n</style>`);
+  html = html.replace(/[ \t]+$/gm, '');
   fs.writeFileSync(target, html, 'utf8');
 }
 

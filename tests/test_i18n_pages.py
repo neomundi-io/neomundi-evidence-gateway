@@ -214,6 +214,8 @@ def controle_dossier_est_une_seule_porte_d_entree_lisible() -> None:
             souci.append(f"{rel} : la demonstration n est pas le premier chapitre visible du dossier")
         if "Technical &amp; Documentation Portal</h1>" in t:
             souci.append(f"{rel} : ancien portail technique encore presente comme porte d entree")
+        if t.count("HERO_DEMO_START") != 1 or t.find("HERO_DEMO_START") > t.find("READER_GUIDE_START"):
+            souci.append(f"{rel} : la demonstration n est pas mise en avant avant le chapeau du premier ecran")
     for rel in ("demo/index.html", "demo/index.fr.html"):
         t = (DOCS / rel).read_text(encoding="utf-8")
         if "../index" not in t:
