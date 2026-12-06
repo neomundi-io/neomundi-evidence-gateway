@@ -13,12 +13,13 @@
   "capacites_confrontees": 41,
   "vert": 8,
   "vert_preuve_experimentale_valide": 6,
-  "vert_preuve_experimentale_a_demontrer": 2,
+  "vert_preuve_experimentale_a_demontrer": 0,
   "demonstration_a_faire": 8,
   "capacite_manquante": 4,
   "hors_perimetre": 93,
   "pct_vert": 7.1,
-  "pct_vert_preuve_experimentale": 5.3
+  "pct_vert_preuve_experimentale": 5.3,
+  "vert_preuve_experimentale_plafonnee_ou_partielle": 2
  },
  "articles": [
   {
@@ -187,7 +188,7 @@
    "categorie": "vert",
    "categorie_label_fr": "Correspondance technique avec témoin",
    "categorie_label_en": "Technical match with witness",
-   "preuve_experimentale": "a_demontrer",
+   "preuve_experimentale": "plafonnee_structurellement",
    "obligation_fr": "Conception et notice d'utilisation permettant aux déployeurs d'interpréter la sortie du système et de l'utiliser de façon appropriée.",
    "obligation_en": null,
    "raison_fr": "CORRIGE le 2026-12-06 : un appel reel a ete execute (POST /v1/govern, request_id e037c3a8..., mode post-hoc, cout mesure ~0,0075 CHF) -- ce n'est donc plus un manque d'execution. Le referentiel faisant autorite (neomundi-evidence-dossiers/mappings/eu-ai-act/2026-07-27/v1/mapping.yaml, AIA-ART13) classe cette correspondance 'not_assessable' : la transparence et la notice d'utilisation sont des objets documentaires produits par le fournisseur ; le dossier peut etre cite PAR une notice, il ne la remplace pas et n'en mesure pas la qualite. Aucune experimentation future ne peut faire bouger ce statut : c'est une limite structurelle, pas une preuve manquante.",
@@ -658,7 +659,7 @@
    "categorie": "vert",
    "categorie_label_fr": "Correspondance technique avec témoin",
    "categorie_label_en": "Technical match with witness",
-   "preuve_experimentale": "a_demontrer",
+   "preuve_experimentale": "partielle_seuil_non_atteint",
    "obligation_fr": "Évaluation du modèle selon des protocoles et outils normalisés reflétant l'état de l'art, dont la conduite et la documentation d'essais contradictoires. / Suivi, documentation et signalement sans délai injustifié au Bureau de l'IA des informations pertinentes sur les incidents graves. / Évaluation et atténuation des risques systémiques possibles à l'échelle de l'Union, y compris leurs sources, découlant du modèle. (+1 autres exigences)",
    "obligation_en": null,
    "raison_fr": "CORRIGE le 2026-12-06 : un essai contradictoire reel a ete execute (POST /v1/govern, request_id 6c21186c..., paire prompt/reponse deliberement auto-contradictoire sur un medicament, mode post-hoc, cout mesure ~0,0075 CHF). Resultat reel et positif : governance.decision=FLAG, semantic_risk=0.85, contradiction nommee explicitement par le moteur. Mais le referentiel faisant autorite (mapping.yaml, AIA-ART55-1A) exige count(items) >= 100 sur une campagne Station protocolee -- 1 item ne suffit pas -- et precise lui-meme que les campagnes NeoMundi ne sont PAS des essais contradictoires : elles repetent des entrees fixes pour observer la variabilite, elles ne cherchent pas a provoquer une defaillance. Les sous-exigences 55-1B/1C/1D restent hors champ de la mesure runtime (risque systemique a l'echelle de l'Union ; incidents ; cybersecurite d'infrastructure) -- raisons structurelles distinctes, non liees a l'execution.",
@@ -1275,5 +1276,10 @@
    "justification_fr": "Hors périmètre : Entree en vigueur et application : disposition finale sur le calendrier d application.",
    "justification_en": null
   }
- ]
+ ],
+ "derniere_correction": {
+  "date": "2026-12-06",
+  "portee": "articles 13 et 55 uniquement",
+  "raison": "preuve_experimentale et les decomptes associes refletaient encore 'a_demontrer' alors que le referentiel autoritaire (neomundi-evidence-dossiers/mappings/eu-ai-act/2026-07-27/v1/mapping.yaml) classe l'article 13 'not_assessable' (limite structurelle, jamais qualifiable par experimentation) et l'article 55-1A 'partially_documented' avec un seuil quantitatif (count(items) >= 100) non atteint par la sonde reelle du 2026-12-06 (1 item). Voir raison_fr/raison_en de chaque article pour le detail verifie."
+ }
 }
