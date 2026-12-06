@@ -78,7 +78,7 @@
        calificación, el nivel de automatización y cada limitación no lo
        están.</p>
     <p><b>Correspondencia regulatoria.</b> 24 de estas 41 capacidades están
-       citadas por al menos uno de los 8 artículos del EU AI Act que
+       citadas por al menos uno de los 10 artículos del EU AI Act que
        presentan una correspondencia técnica — una tarjeta a continuación
        dice cuáles, exactamente como lo consigna la página
        <a href="../evidence-coverage/index.es.html">Evidence Coverage</a>.
@@ -113,7 +113,9 @@
   const fQual = document.getElementById("f-qual");
   let data;
   try {
-    [data] = await Promise.all([fetchJSON("../data/capabilities.json"), loadDataTranslations()]);
+    data = await fetchJSON("../data/capabilities.json");
+    try { await loadDataTranslations(); }
+    catch (e) { console.warn("Traducciones no disponibles; se usa el texto fuente canónico.", e); }
   } catch (e) {
     renderLoadError(list, "../data/capabilities.json", e);
     return;
@@ -158,6 +160,7 @@
   }
 
   fDom.onchange = render; fQual.onchange = render;
+  list.classList.remove("loading");
   render();
 })();
 </script>

@@ -25,6 +25,7 @@ async function loadDataTranslations() {
   // relative path to docs/assets/i18n/ (one "../" per directory level).
   const base = window.NEOMUNDI_I18N_BASE || "assets/i18n/";
   const res = await fetch(`${base}data-translations.json`, { cache: "no-store" });
+  if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
   _dataDict = await res.json();
   return _dataDict;
 }

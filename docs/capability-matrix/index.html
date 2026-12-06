@@ -76,7 +76,7 @@
        description, domain, qualification level, automation level and every
        limitation are not.</p>
     <p><b>Regulatory cross-reference.</b> 24 of these 41 capabilities are
-       cited by at least one of the 8 EU AI Act articles with a technical
+       cited by at least one of the 10 EU AI Act articles with a technical
        match — a card below says which, exactly as the
        <a href="../evidence-coverage/">Evidence Coverage</a> page records it.
        No capability's qualification is changed by this cross-reference; a
@@ -109,7 +109,9 @@
   const fQual = document.getElementById("f-qual");
   let data;
   try {
-    [data] = await Promise.all([fetchJSON("../data/capabilities.json"), loadDataTranslations()]);
+    data = await fetchJSON("../data/capabilities.json");
+    try { await loadDataTranslations(); }
+    catch (e) { console.warn("Data translations unavailable; using canonical source text.", e); }
   } catch (e) {
     renderLoadError(list, "../data/capabilities.json", e);
     return;
@@ -158,6 +160,7 @@
   }
 
   fDom.onchange = render; fQual.onchange = render;
+  list.classList.remove("loading");
   render();
 })();
 </script>

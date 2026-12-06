@@ -231,6 +231,42 @@ def controle_couverture() -> None:
           f"{souci}" if souci else "30 exigences, 0 documentee, 30 non relues")
 
 
+def controle_balayage_113_synchronise() -> None:
+    data = json.loads((DEMO / "data" / "coverage-113.json").read_text(encoding="utf-8"))
+    articles = {a["numero"]: a for a in data["articles"]}
+    d = data["decomptes"]
+    verts = [a for a in data["articles"] if a["categorie"] == "vert"]
+    preuves = [a for a in verts if a.get("preuve_experimentale") == "valide"]
+    fautes = []
+    for cle, attendu in {
+        "total_articles": 113,
+        "capacites_confrontees": 41,
+        "vert": 10,
+        "demonstration_a_faire": 6,
+        "pct_vert": 8.85,
+    }.items():
+        if d.get(cle) != attendu:
+            fautes.append(f"{cle}={d.get(cle)!r}, attendu {attendu!r}")
+    if len(verts) != 10:
+        fautes.append(f"{len(verts)} lignes vertes, attendu 10")
+    if len(preuves) != 8 or d.get("vert_preuve_experimentale_valide") != 8:
+        fautes.append("la preuve experimentale valide ne concorde pas a 8")
+    for numero in (16, 21):
+        article = articles[numero]
+        if article.get("categorie") != "vert":
+            fautes.append(f"article {numero} non vert")
+        if article.get("capacites") != ["CAP-EVIDENCE-ASSEMBLAGE-DE-DOSSIER"]:
+            fautes.append(f"article {numero} : capacite inattendue")
+        limites = (article.get("limite_fr") or "").lower()
+        if "partielle" not in limites or "conformité juridique" not in limites:
+            fautes.append(f"article {numero} : limites/conformite non explicites")
+    _dire(
+        "FAIL" if fautes else "PASS",
+        "le balayage 113 distingue 10 contributions techniques, 8 preuves experimentales et 41 capacites",
+        "; ".join(fautes) if fautes else "10/113 = 8,85 %, articles 16(k) et 21(1) partiels, aucune capacite ajoutee",
+    )
+
+
 def controle_aucun_niveau_abrege_a_l_envers() -> None:
     """🔴 Le defaut que ce controle fige, et qui etait EN LIGNE.
 
@@ -434,6 +470,7 @@ def main() -> int:
     controle_aucun_secret()
     controle_projection()
     controle_couverture()
+    controle_balayage_113_synchronise()
     controle_aucun_niveau_abrege_a_l_envers()
     controle_autorisation_de_publication()
     controle_archive_publiee()

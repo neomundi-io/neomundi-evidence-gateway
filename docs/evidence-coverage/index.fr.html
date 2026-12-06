@@ -212,7 +212,7 @@ async function render113() {
 
   const green = data113.articles.filter(a => a.categorie === "vert").sort((a, b) => a.numero - b.numero);
   document.getElementById("cards113").innerHTML = `
-    <h3 class="hd">${NEOMUNDI_LANG === "en" ? "The 8 technical matches, in detail" : NEOMUNDI_LANG === "es" ? "Las 8 correspondencias técnicas, en detalle" : "Les 8 correspondances techniques, en détail"}</h3>
+    <h3 class="hd">${NEOMUNDI_LANG === "en" ? `The ${d.vert} technical matches, in detail` : NEOMUNDI_LANG === "es" ? `Las ${d.vert} correspondencias técnicas, en detalle` : `Les ${d.vert} correspondances techniques, en détail`}</h3>
     <div class="grid g2" style="margin-top:var(--s4)">
     ${green.map(a => {
       const valid = a.preuve_experimentale === "valide";
