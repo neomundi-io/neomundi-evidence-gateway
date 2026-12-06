@@ -150,12 +150,33 @@ def controle_base_i18n_pointe_vers_un_dictionnaire_reel() -> None:
           "; ".join(souci) if souci else "toutes les bases i18n resolvent")
 
 
+def controle_matrice_a_un_amorcage_resilient() -> None:
+    souci = []
+    for rel in TRIPLES[3]:
+        t = (DOCS / rel).read_text(encoding="utf-8")
+        attendus = (
+            "site.js?v=20261206-2",
+            "i18n.js?v=20261206-2",
+            "NEOMUNDI_ASSET_ERRORS",
+            "setTimeout",
+            "clearTimeout",
+            'typeof fetchJSON !== "function"',
+        )
+        absents = [marqueur for marqueur in attendus if marqueur not in t]
+        if absents:
+            souci.append(f"{rel} : garde-fous absents {absents}")
+    _dire("FAIL" if souci else "PASS",
+          "la Capability Matrix invalide le cache et sort toujours de l etat de chargement, succes ou echec",
+          "; ".join(souci) if souci else "EN / FR / ES")
+
+
 def main() -> int:
     controle_chaque_page_en_a_ses_jumeaux()
     controle_selecteur_present_sur_toutes_les_langues()
     controle_selecteur_hub_a_trois_branches_demo_a_deux()
     controle_non_anglais_declare_sa_langue_avant_i18n_js()
     controle_base_i18n_pointe_vers_un_dictionnaire_reel()
+    controle_matrice_a_un_amorcage_resilient()
 
     for etat, intitule, detail in BILAN:
         print(f"[{etat}] {intitule}" + (f" -- {detail}" if detail else ""))
