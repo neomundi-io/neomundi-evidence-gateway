@@ -8,6 +8,8 @@
 **Mesurez le comportement des IA en continu.**  
 **Générez des preuves vérifiables à la demande.**
 
+**[→ Portail documentaire et technique de NeoMundi](https://neomundi-io.github.io/neomundi-evidence-gateway/)** — destiné principalement aux DSI, CTO, architectes et équipes techniques souhaitant explorer l'infrastructure, les capacités, les configurations qualifiées, la couverture réglementaire et les modalités d'intégration de NeoMundi.
+
 **Des opérations IA aux preuves vérifiables.**
 
 Le Gateway Evidence permet la vérification indépendante des enregistrements de mesure et des archives pris en charge. Cette couche soutient l'approche Evidence Packs, en commençant par la documentation EU AI Act ; elle ne génère pas les dossiers et ne juge pas la conformité.
@@ -22,7 +24,7 @@ Conservez et vérifiez l'intégrité des preuves issues des exécutions instrume
 
 ### Donnez à vos clients et auditeurs des preuves à vérifier, pas des affirmations à croire.
 
-[![Evidence Pack EU AI Act](https://img.shields.io/badge/EU_AI_Act-d%C3%A9monstration_Evidence_Pack-D4A545?style=flat-square)](https://neomundi-io.github.io/neomundi-evidence-gateway/demo/) [![Démonstration](https://img.shields.io/badge/D%C3%A9monstration-248_observations-2563eb?style=flat-square)](https://neomundi-io.github.io/neomundi-evidence-gateway/demo/) [![Vérificateur indépendant](https://img.shields.io/badge/V%C3%A9rificateur_ind%C3%A9pendant-public-0f766e?style=flat-square)](verifier/README.fr.md)
+[![Evidence Pack EU AI Act](https://img.shields.io/badge/EU_AI_Act-d%C3%A9monstration_Evidence_Pack-D4A545?style=flat-square)](https://neomundi-io.github.io/neomundi-evidence-gateway/demo/) [![Démonstration interactive](https://img.shields.io/badge/D%C3%A9monstration_interactive-248_observations_r%C3%A9elles-2563eb?style=flat-square)](https://neomundi-io.github.io/neomundi-evidence-gateway/demo/) [![Vérificateur indépendant](https://img.shields.io/badge/V%C3%A9rificateur_ind%C3%A9pendant-public-0f766e?style=flat-square)](verifier/README.fr.md)
 
 [![PyPI](https://img.shields.io/pypi/v/neomundi-evidence-verify?style=flat-square&label=PyPI&color=0f766e)](https://pypi.org/project/neomundi-evidence-verify/) [![Statut](https://img.shields.io/badge/Statut-exp%C3%A9rimental-a16207?style=flat-square)](#maturité--à-lire-avant-de-citer-quoi-que-ce-soit) [![Dépendances](https://img.shields.io/badge/D%C3%A9pendances-stdlib_Python-0f766e?style=flat-square)](#prérequis) [![Licence](https://img.shields.io/badge/Licence-Apache_2.0-0f766e?style=flat-square)](LICENSE)
 
@@ -51,7 +53,7 @@ Conservez et vérifiez l'intégrité des preuves issues des exécutions instrume
 
 ## Evidence Pack EU AI Act — la démonstration publique
 
-**[Ouvrir la démonstration →](https://neomundi-io.github.io/neomundi-evidence-gateway/demo/)** · **[Télécharger et vérifier →](https://neomundi-io.github.io/neomundi-evidence-gateway/demo/#verify)**
+**[Ouvrir la démonstration interactive (248 observations réelles) →](https://neomundi-io.github.io/neomundi-evidence-gateway/demo/)** · **[Télécharger et vérifier →](https://neomundi-io.github.io/neomundi-evidence-gateway/demo/#verify)**
 
 Un Evidence Pack réel, bâti sur **248 observations instrumentées** du dossier
 `eu-ai-act-v1-2026-11`, mesurées en version de mesure `3.5.0`. Sans compte,
@@ -83,18 +85,23 @@ propre périmètre, sa propre instrumentation et sa propre qualification.
 | 1 | `sha256sum -c checksums.sha256` dans l'archive | la cohérence interne des membres | 🟢 6/6 OK. 🔴 **Ce n'est pas un point d'ancrage** — altérer un membre *et* recalculer ce fichier passe |
 | 2 | l'empreinte SHA-256 publiée sur la page de démonstration | que les octets que vous détenez sont ceux publiés | 🟢 attrape l'altération naïve **et** la réécriture cohérente |
 | 3 | `GET /v1/rgc/verify/{request_id}` — **sans clé, sans compte** | que l'enregistrement a bien été émis par cet instrument et n'a pas été altéré | 🟢 `valid`, `payload_hash_match`, `signature_valid`, `key_id neomundi-rgc-2026-01` |
-| 4 | `neomundi-evidence verify <archive.zip>` | l'intégrité d'une **archive** Evidence | 🔴 **ne couvre pas ce dossier** — voir ci-dessous |
+| 4 | `neomundi-evidence verify <archive.zip>` | l'intégrité d'une **archive** Evidence | 🟢 **couvre ce dossier depuis `0.4.2`** — voir ci-dessous |
 
-🔴 **Le vérificateur indépendant ne vérifie pas ce pack, et nous ne laisserons
-pas croire le contraire.** `neomundi-evidence-verify` lit des *archives*
-Evidence déclarant `station.export.campagne/1` … `/4` ou
-`neomundi.evidence.med-demo/1`. Ce dossier déclare
-**`neomundi.evidence.dossier/1`**, que le vérificateur ne connaît pas : il rend
-donc `FAIL · schéma inconnu` et le code de sortie `1`. C'est le vérificateur qui
-refuse de se porter garant d'un format qu'il ne sait pas lire — le comportement
-juste, et la raison pour laquelle les routes 1 à 3 sont les contrôles
-reproductibles de *cet* artefact. La prise en charge du schéma de dossier est
-une direction de développement, sans date.
+🟢 **Le vérificateur indépendant vérifie bien ce pack.** PyPI sert
+`neomundi-evidence-verify` **`0.4.2`** depuis le 2026-11-30, et cette version
+lit **`neomundi.evidence.dossier/1`** — le schéma que déclare ce dossier — en
+plus des *archives* Evidence déclarant `station.export.campagne/1` … `/4` ou
+`neomundi.evidence.med-demo/1`. Sur les 248 items de ce pack exact, elle
+contrôle l'empreinte canonique recalculée depuis l'archive, sa correspondance
+à l'intérieur de la charge signée, et la signature Ed25519 de chaque item
+contre une clé obtenue indépendamment de l'archive.
+
+🔴 **Tout ce qui précède `0.3.0` ne le lit pas.** Un `0.2.1` épinglé rend
+`FAIL · schéma inconnu` et le code de sortie `1` sur son tout premier
+contrôle — un vérificateur qui refuse de se porter garant d'un format qu'il ne
+sait pas lire, ce qui était le comportement juste à l'époque, et non un défaut
+de l'archive. Vérifiez ce que vous avez réellement installé —
+`neomundi-evidence --version` — avant de conclure quoi que ce soit.
 
 🟢 **Le vérificateur existe, et il est facile de le voir fonctionner** — sur un
 format qu'il prend en charge : [un vecteur de conformité valide et un vecteur
@@ -199,7 +206,7 @@ Evidence contrôle le dossier technique ; il n'établit **ni** la vérité d'une
 
 ## 5. Voir la démonstration — reproduire les contrôles
 
-- [**Ouvrir la démonstration de l'Evidence Pack EU AI Act**](https://neomundi-io.github.io/neomundi-evidence-gateway/demo/) — 248 observations, trois artefacts téléchargeables, contrôle SHA-256 dans le navigateur. Sans compte, sans clé.
+- [**Ouvrir la démonstration interactive (248 observations réelles) →**](https://neomundi-io.github.io/neomundi-evidence-gateway/demo/) — trois artefacts téléchargeables, contrôle SHA-256 dans le navigateur. Sans compte, sans clé.
 - [Installer le vérificateur public](#installer-le-vérificateur-public) avec `pip install neomundi-evidence-verify`.
 - [Vérifier une archive valide et une archive altérée](#vérifier-une-preuve-en-trois-commandes) avec les jeux d'essai publics.
 - [Consulter les vérificateurs Python/Rust et le corpus](verifier/README.fr.md), avec leurs périmètres distincts.
@@ -252,15 +259,17 @@ dans [Lire le verdict](#lire-le-verdict) : à lire avant de citer un résultat.
 pip install neomundi-evidence-verify
 ```
 
-🔴 **Ce qu'il lit.** Des **archives** Evidence déclarant
+🟢 **Ce qu'il lit.** Des **archives** Evidence déclarant
 `station.export.campagne/1` … `/4` ou `neomundi.evidence.med-demo/1`, des
-attestations Ed25519/JWS détachées, des preuves OpenTimestamps, et des paquets
-de soumission tiers. Une archive déclarant tout autre schéma rend
-`FAIL · schéma inconnu` et le code `1` — y compris le dossier
-`neomundi.evidence.dossier/1` de la
-[démonstration EU AI Act](#evidence-pack-eu-ai-act--la-démonstration-publique).
-Ce refus est la conception même : le vérificateur ne se porte jamais garant d'un
-format qu'il ne sait pas lire.
+attestations Ed25519/JWS détachées, des preuves OpenTimestamps, des paquets de
+soumission tiers — et, depuis `0.4.2` (servie par PyPI depuis le 2026-11-30),
+le dossier `neomundi.evidence.dossier/1` de la
+[démonstration EU AI Act](#evidence-pack-eu-ai-act--la-démonstration-publique)
+aussi. 🔴 Une archive déclarant tout autre schéma, inconnu, rend toujours
+`FAIL · schéma inconnu` et le code `1` — ce refus est la conception même : le
+vérificateur ne se porte jamais garant d'un format qu'il ne sait pas lire.
+Tout ce qui précède `0.3.0` ne lit pas le schéma de dossier ; vérifiez ce que
+vous avez installé avec `neomundi-evidence --version`.
 
 Aucune dépendance n'est tirée : le vérificateur tourne sur la seule
 bibliothèque standard de Python. Deux extras optionnels achètent deux
