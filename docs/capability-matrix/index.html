@@ -43,24 +43,313 @@
   </div>
 
   <div class="grid g3" style="margin-bottom:var(--s6)">
-    <div class="card"><div class="stat"><div><span class="v acc" id="s-decl">—</span><div class="small">declared</div></div></div></div>
-    <div class="card"><div class="stat"><div><span class="v acc" id="s-cnt">—</span><div class="small">counted</div></div></div></div>
-    <div class="card"><div class="stat"><div><span class="v acc" id="s-dom">—</span><div class="small">domains, all occupied</div></div></div></div>
+    <div class="card"><div class="stat"><div><span class="v acc" id="s-decl">41</span><div class="small">declared</div></div></div></div>
+    <div class="card"><div class="stat"><div><span class="v acc" id="s-cnt">37</span><div class="small">counted</div></div></div></div>
+    <div class="card"><div class="stat"><div><span class="v acc" id="s-dom">13</span><div class="small">domains, all occupied</div></div></div></div>
   </div>
 
   <div class="ctrls">
     <div>
       <label class="lbl" for="f-domaine">Domain</label>
-      <select id="f-domaine"><option value="">All</option></select>
+      <select id="f-domaine"><option value="">All</option><option value="api">api (7)</option><option value="conservation">conservation (2)</option><option value="control_tower">control_tower (1)</option><option value="evaluateurs">evaluateurs (2)</option><option value="evidence_engine">evidence_engine (4)</option><option value="integrations">integrations (1)</option><option value="mcp">mcp (1)</option><option value="moteur_de_mesure">moteur_de_mesure (10)</option><option value="provenance">provenance (2)</option><option value="sdk">sdk (1)</option><option value="station">station (5)</option><option value="tracabilite">tracabilite (1)</option><option value="verificateur">verificateur (4)</option></select>
     </div>
     <div>
       <label class="lbl" for="f-qual">Qualification</label>
-      <select id="f-qual"><option value="">All</option></select>
+      <select id="f-qual"><option value="">All</option><option value="non_qualifie">non_qualifie (4)</option><option value="qualifie_par_cas_fige">qualifie_par_cas_fige (3)</option><option value="qualifie_par_test">qualifie_par_test (18)</option><option value="qualifie_sur_contrat_servi">qualifie_sur_contrat_servi (16)</option></select>
     </div>
-    <div style="margin-left:auto" class="small" id="count">—</div>
+    <div style="margin-left:auto" class="small" id="count">41 / 41 capabilities</div>
   </div>
 
-  <div id="list" class="loading">Loading capabilities.json…</div>
+  <!-- CAPABILITY_STATIC_START -->
+  <div id="list"><div class="grid g2"><div class="card" data-domain="moteur_de_mesure" data-qualification="qualifie_sur_contrat_servi">
+        <div class="lbl">moteur_de_mesure · <span class="mono">CAP-MES-SIGNAL-STABILITE</span></div>
+        <h3 class="hd" style="margin-top:6px">Measuring the stability of an observed AI response</h3>
+        <p class="small" style="margin:0 0 var(--s3)">Produces a stability score for a response observed at runtime, with a status proper to that signal.</p>
+        <div style="margin-bottom:var(--s3)"><span class="pill p-ok">qualifie_sur_contrat_servi</span> <span class="pill p-off">automatique</span></div>
+        <ul class="tight small"><li>🔴 This is not an accuracy measurement. The signal describes observed runtime behavior, not whether a response is correct.</li><li>⚠ Two observations under different `measurement_version` values are not comparable.</li></ul>
+        <p class="small" style="margin-top:var(--s3)"><b>EU AI Act :</b> art. 15, 72 <a href="../evidence-coverage/">→</a></p>
+      </div><div class="card" data-domain="moteur_de_mesure" data-qualification="qualifie_sur_contrat_servi">
+        <div class="lbl">moteur_de_mesure · <span class="mono">CAP-MES-SIGNAL-COHERENCE</span></div>
+        <h3 class="hd" style="margin-top:6px">Measuring the coherence of an observed response</h3>
+        <p class="small" style="margin:0 0 var(--s3)">Produces a coherence score, with its own status.</p>
+        <div style="margin-bottom:var(--s3)"><span class="pill p-ok">qualifie_sur_contrat_servi</span> <span class="pill p-off">automatique</span></div>
+        <ul class="tight small"><li>🔴 Not a measure of factual accuracy.</li></ul>
+        <p class="small" style="margin-top:var(--s3)"><b>EU AI Act :</b> art. 15, 72 <a href="../evidence-coverage/">→</a></p>
+      </div><div class="card" data-domain="moteur_de_mesure" data-qualification="qualifie_sur_contrat_servi">
+        <div class="lbl">moteur_de_mesure · <span class="mono">CAP-MES-SIGNAL-HALLUCINATION</span></div>
+        <h3 class="hd" style="margin-top:6px">Measuring factual hallucination</h3>
+        <p class="small" style="margin:0 0 var(--s3)">Produces a factual-hallucination score for an observed response.</p>
+        <div style="margin-bottom:var(--s3)"><span class="pill p-ok">qualifie_sur_contrat_servi</span> <span class="pill p-off">automatique</span></div>
+        <ul class="tight small"><li>🔴 A hallucination score is not a truth check: it does not attest that a claim is true or false.</li></ul>
+        <p class="small" style="margin-top:var(--s3)"><b>EU AI Act :</b> art. 72 <a href="../evidence-coverage/">→</a></p>
+      </div><div class="card" data-domain="moteur_de_mesure" data-qualification="qualifie_sur_contrat_servi">
+        <div class="lbl">moteur_de_mesure · <span class="mono">CAP-MES-SIGNAL-INSTABILITE-SEMANTIQUE</span></div>
+        <h3 class="hd" style="margin-top:6px">Measuring semantic instability</h3>
+        <p class="small" style="margin:0 0 var(--s3)">Produces a semantic-instability score from vector representations.</p>
+        <div style="margin-bottom:var(--s3)"><span class="pill p-ok">qualifie_sur_contrat_servi</span> <span class="pill p-off">automatique</span></div>
+        <ul class="tight small"><li>⚠ A precomputed embedding supplied by the caller shifts the measurement&#39;s provenance.</li></ul>
+        <p class="small" style="margin-top:var(--s3)"><b>EU AI Act :</b> art. 15, 72 <a href="../evidence-coverage/">→</a></p>
+      </div><div class="card" data-domain="moteur_de_mesure" data-qualification="qualifie_sur_contrat_servi">
+        <div class="lbl">moteur_de_mesure · <span class="mono">CAP-MES-SIGNAL-RISQUE-SEMANTIQUE</span></div>
+        <h3 class="hd" style="margin-top:6px">Measuring semantic risk</h3>
+        <p class="small" style="margin:0 0 var(--s3)">Produces a semantic-risk score for an observed response.</p>
+        <div style="margin-bottom:var(--s3)"><span class="pill p-ok">qualifie_sur_contrat_servi</span> <span class="pill p-off">automatique</span></div>
+
+        <p class="small" style="margin-top:var(--s3)"><b>EU AI Act :</b> art. 72 <a href="../evidence-coverage/">→</a></p>
+      </div><div class="card" data-domain="moteur_de_mesure" data-qualification="qualifie_sur_contrat_servi">
+        <div class="lbl">moteur_de_mesure · <span class="mono">CAP-MES-ABSENCE-PAR-SIGNAL</span></div>
+        <h3 class="hd" style="margin-top:6px">Declaring absence AT THE LEVEL OF EACH SIGNAL, and never crediting it</h3>
+        <p class="small" style="margin:0 0 var(--s3)">Declares, for EACH signal separately, whether it was measured, not measured, or measured on insufficient coverage -- and prevents an unmeasured signal from inflating an aggregate.</p>
+        <div style="margin-bottom:var(--s3)"><span class="pill p-ok">qualifie_sur_contrat_servi</span> <span class="pill p-off">automatique</span></div>
+        <ul class="tight small"><li>🔴 **This is the most distinctive capability of the system, and also the one `EVPACK-033` catches failing**: an observation with no control attempted publishes a perfect score. The defect is OPEN.</li></ul>
+        <p class="small" style="margin-top:var(--s3)"><b>EU AI Act :</b> art. 11, 13, 15, 26, 72 <a href="../evidence-coverage/">→</a></p>
+      </div><div class="card" data-domain="moteur_de_mesure" data-qualification="qualifie_sur_contrat_servi">
+        <div class="lbl">moteur_de_mesure · <span class="mono">CAP-MES-COUVERTURE-RECALCULABLE</span></div>
+        <h3 class="hd" style="margin-top:6px">Making measurement coverage RECOMPUTABLE by the consumer</h3>
+        <p class="small" style="margin:0 0 var(--s3)">Publishes enough counters for a third party to recompute the coverage rate themselves, instead of having to trust the one they are given.</p>
+        <div style="margin-bottom:var(--s3)"><span class="pill p-ok">qualifie_sur_contrat_servi</span> <span class="pill p-off">automatique</span></div>
+        <ul class="tight small"><li>⚠ `measurement_coverage` counts measured signals, not a fraction of real usage instrumented. The two are often confused.</li></ul>
+        <p class="small" style="margin-top:var(--s3)"><b>EU AI Act :</b> art. 11, 26, 72 <a href="../evidence-coverage/">→</a></p>
+      </div><div class="card" data-domain="moteur_de_mesure" data-qualification="qualifie_sur_contrat_servi">
+        <div class="lbl">moteur_de_mesure · <span class="mono">CAP-MES-AGREGAT-INVARIANT-AU-DECOUPAGE</span></div>
+        <h3 class="hd" style="margin-top:6px">Making an aggregate invariant to how the window is cut</h3>
+        <p class="small" style="margin:0 0 var(--s3)">Produces an energy aggregate (g_final, ESI block) that does not depend on how the observation window was cut.</p>
+        <div style="margin-bottom:var(--s3)"><span class="pill p-ok">qualifie_sur_contrat_servi</span> <span class="pill p-off">automatique</span></div>
+        <ul class="tight small"><li>🔴 `EVPACK-019`: two scales of `g_score` coexisted without declaring themselves. A dossier that aggregated them would be wrong.</li></ul>
+        <p class="small" style="margin-top:var(--s3)"><b>EU AI Act :</b> art. 15 <a href="../evidence-coverage/">→</a></p>
+      </div><div class="card" data-domain="moteur_de_mesure" data-qualification="qualifie_sur_contrat_servi">
+        <div class="lbl">moteur_de_mesure · <span class="mono">CAP-MES-DENSITE-INFORMATIONNELLE</span></div>
+        <h3 class="hd" style="margin-top:6px">Measuring informational density, with its unit declared</h3>
+        <p class="small" style="margin:0 0 var(--s3)">Measures an informational density and DECLARES the unit it is counted in.</p>
+        <div style="margin-bottom:var(--s3)"><span class="pill p-ok">qualifie_sur_contrat_servi</span> <span class="pill p-off">automatique</span></div>
+        <ul class="tight small"><li>⚠ Three notions of token counting coexist -- source, scope, unit -- and the contract declares them separately.</li></ul>
+        <p class="small" style="margin-top:var(--s3)"><b>EU AI Act :</b> art. 11 <a href="../evidence-coverage/">→</a></p>
+      </div><div class="card" data-domain="evaluateurs" data-qualification="qualifie_par_test">
+        <div class="lbl">evaluateurs · <span class="mono">CAP-EVAL-SONDE-DE-SANTE</span></div>
+        <h3 class="hd" style="margin-top:6px">Probing evaluator health, each with its own credential</h3>
+        <p class="small" style="margin:0 0 var(--s3)">Verifies that each evaluator responds, by probing it WITH ITS OWN credential -- and distinguishes a dead evaluator from a slow one.</p>
+        <div style="margin-bottom:var(--s3)"><span class="pill p-ok">qualifie_par_test</span> <span class="pill p-off">automatique</span></div>
+        <ul class="tight small"><li>⚠ A green probe does not establish that a measurement will succeed: it establishes that the evaluator responds.</li></ul>
+
+      </div><div class="card" data-domain="evaluateurs" data-qualification="qualifie_sur_contrat_servi">
+        <div class="lbl">evaluateurs · <span class="mono">CAP-EVAL-JUGE-D-ANCRAGE</span></div>
+        <h3 class="hd" style="margin-top:6px">Judging whether a response is grounded in a supplied corpus</h3>
+        <p class="small" style="margin:0 0 var(--s3)">Measures whether a response is grounded in the SUPPLIED documents, with a score, citations and the judge mode used -- and measures NOTHING when no document is supplied.</p>
+        <div style="margin-bottom:var(--s3)"><span class="pill p-ok">qualifie_sur_contrat_servi</span> <span class="pill p-off">automatique</span></div>
+        <ul class="tight small"><li>🔴 Grounding measures the response ↔ SUPPLIED-documents relationship. It does not establish that the documents are accurate, nor that the corpus is complete.</li><li>⚠ `judge_mode` indicates that an external judge may be involved: the judgment&#39;s provenance must be read alongside the score.</li></ul>
+
+      </div><div class="card" data-domain="api" data-qualification="qualifie_sur_contrat_servi">
+        <div class="lbl">api · <span class="mono">CAP-API-LISTE-BLANCHE-D-EXPORT</span></div>
+        <h3 class="hd" style="margin-top:6px">Exporting via a field allow-list, not a dump</h3>
+        <p class="small" style="margin:0 0 var(--s3)">Exports an observation through an EXPLICIT allow-list of top-level fields, so that a field added later cannot leave without review.</p>
+        <div style="margin-bottom:var(--s3)"><span class="pill p-ok">qualifie_sur_contrat_servi</span> <span class="pill p-off">automatique</span></div>
+        <ul class="tight small"><li>⚠ `SEC-API-001-C1`: the real defect was not yesterday&#39;s content but the absence of a decision for tomorrow.</li><li>🔴 `EVPACK-018`: the list of 34 fields is published nowhere. Open.</li></ul>
+
+      </div><div class="card" data-domain="api" data-qualification="qualifie_par_test">
+        <div class="lbl">api · <span class="mono">CAP-API-REJOUABILITE-SANS-INVENTION</span></div>
+        <h3 class="hd" style="margin-top:6px">Replaying a log without inventing any value</h3>
+        <p class="small" style="margin:0 0 var(--s3)">Replays an observation log onto another surface, field by field, WITHOUT a missing value ever becoming a number.</p>
+        <div style="margin-bottom:var(--s3)"><span class="pill p-ok">qualifie_par_test</span> <span class="pill p-off">automatique</span></div>
+        <ul class="tight small"><li>⚠ The replay reproduces what the log carries. It does not correct or complete an incomplete observation.</li></ul>
+        <p class="small" style="margin-top:var(--s3)"><b>EU AI Act :</b> art. 12 <a href="../evidence-coverage/">→</a></p>
+      </div><div class="card" data-domain="api" data-qualification="qualifie_par_test">
+        <div class="lbl">api · <span class="mono">CAP-API-PALIER-D-ACCES</span></div>
+        <h3 class="hd" style="margin-top:6px">Conditioning an issuance on an access tier and on ownership of the observation</h3>
+        <p class="small" style="margin:0 0 var(--s3)">Requires an access tier AND ownership of the observation before issuing a certificate.</p>
+        <div style="margin-bottom:var(--s3)"><span class="pill p-ok">qualifie_par_test</span> <span class="pill p-off">automatique</span></div>
+        <ul class="tight small"><li>🔴 `EVPACK-004`: a key holder cannot ENUMERATE their observations. The route that would allow it belongs to the portal and requires a JWT.</li></ul>
+
+      </div><div class="card" data-domain="tracabilite" data-qualification="qualifie_par_test">
+        <div class="lbl">tracabilite · <span class="mono">CAP-TRAC-EMPREINTE-D-OBSERVATION</span></div>
+        <h3 class="hd" style="margin-top:6px">Fingerprinting an observation without retaining its content</h3>
+        <p class="small" style="margin:0 0 var(--s3)">Produces a stable fingerprint of an observation, which identifies it without retaining either the text or an excerpt, and which does not shift when the platform changes.</p>
+        <div style="margin-bottom:var(--s3)"><span class="pill p-ok">qualifie_par_test</span> <span class="pill p-off">automatique</span></div>
+        <ul class="tight small"><li>🔴 The past cannot be repaired: the historical table carries 23,149 rows with excerpts of client content, and that is a separate GDPR workstream.</li></ul>
+        <p class="small" style="margin-top:var(--s3)"><b>EU AI Act :</b> art. 11, 12, 72 <a href="../evidence-coverage/">→</a></p>
+      </div><div class="card" data-domain="provenance" data-qualification="qualifie_sur_contrat_servi">
+        <div class="lbl">provenance · <span class="mono">CAP-PROV-VERSION-DE-MESURE</span></div>
+        <h3 class="hd" style="margin-top:6px">Carrying the measurement&#39;s provenance ALONGSIDE the observation</h3>
+        <p class="small" style="margin:0 0 var(--s3)">Declares, inside every observation, the measurement engine&#39;s version, the normalizer&#39;s version, and the canonicalization method used -- and makes that block survive a replay.</p>
+        <div style="margin-bottom:var(--s3)"><span class="pill p-ok">qualifie_sur_contrat_servi</span> <span class="pill p-off">automatique</span></div>
+        <ul class="tight small"><li>🔴 Two observations of a different version are NOT comparable. Any aggregation must keep them apart.</li></ul>
+        <p class="small" style="margin-top:var(--s3)"><b>EU AI Act :</b> art. 11, 12, 53, 72 <a href="../evidence-coverage/">→</a></p>
+      </div><div class="card" data-domain="provenance" data-qualification="qualifie_sur_contrat_servi">
+        <div class="lbl">provenance · <span class="mono">CAP-PROV-BORNE-TEMPORELLE</span></div>
+        <h3 class="hd" style="margin-top:6px">Declaring what a record does NOT establish over time</h3>
+        <p class="small" style="margin:0 0 var(--s3)">Declares a record&#39;s temporal scope, what it establishes, what it does not establish, and what an inference would additionally require.</p>
+        <div style="margin-bottom:var(--s3)"><span class="pill p-ok">qualifie_sur_contrat_servi</span> <span class="pill p-off">automatique</span></div>
+        <ul class="tight small"><li>⚠ `record_scope: single_record` permits no claim about a series -- that is the boundary `EVPACK-004` prevents crossing.</li></ul>
+        <p class="small" style="margin-top:var(--s3)"><b>EU AI Act :</b> art. 11, 12, 13 <a href="../evidence-coverage/">→</a></p>
+      </div><div class="card" data-domain="api" data-qualification="qualifie_par_test">
+        <div class="lbl">api · <span class="mono">CAP-API-ETANCHEITE-DES-SORTIES</span></div>
+        <h3 class="hd" style="margin-top:6px">Naming every output channel and letting neither content nor credentials pass through it</h3>
+        <p class="small" style="margin:0 0 var(--s3)">Routes every outbound call to a third party through a NAMED gate, and guarantees that no client content or credential is logged in passing.</p>
+        <div style="margin-bottom:var(--s3)"><span class="pill p-ok">qualifie_par_test</span> <span class="pill p-off">automatique</span></div>
+        <ul class="tight small"><li>⚠ The gate protects NeoMundi&#39;s own outbound calls. It does not protect the client system&#39;s outbound calls.</li></ul>
+
+      </div><div class="card" data-domain="conservation" data-qualification="qualifie_par_test">
+        <div class="lbl">conservation · <span class="mono">CAP-CONS-EFFACEMENT-SANS-RESIDU</span></div>
+        <h3 class="hd" style="margin-top:6px">Deleting without leaving a credential residue</h3>
+        <p class="small" style="margin:0 0 var(--s3)">Deletes an account&#39;s data while guaranteeing that no credential survives the deletion.</p>
+        <div style="margin-bottom:var(--s3)"><span class="pill p-ok">qualifie_par_test</span> <span class="pill p-off">outille</span></div>
+        <ul class="tight small"><li>🔴 **No retention policy is established** on the retention side: `EVPACK-008` is OPEN, and `governance_logs` has had no purge since May 2026.</li><li>⚠ Deleting an old row would invalidate the certificate that depends on it: verification recomputes the fingerprint from the payload.</li></ul>
+
+      </div><div class="card" data-domain="station" data-qualification="qualifie_par_test">
+        <div class="lbl">station · <span class="mono">CAP-STATION-CAMPAGNE-REPRENABLE</span></div>
+        <h3 class="hd" style="margin-top:6px">Running a resumable, idempotent measurement campaign</h3>
+        <p class="small" style="margin:0 0 var(--s3)">Runs a measurement campaign in batches, interrupts it, resumes it without redoing what is already done, and refuses to replay an unknown campaign.</p>
+        <div style="margin-bottom:var(--s3)"><span class="pill p-ok">qualifie_par_test</span> <span class="pill p-off">outille</span></div>
+        <ul class="tight small"><li>🔴 A provider quota is SHARED per tenant: launching without counting can exhaust another workstream&#39;s quota.</li><li>⚠ A campaign mixing measurement regimes cannot be frozen -- and that is intentional.</li></ul>
+        <p class="small" style="margin-top:var(--s3)"><b>EU AI Act :</b> art. 11, 15, 53, 55, 72 <a href="../evidence-coverage/">→</a></p>
+      </div><div class="card" data-domain="station" data-qualification="qualifie_par_test">
+        <div class="lbl">station · <span class="mono">CAP-STATION-GEL-ET-REGISTRE</span></div>
+        <h3 class="hd" style="margin-top:6px">Freezing a measurement batch and matching its fingerprint against the registry</h3>
+        <p class="small" style="margin:0 0 var(--s3)">Freezes a batch of observations, computes its fingerprint, and ensures the fingerprint CITED by the registry is the frozen one -- including for freezes that were never followed up on.</p>
+        <div style="margin-bottom:var(--s3)"><span class="pill p-ok">qualifie_par_test</span> <span class="pill p-off">outille</span></div>
+        <ul class="tight small"><li>⚠ A freeze attests to a batch at one point in time. It does not attest that the batch covers a period.</li></ul>
+        <p class="small" style="margin-top:var(--s3)"><b>EU AI Act :</b> art. 11, 55 <a href="../evidence-coverage/">→</a></p>
+      </div><div class="card" data-domain="station" data-qualification="qualifie_par_test">
+        <div class="lbl">station · <span class="mono">CAP-STATION-MANIFESTE-CONTRADICTOIRE-REFUSE</span></div>
+        <h3 class="hd" style="margin-top:6px">Refusing a manifest that contradicts its own file</h3>
+        <p class="small" style="margin:0 0 var(--s3)">Refuses a batch whose manifest is missing, or contradicts the file it describes -- and makes the batch&#39;s fingerprint independent of the manifest&#39;s ORDER.</p>
+        <div style="margin-bottom:var(--s3)"><span class="pill p-ok">qualifie_par_test</span> <span class="pill p-off">automatique</span></div>
+
+        <p class="small" style="margin-top:var(--s3)"><b>EU AI Act :</b> art. 11 <a href="../evidence-coverage/">→</a></p>
+      </div><div class="card" data-domain="station" data-qualification="qualifie_par_test">
+        <div class="lbl">station · <span class="mono">CAP-STATION-NON-COMPARABILITE-DECLAREE</span></div>
+        <h3 class="hd" style="margin-top:6px">Declaring non-comparability inside the export itself</h3>
+        <p class="small" style="margin:0 0 var(--s3)">Writes, INSIDE the export, the non-comparability rule between measurement versions -- instead of leaving it in separate documentation.</p>
+        <div style="margin-bottom:var(--s3)"><span class="pill p-ok">qualifie_par_test</span> <span class="pill p-off">automatique</span></div>
+
+        <p class="small" style="margin-top:var(--s3)"><b>EU AI Act :</b> art. 55 <a href="../evidence-coverage/">→</a></p>
+      </div><div class="card" data-domain="evidence_engine" data-qualification="qualifie_sur_contrat_servi">
+        <div class="lbl">evidence_engine · <span class="mono">CAP-EVIDENCE-EMPREINTE-TROIS-CLASSES</span></div>
+        <h3 class="hd" style="margin-top:6px">Distinguishing three fingerprint classes that look alike</h3>
+        <p class="small" style="margin:0 0 var(--s3)">Separates three fingerprints that look identical to the eye -- `proof` (signed, attests an origin), `context` (no key, attests nothing), `document` (the delivered bytes) -- and refuses to let one stand in for another.</p>
+        <div style="margin-bottom:var(--s3)"><span class="pill p-ok">qualifie_sur_contrat_servi</span> <span class="pill p-off">automatique</span></div>
+        <ul class="tight small"><li>🔴 All three are 64 hexadecimal characters long, and NO shape check tells them apart.</li></ul>
+        <p class="small" style="margin-top:var(--s3)"><b>EU AI Act :</b> art. 11 <a href="../evidence-coverage/">→</a></p>
+      </div><div class="card" data-domain="evidence_engine" data-qualification="qualifie_sur_contrat_servi">
+        <div class="lbl">evidence_engine · <span class="mono">CAP-EVIDENCE-SIGNATURE-DETACHEE</span></div>
+        <h3 class="hd" style="margin-top:6px">Signing a canonical payload, verifiable without holding the key</h3>
+        <p class="small" style="margin:0 0 var(--s3)">Signs the canonical payload in Ed25519/JWS and declares the signer and the key identifier, so that a third party can verify without holding any secret.</p>
+        <div style="margin-bottom:var(--s3)"><span class="pill p-ok">qualifie_sur_contrat_servi</span> <span class="pill p-off">automatique</span></div>
+        <ul class="tight small"><li>⚠ `EVPACK-009`: the dossier-attestation key was `test`-status and ephemeral. Open.</li></ul>
+        <p class="small" style="margin-top:var(--s3)"><b>EU AI Act :</b> art. 12, 72 <a href="../evidence-coverage/">→</a></p>
+      </div><div class="card" data-domain="evidence_engine" data-qualification="qualifie_sur_contrat_servi">
+        <div class="lbl">evidence_engine · <span class="mono">CAP-EVIDENCE-ASSEMBLAGE-DE-DOSSIER</span></div>
+        <h3 class="hd" style="margin-top:6px">Assembling a bounded, reproducible evidence dossier</h3>
+        <p class="small" style="margin:0 0 var(--s3)">Assembles, for a declared scope, a JSON dossier that validates against its schema, with its items, its limits and its completeness contract -- and reproduces it byte for byte.</p>
+        <div style="margin-bottom:var(--s3)"><span class="pill p-ok">qualifie_sur_contrat_servi</span> <span class="pill p-off">outille</span></div>
+        <ul class="tight small"><li>🔴 There is NO `compliant` level. A level describes OUR evidentiary contribution, never a third party&#39;s conformity status.</li><li>⚠ Sizing has been measured up to 58 observations. Beyond that, not measured.</li><li>🔴 The engine is neither published nor running behind an API: it runs on demand.</li></ul>
+        <p class="small" style="margin-top:var(--s3)"><b>EU AI Act :</b> art. 11, 16, 21, 26, 53, 55, 72 <a href="../evidence-coverage/">→</a></p>
+      </div><div class="card" data-domain="evidence_engine" data-qualification="qualifie_par_test">
+        <div class="lbl">evidence_engine · <span class="mono">CAP-EVIDENCE-INDEPENDANCE-DU-SOCLE</span></div>
+        <h3 class="hd" style="margin-top:6px">Producing a dossier on a NON-regulatory referential, with the same code</h3>
+        <p class="small" style="margin:0 0 var(--s3)">Produces a valid dossier from any referential that respects the format, with no modification to the engine.</p>
+        <div style="margin-bottom:var(--s3)"><span class="pill p-ok">qualifie_par_test</span> <span class="pill p-off">automatique</span></div>
+        <ul class="tight small"><li>🔴 Two referentials do not prove universality. Any new product will have to add its own case.</li></ul>
+        <p class="small" style="margin-top:var(--s3)"><b>EU AI Act :</b> art. 11 <a href="../evidence-coverage/">→</a></p>
+      </div><div class="card" data-domain="verificateur" data-qualification="qualifie_par_cas_fige">
+        <div class="lbl">verificateur · <span class="mono">CAP-VERIF-SANS-CLE-HORS-LIGNE</span></div>
+        <h3 class="hd" style="margin-top:6px">Letting a third party verify without trusting us and without a network</h3>
+        <p class="small" style="margin:0 0 var(--s3)">Verifies an archive and its attestation offline, without holding any secret, and distinguishes a NOT-TESTED signature from a FALSE one.</p>
+        <div style="margin-bottom:var(--s3)"><span class="pill p-ok">qualifie_par_cas_fige</span> <span class="pill p-off">outille</span></div>
+        <ul class="tight small"><li>🔴 `EVPACK-023` showed that a DISTRIBUTED version could reject sound archives. A passing conformance case does not prevent a regression in the published package.</li><li>⚠ A verifier refusal protects the VERIFIER, not a third party who would extract the archive with another tool.</li></ul>
+        <p class="small" style="margin-top:var(--s3)"><b>EU AI Act :</b> art. 11 <a href="../evidence-coverage/">→</a></p>
+      </div><div class="card" data-domain="verificateur" data-qualification="qualifie_par_cas_fige">
+        <div class="lbl">verificateur · <span class="mono">CAP-VERIF-DETECTION-ALTERATION</span></div>
+        <h3 class="hd" style="margin-top:6px">Detecting tampering, even when it is end-to-end consistent</h3>
+        <p class="small" style="margin:0 0 var(--s3)">Refuses a tampered archive -- member, fingerprint, size, attestation -- and detects an internally-consistent, refabricated archive, because the attestation does not follow.</p>
+        <div style="margin-bottom:var(--s3)"><span class="pill p-ok">qualifie_par_cas_fige</span> <span class="pill p-off">automatique</span></div>
+        <ul class="tight small"><li>🔴 **An ACCEPTED archive with no attestation is not an AUTHENTIC archive**: it is only internally consistent. `F-01` and `F-02` exist so the two are never confused.</li></ul>
+
+      </div><div class="card" data-domain="verificateur" data-qualification="qualifie_par_cas_fige">
+        <div class="lbl">verificateur · <span class="mono">CAP-VERIF-REFUS-DES-FORMES-DANGEREUSES</span></div>
+        <h3 class="hd" style="margin-top:6px">Refusing dangerous paths and ambiguous JSON shapes</h3>
+        <p class="small" style="margin:0 0 var(--s3)">Refuses an archive whose member carries a traversal, absolute, empty, duplicate or symbolic path; and refuses shapes that two parsers would read two different ways.</p>
+        <div style="margin-bottom:var(--s3)"><span class="pill p-ok">qualifie_par_cas_fige</span> <span class="pill p-off">automatique</span></div>
+        <ul class="tight small"><li>🟢 A proof that two readers interpret two different ways is not a proof: that is the reason behind family G.</li></ul>
+
+      </div><div class="card" data-domain="verificateur" data-qualification="qualifie_par_test">
+        <div class="lbl">verificateur · <span class="mono">CAP-VERIF-NON-ALTERATION-DU-SOUMIS</span></div>
+        <h3 class="hd" style="margin-top:6px">Never modifying what is submitted for verification</h3>
+        <p class="small" style="margin:0 0 var(--s3)">Verifies a package without modifying it, and without leaving a trace in the submitted tree.</p>
+        <div style="margin-bottom:var(--s3)"><span class="pill p-ok">qualifie_par_test</span> <span class="pill p-off">automatique</span></div>
+
+
+      </div><div class="card" data-domain="sdk" data-qualification="qualifie_par_test">
+        <div class="lbl">sdk · <span class="mono">CAP-SDK-MESURER-SANS-JAMAIS-LEVER</span></div>
+        <h3 class="hd" style="margin-top:6px">Instrumenting an application without ever breaking its normal path</h3>
+        <p class="small" style="margin:0 0 var(--s3)">Measures the latency and outcome of a model call while guaranteeing that instrumentation NEVER raises in the caller&#39;s path, and that the API key appears in no output.</p>
+        <div style="margin-bottom:var(--s3)"><span class="pill p-ok">qualifie_par_test</span> <span class="pill p-off">automatique</span></div>
+        <ul class="tight small"><li>🔴 `EVPACK-020`: the SDK has no test against the SERVED contract. Open.</li><li>⚠ Measuring latency on the client side does not establish the provider&#39;s latency.</li></ul>
+
+      </div><div class="card" data-domain="integrations" data-qualification="qualifie_par_test">
+        <div class="lbl">integrations · <span class="mono">CAP-INTEG-SPAN-SANS-AFFIRMER-LE-SERVI</span></div>
+        <h3 class="hd" style="margin-top:6px">Instrumenting an agent without claiming what was not observed</h3>
+        <p class="small" style="margin:0 0 var(--s3)">Opens a span per agent operation, carries the REQUESTED model, and NEVER claims the SERVED model -- and survives a hostile processor or interaction without breaking the agent.</p>
+        <div style="margin-bottom:var(--s3)"><span class="pill p-ok">qualifie_par_test</span> <span class="pill p-off">automatique</span></div>
+        <ul class="tight small"><li>⚠ A generic capability shared inside `otel-neomundi` and not re-copied per framework: that is decision `DEVREL-ADK-05`.</li></ul>
+
+      </div><div class="card" data-domain="mcp" data-qualification="qualifie_par_test">
+        <div class="lbl">mcp · <span class="mono">CAP-MCP-SURFACE-SANS-ASSESSMENT</span></div>
+        <h3 class="hd" style="margin-top:6px">Exposing the measurement to an agent without interpreting it on its behalf</h3>
+        <p class="small" style="margin:0 0 var(--s3)">Exposes observations to an agent through an MCP server, forwarding EXACTLY the fields supplied, with no rounding, no correction, and no judgment passed on an inconsistent measurement.</p>
+        <div style="margin-bottom:var(--s3)"><span class="pill p-ok">qualifie_par_test</span> <span class="pill p-off">automatique</span></div>
+        <ul class="tight small"><li>⚠ The server forwards. It adds no measurement and removes none.</li></ul>
+        <p class="small" style="margin-top:var(--s3)"><b>EU AI Act :</b> art. 13 <a href="../evidence-coverage/">→</a></p>
+      </div><div class="card" data-domain="station" data-qualification="qualifie_par_test">
+        <div class="lbl">station · <span class="mono">CAP-PROTO-CHAINE-SANS-NOMMER-DE-DATASET</span></div>
+        <h3 class="hd" style="margin-top:6px">Running a qualification chain independent of the dataset</h3>
+        <p class="small" style="margin:0 0 var(--s3)">Compiles and deterministically runs a qualification chain -- dataset, measurement, proof, verification -- in which NO step names a particular dataset.</p>
+        <div style="margin-bottom:var(--s3)"><span class="pill p-ok">qualifie_par_test</span> <span class="pill p-off">outille</span></div>
+        <ul class="tight small"><li>⚠ A raw dataset is not runtime evidence: it must pass through measurement, qualification and normalization.</li></ul>
+        <p class="small" style="margin-top:var(--s3)"><b>EU AI Act :</b> art. 11, 53, 55 <a href="../evidence-coverage/">→</a></p>
+      </div><div class="card" data-domain="control_tower" data-qualification="qualifie_par_test">
+        <div class="lbl">control_tower · <span class="mono">CAP-CT-AFFICHER-LE-NORMALISE-ET-PAS-LE-BRUT</span></div>
+        <h3 class="hd" style="margin-top:6px">Displaying the normalized value, and refusing to reach the raw one</h3>
+        <p class="small" style="margin:0 0 var(--s3)">Displays the NORMALIZED stability to the client, and makes the raw G unreachable -- even when the normalized value is missing.</p>
+        <div style="margin-bottom:var(--s3)"><span class="pill p-ok">qualifie_par_test</span> <span class="pill p-off">automatique</span></div>
+        <ul class="tight small"><li>🔴 `EVPACK-011`: the Control Tower repository tracks **19,881** `node_modules` files, and carries only **six** test files outside of them. Open.</li><li>⚠ `EVPACK-019`: two scales of `g_score` coexisted. The normalized display is the answer, not proof that the problem is closed everywhere.</li></ul>
+
+      </div><div class="card" data-domain="api" data-qualification="qualifie_par_test">
+        <div class="lbl">api · <span class="mono">CAP-API-GARDE-DE-LIGNEE-DE-DEPLOIEMENT</span></div>
+        <h3 class="hd" style="margin-top:6px">Refusing a deployment whose lineage is dangerous</h3>
+        <p class="small" style="margin:0 0 var(--s3)">Compares a branch&#39;s lineage against production&#39;s and refuses, via an exit code, a deployment that does not descend from it.</p>
+        <div style="margin-bottom:var(--s3)"><span class="pill p-ok">qualifie_par_test</span> <span class="pill p-off">outille</span></div>
+        <ul class="tight small"><li>🔴 The served revision is NOT read from a document: the sole authority is the running image&#39;s own label. This mistake was paid for twice in five days.</li></ul>
+
+      </div><div class="card" data-domain="api" data-qualification="non_qualifie">
+        <div class="lbl">api · <span class="mono">CAP-BUSINESS-COUT-D-INFERENCE-EVITE</span></div>
+        <h3 class="hd" style="margin-top:6px">Turning a Delta-E into an avoided inference cost</h3>
+        <p class="small" style="margin:0 0 var(--s3)">Turns a thermodynamic metric (Delta-E) into an avoided monetary cost, according to a contractual rate and a volume.</p>
+        <div style="margin-bottom:var(--s3)"><span class="pill p-off">non_qualifie</span> <span class="pill p-off">automatique</span></div>
+        <ul class="tight small"><li>🔴 **The module declares itself &quot;currently unused in OBS-only mode.&quot;** It is listed here to be SEEN, and it is NOT counted for lack of a witness.</li><li>🔴 ⚠ **DO NOT CONFUSE with the avoided DOCUMENTARY effort.** This one computes an INFERENCE cost avoided by a governance decision; avoided human documentary effort is an entirely different object, and it is lot `C05` of the Evidence Coverage workstream. Both carry the word &quot;cost,&quot; and they are NEVER added together.</li></ul>
+
+      </div><div class="card" data-domain="api" data-qualification="non_qualifie">
+        <div class="lbl">api · <span class="mono">CAP-API-ENUMERER-UNE-PERIODE</span></div>
+        <h3 class="hd" style="margin-top:6px">Enumerating all observations over a period, by the key holder</h3>
+        <p class="small" style="margin:0 0 var(--s3)">Nothing. This capability does not exist.</p>
+        <div style="margin-bottom:var(--s3)"><span class="pill p-off">non_qualifie</span> <span class="pill p-off">non_automatisable</span></div>
+        <ul class="tight small"><li>🔴 **NON-EXISTENT CAPABILITY, listed so it can be seen.** Measured in production on 2026-11-28: `GET /v1/reports/audit-trail` belongs to the PORTAL and requires a JWT; no engine route enumerates. This is `EVPACK-004`.</li><li>🔴 Consequence: no dossier can claim to cover a PERIOD. A dossier built by identifiers is a SAMPLE, and it declares itself as one.</li></ul>
+
+      </div><div class="card" data-domain="moteur_de_mesure" data-qualification="non_qualifie">
+        <div class="lbl">moteur_de_mesure · <span class="mono">CAP-ANALYSER-LES-DONNEES-DE-SURVEILLANCE</span></div>
+        <h3 class="hd" style="margin-top:6px">Analyzing the performance data collected</h3>
+        <p class="small" style="margin:0 0 var(--s3)">Nothing. NeoMundi collects and documents; it does not analyze.</p>
+        <div style="margin-bottom:var(--s3)"><span class="pill p-off">non_qualifie</span> <span class="pill p-off">non_automatisable</span></div>
+        <ul class="tight small"><li>🔴 **NON-EXISTENT CAPABILITY.** This is the product&#39;s single most structuring limit, and it is listed here without reference to any referential: it holds for any framework that asks for ANALYSIS, not just collection.</li></ul>
+
+      </div><div class="card" data-domain="conservation" data-qualification="non_qualifie">
+        <div class="lbl">conservation · <span class="mono">CAP-CONSERVATION-ETABLIE</span></div>
+        <h3 class="hd" style="margin-top:6px">Establishing a retention policy and demonstrating it</h3>
+        <p class="small" style="margin:0 0 var(--s3)">Nothing. No retention policy is established.</p>
+        <div style="margin-bottom:var(--s3)"><span class="pill p-off">non_qualifie</span> <span class="pill p-off">non_automatisable</span></div>
+        <ul class="tight small"><li>🔴 **NON-EXISTENT CAPABILITY.** `EVPACK-008` is OPEN: no retention policy is established, and `governance_logs` has had no purge since May 2026.</li><li>⚠ Touching an old row would invalidate the certificate that depends on it, because verification recomputes the fingerprint from the payload. This is therefore not a simple cleanup.</li></ul>
+
+      </div></div></div>
+  <!-- CAPABILITY_STATIC_END -->
 
   <div class="note" style="margin-top:var(--s7)">
     <p><b>How a capability is qualified.</b>
@@ -114,7 +403,7 @@
     clearTimeout(bootTimer);
     list.classList.remove("loading");
     const assets = (window.NEOMUNDI_ASSET_ERRORS || []).join(", ") || "shared JavaScript";
-    list.innerHTML = `<div class="err">Could not initialise the matrix: ${assets} unavailable. Reload the page.</div>`;
+    list.insertAdjacentHTML("afterbegin", `<div class="err">Dynamic refresh unavailable (${assets}). The canonical snapshot remains visible below.</div>`);
     return;
   }
   if (typeof initLanguageBanner === "function") initLanguageBanner({en: "index.html", fr: "index.fr.html", es: "index.es.html"});
@@ -129,7 +418,7 @@
     catch (e) { console.warn("Data translations unavailable; using canonical source text.", e); }
   } catch (e) {
     clearTimeout(bootTimer);
-    renderLoadError(list, "../data/capabilities.json", e);
+    list.insertAdjacentHTML("afterbegin", `<div class="err">Dynamic refresh failed: ${esc(e.message)}. The canonical snapshot remains visible below.</div>`);
     return;
   }
 
