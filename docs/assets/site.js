@@ -35,10 +35,37 @@ const ETAT_PILL = {
   vert: "p-ok",
   valide: "p-ok",
   a_demontrer: "p-warn",
+  // 2026-12-06 correction (art.13/55): a green match whose further
+  // demonstration is capped by the authoritative mapping itself, vs one
+  // that is merely partial against a declared quantitative threshold --
+  // neither is "to demonstrate" (open-ended), so neither reuses that class.
+  plafonnee_structurellement: "p-off",
+  partielle_seuil_non_atteint: "p-warn",
   capacite_manquante: "p-warn",
   demonstration_a_faire: "p-off",
   hors_perimetre: "p-off",
 };
+
+// Table and card labels for `preuve_experimentale`, one place, three
+// languages -- so a new value (like the 2026-12-06 ones above) is never
+// left to silently fall back to whatever ternary a given page happened to
+// hardcode.
+const EXP_LABEL_TABLE = {
+  valide: { en: "Validated", es: "Validada", fr: "Validée" },
+  a_demontrer: { en: "To demonstrate", es: "Por demostrar", fr: "À démontrer" },
+  plafonnee_structurellement: { en: "Structural limit", es: "Límite estructural", fr: "Limite structurelle" },
+  partielle_seuil_non_atteint: { en: "Partial (threshold not met)", es: "Parcial (umbral no alcanzado)", fr: "Partiel (seuil non atteint)" },
+};
+const EXP_LABEL_CARD = {
+  valide: { en: "✓ Experimental proof", es: "✓ Prueba experimental", fr: "✓ Preuve expérimentale" },
+  a_demontrer: { en: "△ To demonstrate", es: "△ Por demostrar", fr: "△ À démontrer" },
+  plafonnee_structurellement: { en: "⊘ Structural limit", es: "⊘ Límite estructural", fr: "⊘ Limite structurelle" },
+  partielle_seuil_non_atteint: { en: "△ Partial (threshold not met)", es: "△ Parcial (umbral no alcanzado)", fr: "△ Partiel (seuil non atteint)" },
+};
+function expLabel(table, value, lang) {
+  const row = table[value] || table.a_demontrer;
+  return row[lang] || row.fr;
+}
 
 function pill(value, label) {
   const cls = ETAT_PILL[value] || "p-off";
