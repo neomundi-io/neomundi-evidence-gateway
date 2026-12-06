@@ -240,6 +240,11 @@ ul.tight{margin:var(--s2) 0;padding-left:var(--s5)} ul.tight li{margin-bottom:va
 .reader-guide>div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
 .reader-guide span{display:block;color:var(--accent-soft);font-size:.68rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;margin-bottom:4px}
 .reader-guide p{margin:0;color:var(--ink-2);font-size:.92rem;line-height:1.5}
+.hero-demo{display:flex;align-items:center;justify-content:space-between;gap:22px;background:var(--accent-dim);border:1px solid rgba(255,122,26,.36);border-radius:12px;padding:18px 20px;margin:18px 0 20px;max-width:920px}
+.hero-demo p{margin:0;color:var(--ink-2)}
+.hero-demo b{display:block;color:var(--ink);font-size:1.05rem;margin-bottom:3px}
+.hero-demo a{flex:0 0 auto;background:var(--accent);border-radius:8px;color:#1A0C02;font-weight:800;text-decoration:none;padding:11px 16px}
+.hero-demo a:hover{background:var(--accent-soft);color:#1A0C02}
 .journey-list{list-style:none;padding:0;margin:0;display:grid;gap:12px;counter-reset:chapter}
 .journey-list li{counter-increment:chapter}
 .journey-list a{display:grid;grid-template-columns:minmax(210px,.8fr) minmax(280px,1.5fr) auto;gap:20px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;text-decoration:none;color:var(--ink)}
@@ -254,5 +259,5 @@ ul.tight{margin:var(--s2) 0;padding-left:var(--s5)} ul.tight li{margin-bottom:va
 .section-explainer{background:rgba(255,122,26,.07);border-left:3px solid var(--accent);padding:14px 18px;margin:0 0 28px;color:var(--ink-2)}
 .section-explainer p{margin:0 0 6px}.section-explainer p:last-child{margin:0}.section-explainer b{color:var(--ink)}
 .section-explainer .audience{color:var(--accent-soft);font-size:.76rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
-@media(max-width:760px){.reader-guide{grid-template-columns:1fr}.journey-list a{grid-template-columns:1fr;gap:8px}.journey-list em{text-align:left}}
+@media(max-width:760px){.reader-guide{grid-template-columns:1fr}.hero-demo{align-items:flex-start;flex-direction:column}.hero-demo a{width:100%;text-align:center}.journey-list a{grid-template-columns:1fr;gap:8px}.journey-list em{text-align:left}}
 /* READABLE_DOSSIER_END */
