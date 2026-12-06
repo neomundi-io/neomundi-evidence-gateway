@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Measure Runtime — NeoMundi</title>
+<meta name="description" content="Lo que observa en ejecución la API de medición de NeoMundi, y cómo una cuenta la activa.">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="../index.es.html">Neo<span>Mundi</span></a>
+    <nav>
+      <a href="../overview/index.es.html">Visión general</a>
+      <a href="../topologies/index.es.html">Topologías</a>
+      <a href="../capability-matrix/index.es.html">Capacidades</a>
+      <a href="../evidence-coverage/index.es.html">Cobertura</a>
+      <a href="../evidence-packs/index.es.html">Packs</a>
+      <a href="../verify/index.es.html">Verificar</a>
+      <a href="../measure-runtime/index.es.html" class="on">Runtime</a>
+      <a href="../connectors/index.es.html">Conectores</a>
+      <a href="../quickstart/index.es.html">Inicio rápido</a>
+      <span class="bar-lang"><a href="index.html" id="lang-en-link">EN</a> · <a href="index.fr.html" id="lang-fr-link">FR</a> · <a href="index.es.html" class="on" aria-current="true">ES</a></span>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <div class="hero compact">
+    <div class="kicker">07 · Measure Runtime</div>
+    <h1 class="sm">Medición <u>en producción</u>, no en una demo</h1>
+    <p class="lede">
+      La API de medición provee observaciones trazables y la procedencia
+      de las señales para los flujos de auditoría, calidad y Evidence Pack
+      en cadena descendente. La política y su aplicación permanecen del
+      lado de su aplicación — NeoMundi mide, no decide en su lugar.
+    </p>
+    <div class="cta-row">
+      <a class="btn primary" href="https://controltower.neomundi.io/welcome">Crear una cuenta →</a>
+      <a class="btn ghost" href="https://github.com/neomundi-io/neomundi-runtime-measurement">Leer los contratos →</a>
+    </div>
+  </div>
+
+  <div class="grid g2" style="margin-bottom:var(--s6)">
+    <div class="card">
+      <div class="lbl">Dos puntos de anclaje</div>
+      <h3 class="hd">REST y SSE</h3>
+      <p class="small">Mediciones REST tras la llamada, o el proxy de generación SSE, para informar decisiones operativas — el instrumento publica el contrato, no un veredicto de panel.</p>
+    </div>
+    <div class="card">
+      <div class="lbl">La regla que se cumple en todas partes</div>
+      <h3 class="hd">Una señal no medida nunca se publica como un número</h3>
+      <p class="small">Una señal no disponible tiene su propio estado. Nunca se sustituye en silencio por un cero o una estimación.</p>
+    </div>
+  </div>
+
+  <div class="sec-head">
+    <h2>De una interacción de IA a una medición inspeccionable</h2>
+    <p>El mismo camino, cualquiera que sea el punto de anclaje elegido.</p>
+  </div>
+
+  <pre class="mermaid" style="margin-bottom:var(--s7)">
+flowchart LR
+  A[Su stack de IA] -->|punto de anclaje| B(Conector o llamada REST)
+  B --> C{API de medicion}
+  C --> D[Senales + procedencia]
+  D --> E[Evidence Pack]
+  E --> F[Verificacion independiente]
+  </pre>
+
+  <div class="note">
+    <p><b>Cómo activarlo hoy.</b> Cree una cuenta en
+       <a href="https://controltower.neomundi.io/welcome">controltower.neomundi.io</a>,
+       luego siga la
+       <a href="https://github.com/neomundi-io/neomundi-runtime-measurement/blob/main/QUICKSTART.md">guía de primera medición</a>.
+       Conectarse mediante un conector publicado (vea
+       <a href="../connectors/index.es.html">Connectors &amp; SDK</a>) no
+       requiere código más allá del punto de anclaje que su framework ya le
+       da; una integración REST o SSE directa requiere su propio punto de
+       llamada.</p>
+  </div>
+
+  <div class="note" style="border-left-color:var(--muted)">
+    <p><b>Lo que esta página no afirma.</b> Esto es documentación del
+       instrumento de medición, no un panel de estado en vivo. Para lo que
+       realmente ha sido medido y calificado, topología por topología, vea
+       <a href="../topologies/index.es.html">Topologías</a>.</p>
+  </div>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="hr"></div>
+    <p><a href="../verify/index.es.html">← Verify</a> · <a href="../connectors/index.es.html">Connectors &amp; SDK →</a></p>
+    <p class="small"><a href="../index.es.html">&#8593; Portal técnico y documental</a> &middot; <a href="https://neomundi.io/es/">neomundi.io</a></p>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: "dark" });</script>
+<script>window.NEOMUNDI_LANG = "es";</script>
+<script src="../assets/i18n.js"></script>
+<script>
+initLanguageBanner({en: "index.html", fr: "index.fr.html", es: "index.es.html"});
+document.getElementById("lang-en-link").onclick=function(){try{localStorage.setItem("neomundi-lang","en");}catch(e){}};
+document.getElementById("lang-fr-link").onclick=function(){try{localStorage.setItem("neomundi-lang","fr");}catch(e){}};
+</script>
+</body>
+</html>

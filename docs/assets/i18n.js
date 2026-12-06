@@ -12,7 +12,9 @@
 // Every page that sets `window.NEOMUNDI_LANG` before loading this script
 // gets the right half of the dictionary automatically.
 
-const NEOMUNDI_LANG = window.NEOMUNDI_LANG === "fr" ? "fr" : "en";
+const NEOMUNDI_LANG = window.NEOMUNDI_LANG === "fr" ? "fr"
+  : window.NEOMUNDI_LANG === "es" ? "es"
+  : "en";
 
 let _dataDict = null;
 
@@ -53,7 +55,10 @@ function td(id, field, fallback) {
 // the bare URL serves.
 // ---------------------------------------------------------------------
 
-function initLanguageBanner(otherLangHref) {
+// `hrefs` is either a single string (legacy two-language pages: the demo)
+// or a {en, fr, es} map (the hub's three-language pages). Keeping both
+// shapes means the demo's existing calls do not need to change.
+function initLanguageBanner(hrefs) {
   try {
     const stored = localStorage.getItem("neomundi-lang");
     if (!stored || stored === NEOMUNDI_LANG) return;
@@ -62,9 +67,22 @@ function initLanguageBanner(otherLangHref) {
     return; // localStorage unavailable (private mode, etc.) -- no banner, no harm.
   }
 
-  const label = NEOMUNDI_LANG === "en"
-    ? "Lire cette page en français"
-    : "Read this page in English";
+  let otherLangHref, otherLang;
+  if (typeof hrefs === "string") {
+    otherLangHref = hrefs;
+    otherLang = NEOMUNDI_LANG === "en" ? "fr" : "en";
+  } else {
+    otherLang = stored;
+    otherLangHref = hrefs[otherLang];
+    if (!otherLangHref) return; // stored preference has no page here
+  }
+
+  const labels = {
+    en: "Read this page in English",
+    fr: "Lire cette page en français",
+    es: "Leer esta página en español",
+  };
+  const label = labels[otherLang] || labels.en;
   const bar = document.createElement("div");
   bar.setAttribute("role", "note");
   bar.style.cssText = "position:sticky;top:0;z-index:50;background:#13263F;" +

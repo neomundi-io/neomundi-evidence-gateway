@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quickstart — NeoMundi</title>
+<meta name="description" content="El camino más corto entre descubrir NeoMundi y su primer Evidence Pack verificado.">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="../index.es.html">Neo<span>Mundi</span></a>
+    <nav>
+      <a href="../overview/index.es.html">Visión general</a>
+      <a href="../topologies/index.es.html">Topologías</a>
+      <a href="../capability-matrix/index.es.html">Capacidades</a>
+      <a href="../evidence-coverage/index.es.html">Cobertura</a>
+      <a href="../evidence-packs/index.es.html">Packs</a>
+      <a href="../verify/index.es.html">Verificar</a>
+      <a href="../measure-runtime/index.es.html">Runtime</a>
+      <a href="../connectors/index.es.html">Conectores</a>
+      <a href="../quickstart/index.es.html" class="on">Inicio rápido</a>
+      <span class="bar-lang"><a href="index.html" id="lang-en-link">EN</a> · <a href="index.fr.html" id="lang-fr-link">FR</a> · <a href="index.es.html" class="on" aria-current="true">ES</a></span>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <div class="hero compact">
+    <div class="kicker">09 · Quickstart</div>
+    <h1 class="sm">De cero a un resultado verificado, <u>en orden</u></h1>
+    <p class="lede">
+      Ningún paso aquí necesita que el siguiente se adivine. Cada uno
+      termina con algo que usted puede comprobar antes de continuar.
+    </p>
+  </div>
+
+  <div class="steps" style="margin-top:0">
+    <div class="step">
+      <div class="n">PASO 1 · INSTALAR</div>
+      <h3>Elija su camino</h3>
+      <p>¿Ya utiliza LangChain, LiteLLM, MLflow, OpenTelemetry, Langfuse,
+         Google ADK, OpenAI Agents o Microsoft Agent Framework? Instale el
+         paquete correspondiente desde
+         <a href="../connectors/index.es.html">Connectors &amp; SDK</a>.
+         Si no, <code>pip install neomundi</code> le da directamente el
+         SDK.</p>
+    </div>
+    <div class="step">
+      <div class="n">PASO 2 · CONECTAR</div>
+      <h3>Crear una cuenta</h3>
+      <p>Obtenga una clave de API en
+         <a href="https://controltower.neomundi.io/welcome">controltower.neomundi.io</a>.
+         No se necesita ninguna cuenta para nada antes de este paso — todo
+         en <a href="../topologies/index.es.html">Topologías</a>,
+         <a href="../capability-matrix/index.es.html">Capability Matrix</a>
+         y <a href="../evidence-packs/index.es.html">Evidence Packs</a> es
+         público.</p>
+    </div>
+    <div class="step">
+      <div class="n">PASO 3 · MEDIR</div>
+      <h3>Obtener su primera medición</h3>
+      <p>Siga la
+         <a href="https://github.com/neomundi-io/neomundi-runtime-measurement/blob/main/QUICKSTART.md">guía de primera medición</a>.
+         Un conector no requiere ningún código más allá del punto de
+         anclaje que su framework ya le da; una llamada REST o SSE directa
+         requiere su propio punto de llamada — vea
+         <a href="../measure-runtime/index.es.html">Measure Runtime</a>.</p>
+    </div>
+    <div class="step">
+      <div class="n">PASO 4 · VERIFICAR</div>
+      <h3>Compruébelo, no lo crea</h3>
+      <p>Ejecute el verificador público contra lo que recibió — tampoco se
+         necesita ninguna cuenta para este paso. Vea
+         <a href="../verify/index.es.html">Verify</a> para los comandos
+         exactos, o pruébelos primero contra el pack de demostración
+         publicado.</p>
+    </div>
+  </div>
+
+  <div class="sec-head" style="margin-top:var(--s8)">
+    <h2>¿Nunca ha usado NeoMundi? Empiece aquí en su lugar</h2>
+    <p>Salte la cuenta por completo y vea toda la cadena de extremo a extremo.</p>
+  </div>
+  <div class="card">
+    <a class="btn primary" href="../demo/">Abrir la demostración interactiva (248 observaciones reales) →</a>
+  </div>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="hr"></div>
+    <p><a href="../connectors/index.es.html">← Connectors &amp; SDK</a> · <a href="../index.es.html">Volver a la visión general →</a></p>
+    <p class="small"><a href="../index.es.html">&#8593; Portal técnico y documental</a> &middot; <a href="https://neomundi.io/es/">neomundi.io</a></p>
+  </div>
+</footer>
+<script>window.NEOMUNDI_LANG = "es";</script>
+<script src="../assets/i18n.js"></script>
+<script>
+initLanguageBanner({en: "index.html", fr: "index.fr.html", es: "index.es.html"});
+document.getElementById("lang-en-link").onclick=function(){try{localStorage.setItem("neomundi-lang","en");}catch(e){}};
+document.getElementById("lang-fr-link").onclick=function(){try{localStorage.setItem("neomundi-lang","fr");}catch(e){}};
+</script>
+</body>
+</html>

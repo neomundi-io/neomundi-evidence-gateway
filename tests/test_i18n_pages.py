@@ -4,13 +4,18 @@ evolution future ne peut faire diverger les deux silencieusement.
 
 CE QUE CE FICHIER VERROUILLE
 
-La refonte bilingue du 2026-12-04 ajoute onze fichiers index.fr.html
+La refonte bilingue du 2026-12-04 a ajoute onze fichiers index.fr.html
 (accueil + neuf rubriques + demo), chacun cote a cote avec son jumeau EN
-existant. Ce controle n a pas vocation a comparer le TEXTE -- un humain
-relit la traduction -- mais verrouille la STRUCTURE : le jumeau existe, les
-deux portent le selecteur EN/FR, la page FR declare NEOMUNDI_LANG="fr", et
-toute page qui charge i18n.js avec un chemin relatif pointe vers un
-assets/i18n/ qui existe reellement a ce chemin.
+existant. La phase espagnole du 2026-12-06 ajoute index.es.html pour
+l accueil et les neuf rubriques documentaires SEULEMENT -- demo reste
+bilingue EN/FR par decision du brief, et n a donc aucun jumeau ES. Ce
+controle n a pas vocation a comparer le TEXTE -- un humain relit la
+traduction -- mais verrouille la STRUCTURE : chaque jumeau attendu existe,
+toutes les langues d une meme page portent le MEME selecteur (a trois
+branches pour les dix pages du hub, a deux pour demo), chaque page FR/ES
+declare la bonne NEOMUNDI_LANG, et toute page qui charge i18n.js avec un
+chemin relatif pointe vers un assets/i18n/ qui existe reellement a ce
+chemin.
 
     python tests/test_i18n_pages.py
 """
@@ -24,19 +29,29 @@ from pathlib import Path
 RACINE = Path(__file__).resolve().parent.parent
 DOCS = RACINE / "docs"
 
-PAIRES = [
-    ("index.html", "index.fr.html"),
-    ("overview/index.html", "overview/index.fr.html"),
-    ("topologies/index.html", "topologies/index.fr.html"),
-    ("capability-matrix/index.html", "capability-matrix/index.fr.html"),
-    ("evidence-coverage/index.html", "evidence-coverage/index.fr.html"),
-    ("evidence-packs/index.html", "evidence-packs/index.fr.html"),
-    ("verify/index.html", "verify/index.fr.html"),
-    ("measure-runtime/index.html", "measure-runtime/index.fr.html"),
-    ("connectors/index.html", "connectors/index.fr.html"),
-    ("quickstart/index.html", "quickstart/index.fr.html"),
+# Hub : accueil + neuf rubriques documentaires, trilingues EN/FR/ES.
+TRIPLES = [
+    ("index.html", "index.fr.html", "index.es.html"),
+    ("overview/index.html", "overview/index.fr.html", "overview/index.es.html"),
+    ("topologies/index.html", "topologies/index.fr.html", "topologies/index.es.html"),
+    ("capability-matrix/index.html", "capability-matrix/index.fr.html", "capability-matrix/index.es.html"),
+    ("evidence-coverage/index.html", "evidence-coverage/index.fr.html", "evidence-coverage/index.es.html"),
+    ("evidence-packs/index.html", "evidence-packs/index.fr.html", "evidence-packs/index.es.html"),
+    ("verify/index.html", "verify/index.fr.html", "verify/index.es.html"),
+    ("measure-runtime/index.html", "measure-runtime/index.fr.html", "measure-runtime/index.es.html"),
+    ("connectors/index.html", "connectors/index.fr.html", "connectors/index.es.html"),
+    ("quickstart/index.html", "quickstart/index.fr.html", "quickstart/index.es.html"),
+]
+
+# Demo : bilingue EN/FR seulement -- hors perimetre de la traduction espagnole
+# du Gateway (le brief ne nomme que l accueil et les neuf rubriques).
+PAIRES_BILINGUES = [
     ("demo/index.html", "demo/index.fr.html"),
 ]
+
+# Toutes les paires EN/FR, hub + demo confondus -- pour les controles qui
+# s appliquent a n importe quelle langue non anglaise.
+PAIRES = [(en, fr) for en, fr, _ in TRIPLES] + PAIRES_BILINGUES
 
 BILAN: list[tuple[str, str, str]] = []
 
@@ -45,47 +60,73 @@ def _dire(etat: str, intitule: str, detail: str = "") -> None:
     BILAN.append((etat, intitule, detail))
 
 
-def controle_chaque_page_en_a_son_jumeau_fr() -> None:
+def controle_chaque_page_en_a_ses_jumeaux() -> None:
     manquants = [fr for _, fr in PAIRES if not (DOCS / fr).is_file()]
+    manquants += [es for _, _, es in TRIPLES if not (DOCS / es).is_file()]
+    nb_attendues = len(PAIRES) + len(TRIPLES)
     _dire("FAIL" if manquants else "PASS",
-          "chaque page EN du hub et la demo ont un jumeau index.fr.html",
-          f"{manquants}" if manquants else f"{len(PAIRES)} paires")
+          "chaque page EN du hub et de la demo a son jumeau FR, et les dix pages du hub ont aussi leur jumeau ES",
+          f"{manquants}" if manquants else f"{nb_attendues} jumeaux")
 
 
-def controle_selecteur_present_des_deux_cotes() -> None:
+def controle_selecteur_present_sur_toutes_les_langues() -> None:
     souci = []
-    for en, fr in PAIRES:
+    toutes = [p for paire in PAIRES for p in paire] + [p for t in TRIPLES for p in t]
+    for rel in toutes:
+        p = DOCS / rel
+        if not p.is_file():
+            continue
+        t = p.read_text(encoding="utf-8")
+        if "bar-lang" not in t:
+            souci.append(f"{rel} : pas de selecteur de langue")
+    _dire("FAIL" if souci else "PASS",
+          "le selecteur de langue est present sur chaque langue de chaque page",
+          "; ".join(souci) if souci else f"{len(toutes)} pages verifiees")
+
+
+def controle_selecteur_hub_a_trois_branches_demo_a_deux() -> None:
+    souci = []
+    for en, fr, es in TRIPLES:
+        for rel in (en, fr, es):
+            p = DOCS / rel
+            if not p.is_file():
+                continue
+            t = p.read_text(encoding="utf-8")
+            if 'id="lang-es-link"' not in t and '>ES<' not in t.split("bar-lang", 1)[-1][:160]:
+                souci.append(f"{rel} : le selecteur du hub n a pas sa troisieme branche ES")
+    for en, fr in PAIRES_BILINGUES:
         for rel in (en, fr):
             p = DOCS / rel
             if not p.is_file():
                 continue
             t = p.read_text(encoding="utf-8")
-            if "bar-lang" not in t:
-                souci.append(f"{rel} : pas de selecteur EN/FR")
+            if 'id="lang-es-link"' in t:
+                souci.append(f"{rel} : demo est bilingue EN/FR par decision du brief -- pas de branche ES attendue")
     _dire("FAIL" if souci else "PASS",
-          "le selecteur EN/FR est present sur les deux langues de chaque page",
-          "; ".join(souci) if souci else f"{len(PAIRES) * 2} pages verifiees")
+          "les dix pages du hub ont un selecteur a trois branches EN/FR/ES ; demo reste a deux, EN/FR",
+          "; ".join(souci) if souci else f"{len(TRIPLES)} pages hub + {len(PAIRES_BILINGUES)} page(s) demo verifiees")
 
 
-def controle_fr_declare_sa_langue_avant_i18n_js() -> None:
+def controle_non_anglais_declare_sa_langue_avant_i18n_js() -> None:
     souci = []
-    for _, fr in PAIRES:
-        p = DOCS / fr
+    cibles = [(fr, "fr") for _, fr in PAIRES] + [(es, "es") for _, _, es in TRIPLES]
+    for rel, lang in cibles:
+        p = DOCS / rel
         if not p.is_file():
             continue
         t = p.read_text(encoding="utf-8")
         if "i18n.js" not in t:
             continue  # demo EN/FR et les pages statiques le chargent toutes ; une absence serait prise plus bas
-        m_lang = re.search(r'NEOMUNDI_LANG\s*=\s*"fr"', t)
+        m_lang = re.search(rf'NEOMUNDI_LANG\s*=\s*"{lang}"', t)
         m_order = t.find('NEOMUNDI_LANG') if m_lang else -1
         m_script = t.find("i18n.js")
         if not m_lang:
-            souci.append(f"{fr} : charge i18n.js sans declarer NEOMUNDI_LANG=\"fr\"")
+            souci.append(f"{rel} : charge i18n.js sans declarer NEOMUNDI_LANG=\"{lang}\"")
         elif m_order > m_script:
-            souci.append(f"{fr} : declare NEOMUNDI_LANG APRES avoir charge i18n.js -- trop tard")
+            souci.append(f"{rel} : declare NEOMUNDI_LANG APRES avoir charge i18n.js -- trop tard")
     _dire("FAIL" if souci else "PASS",
-          "chaque page FR qui charge i18n.js declare NEOMUNDI_LANG=\"fr\" avant de le charger",
-          "; ".join(souci) if souci else "toutes les pages FR concernees, ordre correct")
+          "chaque page FR ou ES qui charge i18n.js declare la bonne NEOMUNDI_LANG avant de le charger",
+          "; ".join(souci) if souci else "toutes les pages FR/ES concernees, ordre correct")
 
 
 def controle_base_i18n_pointe_vers_un_dictionnaire_reel() -> None:
@@ -93,8 +134,9 @@ def controle_base_i18n_pointe_vers_un_dictionnaire_reel() -> None:
     souci = []
     if not dico.is_file():
         souci.append("docs/assets/i18n/data-translations.json est absent")
-    for _, fr in PAIRES:
-        p = DOCS / fr
+    cibles = [fr for _, fr in PAIRES] + [es for _, _, es in TRIPLES]
+    for rel in cibles:
+        p = DOCS / rel
         if not p.is_file() or "loadDataTranslations" not in p.read_text(encoding="utf-8"):
             continue
         t = p.read_text(encoding="utf-8")
@@ -102,16 +144,17 @@ def controle_base_i18n_pointe_vers_un_dictionnaire_reel() -> None:
         base = m.group(1) if m else "assets/i18n/"
         cible = (p.parent / base / "data-translations.json").resolve()
         if not cible.exists():
-            souci.append(f"{fr} : NEOMUNDI_I18N_BASE={base!r} ne mene pas a un dictionnaire reel ({cible})")
+            souci.append(f"{rel} : NEOMUNDI_I18N_BASE={base!r} ne mene pas a un dictionnaire reel ({cible})")
     _dire("FAIL" if souci else "PASS",
           "toute page qui utilise le dictionnaire de donnees pointe vers un fichier qui existe reellement",
           "; ".join(souci) if souci else "toutes les bases i18n resolvent")
 
 
 def main() -> int:
-    controle_chaque_page_en_a_son_jumeau_fr()
-    controle_selecteur_present_des_deux_cotes()
-    controle_fr_declare_sa_langue_avant_i18n_js()
+    controle_chaque_page_en_a_ses_jumeaux()
+    controle_selecteur_present_sur_toutes_les_langues()
+    controle_selecteur_hub_a_trois_branches_demo_a_deux()
+    controle_non_anglais_declare_sa_langue_avant_i18n_js()
     controle_base_i18n_pointe_vers_un_dictionnaire_reel()
 
     for etat, intitule, detail in BILAN:

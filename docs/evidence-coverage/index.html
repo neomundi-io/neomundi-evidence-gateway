@@ -22,7 +22,7 @@
       <a href="../measure-runtime/">Runtime</a>
       <a href="../connectors/">Connectors</a>
       <a href="../quickstart/">Quickstart</a>
-      <span class="bar-lang"><a href="index.html" class="on" aria-current="true">EN</a> · <a href="index.fr.html" id="lang-fr-link">FR</a></span>
+      <span class="bar-lang"><a href="index.html" class="on" aria-current="true">EN</a> · <a href="index.fr.html" id="lang-fr-link">FR</a> · <a href="index.es.html" id="lang-es-link">ES</a></span>
     </nav>
   </div>
 </header>
@@ -147,6 +147,12 @@ function pickLang113(entry, base) {
   const en = entry[base + "_en"];
   const fr = entry[base + "_fr"];
   if (NEOMUNDI_LANG === "en") return en ? en : (fr ? fr + " [FR]" : "");
+  // coverage-113.json is natively authored in French, with English as the
+  // translated subset -- there is no Spanish source for these extracted
+  // legal fields. Spanish honestly falls back to the native French text,
+  // marked [FR], rather than ever inventing a translation of regulatory
+  // wording. See the Source note below for the disclosed reader-facing text.
+  if (NEOMUNDI_LANG === "es") return fr ? fr + " [FR]" : (en || "");
   return fr || "";
 }
 
@@ -169,24 +175,28 @@ async function render113() {
   document.getElementById("s113-pct").textContent =
     (NEOMUNDI_LANG === "en"
       ? `${d.vert} / ${d.total_articles} articles (${d.pct_vert}%) show a technical match; ${d.vert_preuve_experimentale_valide} of those (${d.pct_vert_preuve_experimentale}%) are backed by real experimental data already measured.`
+      : NEOMUNDI_LANG === "es"
+      ? `${d.vert} / ${d.total_articles} articulos (${d.pct_vert}%) presentan una correspondencia tecnica; ${d.vert_preuve_experimentale_valide} de ellos (${d.pct_vert_preuve_experimentale}%) se apoyan en datos experimentales reales ya medidos.`
       : `${d.vert} / ${d.total_articles} articles (${d.pct_vert}%) presentent une correspondance technique ; ${d.vert_preuve_experimentale_valide} d entre eux (${d.pct_vert_preuve_experimentale}%) s appuient sur des donnees experimentales reelles deja mesurees.`);
 
   const CAT_LABEL = {};
-  for (const a of data113.articles) CAT_LABEL[a.categorie] = NEOMUNDI_LANG === "en" ? a.categorie_label_en : a.categorie_label_fr;
+  for (const a of data113.articles) CAT_LABEL[a.categorie] =
+    NEOMUNDI_LANG === "en" ? a.categorie_label_en :
+    NEOMUNDI_LANG === "es" ? (a.categorie_label_fr ? a.categorie_label_fr + " [FR]" : a.categorie_label_en) :
+    a.categorie_label_fr;
   for (const c of Object.keys(CAT_LABEL)) fCat.insertAdjacentHTML("beforeend", `<option value="${esc(c)}">${esc(CAT_LABEL[c])}</option>`);
 
   function renderTable() {
     const cat = fCat.value;
     const rows = data113.articles.filter(a => !cat || a.categorie === cat);
-    document.getElementById("count113").textContent = NEOMUNDI_LANG === "en"
-      ? `${rows.length} / ${data113.articles.length} articles`
-      : `${rows.length} / ${data113.articles.length} articles`;
+    document.getElementById("count113").textContent =
+      `${rows.length} / ${data113.articles.length} ${NEOMUNDI_LANG === "es" ? "artículos" : "articles"}`;
     tbody113.innerHTML = rows.map(a => {
       const statusPill = pill(a.categorie, CAT_LABEL[a.categorie]);
       const expPill = a.categorie === "vert"
         ? pill(a.preuve_experimentale, a.preuve_experimentale === "valide"
-            ? (NEOMUNDI_LANG === "en" ? "Validated" : "Validée")
-            : (NEOMUNDI_LANG === "en" ? "To demonstrate" : "À démontrer"))
+            ? (NEOMUNDI_LANG === "en" ? "Validated" : NEOMUNDI_LANG === "es" ? "Validada" : "Validée")
+            : (NEOMUNDI_LANG === "en" ? "To demonstrate" : NEOMUNDI_LANG === "es" ? "Por demostrar" : "À démontrer"))
         : "—";
       const note = a.categorie === "vert"
         ? (a.preuve_experimentale === "valide" ? pickLang113(a, "contribution") : pickLang113(a, "raison"))
@@ -205,23 +215,23 @@ async function render113() {
 
   const green = data113.articles.filter(a => a.categorie === "vert").sort((a, b) => a.numero - b.numero);
   document.getElementById("cards113").innerHTML = `
-    <h3 class="hd">${NEOMUNDI_LANG === "en" ? "The 8 technical matches, in detail" : "Les 8 correspondances techniques, en détail"}</h3>
+    <h3 class="hd">${NEOMUNDI_LANG === "en" ? "The 8 technical matches, in detail" : NEOMUNDI_LANG === "es" ? "Las 8 correspondencias técnicas, en detalle" : "Les 8 correspondances techniques, en détail"}</h3>
     <div class="grid g2" style="margin-top:var(--s4)">
     ${green.map(a => {
       const valid = a.preuve_experimentale === "valide";
       const badge = pill(a.preuve_experimentale, valid
-        ? (NEOMUNDI_LANG === "en" ? "✓ Experimental proof" : "✓ Preuve expérimentale")
-        : (NEOMUNDI_LANG === "en" ? "△ To demonstrate" : "△ À démontrer"));
+        ? (NEOMUNDI_LANG === "en" ? "✓ Experimental proof" : NEOMUNDI_LANG === "es" ? "✓ Prueba experimental" : "✓ Preuve expérimentale")
+        : (NEOMUNDI_LANG === "en" ? "△ To demonstrate" : NEOMUNDI_LANG === "es" ? "△ Por demostrar" : "△ À démontrer"));
       return `<div class="card">
         <div class="lbl">Art. ${a.numero} · ${badge}</div>
         <h3 class="hd" style="margin-top:6px">${esc(a.intitule_officiel)}</h3>
-        <p class="small" style="margin:var(--s2) 0"><b>${NEOMUNDI_LANG === "en" ? "Obligation" : "Obligation"}:</b> ${esc(pickLang113(a, "obligation"))}</p>
+        <p class="small" style="margin:var(--s2) 0"><b>${NEOMUNDI_LANG === "en" ? "Obligation" : NEOMUNDI_LANG === "es" ? "Obligación" : "Obligation"}:</b> ${esc(pickLang113(a, "obligation"))}</p>
         ${valid ? `
-          <p class="small" style="margin:var(--s2) 0"><b>${NEOMUNDI_LANG === "en" ? "Contribution" : "Contribution"}:</b> ${esc(pickLang113(a, "contribution"))}</p>
-          <p class="small" style="margin:var(--s2) 0"><b>${NEOMUNDI_LANG === "en" ? "Measured data" : "Données mesurées"}:</b> ${esc(pickLang113(a, "donnees"))}</p>
-          <p class="small" style="margin:var(--s2) 0"><b>${NEOMUNDI_LANG === "en" ? "Example" : "Exemple"}:</b> ${esc(pickLang113(a, "exemple"))}</p>
+          <p class="small" style="margin:var(--s2) 0"><b>${NEOMUNDI_LANG === "en" ? "Contribution" : NEOMUNDI_LANG === "es" ? "Contribución" : "Contribution"}:</b> ${esc(pickLang113(a, "contribution"))}</p>
+          <p class="small" style="margin:var(--s2) 0"><b>${NEOMUNDI_LANG === "en" ? "Measured data" : NEOMUNDI_LANG === "es" ? "Datos medidos" : "Données mesurées"}:</b> ${esc(pickLang113(a, "donnees"))}</p>
+          <p class="small" style="margin:var(--s2) 0"><b>${NEOMUNDI_LANG === "en" ? "Example" : NEOMUNDI_LANG === "es" ? "Ejemplo" : "Exemple"}:</b> ${esc(pickLang113(a, "exemple"))}</p>
           <p class="small mono" style="margin:var(--s2) 0;word-break:break-word">${esc(a.source || "")}</p>
-          ${a.limite_fr ? `<p class="small" style="margin:var(--s2) 0;color:var(--warn)"><b>${NEOMUNDI_LANG === "en" ? "Limit" : "Limite"}:</b> ${esc(pickLang113(a, "limite"))}</p>` : ""}
+          ${a.limite_fr ? `<p class="small" style="margin:var(--s2) 0;color:var(--warn)"><b>${NEOMUNDI_LANG === "en" ? "Limit" : NEOMUNDI_LANG === "es" ? "Límite" : "Limite"}:</b> ${esc(pickLang113(a, "limite"))}</p>` : ""}
         ` : `
           <p class="small" style="margin:var(--s2) 0">${esc(pickLang113(a, "raison"))}</p>
         `}
@@ -231,8 +241,9 @@ async function render113() {
 }
 
 (async function () {
-  initLanguageBanner("index.fr.html");
+  initLanguageBanner({en: "index.html", fr: "index.fr.html", es: "index.es.html"});
   document.getElementById("lang-fr-link").onclick = () => rememberLanguageChoice("fr");
+  document.getElementById("lang-es-link").onclick = () => rememberLanguageChoice("es");
 
   render113();
 

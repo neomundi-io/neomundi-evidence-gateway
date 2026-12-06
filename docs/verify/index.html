@@ -22,7 +22,7 @@
       <a href="../measure-runtime/">Runtime</a>
       <a href="../connectors/">Connectors</a>
       <a href="../quickstart/">Quickstart</a>
-      <span class="bar-lang"><a href="index.html" class="on" aria-current="true">EN</a> · <a href="index.fr.html" id="lang-fr-link">FR</a></span>
+      <span class="bar-lang"><a href="index.html" class="on" aria-current="true">EN</a> · <a href="index.fr.html" id="lang-fr-link">FR</a> · <a href="index.es.html" id="lang-es-link">ES</a></span>
     </nav>
   </div>
 </header>
@@ -110,8 +110,9 @@ echo $?
 </footer>
 <script src="../assets/i18n.js"></script>
 <script>
-initLanguageBanner("index.fr.html");
+initLanguageBanner({en: "index.html", fr: "index.fr.html", es: "index.es.html"});
 document.getElementById("lang-fr-link").onclick=function(){try{localStorage.setItem("neomundi-lang","fr");}catch(e){}};
+document.getElementById("lang-es-link").onclick=function(){try{localStorage.setItem("neomundi-lang","es");}catch(e){}};
 </script>
 </body>
 </html>
