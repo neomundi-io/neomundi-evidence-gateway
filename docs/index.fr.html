@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NeoMundi — Portail technique et documentaire</title>
+<title>Dossier EU AI Act — NeoMundi</title>
 <meta name="description" content="Toute la documentation nécessaire pour évaluer, intégrer et auditer NeoMundi dans votre entreprise — architecture, capacités, connecteurs, SDK, preuves et couverture réglementaire.">
 <link rel="stylesheet" href="assets/site.css">
 </head>
@@ -13,15 +13,12 @@
   <div class="wrap bar">
     <a class="brand" href="https://neomundi.io/fr/" title="Retour au site NeoMundi">Neo<span>Mundi</span></a>
     <nav>
-      <a href="overview/index.fr.html">Aperçu</a>
-      <a href="topologies/index.fr.html">Topologies</a>
+      <a href="index.fr.html">Le dossier</a>
+      <a href="demo/index.fr.html">Exemple guidé</a>
       <a href="capability-matrix/index.fr.html">Capacités</a>
       <a href="evidence-coverage/index.fr.html">Couverture</a>
-      <a href="evidence-packs/index.fr.html">Packs</a>
+      <a href="evidence-packs/index.fr.html">Evidence Pack</a>
       <a href="verify/index.fr.html">Vérifier</a>
-      <a href="measure-runtime/index.fr.html">Exécution</a>
-      <a href="connectors/index.fr.html">Connecteurs</a>
-      <a href="quickstart/index.fr.html">Démarrage</a>
       <span class="bar-lang"><a href="index.html" id="lang-en-link">EN</a> · <a href="index.fr.html" class="on" aria-current="true">FR</a> · <a href="index.es.html" id="lang-es-link">ES</a></span>
     </nav>
   </div>
@@ -32,130 +29,26 @@
 
   <div class="hero">
     <div class="kicker">NeoMundi</div>
-    <h1>Technical &amp; Documentation Portal</h1>
+    <h1>Le dossier de preuves techniques EU AI Act</h1>
+    <!-- READER_GUIDE_START --><div class="reader-guide" aria-label="Ce que vous allez découvrir"><div><span>Ce que vous allez découvrir</span><p>Comment NeoMundi transforme des mesures observées en preuves techniques examinables pour le EU AI Act.</p></div><div><span>Pourquoi c’est utile</span><p>Vous disposez d’une seule adresse à transmettre, puis d’un parcours qui va de l’exemple simple aux détails techniques.</p></div><div><span>À la fin, vous saurez</span><p>Expliquer le rôle de NeoMundi, ouvrir un exemple complet et trouver le niveau de détail adapté à votre interlocuteur.</p></div><div><span>Pour qui</span><p>Toute personne qui découvre le sujet, décideur, audit, DSI et CTO.</p></div></div><!-- READER_GUIDE_END -->
     <p class="lede">
       Toute la documentation nécessaire pour évaluer, intégrer et auditer
       NeoMundi dans votre entreprise.
     </p>
   </div>
 
-  <section class="tight" style="border-top:none;padding-top:0">
-    <div class="sec-head">
-      <h2>Ce que vous allez trouver ici</h2>
-      <p>Trois espaces documentaires adaptés aux responsabilités de vos équipes.</p>
-    </div>
-
-    <div class="cat-grid">
-
-      <!-- 01 · CTO ---------------------------------------------------- -->
-      <div class="cat">
-        <div class="cat-n">01 · CTO</div>
-        <h3>Architecture &amp; gouvernance</h3>
-        <p class="lede-sm">Comprenez comment NeoMundi fonctionne et évaluez sa maturité, sa sécurité et sa fiabilité.</p>
-        <ul class="cat-list">
-          <li><a href="overview/index.fr.html">
-            <p class="cat-item-h">Architecture</p>
-            <p class="cat-item-p">Comprendre le fonctionnement de la technologie et son architecture.</p>
-          </a></li>
-          <li><a href="capability-matrix/index.fr.html">
-            <p class="cat-item-h">Capability Matrix</p>
-            <p class="cat-item-p">Identifier les capacités disponibles et leur niveau de qualification.</p>
-          </a></li>
-          <li><a href="topologies/index.fr.html">
-            <p class="cat-item-h">Topologies</p>
-            <p class="cat-item-p">Découvrir les architectures IA compatibles et les configurations qualifiées.</p>
-          </a></li>
-          <li><a href="https://github.com/neomundi-io/neomundi-io-data-protection" target="_blank" rel="noopener noreferrer">
-            <p class="cat-item-h">RGPD &amp; Privacy</p>
-            <p class="cat-item-p">Comprendre comment vos données sont traitées et protégées.</p>
-            <p class="cat-item-ext">neomundi-io-data-protection &#8599;</p>
-          </a></li>
-          <li><a href="https://github.com/neomundi-io/neomundi-evidence-gateway/blob/main/trust/README.fr.md" target="_blank" rel="noopener noreferrer">
-            <p class="cat-item-h">Sécurité</p>
-            <p class="cat-item-p">Examiner les mécanismes de sécurité et de protection de l'infrastructure.</p>
-            <p class="cat-item-ext">trust/README.fr.md &#8599;</p>
-          </a></li>
-          <li><a href="https://github.com/neomundi-io/.github/blob/main/docs/PRODUCT_ARCHITECTURE.md" target="_blank" rel="noopener noreferrer">
-            <p class="cat-item-h">Architecture produit</p>
-            <p class="cat-item-p">La documentation d'architecture produit complète, au niveau de l'organisation.</p>
-            <p class="cat-item-ext">.github / PRODUCT_ARCHITECTURE.md &#8599;</p>
-          </a></li>
-        </ul>
-      </div>
-
-      <!-- 02 · DSI ------------------------------------------------------ -->
-      <div class="cat">
-        <div class="cat-n">02 · DSI</div>
-        <h3>Intégration &amp; déploiement</h3>
-        <p class="lede-sm">Découvrez comment connecter NeoMundi à vos systèmes existants, sans remplacer votre infrastructure.</p>
-        <ul class="cat-list">
-          <li><a href="quickstart/index.fr.html">
-            <p class="cat-item-h">Quickstart</p>
-            <p class="cat-item-p">Réaliser votre première intégration.</p>
-          </a></li>
-          <li><a href="connectors/index.fr.html">
-            <p class="cat-item-h">Catalogue de connecteurs</p>
-            <p class="cat-item-p">Trouver les connecteurs adaptés à votre environnement.</p>
-          </a></li>
-          <li><a href="https://github.com/neomundi-io/neomundi-python-sdk" target="_blank" rel="noopener noreferrer">
-            <p class="cat-item-h">SDK &amp; API</p>
-            <p class="cat-item-p">Intégrer NeoMundi dans vos applications et vos workflows.</p>
-            <p class="cat-item-ext">neomundi-python-sdk &#8599;</p>
-          </a></li>
-          <li><a href="https://github.com/neomundi-io/neomundi-integrations/blob/main/GETTING_STARTED.md" target="_blank" rel="noopener noreferrer">
-            <p class="cat-item-h">Installation</p>
-            <p class="cat-item-p">Installer et configurer les composants nécessaires à votre intégration.</p>
-            <p class="cat-item-ext">neomundi-integrations / GETTING_STARTED.md &#8599;</p>
-          </a></li>
-          <li><a href="measure-runtime/index.fr.html">
-            <p class="cat-item-h">Runtime</p>
-            <p class="cat-item-p">Mesurer vos systèmes IA pendant leur fonctionnement.</p>
-          </a></li>
-          <li><a href="https://github.com/neomundi-io/neomundi-integrations/tree/main/integrations" target="_blank" rel="noopener noreferrer">
-            <p class="cat-item-h">Exemples d'intégration</p>
-            <p class="cat-item-p">Découvrir des configurations et des intégrations concrètes.</p>
-            <p class="cat-item-ext">neomundi-integrations / integrations &#8599;</p>
-          </a></li>
-        </ul>
-      </div>
-
-      <!-- 03 · AUDIT & COMPLIANCE --------------------------------------- -->
-      <div class="cat">
-        <div class="cat-n">03 · AUDIT &amp; COMPLIANCE</div>
-        <h3>Preuves &amp; conformité</h3>
-        <p class="lede-sm">Découvrez les preuves produites, leur portée réglementaire et comment les vérifier indépendamment.</p>
-        <ul class="cat-list">
-          <li><a href="evidence-coverage/index.fr.html">
-            <p class="cat-item-h">Evidence Coverage</p>
-            <p class="cat-item-p">Identifier les exigences réglementaires auxquelles NeoMundi contribue.</p>
-          </a></li>
-          <li><a href="evidence-packs/index.fr.html">
-            <p class="cat-item-h">Evidence Packs</p>
-            <p class="cat-item-p">Consulter et télécharger les dossiers de preuves disponibles.</p>
-          </a></li>
-          <li><a href="https://github.com/neomundi-io/neomundi-use-cases" target="_blank" rel="noopener noreferrer">
-            <p class="cat-item-h">Preuves expérimentales</p>
-            <p class="cat-item-p">Examiner les résultats issus des expérimentations et des campagnes de mesure.</p>
-            <p class="cat-item-ext">neomundi-use-cases &#8599;</p>
-          </a></li>
-          <li><a href="verify/index.fr.html">
-            <p class="cat-item-h">Vérification indépendante</p>
-            <p class="cat-item-p">Contrôler l'intégrité et l'authenticité des preuves.</p>
-          </a></li>
-          <li><a href="https://github.com/neomundi-io/neomundi-evidence-gateway/blob/main/references/LIMITS.fr.md" target="_blank" rel="noopener noreferrer">
-            <p class="cat-item-h">Méthodologie &amp; limites</p>
-            <p class="cat-item-p">Comprendre ce que les mesures démontrent, leur portée et leurs limites.</p>
-            <p class="cat-item-ext">references/LIMITS.fr.md &#8599;</p>
-          </a></li>
-          <li><a href="https://github.com/neomundi-io/neomundi-evidence-gateway/blob/main/references/REVIEWS.fr.md" target="_blank" rel="noopener noreferrer">
-            <p class="cat-item-h">Qualification indépendante</p>
-            <p class="cat-item-p">Un tiers a rejoué notre protocole de vérification — reproductible publiquement.</p>
-            <p class="cat-item-ext">references/REVIEWS.fr.md &#8599;</p>
-          </a></li>
-        </ul>
-      </div>
-
-    </div>
+  <section class="tight dossier-journey" style="border-top:none;padding-top:0">
+    <div class="sec-head"><div class="kicker">Un dossier, un parcours</div><h2>Commencez simplement. Approfondissez seulement si nécessaire.</h2><p>Le même dossier sert à comprendre, décider, vérifier et intégrer. Chaque chapitre annonce ce qu’il apporte avant d’entrer dans le détail.</p></div>
+    <ol class="journey-list">
+      <li><a href="demo/index.fr.html"><b>Voir un exemple complet</b><span>Suivez une sortie d’IA, de la mesure jusqu’au dossier vérifiable. C’est le meilleur point de départ si vous découvrez NeoMundi.</span><em>Pour tous</em></a></li>
+      <li><a href="overview/index.fr.html"><b>Comprendre la chaîne de preuve</b><span>Voyez comment observation, mesure, Evidence Pack et vérification s’enchaînent.</span><em>Profane · Décideur · DSI · CTO</em></a></li>
+      <li><a href="capability-matrix/index.fr.html"><b>Examiner ce que NeoMundi sait réellement faire</b><span>Chaque capacité est reliée à son niveau de qualification et à ses limites.</span><em>Décideur · Audit · DSI · CTO</em></a></li>
+      <li><a href="evidence-coverage/index.fr.html"><b>Comprendre la contribution au EU AI Act</b><span>Les 113 articles, les 10 contributions techniques et les limites, sans confusion avec la conformité juridique.</span><em>Décideur · Audit · Juridique</em></a></li>
+      <li><a href="evidence-packs/index.fr.html"><b>Ouvrir le dossier de preuves</b><span>Consultez les rapports, fichiers, manifestes et téléchargements réellement disponibles.</span><em>Pour tous</em></a></li>
+      <li><a href="verify/index.fr.html"><b>Vérifier indépendamment</b><span>Contrôlez l’intégrité et l’authenticité sans compte et sans clé.</span><em>Audit · Sécurité · DSI · CTO</em></a></li>
+    </ol>
+    <div class="sec-head technical-depth"><div class="kicker">Pour aller plus loin</div><h2>La profondeur technique, quand vous en avez besoin.</h2><p>Ces annexes ne sont pas nécessaires pour comprendre le dossier. Elles documentent l’intégration, l’exploitation et les architectures qualifiées.</p></div>
+    <div class="depth-links"><a href="topologies/index.fr.html">Topologies qualifiées</a><a href="measure-runtime/index.fr.html">Mesure en production</a><a href="connectors/index.fr.html">Connecteurs</a><a href="quickstart/index.fr.html">Première intégration</a></div>
   </section>
 
 </div>

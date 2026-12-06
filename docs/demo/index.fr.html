@@ -126,6 +126,29 @@ footer a{color:var(--ink-2)}
 ul.tight{margin:var(--s2) 0;padding-left:var(--s5)} ul.tight li{margin-bottom:var(--s2)}
 .small{font-size:.8rem;color:var(--muted)}
 .bar-lang{display:flex;gap:6px;margin-left:8px}
+
+
+/* READABLE_DOSSIER_START */
+.reader-guide{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0 24px;max-width:920px}
+.reader-guide>div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.reader-guide span{display:block;color:var(--accent-soft);font-size:.68rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;margin-bottom:4px}
+.reader-guide p{margin:0;color:var(--ink-2);font-size:.92rem;line-height:1.5}
+.journey-list{list-style:none;padding:0;margin:0;display:grid;gap:12px;counter-reset:chapter}
+.journey-list li{counter-increment:chapter}
+.journey-list a{display:grid;grid-template-columns:minmax(210px,.8fr) minmax(280px,1.5fr) auto;gap:20px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;text-decoration:none;color:var(--ink)}
+.journey-list a:hover{border-color:var(--accent)}
+.journey-list b:before{content:counter(chapter) ". ";color:var(--accent)}
+.journey-list span{color:var(--ink-2)}
+.journey-list em{color:var(--muted);font-size:.75rem;font-style:normal;text-align:right}
+.technical-depth{margin-top:48px}
+.depth-links{display:flex;gap:10px;flex-wrap:wrap}
+.depth-links a{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:9px 14px;text-decoration:none;color:var(--ink-2)}
+.depth-links a:hover{border-color:var(--accent);color:var(--accent-soft)}
+.section-explainer{background:rgba(255,122,26,.07);border-left:3px solid var(--accent);padding:14px 18px;margin:0 0 28px;color:var(--ink-2)}
+.section-explainer p{margin:0 0 6px}.section-explainer p:last-child{margin:0}.section-explainer b{color:var(--ink)}
+.section-explainer .audience{color:var(--accent-soft);font-size:.76rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+@media(max-width:760px){.reader-guide{grid-template-columns:1fr}.journey-list a{grid-template-columns:1fr;gap:8px}.journey-list em{text-align:left}}
+/* READABLE_DOSSIER_END */
 </style>
 </head>
 <body>
@@ -133,14 +156,7 @@ ul.tight{margin:var(--s2) 0;padding-left:var(--s5)} ul.tight li{margin-bottom:va
 <header>
   <div class="wrap bar">
     <a class="brand" href="https://neomundi.io/fr/" title="Retour au site NeoMundi">Neo<span>Mundi</span> · Evidence Pack</a>
-    <nav>
-      <a href="#connect">1 · Connecter</a>
-      <a href="#measure">2 · Mesurer</a>
-      <a href="#evidence">3 · Preuve</a>
-      <a href="#verify">Vérifier</a>
-      <a href="#limits">Limites</a>
-      <span class="bar-lang"><a href="index.html" id="lang-en-link">EN</a> · <a href="index.fr.html" class="on" aria-current="true">FR</a></span>
-    </nav>
+    <nav><a href="../index.fr.html">Le dossier</a><a href="#connect">Connecter</a><a href="#measure">Mesurer</a><a href="#evidence">Dossier de preuves</a><a href="#verify">Vérifier</a><a href="#limits">Limites</a><span class="bar-lang"><a href="index.html" id="lang-en-link">EN</a> · <a href="index.fr.html" class="on" aria-current="true">FR</a></span></nav>
   </div>
 </header>
 
@@ -151,6 +167,7 @@ ul.tight{margin:var(--s2) 0;padding-left:var(--s5)} ul.tight li{margin-bottom:va
   <div class="hero">
     <div class="kicker">Evidence Pack EU AI Act · démonstration interactive</div>
     <h1>Votre IA a produit une sortie.<br><u>Pouvez-vous prouver ce qui s'est passé ?</u></h1>
+    <!-- READER_GUIDE_START --><div class="reader-guide" aria-label="Ce que vous allez découvrir"><div><span>Ce que vous allez découvrir</span><p>Un exemple réel, suivi de la connexion jusqu’à la vérification du dossier de preuves.</p></div><div><span>Pourquoi c’est utile</span><p>Il rend concret le rôle de NeoMundi avant de présenter l’architecture et les tableaux détaillés.</p></div><div><span>À la fin, vous saurez</span><p>Expliquer ce qui est mesuré, ce qui est produit et ce qu’un tiers peut vérifier.</p></div><div><span>Pour qui</span><p>Toute personne qui découvre NeoMundi ; les détails restent disponibles pour l’audit, la DSI et le CTO.</p></div></div><!-- READER_GUIDE_END -->
     <p class="lede">
       Cette page fonctionne sur <b>248 observations réelles</b> mesurées par
       l'API de mesure NeoMundi, chacune portant un contrat signé que
@@ -201,6 +218,7 @@ ul.tight{margin:var(--s2) 0;padding-left:var(--s5)} ul.tight li{margin-bottom:va
 
   <!-- ====================== CONNECT ====================== -->
   <section id="connect">
+    <!-- SECTION_EXPLAINER_START --><div class="section-explainer"><p><b>Dans cette partie :</b> Vous allez comprendre comment NeoMundi se branche sur une pile IA existante sans la remplacer.</p><p><b>À la fin :</b> Vous pourrez repérer le point d’intégration adapté et son niveau de preuve.</p><p class="audience">Pour tous · DSI · CTO · Intégration</p></div><!-- SECTION_EXPLAINER_END -->
     <div class="sec-head">
       <div class="kicker">Étape 1 · Connecter</div>
       <h2>NeoMundi ajoute une couche de mesure. Il ne remplace rien.</h2>
@@ -227,6 +245,7 @@ ul.tight{margin:var(--s2) 0;padding-left:var(--s5)} ul.tight li{margin-bottom:va
 
   <!-- ====================== MEASURE ====================== -->
   <section id="measure">
+    <!-- SECTION_EXPLAINER_START --><div class="section-explainer"><p><b>Dans cette partie :</b> Vous allez voir ce qui est réellement observé pendant une campagne de mesure, signal par signal.</p><p><b>À la fin :</b> Vous pourrez distinguer une valeur mesurée, une absence de mesure et une couverture insuffisante.</p><p class="audience">Pour tous · Audit · Équipes IA</p></div><!-- SECTION_EXPLAINER_END -->
     <div class="sec-head">
       <div class="kicker">Étape 2 · Mesurer</div>
       <h2>248 observations. Cinq signaux. Et les absences, nommées.</h2>
@@ -275,6 +294,7 @@ ul.tight{margin:var(--s2) 0;padding-left:var(--s5)} ul.tight li{margin-bottom:va
 
   <!-- ====================== EVIDENCE ====================== -->
   <section id="evidence">
+    <!-- SECTION_EXPLAINER_START --><div class="section-explainer"><p><b>Dans cette partie :</b> Vous allez découvrir comment les observations deviennent un dossier de preuves structuré.</p><p><b>À la fin :</b> Vous saurez quels fichiers sont produits, ce qu’ils documentent et ce qui reste à fournir.</p><p class="audience">Décideur · Audit · Juridique · DSI</p></div><!-- SECTION_EXPLAINER_END -->
     <div class="sec-head">
       <div class="kicker">Étape 3 · Preuve</div>
       <h2>Trente exigences. Ce qui est documenté, ce qui manque, et qui peut le produire.</h2>
@@ -328,6 +348,7 @@ ul.tight{margin:var(--s2) 0;padding-left:var(--s5)} ul.tight li{margin-bottom:va
 
   <!-- ====================== VERIFY ====================== -->
   <section id="verify">
+    <!-- SECTION_EXPLAINER_START --><div class="section-explainer"><p><b>Dans cette partie :</b> Vous allez comprendre les différents contrôles réunis derrière le mot “vérifié”.</p><p><b>À la fin :</b> Vous pourrez expliquer ce qui est contrôlé automatiquement et ce qui exige encore une revue humaine.</p><p class="audience">Audit · Sécurité · DSI · CTO</p></div><!-- SECTION_EXPLAINER_END -->
     <div class="sec-head">
       <div class="kicker">Vérifier</div>
       <h2>Quatre choses que « vérifié » confond habituellement.</h2>
@@ -496,6 +517,7 @@ neomundi-evidence verify verifier/conformance/fixtures/D-tampered/D-10-archive-m
 
   <!-- ====================== LIMITS ====================== -->
   <section id="limits">
+    <!-- SECTION_EXPLAINER_START --><div class="section-explainer"><p><b>Dans cette partie :</b> Vous allez voir clairement ce que cette démonstration ne prouve pas.</p><p><b>À la fin :</b> Vous pourrez transmettre le dossier sans le présenter comme une certification ou un avis juridique.</p><p class="audience">Pour tous · Décideur · Audit · Juridique</p></div><!-- SECTION_EXPLAINER_END -->
     <div class="sec-head">
       <div class="kicker">Limites</div>
       <h2>Ce que cette démonstration n'établit pas.</h2>
