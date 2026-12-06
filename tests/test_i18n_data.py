@@ -81,6 +81,10 @@ def main() -> int:
         k for k, v in dic.items()
         if (k in fr_canonical and not v.get("en")) or (k in en_canonical and not v.get("fr"))
     )
+    # Spanish (2026-12-06, GTM Gateway phase 2): added on TOP of the existing
+    # FR/EN mechanism, not a third canonical source -- every real key must
+    # carry a non-empty "es", whichever of FR/EN is canonical for it.
+    missing_es = sorted(k for k, v in dic.items() if not v.get("es"))
 
     _dire("FAIL" if missing else "PASS",
           "toute chaine reellement rendue par les pages a une entree dans le dictionnaire",
@@ -101,6 +105,10 @@ def main() -> int:
     _dire("FAIL" if missing_translation else "PASS",
           "chaque entree porte sa traduction dans l autre langue, non vide",
           f"{len(missing_translation)} incomplete(s) : {missing_translation[:5]}" if missing_translation else f"{len(dic)} entrees completes")
+
+    _dire("FAIL" if missing_es else "PASS",
+          "chaque entree porte sa traduction espagnole, non vide",
+          f"{len(missing_es)} incomplete(s) : {missing_es[:5]}" if missing_es else f"{len(dic)} entrees completes")
 
     for etat, intitule, detail in BILAN:
         print(f"[{etat}] {intitule}" + (f" -- {detail}" if detail else ""))

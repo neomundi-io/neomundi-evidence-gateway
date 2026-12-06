@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capability Matrix — NeoMundi</title>
+<meta name="description" content="El registro canónico de capacidades de NeoMundi, por dominio y por nivel de calificación, con la distinción declarado / contabilizado siempre visible.">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="../index.es.html">Neo<span>Mundi</span></a>
+    <nav>
+      <a href="../overview/index.es.html">Visión general</a>
+      <a href="../topologies/index.es.html">Topologías</a>
+      <a href="../capability-matrix/index.es.html" class="on">Capacidades</a>
+      <a href="../evidence-coverage/index.es.html">Cobertura</a>
+      <a href="../evidence-packs/index.es.html">Packs</a>
+      <a href="../verify/index.es.html">Verificar</a>
+      <a href="../measure-runtime/index.es.html">Runtime</a>
+      <a href="../connectors/index.es.html">Conectores</a>
+      <a href="../quickstart/index.es.html">Inicio rápido</a>
+      <span class="bar-lang"><a href="index.html" id="lang-en-link">EN</a> · <a href="index.fr.html" id="lang-fr-link">FR</a> · <a href="index.es.html" class="on" aria-current="true">ES</a></span>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <div class="hero compact">
+    <div class="kicker">03 · Capability Matrix</div>
+    <h1 class="sm">Lo que NeoMundi sabe hacer realmente — <u>y sobre qué descansa cada afirmación</u></h1>
+    <p class="lede">
+      Este es el registro que NeoMundi mismo utiliza para decidir qué es
+      honesto afirmar. Cada capacidad nombra lo que produce, cómo se
+      califica, y sus límites reales. Una capacidad declarada pero sin
+      testigo resoluble se muestra como <code>non_qualifie</code> —
+      mantenida visible, excluida del total contabilizado.
+    </p>
+  </div>
+
+  <div class="grid g3" style="margin-bottom:var(--s6)">
+    <div class="card"><div class="stat"><div><span class="v acc" id="s-decl">—</span><div class="small">declaradas</div></div></div></div>
+    <div class="card"><div class="stat"><div><span class="v acc" id="s-cnt">—</span><div class="small">contabilizadas</div></div></div></div>
+    <div class="card"><div class="stat"><div><span class="v acc" id="s-dom">—</span><div class="small">dominios, todos ocupados</div></div></div></div>
+  </div>
+
+  <div class="ctrls">
+    <div>
+      <label class="lbl" for="f-domaine">Dominio</label>
+      <select id="f-domaine"><option value="">Todos</option></select>
+    </div>
+    <div>
+      <label class="lbl" for="f-qual">Calificación</label>
+      <select id="f-qual"><option value="">Todas</option></select>
+    </div>
+    <div style="margin-left:auto" class="small" id="count">—</div>
+  </div>
+
+  <div id="list" class="loading">Cargando capabilities.json…</div>
+
+  <div class="note" style="margin-top:var(--s7)">
+    <p><b>Cómo se califica una capacidad.</b>
+       <code>qualifie_sur_contrat_servi</code> — la superficie está en un
+       contrato que la API realmente sirve, vigilado por una prueba.
+       <code>qualifie_par_test</code> — una prueba con nombre la vigila, sin
+       contrato servido detrás. <code>qualifie_par_cas_fige</code> — existe
+       un caso de prueba congelado, con su veredicto esperado.
+       <code>non_qualifie</code> — ningún testigo resoluble: la capacidad se
+       declara para ser vista, y no se contabiliza.</p>
+    <p><b>Fuente.</b> Proyección por lista blanca del registro canónico, vía
+       <code>tools/generate_public_data.py</code>. Los punteros de testigos
+       internos, el enrutamiento de producción y los nombres de servicio se
+       excluyen deliberadamente; la descripción, el dominio, el nivel de
+       calificación, el nivel de automatización y cada limitación no lo
+       están.</p>
+    <p><b>Correspondencia regulatoria.</b> 24 de estas 41 capacidades están
+       citadas por al menos uno de los 8 artículos del EU AI Act que
+       presentan una correspondencia técnica — una tarjeta a continuación
+       dice cuáles, exactamente como lo consigna la página
+       <a href="../evidence-coverage/index.es.html">Evidence Coverage</a>.
+       Ninguna calificación de capacidad se modifica por esta
+       correspondencia; una capacidad no citada allí simplemente no
+       contribuye hoy a ningún artículo.</p>
+  </div>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="hr"></div>
+    <p><a href="../topologies/index.es.html">← Topologías</a> · <a href="../evidence-coverage/index.es.html">Evidence Coverage →</a></p>
+    <p class="small"><a href="../index.es.html">&#8593; Portal técnico y documental</a> &middot; <a href="https://neomundi.io/es/">neomundi.io</a></p>
+  </div>
+</footer>
+
+<script>window.NEOMUNDI_LANG = "es"; window.NEOMUNDI_I18N_BASE = "../assets/i18n/";</script>
+<script src="../assets/site.js"></script>
+<script src="../assets/i18n.js"></script>
+<script>
+(async function () {
+  initLanguageBanner({en: "index.html", fr: "index.fr.html", es: "index.es.html"});
+  document.getElementById("lang-en-link").onclick = () => rememberLanguageChoice("en");
+  document.getElementById("lang-fr-link").onclick = () => rememberLanguageChoice("fr");
+
+  const list = document.getElementById("list");
+  const count = document.getElementById("count");
+  const fDom = document.getElementById("f-domaine");
+  const fQual = document.getElementById("f-qual");
+  let data;
+  try {
+    [data] = await Promise.all([fetchJSON("../data/capabilities.json"), loadDataTranslations()]);
+  } catch (e) {
+    renderLoadError(list, "../data/capabilities.json", e);
+    return;
+  }
+
+  const capToArticles = {};
+  try {
+    const cov = await fetchJSON("../demo/data/coverage-113.json");
+    for (const a of cov.articles) {
+      if (a.categorie !== "vert") continue;
+      for (const c of a.capacites || []) {
+        (capToArticles[c] = capToArticles[c] || []).push(a.numero);
+      }
+    }
+  } catch (e) { /* enriquecimiento no bloqueante */ }
+
+  document.getElementById("s-decl").textContent = data.decomptes.declarees;
+  document.getElementById("s-cnt").textContent = data.decomptes.comptabilisees;
+  document.getElementById("s-dom").textContent = Object.keys(data.decomptes.par_domaine).length;
+
+  const domaines = Object.keys(data.decomptes.par_domaine).sort();
+  for (const d of domaines) fDom.insertAdjacentHTML("beforeend", `<option value="${esc(d)}">${esc(d)} (${data.decomptes.par_domaine[d]})</option>`);
+  const quals = Object.keys(data.decomptes.par_qualification).sort();
+  for (const q of quals) fQual.insertAdjacentHTML("beforeend", `<option value="${esc(q)}">${esc(q)} (${data.decomptes.par_qualification[q]})</option>`);
+
+  function render() {
+    const dom = fDom.value, qual = fQual.value;
+    const rows = data.capacites.filter(c =>
+      (!dom || c.domaine === dom) && (!qual || c.qualification === qual)
+    );
+    count.textContent = `${rows.length} / ${data.capacites.length} capacidades`;
+    if (!rows.length) { list.innerHTML = '<p class="small">Ninguna capacidad corresponde a estos filtros.</p>'; return; }
+    list.innerHTML = `<div class="grid g2">${rows.map(c => `
+      <div class="card">
+        <div class="lbl">${esc(c.domaine)} · <span class="mono">${esc(c.id)}</span></div>
+        <h3 class="hd" style="margin-top:6px">${esc(td(c.id, "libelle", c.libelle))}</h3>
+        <p class="small" style="margin:0 0 var(--s3)">${esc(td(c.id, "sait_faire", c.sait_faire || ""))}</p>
+        <div style="margin-bottom:var(--s3)">${pill(c.qualification)} <span class="pill p-off">${esc(c.automatisation || "")}</span></div>
+        ${(c.limites || []).length ? `<ul class="tight small">${c.limites.map((l, i) => `<li>${esc(td(c.id, `limites.${i}`, l))}</li>`).join("")}</ul>` : ""}
+        ${capToArticles[c.id] ? `<p class="small" style="margin-top:var(--s3)"><b>EU AI Act:</b> art. ${capToArticles[c.id].sort((x,y)=>x-y).join(", ")} <a href="../evidence-coverage/index.es.html">→</a></p>` : ""}
+      </div>`).join("")}</div>`;
+  }
+
+  fDom.onchange = render; fQual.onchange = render;
+  render();
+})();
+</script>
+</body>
+</html>

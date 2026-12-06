@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verify — NeoMundi</title>
+<meta name="description" content="Verifique un Evidence Pack NeoMundi de forma independiente — sin cuenta, sin clave, solo biblioteca estándar. Cuatro comandos.">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="../index.es.html">Neo<span>Mundi</span></a>
+    <nav>
+      <a href="../overview/index.es.html">Visión general</a>
+      <a href="../topologies/index.es.html">Topologías</a>
+      <a href="../capability-matrix/index.es.html">Capacidades</a>
+      <a href="../evidence-coverage/index.es.html">Cobertura</a>
+      <a href="../evidence-packs/index.es.html">Packs</a>
+      <a href="../verify/index.es.html" class="on">Verificar</a>
+      <a href="../measure-runtime/index.es.html">Runtime</a>
+      <a href="../connectors/index.es.html">Conectores</a>
+      <a href="../quickstart/index.es.html">Inicio rápido</a>
+      <span class="bar-lang"><a href="index.html" id="lang-en-link">EN</a> · <a href="index.fr.html" id="lang-fr-link">FR</a> · <a href="index.es.html" class="on" aria-current="true">ES</a></span>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <div class="hero compact">
+    <div class="kicker">06 · Verify</div>
+    <h1 class="sm">Compruebe nuestra prueba <u>usted mismo</u></h1>
+    <p class="lede">
+      El verificador es público, solo biblioteca estándar, y no confía en
+      el motor que produjo lo que verifica. Establece la integridad y la
+      autenticidad — nunca la verdad de lo que fue medido.
+    </p>
+    <div class="cta-row">
+      <a class="btn primary" href="https://pypi.org/project/neomundi-evidence-verify/">pip install neomundi-evidence-verify →</a>
+      <a class="btn ghost" href="https://github.com/neomundi-io/neomundi-evidence-gateway/tree/main/verifier">Leer el código fuente →</a>
+    </div>
+  </div>
+
+  <div class="grid g2" style="margin-bottom:var(--s7)">
+    <div class="card">
+      <div class="lbl">Dos implementaciones independientes</div>
+      <h3 class="hd">Python &amp; Rust</h3>
+      <p class="small">El verificador en Rust no reimplementa Ed25519 — usa <code>ed25519-dalek</code> — y su única dependencia es verificable sin compilar.</p>
+    </div>
+    <div class="card">
+      <div class="lbl">Un corpus público congelado</div>
+      <h3 class="hd">50 casos, 7 familias, 172 entradas cubiertas por huella</h3>
+      <p class="small">Un caso de archivo alterado y un caso válido, lado a lado, para ver a la vez un PASS y un FAIL correctamente rechazado.</p>
+    </div>
+  </div>
+
+  <div class="sec-head">
+    <h2>Cuatro comandos</h2>
+    <p>Ejecutados contra el corpus publicado. Ninguna llamada de red salvo la instalación del paquete.</p>
+  </div>
+
+  <div class="card mono" style="white-space:pre-wrap;line-height:1.7;margin-bottom:var(--s6)">
+# 1. el corpus esta intacto, byte a byte
+cd conformance &amp;&amp; sha256sum --check SHA256SUMS
+<span class="small" style="color:var(--muted)"># se espera 172/172 OK</span>
+
+# 2. ejecutar el verificador Python contra todo el corpus
+python3 runners/run.py --verifier python
+<span class="small" style="color:var(--muted)"># se esperan 40 PASS, 10 AMBIGUOUS</span>
+
+# 3. un artefacto valido pasa
+cd .. &amp;&amp; python3 verify.py conformance/fixtures/A-valid/A-05-archive-valid/archive.zip
+<span class="small" style="color:var(--muted)"># codigo de salida 0</span>
+
+# 4. uno alterado es correctamente rechazado
+python3 verify.py conformance/fixtures/D-tampered/D-10-archive-member-tampered/archive.zip
+echo $?
+<span class="small" style="color:var(--muted)"># codigo de salida 1 : un control FALLO, a proposito</span>
+  </div>
+
+  <div class="note">
+    <p><b>Lo que permanece privado, y por qué es la frontera correcta.</b> La
+       generación de claves, la firma, el sellado de tiempo y la
+       publicación del almacén de confianza viven en el motor privado —
+       nada aquí puede forjar una firma. Lo que es público es todo lo que
+       <em>lee y juzga</em>: la especificación, el corpus, y dos
+       verificadores que no confían en el motor que produjo lo que
+       verifican.</p>
+  </div>
+
+  <div class="note" style="border-left-color:var(--muted)">
+    <p><b>Verificar específicamente el Evidence Pack publicado.</b>
+       <a href="../evidence-packs/index.es.html">Consultar y descargar un expediente de pruebas EU AI Act</a> para los
+       archivos reales, o directamente el
+       <a href="https://neomundi-io.github.io/neomundi-evidence-gateway/demo/#verify">verificador en el navegador</a>
+       en la página de demostración.</p>
+  </div>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="hr"></div>
+    <p><a href="../evidence-packs/index.es.html">← Evidence Packs</a> · <a href="../measure-runtime/index.es.html">Measure Runtime →</a></p>
+    <p class="small"><a href="../index.es.html">&#8593; Portal técnico y documental</a> &middot; <a href="https://neomundi.io/es/">neomundi.io</a></p>
+  </div>
+</footer>
+<script>window.NEOMUNDI_LANG = "es";</script>
+<script src="../assets/i18n.js"></script>
+<script>
+initLanguageBanner({en: "index.html", fr: "index.fr.html", es: "index.es.html"});
+document.getElementById("lang-en-link").onclick=function(){try{localStorage.setItem("neomundi-lang","en");}catch(e){}};
+document.getElementById("lang-fr-link").onclick=function(){try{localStorage.setItem("neomundi-lang","fr");}catch(e){}};
+</script>
+</body>
+</html>
