@@ -196,9 +196,7 @@ async function render113() {
     tbody113.innerHTML = rows.map(a => {
       const statusPill = pill(a.categorie, CAT_LABEL[a.categorie]);
       const expPill = a.categorie === "vert"
-        ? pill(a.preuve_experimentale, a.preuve_experimentale === "valide"
-            ? (NEOMUNDI_LANG === "en" ? "Validated" : NEOMUNDI_LANG === "es" ? "Validada" : "Validée")
-            : (NEOMUNDI_LANG === "en" ? "To demonstrate" : NEOMUNDI_LANG === "es" ? "Por demostrar" : "À démontrer"))
+        ? pill(a.preuve_experimentale, expLabel(EXP_LABEL_TABLE, a.preuve_experimentale, NEOMUNDI_LANG))
         : "—";
       const note = a.categorie === "vert"
         ? (a.preuve_experimentale === "valide" ? pickLang113(a, "contribution") : pickLang113(a, "raison"))
@@ -221,9 +219,7 @@ async function render113() {
     <div class="grid g2" style="margin-top:var(--s4)">
     ${green.map(a => {
       const valid = a.preuve_experimentale === "valide";
-      const badge = pill(a.preuve_experimentale, valid
-        ? (NEOMUNDI_LANG === "en" ? "✓ Experimental proof" : NEOMUNDI_LANG === "es" ? "✓ Prueba experimental" : "✓ Preuve expérimentale")
-        : (NEOMUNDI_LANG === "en" ? "△ To demonstrate" : NEOMUNDI_LANG === "es" ? "△ Por demostrar" : "△ À démontrer"));
+      const badge = pill(a.preuve_experimentale, expLabel(EXP_LABEL_CARD, a.preuve_experimentale, NEOMUNDI_LANG));
       return `<div class="card">
         <div class="lbl">Art. ${a.numero} · ${badge}</div>
         <h3 class="hd" style="margin-top:6px">${esc(a.intitule_officiel)}</h3>
