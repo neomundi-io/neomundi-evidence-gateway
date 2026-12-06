@@ -79,7 +79,7 @@
        qualification, le niveau d'automatisation et chaque limitation ne le
        sont pas.</p>
     <p><b>Correspondance réglementaire.</b> 24 de ces 41 capacités sont citées
-       par au moins un des 8 articles de l'EU AI Act présentant une
+       par au moins un des 10 articles de l'EU AI Act présentant une
        correspondance technique — une carte ci-dessous dit lesquels,
        exactement comme le consigne la page
        <a href="../evidence-coverage/index.fr.html">Evidence Coverage</a>.
@@ -114,7 +114,9 @@
   const fQual = document.getElementById("f-qual");
   let data;
   try {
-    [data] = await Promise.all([fetchJSON("../data/capabilities.json"), loadDataTranslations()]);
+    data = await fetchJSON("../data/capabilities.json");
+    try { await loadDataTranslations(); }
+    catch (e) { console.warn("Traductions indisponibles ; utilisation du texte source canonique.", e); }
   } catch (e) {
     renderLoadError(list, "../data/capabilities.json", e);
     return;
@@ -159,6 +161,7 @@
   }
 
   fDom.onchange = render; fQual.onchange = render;
+  list.classList.remove("loading");
   render();
 })();
 </script>

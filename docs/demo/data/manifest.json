@@ -1,6 +1,6 @@
 {
- "note": "SHA-256 of every file published by this demonstration. Class `document`: it establishes that the file you downloaded is the one published here. It establishes NO origin -- anyone holding the file computes the same digest. manifest.json is absent from its own list: a container does not contain its own digest. The `.jws` file is the one exception that DOES establish an origin, and not by this manifest: it is a detached Ed25519 attestation over the pack's bytes, verified against the public trust store obtained independently.",
- "generated_on": "2026-12-04",
+ "note": "SHA-256 of every file published from this directory. Class `document`: it establishes that the file you downloaded is the one published here. It establishes NO origin -- anyone holding the file computes the same digest. manifest.json is absent from its own list: a container does not contain its own digest.",
+ "generated_on": "2026-12-06",
  "files": [
   {
    "file": "artifacts/detailed-evidence-report.pdf",
@@ -24,8 +24,8 @@
   },
   {
    "file": "data/coverage-113.json",
-   "bytes": 71289,
-   "sha256": "fba0aeb56e24d98438015c30d8133ce77972b780b11d00804984a0528f9b1af7"
+   "bytes": 74723,
+   "sha256": "72d291905f101536ce6d03a301be42ccf7c7ed33049103200ff34cf086ee865e"
   },
   {
    "file": "data/coverage.json",

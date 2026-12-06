@@ -1,9 +1,9 @@
 {
  "document": "neomundi.coverage-113.public-1",
  "schema_version": 1,
- "generated_on": "2026-12-04",
+ "generated_on": "2026-12-06",
  "source": "EU_AI_ACT_NEOMUNDI.xlsx (verification independante, corpus eu-ai-act@2026-07-27)",
- "ce_que_ce_fichier_est": "Balayage exhaustif des 113 articles de l'acte de base du reglement (UE) 2024/1689 (tel que modifie par (UE) 2026/1744), confrontes un par un aux 41 capacites du registre canonique NeoMundi -- et, pour les 8 correspondances techniques trouvees, verification independante de la preuve EXPERIMENTALE reelle disponible (campagnes executees, registre de production) par opposition a une correspondance seulement declaree.",
+ "ce_que_ce_fichier_est": "Balayage exhaustif des 113 articles de l'acte de base du reglement (UE) 2024/1689 (tel que modifie par (UE) 2026/1744), confrontes un par un aux 41 capacites du registre canonique NeoMundi -- et, pour les 10 correspondances techniques trouvees, verification independante de la preuve EXPERIMENTALE reelle disponible (campagnes executees, registre de production) par opposition a une correspondance seulement declaree.",
  "ce_que_ce_fichier_N_EST_PAS": [
   "Une conformite juridique : statut 'candidate', aucune relecture juridique a ce jour.",
   "Une recommandation de produit : un article 'hors perimetre' documente une limite du champ technique mesurable, jamais un defaut de NeoMundi."
@@ -11,14 +11,14 @@
  "decomptes": {
   "total_articles": 113,
   "capacites_confrontees": 41,
-  "vert": 8,
-  "vert_preuve_experimentale_valide": 6,
+  "vert": 10,
+  "vert_preuve_experimentale_valide": 8,
   "vert_preuve_experimentale_a_demontrer": 0,
-  "demonstration_a_faire": 8,
+  "demonstration_a_faire": 6,
   "capacite_manquante": 4,
   "hors_perimetre": 93,
-  "pct_vert": 7.1,
-  "pct_vert_preuve_experimentale": 5.3,
+  "pct_vert": 8.85,
+  "pct_vert_preuve_experimentale": 7.08,
   "vert_preuve_experimentale_plafonnee_ou_partielle": 2
  },
  "articles": [
@@ -239,11 +239,23 @@
    "numero": 16,
    "intitule_officiel": "Obligations of providers of high-risk AI systems",
    "chapitre": "HIGH-RISK AI SYSTEMS",
-   "categorie": "demonstration_a_faire",
-   "categorie_label_fr": "Démonstration restant à effectuer",
-   "categorie_label_en": "Demonstration pending",
-   "justification_fr": "Démonstration restant à effectuer : Obligations generales des fournisseurs : le point (k) de l article lit « upon a reasoned request of a national competent authority, demonstrate the conformity of the high-risk AI system » — l assemblage de dossier de preuves (CAP-EVIDENCE-ASSEMBLAGE-DE-DOSSIER, deja mobilise aux art. 11/12/13/26/53/55/72) est une piste technique plausible pour ce seul point (k) ; les points (b),(c),(f)-(j) restent hors portee (marquage, QMS, conformite, CE, enregistrement). Aucune correspondance formelle n a ete etablie article par article sur ce texte precis.",
-   "justification_en": null
+   "categorie": "vert",
+   "categorie_label_fr": "Correspondance technique avec témoin",
+   "categorie_label_en": "Technical match with witness",
+   "preuve_experimentale": "valide",
+   "obligation_fr": "Sur requête motivée d'une autorité nationale compétente, démontrer la conformité du système d'IA à haut risque aux exigences de la section 2 (point k).",
+   "obligation_en": "Upon a reasoned request of a national competent authority, demonstrate the conformity of the high-risk AI system with the requirements of Section 2 (point k).",
+   "contribution_fr": "Le dossier de preuves reproductible et signé peut être cité comme pièce annexe pour la part des exigences de la section 2 déjà documentée par NeoMundi.",
+   "contribution_en": "The reproducible, signed evidence dossier can be cited as supporting material for the part of Section 2 requirements already documented by NeoMundi.",
+   "donnees_reelles_fr": "Mécanisme déjà exécuté réellement le 2026-12-06 (POST /v1/govern, mode post-hoc, request_id e037c3a8...). Aucune nouvelle expérimentation : réutilisation de la preuve du même mécanisme qualifié pour l'article 13.",
+   "donnees_reelles_en": "Mechanism already executed for real on 2026-12-06 (POST /v1/govern, post-hoc mode, request_id e037c3a8...). No new experiment: reuse of the evidence for the same mechanism qualified for Article 13.",
+   "exemple_fr": "Un dossier vérifiable existe pour une partie des exigences de la section 2 et peut accompagner une réponse à l'autorité.",
+   "exemple_en": "A verifiable dossier exists for part of the Section 2 requirements and can accompany a response to the authority.",
+   "source_fr": "neomundi-evidence-dossiers@main:mappings/eu-ai-act/2026-07-27/v1/mapping.yaml, AIA-ART16-K ; request_id e037c3a8...",
+   "source_en": "neomundi-evidence-dossiers@main:mappings/eu-ai-act/2026-07-27/v1/mapping.yaml, AIA-ART16-K; request_id e037c3a8...",
+   "limite_fr": "Contribution partielle uniquement : marquage, QMS, évaluation de conformité, CE, enregistrement, articles 9 et 10 et appréciation de suffisance par l'autorité restent hors de portée. Aucune conformité juridique n'est établie.",
+   "limite_en": "Partial contribution only: marking, QMS, conformity assessment, CE marking, registration, Articles 9 and 10, and the authority's sufficiency assessment remain out of scope. No legal compliance is established.",
+   "capacites": ["CAP-EVIDENCE-ASSEMBLAGE-DE-DOSSIER"]
   },
   {
    "numero": 17,
@@ -289,11 +301,23 @@
    "numero": 21,
    "intitule_officiel": "Cooperation with competent authorities",
    "chapitre": "HIGH-RISK AI SYSTEMS",
-   "categorie": "demonstration_a_faire",
-   "categorie_label_fr": "Démonstration restant à effectuer",
-   "categorie_label_en": "Demonstration pending",
-   "justification_fr": "Démonstration restant à effectuer : Cooperation avec les autorites competentes : l article 21(1) lit « provide that authority all the information and documentation necessary to demonstrate the conformity of the high-risk AI system ». L assemblage de dossier de preuves (deja mobilise ailleurs) pourrait y repondre partiellement, mais pour la documentation technique du FOURNISSEUR, pas pour les observations NeoMundi seules ; aucune correspondance n a ete etablie pour cet article precis.",
-   "justification_en": null
+   "categorie": "vert",
+   "categorie_label_fr": "Correspondance technique avec témoin",
+   "categorie_label_en": "Technical match with witness",
+   "preuve_experimentale": "valide",
+   "obligation_fr": "Fournir à l'autorité compétente, sur demande motivée, les informations et la documentation nécessaires pour démontrer la conformité du système (paragraphe 1).",
+   "obligation_en": "Provide the competent authority, upon a reasoned request, with the information and documentation necessary to demonstrate the system's conformity (paragraph 1).",
+   "contribution_fr": "Le dossier de preuves reproductible et signé peut être cité en pièce annexe pour la part des exigences déjà documentée par NeoMundi.",
+   "contribution_en": "The reproducible, signed evidence dossier can be cited as supporting material for the part of the requirements already documented by NeoMundi.",
+   "donnees_reelles_fr": "Mécanisme déjà exécuté réellement le 2026-12-06 (POST /v1/govern, mode post-hoc, request_id e037c3a8..., coût mesuré ~0,0075 CHF). Aucune ré-exécution : même capacité générique que pour les articles 13 et 16(k).",
+   "donnees_reelles_en": "Mechanism already executed for real on 2026-12-06 (POST /v1/govern, post-hoc mode, request_id e037c3a8..., measured cost ~CHF 0.0075). No re-execution: the same generic capability as for Articles 13 and 16(k).",
+   "exemple_fr": "Un dossier JSON reproductible et signé peut accompagner la réponse du fournisseur à l'autorité.",
+   "exemple_en": "A reproducible, signed JSON dossier can accompany the provider's response to the authority.",
+   "source_fr": "neomundi-evidence-dossiers@main:mappings/eu-ai-act/2026-07-27/v1/mapping.yaml, AIA-ART21-1 ; request_id e037c3a8...",
+   "source_en": "neomundi-evidence-dossiers@main:mappings/eu-ai-act/2026-07-27/v1/mapping.yaml, AIA-ART21-1; request_id e037c3a8...",
+   "limite_fr": "Contribution partielle uniquement : le dossier ne remplace ni la documentation technique complète, ni le QMS, ni la déclaration UE de conformité ; l'accès aux journaux du système visé au paragraphe 2 reste non couvert. Aucune conformité juridique n'est établie.",
+   "limite_en": "Partial contribution only: the dossier replaces neither the complete technical documentation, the QMS, nor the EU declaration of conformity; access to the system logs under paragraph 2 remains uncovered. No legal compliance is established.",
+   "capacites": ["CAP-EVIDENCE-ASSEMBLAGE-DE-DOSSIER"]
   },
   {
    "numero": 22,
@@ -1279,7 +1303,7 @@
  ],
  "derniere_correction": {
   "date": "2026-12-06",
-  "portee": "articles 13 et 55 uniquement",
-  "raison": "preuve_experimentale et les decomptes associes refletaient encore 'a_demontrer' alors que le referentiel autoritaire (neomundi-evidence-dossiers/mappings/eu-ai-act/2026-07-27/v1/mapping.yaml) classe l'article 13 'not_assessable' (limite structurelle, jamais qualifiable par experimentation) et l'article 55-1A 'partially_documented' avec un seuil quantitatif (count(items) >= 100) non atteint par la sonde reelle du 2026-12-06 (1 item). Voir raison_fr/raison_en de chaque article pour le detail verifie."
+  "portee": "articles 13, 16, 21 et 55 ; decomptes globaux",
+  "raison": "Synchronisation sur le referentiel autoritaire neomundi-evidence-dossiers@main:mappings/eu-ai-act/2026-07-27/v1/mapping.yaml : 16(k) et 21(1) passent de demonstration_a_faire a contribution technique partielle avec temoin, sans nouvelle capacite (41 restent declarees), et reutilisent la preuve experimentale reelle du meme mecanisme execute pour l'article 13. Les limites structurelles, la preuve partielle et l'absence de validation juridique restent explicites."
  }
 }
