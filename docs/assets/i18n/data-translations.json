@@ -428,9 +428,9 @@
     "es": "Declara, para CADA señal por separado, si fue medida, no medida, o medida con cobertura insuficiente -- e impide que una señal no medida infle un agregado."
   },
   "CAP-MES-ABSENCE-PAR-SIGNAL::limites.0": {
-    "fr": "EVPACK-033 documente un score global publié au maximum sans qu’aucun contrôle ne soit tenté. Le correctif a été fusionné. Son déploiement actuel reste à confirmer.",
-    "en": "EVPACK-033 documented an aggregate score published at its maximum with no checks attempted. The correction was merged. Its current deployment status is unconfirmed.",
-    "es": "EVPACK-033 documentó una puntuación agregada máxima sin que se intentara ningún control. La corrección se integró en el código. Su despliegue actual está por confirmar."
+    "fr": "EVPACK-033 documente un ancien cas de score global maximal avec zéro contrôle tenté. Le 8 décembre 2026, l’API REST en version de mesure 3.8.0 a renvoyé null dans ce cas, signalant l’absence de score global.",
+    "en": "EVPACK-033 documented an earlier case where zero checks produced the maximum aggregate score. On 8 December 2026 the REST API running measurement version 3.8.0 returned null for the aggregate in this case.",
+    "es": "EVPACK-033 documentó un caso anterior en el que cero controles produjeron la puntuación agregada máxima. El 8 de diciembre de 2026, la API REST con la versión de medición 3.8.0 devolvió null para la puntuación agregada en este caso."
   },
   "CAP-MES-COUVERTURE-RECALCULABLE::libelle": {
     "fr": "Rendre la couverture de mesure RECALCULABLE par le consommateur",
