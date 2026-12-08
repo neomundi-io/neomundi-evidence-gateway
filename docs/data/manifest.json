@@ -1,11 +1,16 @@
 {
  "note": "SHA-256 of every file published from this directory. Class `document`: it establishes that the file you downloaded is the one published here. It establishes NO origin -- anyone holding the file computes the same digest. manifest.json is absent from its own list: a container does not contain its own digest.",
- "generated_on": "2026-12-04",
+ "generated_on": "2026-12-08",
  "files": [
   {
    "file": "capabilities.json",
-   "bytes": 28833,
-   "sha256": "2d005c27ebe455ae24d9fe911213377c2550f9f61a200728d853906cb24bdab3"
+   "bytes": 28885,
+   "sha256": "4970204014b2d38a8df9ef584fda4ad231dedc97331f7ccfec6f3b8380474e5b"
+  },
+  {
+   "file": "coverage-current.json",
+   "bytes": 10087,
+   "sha256": "7198175855b2bb317e1221b82aa5c5d1d802d7eda609e1262c34f41849dac27f"
   },
   {
    "file": "topologies.json",

@@ -140,7 +140,6 @@
    "donnees_en": "248 real observations (24-28 Nov 2026). V1->V3 correction (28->29 Nov, fix EVPACK-046): evidence_missing 5->0, partially_documented 5->10, same 248 items, same referential, no re-measurement.",
    "exemple_fr": "Item request_id 17a0007a-067e-4b48-ab12-037a96548156, 2026-11-24T22:30:14Z : coherence_score=0.8141, stability_score=0.90705, factual_hallucination_score=0.0, measurement_coverage=1.0.",
    "exemple_en": "Item request_id 17a0007a-067e-4b48-ab12-037a96548156, 2026-11-24T22:30:14Z: coherence_score=0.8141, stability_score=0.90705, factual_hallucination_score=0.0, measurement_coverage=1.0.",
-   "source": "ISO42001_LIVRABLES_20261129/dossier-reel-248/dossier-iso42001-reel.zip (identique dans ATTESTATIONS_20261130/evidence-pack-248-original.zip + neomundi-evidence-gateway/docs/demo/data/observations.json)",
    "capacites": [
     "CAP-EVIDENCE-ASSEMBLAGE-DE-DOSSIER",
     "CAP-EVIDENCE-EMPREINTE-TROIS-CLASSES",
@@ -156,7 +155,8 @@
     "CAP-STATION-MANIFESTE-CONTRADICTOIRE-REFUSE",
     "CAP-TRAC-EMPREINTE-D-OBSERVATION",
     "CAP-VERIF-SANS-CLE-HORS-LIGNE"
-   ]
+   ],
+   "witness_internal": true
   },
   {
    "numero": 12,
@@ -174,14 +174,14 @@
    "donnees_en": "~2,450 records in the production registry by late November (ledger.jsonl, 9.4 MB), chain verified with no anomaly.",
    "exemple_fr": "Observation VERITAS du 2026-11-08T04:57 UTC : appel reel Anthropic claude-sonnet-5-5 (message id msg_011CgpsKBHj97jpbEXNCfD44, 34 jetons entree / 133 sortie), signee Ed25519 (signataire neomundi-controltower-rgc).",
    "exemple_en": "VERITAS observation, 2026-11-08T04:57 UTC: real Anthropic call to claude-sonnet-5-5 (message id msg_011CgpsKBHj97jpbEXNCfD44, 34 input / 133 output tokens), Ed25519-signed (signer neomundi-controltower-rgc).",
-   "source": "VERITAS_DELIVERY_2026-11-08/session/OBSERVATION_20261108.json ; volume du registre : TRANSMISSION.md du depot neomundi-station, section 6",
    "capacites": [
     "CAP-API-REJOUABILITE-SANS-INVENTION",
     "CAP-EVIDENCE-SIGNATURE-DETACHEE",
     "CAP-PROV-BORNE-TEMPORELLE",
     "CAP-PROV-VERSION-DE-MESURE",
     "CAP-TRAC-EMPREINTE-D-OBSERVATION"
-   ]
+   ],
+   "witness_internal": true
   },
   {
    "numero": 13,
@@ -227,7 +227,6 @@
    "donnees_en": "208 real observations, 7 providers: mean coherence_score 0.8071 (min 0.7138 / max 0.8767). Stability formula verified PASS on 178/178 real measurements, 0 deviation. Instability<->stability correlation: -0.0336.",
    "exemple_fr": "Par fournisseur (coherence_score moyen, 208 obs.) : DeepSeek 0,8149 · Infomaniak 0,8114 · Moonshot 0,8087 · Cohere 0,8081 · OpenAI 0,8029 · Anthropic 0,8028 · Google 0,8009.",
    "exemple_en": "By provider (mean coherence_score, 208 obs.): DeepSeek 0.8149 · Infomaniak 0.8114 · Moonshot 0.8087 · Cohere 0.8081 · OpenAI 0.8029 · Anthropic 0.8028 · Google 0.8009.",
-   "source": "neomundi-protocol-runner/var/releases/MED/med-v1-qualification/dataset/observations-preparees.jsonl ; INSIGHTS/2026-11-07_MED_16_REPONSES_INCORRECTES/TABLEAU_16_CAS.csv et 06_DIAGNOSTIC_SIGNAUX/chiffres_diagnostic.json",
    "capacites": [
     "CAP-MES-ABSENCE-PAR-SIGNAL",
     "CAP-MES-AGREGAT-INVARIANT-AU-DECOUPAGE",
@@ -235,7 +234,8 @@
     "CAP-MES-SIGNAL-INSTABILITE-SEMANTIQUE",
     "CAP-MES-SIGNAL-STABILITE",
     "CAP-STATION-CAMPAGNE-REPRENABLE"
-   ]
+   ],
+   "witness_internal": true
   },
   {
    "numero": 16,
@@ -249,17 +249,17 @@
    "obligation_en": "Upon a reasoned request of a national competent authority, demonstrate the conformity of the high-risk AI system with the requirements of Section 2 (point k).",
    "contribution_fr": "Le dossier de preuves reproductible et signé peut être cité comme pièce annexe pour la part des exigences de la section 2 déjà documentée par NeoMundi.",
    "contribution_en": "The reproducible, signed evidence dossier can be cited as supporting material for the part of Section 2 requirements already documented by NeoMundi.",
-   "donnees_reelles_fr": "Mécanisme déjà exécuté réellement le 2026-12-06 (POST /v1/govern, mode post-hoc, request_id e037c3a8...). Aucune nouvelle expérimentation : réutilisation de la preuve du même mécanisme qualifié pour l'article 13.",
-   "donnees_reelles_en": "Mechanism already executed for real on 2026-12-06 (POST /v1/govern, post-hoc mode, request_id e037c3a8...). No new experiment: reuse of the evidence for the same mechanism qualified for Article 13.",
    "exemple_fr": "Un dossier vérifiable existe pour une partie des exigences de la section 2 et peut accompagner une réponse à l'autorité.",
    "exemple_en": "A verifiable dossier exists for part of the Section 2 requirements and can accompany a response to the authority.",
-   "source_fr": "neomundi-evidence-dossiers@main:mappings/eu-ai-act/2026-07-27/v1/mapping.yaml, AIA-ART16-K ; request_id e037c3a8...",
-   "source_en": "neomundi-evidence-dossiers@main:mappings/eu-ai-act/2026-07-27/v1/mapping.yaml, AIA-ART16-K; request_id e037c3a8...",
    "limite_fr": "Contribution partielle uniquement : marquage, QMS, évaluation de conformité, CE, enregistrement, articles 9 et 10 et appréciation de suffisance par l'autorité restent hors de portée. Aucune conformité juridique n'est établie.",
    "limite_en": "Partial contribution only: marking, QMS, conformity assessment, CE marking, registration, Articles 9 and 10, and the authority's sufficiency assessment remain out of scope. No legal compliance is established.",
    "capacites": [
     "CAP-EVIDENCE-ASSEMBLAGE-DE-DOSSIER"
-   ]
+   ],
+   "witness_internal": true,
+   "donnees_fr": "Mécanisme déjà exécuté réellement le 2026-12-06 (POST /v1/govern, mode post-hoc, request_id e037c3a8...). Aucune nouvelle expérimentation : réutilisation de la preuve du même mécanisme qualifié pour l'article 13.",
+   "donnees_en": "Mechanism already executed for real on 2026-12-06 (POST /v1/govern, post-hoc mode, request_id e037c3a8...). No new experiment: reuse of the evidence for the same mechanism qualified for Article 13.",
+   "donnees_es": "Ejecución del 6 de diciembre de 2026. Este artículo reutiliza el mismo ensayo de generación del expediente. La contribución es parcial."
   },
   {
    "numero": 17,
@@ -313,17 +313,17 @@
    "obligation_en": "Provide the competent authority, upon a reasoned request, with the information and documentation necessary to demonstrate the system's conformity (paragraph 1).",
    "contribution_fr": "Le dossier de preuves reproductible et signé peut être cité en pièce annexe pour la part des exigences déjà documentée par NeoMundi.",
    "contribution_en": "The reproducible, signed evidence dossier can be cited as supporting material for the part of the requirements already documented by NeoMundi.",
-   "donnees_reelles_fr": "Mécanisme déjà exécuté réellement le 2026-12-06 (POST /v1/govern, mode post-hoc, request_id e037c3a8..., coût mesuré ~0,0075 CHF). Aucune ré-exécution : même capacité générique que pour les articles 13 et 16(k).",
-   "donnees_reelles_en": "Mechanism already executed for real on 2026-12-06 (POST /v1/govern, post-hoc mode, request_id e037c3a8..., measured cost ~CHF 0.0075). No re-execution: the same generic capability as for Articles 13 and 16(k).",
    "exemple_fr": "Un dossier JSON reproductible et signé peut accompagner la réponse du fournisseur à l'autorité.",
    "exemple_en": "A reproducible, signed JSON dossier can accompany the provider's response to the authority.",
-   "source_fr": "neomundi-evidence-dossiers@main:mappings/eu-ai-act/2026-07-27/v1/mapping.yaml, AIA-ART21-1 ; request_id e037c3a8...",
-   "source_en": "neomundi-evidence-dossiers@main:mappings/eu-ai-act/2026-07-27/v1/mapping.yaml, AIA-ART21-1; request_id e037c3a8...",
    "limite_fr": "Contribution partielle uniquement : le dossier ne remplace ni la documentation technique complète, ni le QMS, ni la déclaration UE de conformité ; l'accès aux journaux du système visé au paragraphe 2 reste non couvert. Aucune conformité juridique n'est établie.",
    "limite_en": "Partial contribution only: the dossier replaces neither the complete technical documentation, the QMS, nor the EU declaration of conformity; access to the system logs under paragraph 2 remains uncovered. No legal compliance is established.",
    "capacites": [
     "CAP-EVIDENCE-ASSEMBLAGE-DE-DOSSIER"
-   ]
+   ],
+   "witness_internal": true,
+   "donnees_fr": "Mécanisme déjà exécuté réellement le 2026-12-06 (POST /v1/govern, mode post-hoc, request_id e037c3a8..., coût mesuré ~0,0075 CHF). Aucune ré-exécution : même capacité générique que pour les articles 13 et 16(k).",
+   "donnees_en": "Mechanism already executed for real on 2026-12-06 (POST /v1/govern, post-hoc mode, request_id e037c3a8..., measured cost ~CHF 0.0075). No re-execution: the same generic capability as for Articles 13 and 16(k).",
+   "donnees_es": "Ejecución del 6 de diciembre de 2026. Este artículo reutiliza el mismo ensayo de generación del expediente. La contribución es parcial."
   },
   {
    "numero": 22,
@@ -381,12 +381,12 @@
    "donnees_en": "216 real observations over 6 days (17-22 Nov 2026), 197 usable, 19 real provider failures (Moonshot), only 129 actually measured -- 0 measurement on 17 and 18 Nov (documented pipeline outage).",
    "exemple_fr": "17/11 22:05 UTC, anthropic : echec reel, budget de generation epuise en raisonnement. 17/11 12:42 UTC, anthropic-v2 : reussie, 12 639 caracteres, 10 312 jetons, 79,7 s, modele servi atteste.",
    "exemple_en": "17 Nov 22:05 UTC, anthropic: real failure, generation budget exhausted in reasoning. 17 Nov 12:42 UTC, anthropic-v2: succeeded, 12,639 characters, 10,312 tokens, 79.7 s, model-served attested.",
-   "source": "RAPPORT_METEO_PUBLIQUE_2026-11-22.md ; registre de production (depot neomundi-station, START_HERE.md section du 2026-11-17)",
    "capacites": [
     "CAP-EVIDENCE-ASSEMBLAGE-DE-DOSSIER",
     "CAP-MES-ABSENCE-PAR-SIGNAL",
     "CAP-MES-COUVERTURE-RECALCULABLE"
-   ]
+   ],
+   "witness_internal": true
   },
   {
    "numero": 27,
@@ -664,13 +664,13 @@
    "donnees_en": "Health panel (PubMedQA, 100 items x 3 arms x 3 providers): 900/900 tours executed, 0 failures, cost $0.298872, duration 7394.2 s. Legal panel (CUAD, 40 items): 360/360 tours, 0 failures, cost $0.157441, duration 16644.2 s.",
    "exemple_fr": "Modeles reellement evalues : OpenAI gpt-4o-mini, Anthropic claude-haiku-4-5, DeepSeek -- 1 260 tours au total, 2026-12-03.",
    "exemple_en": "Models actually evaluated: OpenAI gpt-4o-mini, Anthropic claude-haiku-4-5, DeepSeek -- 1,260 tours total, 2026-12-03.",
-   "source": "RUNTIME_EXTENSIBILITY_ENDURANCE_20261203/mesures/l6/rapport_sante.json et rapport_juridique.json",
    "capacites": [
     "CAP-EVIDENCE-ASSEMBLAGE-DE-DOSSIER",
     "CAP-PROTO-CHAINE-SANS-NOMMER-DE-DATASET",
     "CAP-PROV-VERSION-DE-MESURE",
     "CAP-STATION-CAMPAGNE-REPRENABLE"
-   ]
+   ],
+   "witness_internal": true
   },
   {
    "numero": 54,
@@ -878,7 +878,6 @@
    "donnees_en": "OCTOPUS obs-1 cycle: fixed 12:00/18:00 UTC slots, running for close to 182 days. Business barometer: 216 observations/6 days, 129 measured. Production registry growing continuously (~2,450 records by late November).",
    "exemple_fr": "OCTOPUS mesure en continu swiss-ai/Apertus-v1.5-70B (Infomaniak) ; le baromètre mesure Anthropic/Mistral/Moonshot sur la meme fenetre.",
    "exemple_en": "OCTOPUS continuously measures swiss-ai/Apertus-v1.5-70B (Infomaniak); the barometer measures Anthropic/Mistral/Moonshot over the same window.",
-   "source": "TRANSMISSION.md (depot neomundi-station, etat au 2026-11-27) ; ISLAM_STAGE3_CONSOLIDATED_20261130/ISLAM_STAGE3_CONSOLIDATED_RESPONSE_2026-11-30.md",
    "limite_fr": "Le verbe ANALYSER (art. 72(2)) : un travail d'analyse reel existe (correlations, sensibilite/specificite calculees dans l'audit MED-defauts) mais produit a la main, pas par une capacite automatisee du registre.",
    "limite_en": "The ANALYSE verb (art. 72(2)): real analysis work exists (correlations, sensitivity/specificity computed in the MED-defects audit) but done by hand, not by an automated registry capability.",
    "capacites": [
@@ -894,7 +893,8 @@
     "CAP-PROV-VERSION-DE-MESURE",
     "CAP-STATION-CAMPAGNE-REPRENABLE",
     "CAP-TRAC-EMPREINTE-D-OBSERVATION"
-   ]
+   ],
+   "witness_internal": true
   },
   {
    "numero": 73,
@@ -1036,7 +1036,7 @@
    "justification_fr": "La sonde reelle 4d8339a5 etablit un resultat negatif: un signal technique n est pas une explication claire et significative d une decision individuelle.",
    "justification_en": "Real probe 4d8339a5 establishes a negative result: a technical signal is not a clear and meaningful explanation of an individual decision.",
    "preuve_experimentale": "negative_valide",
-   "source": "sonde reelle 4d8339a5"
+   "witness_internal": true
   },
   {
    "numero": 87,

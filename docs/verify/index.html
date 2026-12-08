@@ -32,9 +32,7 @@
     <h1 class="sm">Check our evidence <u>yourself</u></h1>
     <!-- READER_GUIDE_START --><div class="reader-guide" aria-label="What you will discover"><div><span>What you will discover</span><p>How to check the integrity, authenticity and internal consistency of evidence.</p></div><div><span>Why it matters</span><p>Useful evidence must be reviewable without taking NeoMundi at its word.</p></div><div><span>At the end, you will know</span><p>Replay the checks and understand exactly what “verified” means.</p></div><div><span>Who this is for</span><p>Audit, security, CIO and CTO.</p></div></div><!-- READER_GUIDE_END -->
     <p class="lede">
-      The verifier is public, standard-library-only, and does not trust the
-      engine that produced what it checks. It establishes integrity and
-      authenticity — never the truth of what was measured.
+      The base Python checks use the standard library. Full verification of the Evidence Pack signature requires the <code>[attestations]</code> extra. The checks run locally and use public keys published by NeoMundi to identify the signer.
     </p>
     <div class="cta-row">
       <a class="btn primary" href="https://pypi.org/project/neomundi-evidence-verify/">pip install neomundi-evidence-verify →</a>
@@ -68,6 +66,7 @@ cd conformance &amp;&amp; sha256sum --check SHA256SUMS
 # 2. run the Python verifier against the whole corpus
 python3 runners/run.py --verifier python
 <span class="small" style="color:var(--muted)"># 40 PASS, 10 AMBIGUOUS expected</span>
+<a class="small" href="https://github.com/neomundi-io/neomundi-evidence-gateway/tree/main/verifier/conformance">AMBIGUOUS means the specification leaves the test case open to more than one verdict.</a>
 
 # 3. a valid artefact passes
 cd .. &amp;&amp; python3 verify.py conformance/fixtures/A-valid/A-05-archive-valid/archive.zip

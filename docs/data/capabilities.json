@@ -111,7 +111,7 @@
       "qualification": "qualifie_sur_contrat_servi",
       "automatisation": "automatique",
       "limites": [
-        "🔴 **C est la capacite la plus distinctive du dispositif, et aussi celle qu `EVPACK-033` met en defaut** : une observation sans aucun controle tente publie un score parfait. Le defaut est OUVERT."
+        "EVPACK-033 documente un score global publié au maximum sans qu’aucun contrôle ne soit tenté. Le correctif a été fusionné. Son déploiement actuel reste à confirmer."
       ],
       "dependances": []
     },
@@ -359,7 +359,7 @@
       "qualification": "qualifie_sur_contrat_servi",
       "automatisation": "automatique",
       "limites": [
-        "⚠ `EVPACK-009` : la cle d attestation de dossier etait de statut `test` et ephemere. Ouvert."
+        "Le pack de 248 observations est signé avec la clé active nm-ev-recherche-202611-1. Le registre de confiance indique que le signataire intervient à titre expérimental."
       ],
       "dependances": [
         "une cle de signature de statut production"

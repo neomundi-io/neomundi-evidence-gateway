@@ -428,9 +428,9 @@
     "es": "Declara, para CADA señal por separado, si fue medida, no medida, o medida con cobertura insuficiente -- e impide que una señal no medida infle un agregado."
   },
   "CAP-MES-ABSENCE-PAR-SIGNAL::limites.0": {
-    "fr": "🔴 **C est la capacite la plus distinctive du dispositif, et aussi celle qu `EVPACK-033` met en defaut** : une observation sans aucun controle tente publie un score parfait. Le defaut est OUVERT.",
-    "en": "🔴 **This is the most distinctive capability of the system, and also the one `EVPACK-033` catches failing**: an observation with no control attempted publishes a perfect score. The defect is OPEN.",
-    "es": "🔴 **Es la capacidad más distintiva del dispositivo, y también la que `EVPACK-033` pone en entredicho**: una observación sin ningún control intentado publica una puntuación perfecta. El defecto está ABIERTO."
+    "fr": "EVPACK-033 documente un score global publié au maximum sans qu’aucun contrôle ne soit tenté. Le correctif a été fusionné. Son déploiement actuel reste à confirmer.",
+    "en": "EVPACK-033 documented an aggregate score published at its maximum with no checks attempted. The correction was merged. Its current deployment status is unconfirmed.",
+    "es": "EVPACK-033 documentó una puntuación agregada máxima sin que se intentara ningún control. La corrección se integró en el código. Su despliegue actual está por confirmar."
   },
   "CAP-MES-COUVERTURE-RECALCULABLE::libelle": {
     "fr": "Rendre la couverture de mesure RECALCULABLE par le consommateur",
@@ -723,9 +723,9 @@
     "es": "Firma la carga útil canónica en Ed25519/JWS y declara el firmante y el identificador de clave, de modo que un tercero pueda verificar sin poseer ningún secreto."
   },
   "CAP-EVIDENCE-SIGNATURE-DETACHEE::limites.0": {
-    "fr": "⚠ `EVPACK-009` : la cle d attestation de dossier etait de statut `test` et ephemere. Ouvert.",
-    "en": "⚠ `EVPACK-009`: the dossier-attestation key was `test`-status and ephemeral. Open.",
-    "es": "⚠ `EVPACK-009`: la clave de atestación del expediente tenía estado `test` y era efímera. Abierto."
+    "fr": "Le pack de 248 observations est signé avec la clé active nm-ev-recherche-202611-1. Le registre de confiance indique que le signataire intervient à titre expérimental.",
+    "en": "The Pack of 248 observations is signed with the active key nm-ev-recherche-202611-1. The trust store lists the signer in an experimental capacity.",
+    "es": "El pack de 248 observaciones está firmado con la clave activa nm-ev-recherche-202611-1. El registro de confianza identifica al firmante a título experimental."
   },
   "CAP-EVIDENCE-ASSEMBLAGE-DE-DOSSIER::libelle": {
     "fr": "Assembler un dossier de preuves borne et reproductible",
@@ -1096,5 +1096,10 @@
     "en": "The vendor-neutral tracing standard. Instrumentations for model clients (contrib openai-v2, OpenLLMetry and others) emit GenAI spans that the application exports to the backend it already runs.",
     "fr": "Le standard de traçage neutre vis-à-vis de tout fournisseur. Les instrumentations pour les clients de modèle (contrib openai-v2, OpenLLMetry et d'autres) émettent des spans GenAI que l'application exporte vers le backend qu'elle exploite déjà.",
     "es": "El estándar de trazado neutral respecto al proveedor. Las instrumentaciones para clientes de modelo (contrib openai-v2, OpenLLMetry y otras) emiten spans GenAI que la aplicación exporta al backend que ya ejecuta."
+  },
+  "n8n::what_it_is": {
+    "en": "A workflow automation platform with first-class AI nodes built on LangChain.js. Its LLM tracer records a model call's token counts under one of two DIFFERENT field names, and the difference is the whole measurement question: `tokenUsage` when the provider published counts, `tokenUsageEstimate` when it did not. Measured by reading the shipped source of n8n 2.50.5: the discriminator is literally `isUsageReported = tokenUsage.completionTokens > 0`, and the two fields are mutually exclusive.",
+    "fr": "Plateforme d’automatisation de workflows avec des nœuds IA basés sur LangChain.js. Dans n8n 2.50.5, le traceur enregistre le nombre de jetons fourni par le modèle dans tokenUsage, ou une estimation dans tokenUsageEstimate. Ces champs sont mutuellement exclusifs.",
+    "es": "Plataforma de automatización de flujos con nodos de IA basados en LangChain.js. En n8n 2.50.5, el trazador guarda el recuento de tokens del proveedor en tokenUsage o una estimación en tokenUsageEstimate. Los campos son mutuamente excluyentes."
   }
 }

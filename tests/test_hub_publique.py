@@ -80,7 +80,7 @@ def controle_aucun_lien_interne_mort() -> None:
 
 def controle_donnees_publiques_sont_un_json_valide() -> None:
     souci = []
-    for nom in ("topologies.json", "capabilities.json", "manifest.json"):
+    for nom in ("topologies.json", "capabilities.json", "coverage-current.json", "manifest.json"):
         chemin = DOCS / "data" / nom
         if not chemin.is_file():
             souci.append(f"{nom} absent")
@@ -90,8 +90,8 @@ def controle_donnees_publiques_sont_un_json_valide() -> None:
         except json.JSONDecodeError as exc:
             souci.append(f"{nom} : JSON invalide -- {exc}")
     _dire("FAIL" if souci else "PASS",
-          "topologies.json, capabilities.json et leur manifest sont du JSON valide",
-          "; ".join(souci) if souci else "3 / 3")
+          "les données du hub et leur manifeste sont du JSON valide",
+          "; ".join(souci) if souci else "4 / 4")
 
 
 def controle_manifest_concorde_avec_les_octets_servis() -> None:
