@@ -111,7 +111,7 @@
       "qualification": "qualifie_sur_contrat_servi",
       "automatisation": "automatique",
       "limites": [
-        "EVPACK-033 documente un score global publié au maximum sans qu’aucun contrôle ne soit tenté. Le correctif a été fusionné. Son déploiement actuel reste à confirmer."
+        "EVPACK-033 documente un ancien cas de score global maximal avec zéro contrôle tenté. Le 8 décembre 2026, l’API REST en version de mesure 3.8.0 a renvoyé null dans ce cas, signalant l’absence de score global."
       ],
       "dependances": []
     },

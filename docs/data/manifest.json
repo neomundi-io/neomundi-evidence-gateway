@@ -4,8 +4,8 @@
  "files": [
   {
    "file": "capabilities.json",
-   "bytes": 28885,
-   "sha256": "4970204014b2d38a8df9ef584fda4ad231dedc97331f7ccfec6f3b8380474e5b"
+   "bytes": 28928,
+   "sha256": "58dfc3ea720b2ebe2554533eb20ae5f0c3cc1a854769a1e5affd483a7050467f"
   },
   {
    "file": "coverage-current.json",
