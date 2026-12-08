@@ -1,0 +1,312 @@
+{
+  "revision": "2026-12-06",
+  "article_count": 28,
+  "requirements": [
+    {
+      "requirement": "AIA-ART72-2",
+      "coverage": "partially_documented",
+      "legal_review": "not_reviewed",
+      "source_url": "https://data.europa.eu/eli/reg/2024/1689/oj#art_72"
+    },
+    {
+      "requirement": "AIA-ART72-1",
+      "coverage": "partially_documented",
+      "legal_review": "not_reviewed",
+      "source_url": "https://data.europa.eu/eli/reg/2024/1689/oj#art_72"
+    },
+    {
+      "requirement": "AIA-ANNEXIV-9",
+      "coverage": "partially_documented",
+      "legal_review": "not_reviewed",
+      "source_url": "https://data.europa.eu/eli/reg/2024/1689/oj#anx_IV"
+    },
+    {
+      "requirement": "AIA-ANNEXIV-2G",
+      "coverage": "partially_documented",
+      "legal_review": "not_reviewed",
+      "source_url": "https://data.europa.eu/eli/reg/2024/1689/oj#anx_IV"
+    },
+    {
+      "requirement": "AIA-ART26-5",
+      "coverage": "partially_documented",
+      "legal_review": "not_reviewed",
+      "source_url": "https://data.europa.eu/eli/reg/2024/1689/oj#art_26"
+    },
+    {
+      "requirement": "AIA-ART14",
+      "coverage": "partially_documented",
+      "legal_review": "not_reviewed",
+      "source_url": "https://data.europa.eu/eli/reg/2024/1689/oj#art_14"
+    },
+    {
+      "requirement": "AIA-ART12-1-2",
+      "coverage": "partially_documented",
+      "legal_review": "not_reviewed",
+      "source_url": "https://data.europa.eu/eli/reg/2024/1689/oj#art_12"
+    },
+    {
+      "requirement": "AIA-ART15-4",
+      "coverage": "partially_documented",
+      "legal_review": "not_reviewed",
+      "source_url": "https://data.europa.eu/eli/reg/2024/1689/oj#art_15"
+    },
+    {
+      "requirement": "AIA-ART55-1A",
+      "coverage": "partially_documented",
+      "legal_review": "not_reviewed",
+      "source_url": "https://data.europa.eu/eli/reg/2024/1689/oj#art_55"
+    },
+    {
+      "requirement": "AIA-ART53-1A",
+      "coverage": "partially_documented",
+      "legal_review": "not_reviewed",
+      "source_url": "https://data.europa.eu/eli/reg/2024/1689/oj#art_53"
+    },
+    {
+      "requirement": "AIA-ART15-3",
+      "coverage": "not_covered",
+      "legal_review": "not_reviewed",
+      "source_url": "https://data.europa.eu/eli/reg/2024/1689/oj#art_15"
+    },
+    {
+      "requirement": "AIA-ART19",
+      "coverage": "not_covered",
+      "legal_review": "not_reviewed",
+      "source_url": "https://data.europa.eu/eli/reg/2024/1689/oj#art_19"
+    },
+    {
+      "requirement": "AIA-ART26-6",
+      "coverage": "not_covered",
+      "legal_review": "not_reviewed",
+      "source_url": "https://data.europa.eu/eli/reg/2024/1689/oj#art_26"
+    },
+    {
+      "requirement": "AIA-ART73",
+      "coverage": "not_covered",
+      "legal_review": "not_reviewed",
+      "source_url": "https://data.europa.eu/eli/reg/2024/1689/oj#art_73"
+    },
+    {
+      "requirement": "AIA-ART55-1C",
+      "coverage": "not_covered",
+      "legal_review": "not_reviewed",
+      "source_url": "https://data.europa.eu/eli/reg/2024/1689/oj#art_55"
+    },
+    {
+      "requirement": "AIA-ART9",
+      "coverage": "not_covered",
+      "legal_review": "not_reviewed",
+      "source_url": "https://data.europa.eu/eli/reg/2024/1689/oj#art_9"
+    },
+    {
+      "requirement": "AIA-ART72-3",
+      "coverage": "not_covered",
+      "legal_review": "not_reviewed",
+      "source_url": "https://data.europa.eu/eli/reg/2024/1689/oj#art_72"
+    },
+    {
+      "requirement": "AIA-ANNEXIV-3",
+      "coverage": "partially_documented",
+      "legal_review": "not_reviewed",
+      "source_url": "https://data.europa.eu/eli/reg/2024/1689/oj#anx_IV"
+    },
+    {
+      "requirement": "AIA-ANNEXIV-4",
+      "coverage": "partially_documented",
+      "legal_review": "not_reviewed",
+      "source_url": "https://data.europa.eu/eli/reg/2024/1689/oj#anx_IV"
+    },
+    {
+      "requirement": "AIA-ART11",
+      "coverage": "partially_documented",
+      "legal_review": "not_reviewed",
+      "source_url": "https://data.europa.eu/eli/reg/2024/1689/oj#art_11"
+    },
+    {
+      "requirement": "AIA-ART15-1",
+      "coverage": "not_covered",
+      "legal_review": "not_reviewed",
+      "source_url": "https://data.europa.eu/eli/reg/2024/1689/oj#art_15"
+    },
+    {
+      "requirement": "AIA-ART12-3",
+      "coverage": "not_covered",
+      "legal_review": "not_reviewed",
+      "source_url": "https://data.europa.eu/eli/reg/2024/1689/oj#art_12"
+    },
+    {
+      "requirement": "AIA-ART55-1B",
+      "coverage": "not_covered",
+      "legal_review": "not_reviewed",
+      "source_url": "https://data.europa.eu/eli/reg/2024/1689/oj#art_55"
+    },
+    {
+      "requirement": "AIA-ART17",
+      "coverage": "not_covered",
+      "legal_review": "not_reviewed",
+      "source_url": "https://data.europa.eu/eli/reg/2024/1689/oj#art_17"
+    },
+    {
+      "requirement": "AIA-ART55-1D",
+      "coverage": "not_assessable",
+      "legal_review": "not_reviewed",
+      "source_url": "https://data.europa.eu/eli/reg/2024/1689/oj#art_55"
+    },
+    {
+      "requirement": "AIA-ART10",
+      "coverage": "not_assessable",
+      "legal_review": "not_reviewed",
+      "source_url": "https://data.europa.eu/eli/reg/2024/1689/oj#art_10"
+    },
+    {
+      "requirement": "AIA-ART13",
+      "coverage": "not_assessable",
+      "legal_review": "not_reviewed",
+      "source_url": "https://data.europa.eu/eli/reg/2024/1689/oj#art_13"
+    },
+    {
+      "requirement": "AIA-ART27",
+      "coverage": "not_assessable",
+      "legal_review": "not_reviewed",
+      "source_url": "https://data.europa.eu/eli/reg/2024/1689/oj#art_27"
+    },
+    {
+      "requirement": "AIA-ART50",
+      "coverage": "not_assessable",
+      "legal_review": "not_reviewed",
+      "source_url": "https://data.europa.eu/eli/reg/2024/1689/oj#art_50"
+    },
+    {
+      "requirement": "AIA-ART6-1A-1C",
+      "coverage": "not_assessable",
+      "legal_review": "not_reviewed",
+      "source_url": "https://data.europa.eu/eli/reg/2024/1689/oj#art_6"
+    },
+    {
+      "requirement": "AIA-ART23-3",
+      "coverage": "not_covered",
+      "legal_review": "not_reviewed",
+      "source_url": "https://data.europa.eu/eli/reg/2024/1689/oj#art_23"
+    },
+    {
+      "requirement": "AIA-ART23-5",
+      "coverage": "not_covered",
+      "legal_review": "not_reviewed",
+      "source_url": "https://data.europa.eu/eli/reg/2024/1689/oj#art_23"
+    },
+    {
+      "requirement": "AIA-ART23-6",
+      "coverage": "not_covered",
+      "legal_review": "not_reviewed",
+      "source_url": "https://data.europa.eu/eli/reg/2024/1689/oj#art_23"
+    },
+    {
+      "requirement": "AIA-ART24-1",
+      "coverage": "not_covered",
+      "legal_review": "not_reviewed",
+      "source_url": "https://data.europa.eu/eli/reg/2024/1689/oj#art_24"
+    },
+    {
+      "requirement": "AIA-ART24-6",
+      "coverage": "not_covered",
+      "legal_review": "not_reviewed",
+      "source_url": "https://data.europa.eu/eli/reg/2024/1689/oj#art_24"
+    },
+    {
+      "requirement": "AIA-ANNEXIV-1",
+      "coverage": "not_covered",
+      "legal_review": "not_reviewed",
+      "source_url": "https://data.europa.eu/eli/reg/2024/1689/oj#anx_IV"
+    },
+    {
+      "requirement": "AIA-ANNEXIV-2A-2F",
+      "coverage": "not_covered",
+      "legal_review": "not_reviewed",
+      "source_url": "https://data.europa.eu/eli/reg/2024/1689/oj#anx_IV"
+    },
+    {
+      "requirement": "AIA-ANNEXIV-5",
+      "coverage": "not_covered",
+      "legal_review": "not_reviewed",
+      "source_url": "https://data.europa.eu/eli/reg/2024/1689/oj#anx_IV"
+    },
+    {
+      "requirement": "AIA-ANNEXIV-6",
+      "coverage": "partially_documented",
+      "legal_review": "not_reviewed",
+      "source_url": "https://data.europa.eu/eli/reg/2024/1689/oj#anx_IV"
+    },
+    {
+      "requirement": "AIA-ANNEXIV-7",
+      "coverage": "not_covered",
+      "legal_review": "not_reviewed",
+      "source_url": "https://data.europa.eu/eli/reg/2024/1689/oj#anx_IV"
+    },
+    {
+      "requirement": "AIA-ANNEXIV-8",
+      "coverage": "not_covered",
+      "legal_review": "not_reviewed",
+      "source_url": "https://data.europa.eu/eli/reg/2024/1689/oj#anx_IV"
+    },
+    {
+      "requirement": "AIA-ART16-K",
+      "coverage": "partially_documented",
+      "legal_review": "not_reviewed",
+      "source_url": "https://data.europa.eu/eli/reg/2024/1689/oj#art_16"
+    },
+    {
+      "requirement": "AIA-ART18",
+      "coverage": "not_covered",
+      "legal_review": "not_reviewed",
+      "source_url": "https://data.europa.eu/eli/reg/2024/1689/oj#art_18"
+    },
+    {
+      "requirement": "AIA-ART20",
+      "coverage": "not_covered",
+      "legal_review": "not_reviewed",
+      "source_url": "https://data.europa.eu/eli/reg/2024/1689/oj#art_20"
+    },
+    {
+      "requirement": "AIA-ART21-1",
+      "coverage": "partially_documented",
+      "legal_review": "not_reviewed",
+      "source_url": "https://data.europa.eu/eli/reg/2024/1689/oj#art_21"
+    },
+    {
+      "requirement": "AIA-ART21-2",
+      "coverage": "not_covered",
+      "legal_review": "not_reviewed",
+      "source_url": "https://data.europa.eu/eli/reg/2024/1689/oj#art_21"
+    },
+    {
+      "requirement": "AIA-ART60",
+      "coverage": "not_assessable",
+      "legal_review": "not_reviewed",
+      "source_url": "https://data.europa.eu/eli/reg/2024/1689/oj#art_60"
+    },
+    {
+      "requirement": "AIA-ART86",
+      "coverage": "not_covered",
+      "legal_review": "not_reviewed",
+      "source_url": "https://data.europa.eu/eli/reg/2024/1689/oj#art_86"
+    },
+    {
+      "requirement": "AIA-ART43",
+      "coverage": "not_assessable",
+      "legal_review": "not_reviewed",
+      "source_url": "https://data.europa.eu/eli/reg/2024/1689/oj#art_43"
+    },
+    {
+      "requirement": "AIA-ART47",
+      "coverage": "not_covered",
+      "legal_review": "not_reviewed",
+      "source_url": "https://data.europa.eu/eli/reg/2024/1689/oj#art_47"
+    },
+    {
+      "requirement": "AIA-ART49",
+      "coverage": "not_covered",
+      "legal_review": "not_reviewed",
+      "source_url": "https://data.europa.eu/eli/reg/2024/1689/oj#art_49"
+    }
+  ]
+}

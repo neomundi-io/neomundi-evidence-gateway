@@ -53,12 +53,7 @@
     <div class="kicker">Exhaustive sweep — 113 articles</div>
     <h2 class="sm">Every article of the base act, read in full</h2>
     <p class="lede">
-      The detailed table further down this page documents the 41 requirements
-      extracted from the 28 articles formally instructed so far. This section
-      sits above it, not in place of it: an independent re-read of all
-      <b>113 articles</b> of the base act, one by one, against all
-      <b>41 capabilities</b> of the registry — not only the 28 already
-      instructed.
+      We reviewed all 113 articles against the 41 capabilities in the registry. The table below lists the requirements from the separate, detailed mapping.
     </p>
   </div>
 
@@ -85,6 +80,8 @@
     </table>
   </div>
 
+  <p class="small">Eight matches draw on experimental data. Articles 16 and 21 use the same test and document only part of each requirement. Article 13 has a structural limit. Article 55 has partial evidence below the required threshold.</p>
+
   <div id="cards113" style="margin-top:var(--s6)"></div>
 
   <div class="note" style="margin-top:var(--s6)">
@@ -97,12 +94,13 @@
   </div>
 
   <div class="note" style="margin-top:var(--s5)">
-    <p><b>Below: the 28-article detailed mapping.</b> 51 requirements,
-       extracted and sourced at the paragraph, with their own legal-review
-       status — the finer-grained layer the sweep above is built on.</p>
+    <h2 class="hd">Current detailed mapping</h2>
+    <p>Technical coverage by requirement and legal review status. <span id="mapping-revision"></span></p>
+    <p><a href="../demo/index.html">The demonstration keeps the 30 requirements of the Evidence Pack dated 28 November 2026.</a></p>
   </div>
 
-  <div class="grid g3" style="margin-bottom:var(--s6)">
+  <div class="grid g4" style="margin-bottom:var(--s6)">
+    <div class="card"><div class="stat"><div><span class="v acc" id="s-articles">—</span><div class="small">articles in the mapping</div></div></div></div>
     <div class="card"><div class="stat"><div><span class="v acc" id="s-total">—</span><div class="small">requirements mapped</div></div></div></div>
     <div class="card"><div class="stat"><div><span class="v acc" id="s-part">—</span><div class="small">partially documented</div></div></div></div>
     <div class="card"><div class="stat"><div><span class="v acc" id="s-rev">—</span><div class="small">reviewed by a lawyer, out of total</div></div></div></div>
@@ -110,17 +108,12 @@
 
   <div class="tw">
     <table id="tbl">
-      <thead><tr><th>Requirement</th><th>Coverage</th><th>Legal review</th><th>Method</th></tr></thead>
-      <tbody><tr><td colspan="4" class="loading">Loading coverage.json…</td></tr></tbody>
+      <thead><tr><th>Requirement</th><th>Coverage</th><th>Legal review</th><th>Legal text</th></tr></thead>
+      <tbody><tr><td colspan="4" class="loading">Loading ../data/coverage-current.json…</td></tr></tbody>
     </table>
   </div>
 
   <div class="note" style="margin-top:var(--s7)">
-    <p><b>Source.</b> <code>../demo/data/coverage.json</code>, the exact file
-       the EU AI Act Evidence Pack demonstration serves — reused here, not
-       duplicated. This referential's own status is <code>proposed</code>;
-       it is NeoMundi's technical hypothesis about what its capabilities can
-       contribute, not a legal reading of the text.</p>
     <p><b>One referential today.</b> This architecture is built to extend to
        further regulatory referentials (ISO 42001 and others); only the EU AI
        Act mapping is populated as of this page.</p>
@@ -143,6 +136,7 @@
 <script>
 function pickLang113(entry, base) {
   const en = entry[base + "_en"];
+  const es = entry[base + "_es"];
   const fr = entry[base + "_fr"];
   if (NEOMUNDI_LANG === "en") return en ? en : (fr ? fr + " [FR]" : "");
   // coverage-113.json is natively authored in French, with English as the
@@ -150,7 +144,7 @@ function pickLang113(entry, base) {
   // legal fields. Spanish honestly falls back to the native French text,
   // marked [FR], rather than ever inventing a translation of regulatory
   // wording. See the Source note below for the disclosed reader-facing text.
-  if (NEOMUNDI_LANG === "es") return fr ? fr + " [FR]" : (en || "");
+  if (NEOMUNDI_LANG === "es") return es || (fr ? fr + " [FR]" : (en || ""));
   return fr || "";
 }
 
@@ -222,9 +216,9 @@ async function render113() {
         <p class="small" style="margin:var(--s2) 0"><b>${NEOMUNDI_LANG === "en" ? "Obligation" : NEOMUNDI_LANG === "es" ? "Obligación" : "Obligation"}:</b> ${esc(pickLang113(a, "obligation"))}</p>
         ${valid ? `
           <p class="small" style="margin:var(--s2) 0"><b>${NEOMUNDI_LANG === "en" ? "Contribution" : NEOMUNDI_LANG === "es" ? "Contribución" : "Contribution"}:</b> ${esc(pickLang113(a, "contribution"))}</p>
-          <p class="small" style="margin:var(--s2) 0"><b>${NEOMUNDI_LANG === "en" ? "Measured data" : NEOMUNDI_LANG === "es" ? "Datos medidos" : "Données mesurées"}:</b> ${esc(pickLang113(a, "donnees"))}</p>
+          <p class="small" style="margin:var(--s2) 0"><b>${"Test evidence"}:</b> ${esc(pickLang113(a, "donnees"))}</p>
           <p class="small" style="margin:var(--s2) 0"><b>${NEOMUNDI_LANG === "en" ? "Example" : NEOMUNDI_LANG === "es" ? "Ejemplo" : "Exemple"}:</b> ${esc(pickLang113(a, "exemple"))}</p>
-          <p class="small mono" style="margin:var(--s2) 0;word-break:break-word">${esc(a.source || "")}</p>
+          <p class="small mono" style="margin:var(--s2) 0;word-break:break-word">${a.witness_internal ? "Witness retained internally" : ""}</p>
           ${a.limite_fr ? `<p class="small" style="margin:var(--s2) 0;color:var(--warn)"><b>${NEOMUNDI_LANG === "en" ? "Limit" : NEOMUNDI_LANG === "es" ? "Límite" : "Limite"}:</b> ${esc(pickLang113(a, "limite"))}</p>` : ""}
         ` : `
           <p class="small" style="margin:var(--s2) 0">${esc(pickLang113(a, "raison"))}</p>
@@ -244,17 +238,19 @@ async function render113() {
   const tbody = document.querySelector("#tbl tbody");
   let data;
   try {
-    [data] = await Promise.all([fetchJSON("../demo/data/coverage.json"), loadDataTranslations()]);
+    data = await fetchJSON("../data/coverage-current.json");
   } catch (e) {
     tbody.innerHTML = `<tr><td colspan="4"></td></tr>`;
-    renderLoadError(tbody.closest("table").parentElement, "../demo/data/coverage.json", e);
+    renderLoadError(tbody.closest("table").parentElement, "../data/coverage-current.json", e);
     return;
   }
 
   const reqs = data.requirements;
+  document.getElementById("s-articles").textContent = data.article_count;
+  document.getElementById("mapping-revision").textContent = "Data revision · " + data.revision;
   document.getElementById("s-total").textContent = reqs.length;
-  document.getElementById("s-part").textContent = data.counts_v3.partially_documented;
-  const reviewed = data.mapping.legal_review.reviewed + data.mapping.legal_review.reviewed_with_reservations;
+  document.getElementById("s-part").textContent = reqs.filter(r => r.coverage === "partially_documented").length;
+  const reviewed = reqs.filter(r => ["reviewed", "reviewed_with_reservations"].includes(r.legal_review)).length;
   document.getElementById("s-rev").textContent = `${reviewed} / ${reqs.length}`;
 
   const LEVEL_LABEL = {
@@ -272,9 +268,9 @@ async function render113() {
 
   tbody.innerHTML = reqs.map(r => `<tr>
     <td class="mono">${esc(r.requirement)}</td>
-    <td>${pill(r.level_v3, LEVEL_LABEL[r.level_v3] || r.level_v3)}</td>
+    <td>${pill(r.coverage, LEVEL_LABEL[r.coverage] || r.coverage)}</td>
     <td>${pill(r.legal_review === "reviewed" ? "demontre" : "non_teste", REVIEW_LABEL[r.legal_review] || r.legal_review)}</td>
-    <td class="small" style="max-width:480px">${esc(td(r.requirement, "method", r.method || "").slice(0, 160))}${td(r.requirement, "method", r.method || "").length>160?"…":""}</td>
+    <td><a href="${esc(r.source_url)}" aria-label="Read the underlying legal text ${esc(r.requirement)}">Legal text</a></td>
   </tr>`).join("");
 })();
 </script>

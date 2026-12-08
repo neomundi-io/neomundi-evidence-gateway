@@ -32,9 +32,7 @@
     <h1 class="sm">Compruebe nuestra prueba <u>usted mismo</u></h1>
     <!-- READER_GUIDE_START --><div class="reader-guide" aria-label="Lo que va a descubrir"><div><span>Lo que va a descubrir</span><p>Cómo controlar la integridad, autenticidad y coherencia interna de una prueba.</p></div><div><span>Por qué es útil</span><p>Una prueba útil debe poder examinarse sin confiar ciegamente en NeoMundi.</p></div><div><span>Al final, sabrá</span><p>Repetir los controles y entender exactamente qué significa “verificado”.</p></div><div><span>Para quién</span><p>Auditoría, seguridad, DSI y CTO.</p></div></div><!-- READER_GUIDE_END -->
     <p class="lede">
-      El verificador es público, solo biblioteca estándar, y no confía en
-      el motor que produjo lo que verifica. Establece la integridad y la
-      autenticidad — nunca la verdad de lo que fue medido.
+      Los controles básicos en Python utilizan la biblioteca estándar. La verificación completa de la firma del expediente requiere la opción <code>[attestations]</code>. Los controles se ejecutan localmente y utilizan las claves públicas de NeoMundi para identificar al firmante.
     </p>
     <div class="cta-row">
       <a class="btn primary" href="https://pypi.org/project/neomundi-evidence-verify/">pip install neomundi-evidence-verify →</a>
@@ -68,6 +66,7 @@ cd conformance &amp;&amp; sha256sum --check SHA256SUMS
 # 2. ejecutar el verificador Python contra todo el corpus
 python3 runners/run.py --verifier python
 <span class="small" style="color:var(--muted)"># se esperan 40 PASS, 10 AMBIGUOUS</span>
+<a class="small" href="https://github.com/neomundi-io/neomundi-evidence-gateway/tree/main/verifier/conformance">AMBIGUOUS identifica un caso en el que la especificación admite más de un veredicto.</a>
 
 # 3. un artefacto valido pasa
 cd .. &amp;&amp; python3 verify.py conformance/fixtures/A-valid/A-05-archive-valid/archive.zip

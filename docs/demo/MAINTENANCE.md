@@ -46,6 +46,27 @@ python batir_demo.py <corpus>/dossier.zip . <output>
 It then copies `output/artifacts/*` and `output/data/*` into `docs/demo/`,
 and `registry.json` into `docs/demo/data/integrations.json`.
 
+The 30 requirements in `docs/demo/data/coverage.json` belong to the historical
+pack and its replay. The Coverage page uses a separate, allow-listed projection
+of the current mapping. Generate it from the mapping and referential at the
+same reviewed Dossiers commit:
+
+```sh
+python tools/project_current_coverage.py <mapping.yaml> <referential.yaml> docs/data/coverage-current.json
+python tools/generate_manifest.py --base docs/data --include . --out docs/data/manifest.json --generated-on <YYYY-MM-DD>
+```
+
+The projection uses PyYAML. It publishes only requirement identifiers,
+technical and legal-review statuses, and public legal-text locators.
+
+If regenerating the executive PDF for this historical replay, add its
+provenance label before regenerating the manifest. The label uses pypdf and
+ReportLab. The original signed ZIP and detached attestation are separate.
+
+```sh
+python tools/label_executive_replay.py <fresh-executive-report.pdf> docs/demo/artifacts/executive-report.pdf
+```
+
 🔴 **Regenerate the manifest last**, and never by hand — this used to be a
 heredoc pasted here; it is now a tested, versioned script
 (`EVPUBSURF-AUDIT` named the asymmetry: *"the verification is an épreuve, the

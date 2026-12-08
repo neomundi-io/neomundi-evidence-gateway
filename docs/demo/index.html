@@ -219,9 +219,7 @@ ul.tight{margin:var(--s2) 0;padding-left:var(--s5)} ul.tight li{margin-bottom:va
     <div class="steps">
       <a class="step" href="#connect"><div class="n">STEP 1</div>
         <h3>Connect your existing AI stack.</h3>
-        <p>Nine of ten catalogued integrations, from the official registry,
-        meet evidence level E2 or better — with their real maturity and the
-        evidence behind each claim.</p></a>
+        <p>See the integrations in the official registry, their maturity and the evidence supporting each one.</p></a>
       <a class="step" href="#measure"><div class="n">STEP 2</div>
         <h3>Measure AI behavior continuously.</h3>
         <p>248 observations, five signals each, with what was measured and what
@@ -620,7 +618,7 @@ function connect(reg){
     ["Integrations",it.length,true],
     ["At evidence level e2 or better",c.evidence_e2_or_better??"—",false],
     ["Published packages",c.published??"—",false],
-    ["Claiming level e3",0,false]
+    ["Claiming level e3",it.filter(i => i.evidence?.level === "e3").length,false]
   ].map(([k,v,a])=>`<div><div class="v${a?" acc":""}">${esc(v)}</div><div class="lbl">${esc(k)}</div></div>`).join("");
 
   $("#integrations").innerHTML=it.map(i=>{
@@ -785,7 +783,7 @@ function covDetail(id){
 let MAN=null;
 const WHAT={
  "artifacts/evidence-pack-248-original.zip":"The original Evidence Pack, published unchanged — 248 items, their signed contracts, the referential and the mappings used.",
- "artifacts/executive-report.pdf":"Executive report, rendered from that pack with the replayed coverage. For decision makers.",
+ "artifacts/executive-report.pdf":"Executive report from the 29 November 2026 replay (10 of 30 requirements partially documented). Separate PDF with a public checksum. The detached signature covers the original ZIP.",
  "artifacts/detailed-evidence-report.pdf":"Detailed report — requirement by requirement, observation by observation. For auditors and engineers.",
  "artifacts/evidence-pack-248-original.zip.jws":"Detached Ed25519 attestation over the pack’s bytes — the only file here that establishes an origin, and the only one that anchors the pack’s COMPOSITION. Verified against a trust store obtained independently (step 4).",
  "data/observations.json":"Documented projection of the 248 observations, used by the explorer above.",

@@ -32,10 +32,7 @@
     <h1 class="sm">Une seule couche de mesure. <u>Vérifiable à chaque étape.</u></h1>
     <!-- READER_GUIDE_START --><div class="reader-guide" aria-label="Ce que vous allez découvrir"><div><span>Ce que vous allez découvrir</span><p>La chaîne complète : observation, mesure, dossier de preuves et vérification.</p></div><div><span>Pourquoi c’est utile</span><p>Elle permet de situer chaque composant avant d’entrer dans les détails.</p></div><div><span>À la fin, vous saurez</span><p>Raconter simplement comment une interaction d’IA devient une preuve technique examinable.</p></div><div><span>Pour qui</span><p>Profane, décideur, DSI et CTO.</p></div></div><!-- READER_GUIDE_END -->
     <p class="lede">
-      NeoMundi se connecte aux systèmes d'IA que vous utilisez déjà, mesure
-      leur comportement en exécution, et transforme cette mesure en une
-      preuve qu'un tiers peut vérifier de façon indépendante — sans compte,
-      sans clé, et sans avoir à nous croire.
+      NeoMundi observe les systèmes d’IA existants et rassemble les résultats dans un dossier de preuves. Chacun peut exécuter les contrôles sans compte ni clé secrète. Pour attribuer la signature à son signataire, le vérificateur utilise les clés publiques publiées par NeoMundi.
     </p>
   </div>
 
@@ -56,8 +53,8 @@ flowchart LR
   <div class="grid g2" style="margin-bottom:var(--s7)">
     <div class="card">
       <div class="lbl">Ce que NeoMundi mesure</div>
-      <h3 class="hd">Des signaux d'exécution, pas la logique applicative</h3>
-      <p class="small">Décompte de jetons, latence, signaux de stabilité et provenance — chacun avec son propre état de disponibilité. Un signal non mesuré n'est jamais publié comme un nombre. La politique et son application restent du côté de votre application.</p>
+      <h3 class="hd">Signaux d’exécution et disponibilité</h3>
+      <p class="small">Le nombre de jetons, la latence, les signaux de stabilité et la provenance ont chacun un état de disponibilité. EVPACK-033 documente un score global publié au maximum alors qu’aucun contrôle n’avait été lancé.</p>
     </div>
     <div class="card">
       <div class="lbl">Ce qu'est un Evidence Pack</div>
@@ -80,7 +77,7 @@ flowchart LR
     </a>
     <a class="card link" href="../verify/index.fr.html">
       <h3 class="hd">Vérification indépendante</h3>
-      <p class="small">Deux implémentations, un corpus public gelé, une confiance nulle dans le moteur qui a produit ce qu'elles vérifient.</p>
+      <p class="small">Deux outils permettent de rejouer les contrôles hors ligne sur un corpus public. Les clés publiques de NeoMundi servent à identifier le signataire.</p>
     </a>
   </div>
 
