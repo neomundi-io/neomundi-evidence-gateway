@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evaluate: is it solid? — NeoMundi</title>
+<meta name="description" content="How NeoMundi works, what is proven today, and how to check it without us.">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="https://neomundi.io/" title="NeoMundi">Neo<span>Mundi</span></a>
+    <nav><a href="../index.html">The dossier</a><a href="../demo/index.html" title="Understand · Evidence Pack EU AI Act">Understand</a><a href="../evaluate/index.html" class="on">Evaluate</a><a href="../integrate/index.html">Integrate</a><a href="../security/index.html">Security &amp; legal</a><span class="bar-lang"><a href="index.html" id="lang-en-link" class="on" aria-current="true">EN</a> · <a href="index.fr.html" id="lang-fr-link">FR</a> · <a href="index.es.html" id="lang-es-link">ES</a></span></nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <div class="hero">
+    <div class="kicker">Door 2 · Evaluate</div>
+    <h1>Is it solid? Judge for yourself.</h1>
+    <!-- READER_GUIDE_START --><div class="reader-guide" aria-label="What you will find"><div><span>What you will find</span><p>How NeoMundi works, what is proven today, and how to check it without us.</p></div><div><span>Why it matters</span><p>Evidence only has value if you can check it yourself.</p></div><div><span>For whom</span><p>CTO, architects, audit and security teams.</p></div><div><span>Time</span><p>1 to 2 hours.</p></div></div><!-- READER_GUIDE_END -->
+  </div>
+  <section class="tight">
+    <div class="sec-head"><div class="kicker">How it works</div><h2>One line, four steps.</h2><p>This section shows the whole chain before any detail.</p></div>
+    <div class="steps" style="margin-top:0"><div class="step"><div class="n">01</div><h3>Your AI stack</h3><p>Your models, providers and tools stay as they are.</p></div><div class="step"><div class="n">02</div><h3>Measurement API</h3><p>REST after the call, or SSE streaming. Each signal comes with its provenance.</p></div><div class="step"><div class="n">03</div><h3>Signed Evidence Pack</h3><p>The observations, filed against the regulation's requirements, signed Ed25519.</p></div><div class="step"><div class="n">04</div><h3>Public verifier</h3><p>Anyone checks integrity and origin, with no account and no key.</p></div></div>
+  </section>
+  <section class="tight">
+    <div class="sec-head"><div class="kicker">What is proven</div><h2>Counted only when there is a witness.</h2><p>This section shows what NeoMundi can do today, and the rule that decides what is counted.</p></div>
+    <div class="grid g3"><div class="card"><div class="kicker" style="font-size:2rem;letter-spacing:0">41</div><p>capabilities declared</p></div><div class="card"><div class="kicker" style="font-size:2rem;letter-spacing:0">37</div><p>counted, each with a resolvable witness</p></div><div class="card"><div class="kicker" style="font-size:2rem;letter-spacing:0">13</div><p>domains</p></div></div><ul><li>No capability is counted without a resolvable witness. A document that claims a capability is not its witness.</li><li>A signal that was not measured is never published as a number. It has its own state, never a silent zero.</li><li>Each deployment topology shows its real status: demonstrated, not supported, or not tested.</li></ul>
+  </section>
+  <section class="tight">
+    <div class="sec-head"><div class="kicker">Check without trusting us</div><h2>Two independent verifiers. One public corpus.</h2><p>This section shows how your teams replay the checks on their own machines.</p></div>
+    <ul><li>Python and Rust verifiers, open source. <code>pip install neomundi-evidence-verify</code></li><li>A frozen public corpus: 50 cases in 7 families, valid and tampered, so you see both a PASS and a correctly refused FAIL.</li><li>No network call beyond installing the package. Signing stays in the private engine: nothing public can forge a signature.</li></ul>
+  </section>
+  <section class="tight">
+    <div class="sec-head"><div class="kicker">Boundaries</div><h2>What NeoMundi does not do.</h2><p>This section states the boundaries, so nobody over-sells the evidence.</p></div>
+    <ul><li>It does not judge whether an answer is correct. It measures observable behaviour.</li><li>It does not decide for you. Your policies and your teams stay in charge.</li><li>It is not a certification and does not replace a legal review.</li></ul>
+  </section>
+  <section class="tight">
+    <details><summary class="lbl" style="cursor:pointer">The full technical dossier</summary>
+      <p class="small" style="margin-top:12px">Every detail below is in the full technical dossier, shared with you during a pilot. The pages are also open to anyone who wants to go deeper now:</p>
+      <div class="depth-links"><a href="../overview/index.html">The chain, end to end</a><a href="../capability-matrix/index.html">Every capability, with its witness</a><a href="../topologies/index.html">Qualified topologies</a><a href="../measure-runtime/index.html">Measurement in production</a><a href="../verify/index.html">Verification commands</a></div>
+    </details>
+    <div class="cta-row"><a class="btn primary" href="https://neomundi.io/contact-us/?demande=preuve-audit">Discuss a pilot →</a><a class="btn ghost" href="https://controltower.neomundi.io/welcome">Create an account</a></div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="hr"></div>
+    <p><a href="https://neomundi.io/">neomundi.io</a> · <a href="https://controltower.neomundi.io/welcome">Create an account</a></p>
+    <p class="small">NeoMundi Evidence Gateway. An Evidence Pack is not a certification, a declaration of conformity or a legal opinion.</p>
+  </div>
+</footer>
+
+<script>window.NEOMUNDI_LANG = "en";</script>
+<script src="../assets/site.js"></script>
+<script src="../assets/i18n.js"></script>
+<script>
+initLanguageBanner({en: "index.html", fr: "index.fr.html", es: "index.es.html"});
+document.getElementById("lang-fr-link").onclick=function(){try{localStorage.setItem("neomundi-lang","fr");}catch(e){}};
+document.getElementById("lang-es-link").onclick=function(){try{localStorage.setItem("neomundi-lang","es");}catch(e){}};
+</script>
+</body>
+</html>
