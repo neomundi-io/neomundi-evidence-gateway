@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security, data & legal — NeoMundi</title>
+<meta name="description" content="What flows, what is kept, NeoMundi's legal position, and what we set up with you before a pilot.">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="https://neomundi.io/" title="NeoMundi">Neo<span>Mundi</span></a>
+    <nav><a href="../index.html">The dossier</a><a href="../demo/index.html" title="Understand · Evidence Pack EU AI Act">Understand</a><a href="../evaluate/index.html">Evaluate</a><a href="../integrate/index.html">Integrate</a><a href="../security/index.html" class="on">Security &amp; legal</a><span class="bar-lang"><a href="index.html" id="lang-en-link" class="on" aria-current="true">EN</a> · <a href="index.fr.html" id="lang-fr-link">FR</a> · <a href="index.es.html" id="lang-es-link">ES</a></span></nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <div class="hero">
+    <div class="kicker">Door 4 · Security, data &amp; legal</div>
+    <h1>What are the risks for us? Straight answers.</h1>
+    <!-- READER_GUIDE_START --><div class="reader-guide" aria-label="What you will find"><div><span>What you will find</span><p>What flows, what is kept, NeoMundi's legal position, and what we set up with you before a pilot.</p></div><div><span>Why it matters</span><p>Your CISO, DPO and legal team know which questions to settle before any pilot.</p></div><div><span>For whom</span><p>CISO, DPO, legal and procurement.</p></div><div><span>Time</span><p>30 minutes.</p></div></div><!-- READER_GUIDE_END -->
+  </div>
+  <section class="tight">
+    <div class="sec-head"><div class="kicker">Your data</div><h2>What flows, what is kept.</h2><p>This section describes each data flow, without a blanket promise.</p></div>
+    <div class="grid g2"><div class="card"><h3 style="margin-top:0">What data flows to NeoMundi?</h3><p>Depending on the route, the prompt and the answer may be sent to the measurement API. In the Python SDK these text fields are optional; leaving them out reduces the semantic measurements available. The read-only interface returns digests and lengths, not raw prompts and answers.</p></div><div class="card"><h3 style="margin-top:0">What is kept, and how is it erased?</h3><p>The documented erasure procedure purges account data, API keys and usage events, and database backups expire within 14 days. Retention periods per purpose are set with you before a pilot.</p></div><div class="card"><h3 style="margin-top:0">Where is it processed, and by whom?</h3><p>Recipients and sub-processors depend on the checks you enable. The list for your deployment is established with you before any pilot.</p></div><div class="card"><h3 style="margin-top:0">Do hashing and signing make data anonymous?</h3><p>No. They protect integrity and allow verification. They are not anonymisation.</p></div></div>
+  </section>
+  <section class="tight">
+    <div class="sec-head"><div class="kicker">Legal position</div><h2>What NeoMundi is, and what it is not.</h2><p>This section sets the legal boundaries, so nothing is over-claimed.</p></div>
+    <div class="grid g2"><div class="card"><h3 style="margin-top:0">Who is the data controller?</h3><p>NeoMundi Recherche is the controller for its own processing. For your processing, the role of each party depends on the route you choose and is set by contract.</p></div><div class="card"><h3 style="margin-top:0">Does NeoMundi make us compliant with the EU AI Act?</h3><p>No. NeoMundi produces technical evidence that feeds your file. It is neither a certification, nor a conformity assessment, nor a legal opinion. You keep your responsibilities.</p></div><div class="card"><h3 style="margin-top:0">What is the evidence worth in front of an auditor?</h3><p>Integrity, provenance and attestation can be checked within a defined scope. They do not prove that every source datum is true, that traces are exhaustive, or that the evidence is legally admissible.</p></div><div class="card"><h3 style="margin-top:0">Does NeoMundi qualify our AI system?</h3><p>No. Your obligations depend on purpose, risk category and your role (provider, deployer). NeoMundi does not give a legal qualification.</p></div></div>
+  </section>
+  <section class="tight">
+    <div class="sec-head"><div class="kicker">Before a pilot</div><h2>What we set up with you.</h2><p>This section lists the points settled together before any data flows.</p></div>
+    <ul><li>Confidentiality agreement</li><li>Data processing agreement (DPA)</li><li>Retention periods per purpose</li><li>List of recipients and sub-processors</li><li>Ownership of results and deliverables</li><li>Reversibility and deletion at the end</li></ul><div class="depth-links"><a href="https://github.com/neomundi-io/neomundi-io-data-protection/blob/main/README.md">Data flows in detail ↗</a><a href="https://neomundi.io/method-limits/">Method &amp; limits ↗</a></div>
+  </section>
+  <section class="tight">
+    <details><summary class="lbl" style="cursor:pointer">The full technical dossier</summary>
+      <p class="small" style="margin-top:12px">Every detail below is in the full technical dossier, shared with you during a pilot. The pages are also open to anyone who wants to go deeper now:</p>
+      <div class="depth-links"><a href="../evidence-coverage/index.html">EU AI Act coverage, article by article</a><a href="../evidence-packs/index.html">What an Evidence Pack contains</a></div>
+    </details>
+    <div class="cta-row"><a class="btn primary" href="https://neomundi.io/contact-us/?demande=preuve-audit">Discuss a pilot →</a><a class="btn ghost" href="https://controltower.neomundi.io/welcome">Create an account</a></div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="hr"></div>
+    <p><a href="https://neomundi.io/">neomundi.io</a> · <a href="https://controltower.neomundi.io/welcome">Create an account</a></p>
+    <p class="small">NeoMundi Evidence Gateway. An Evidence Pack is not a certification, a declaration of conformity or a legal opinion.</p>
+  </div>
+</footer>
+
+<script>window.NEOMUNDI_LANG = "en";</script>
+<script src="../assets/site.js"></script>
+<script src="../assets/i18n.js"></script>
+<script>
+initLanguageBanner({en: "index.html", fr: "index.fr.html", es: "index.es.html"});
+document.getElementById("lang-fr-link").onclick=function(){try{localStorage.setItem("neomundi-lang","fr");}catch(e){}};
+document.getElementById("lang-es-link").onclick=function(){try{localStorage.setItem("neomundi-lang","es");}catch(e){}};
+</script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Integrate: how much effort? — NeoMundi</title>
+<meta name="description" content="The four steps to a first verified result, and the connectors available today.">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="https://neomundi.io/" title="NeoMundi">Neo<span>Mundi</span></a>
+    <nav><a href="../index.html">The dossier</a><a href="../demo/index.html" title="Understand · Evidence Pack EU AI Act">Understand</a><a href="../evaluate/index.html">Evaluate</a><a href="../integrate/index.html" class="on">Integrate</a><a href="../security/index.html">Security &amp; legal</a><span class="bar-lang"><a href="index.html" id="lang-en-link" class="on" aria-current="true">EN</a> · <a href="index.fr.html" id="lang-fr-link">FR</a> · <a href="index.es.html" id="lang-es-link">ES</a></span></nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <div class="hero">
+    <div class="kicker">Door 3 · Integrate</div>
+    <h1>Plug in once. Keep everything else.</h1>
+    <!-- READER_GUIDE_START --><div class="reader-guide" aria-label="What you will find"><div><span>What you will find</span><p>The four steps to a first verified result, and the connectors available today.</p></div><div><span>Why it matters</span><p>You keep your models, providers and infrastructure. NeoMundi adds a measurement layer.</p></div><div><span>For whom</span><p>CIO, integration teams, developers.</p></div><div><span>Time</span><p>Half a day to a first verified result.</p></div></div><!-- READER_GUIDE_END -->
+  </div>
+  <section class="tight">
+    <div class="sec-head"><div class="kicker">Four steps</div><h2>From zero to a verified result, in order.</h2><p>Each step ends with something you can check before moving on.</p></div>
+    <div class="steps" style="margin-top:0"><div class="step"><div class="n">01</div><h3>Install</h3><p>Use the package for your framework, or <code>pip install neomundi</code> for the Python SDK.</p></div><div class="step"><div class="n">02</div><h3>Connect</h3><p>Create an account on ControlTower and get an API key.</p></div><div class="step"><div class="n">03</div><h3>Measure</h3><p>A connector needs no code beyond the hook your framework already gives you. REST or SSE if you call the API directly.</p></div><div class="step"><div class="n">04</div><h3>Verify</h3><p>Run the public verifier on what you received. No account needed for this step.</p></div></div>
+  </section>
+  <section class="tight">
+    <div class="sec-head"><div class="kicker">Connectors</div><h2>Start from the hook you already have.</h2><p>This section lists what plugs in today. The evidence level of each connector is computed by CI, not claimed in a README.</p></div>
+    <div class="card"><p><b>LangChain · LiteLLM · MLflow · OpenTelemetry · Langfuse · Google ADK · OpenAI Agents SDK · Microsoft Agent Framework · CrewAI · MCP</b></p><p class="small">n8n is documented and qualified against production, but its npm package is not published yet.</p></div>
+  </section>
+  <section class="tight">
+    <div class="sec-head"><div class="kicker">What does not change</div><h2>No change of model provider. No change of infrastructure.</h2><p>Measurement depends on your own instrumentation and a reachable model provider, not on a particular one.</p></div>
+    
+  </section>
+  <section class="tight">
+    <details><summary class="lbl" style="cursor:pointer">The full technical dossier</summary>
+      <p class="small" style="margin-top:12px">Every detail below is in the full technical dossier, shared with you during a pilot. The pages are also open to anyone who wants to go deeper now:</p>
+      <div class="depth-links"><a href="../quickstart/index.html">First integration, step by step</a><a href="../connectors/index.html">Connector catalogue and levels</a><a href="../measure-runtime/index.html">REST and SSE</a><a href="../topologies/index.html">Qualified topologies</a></div>
+    </details>
+    <div class="cta-row"><a class="btn primary" href="https://neomundi.io/contact-us/?demande=preuve-audit">Discuss a pilot →</a><a class="btn ghost" href="https://controltower.neomundi.io/welcome">Create an account</a></div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="hr"></div>
+    <p><a href="https://neomundi.io/">neomundi.io</a> · <a href="https://controltower.neomundi.io/welcome">Create an account</a></p>
+    <p class="small">NeoMundi Evidence Gateway. An Evidence Pack is not a certification, a declaration of conformity or a legal opinion.</p>
+  </div>
+</footer>
+
+<script>window.NEOMUNDI_LANG = "en";</script>
+<script src="../assets/site.js"></script>
+<script src="../assets/i18n.js"></script>
+<script>
+initLanguageBanner({en: "index.html", fr: "index.fr.html", es: "index.es.html"});
+document.getElementById("lang-fr-link").onclick=function(){try{localStorage.setItem("neomundi-lang","fr");}catch(e){}};
+document.getElementById("lang-es-link").onclick=function(){try{localStorage.setItem("neomundi-lang","es");}catch(e){}};
+</script>
+</body>
+</html>

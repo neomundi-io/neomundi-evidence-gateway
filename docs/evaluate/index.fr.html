@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Évaluer : est-ce solide ? — NeoMundi</title>
+<meta name="description" content="Le fonctionnement de NeoMundi, ce qui est démontré aujourd’hui, et comment le vérifier sans nous.">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="https://neomundi.io/fr/" title="NeoMundi">Neo<span>Mundi</span></a>
+    <nav><a href="../index.fr.html">Le dossier</a><a href="../demo/index.fr.html" title="Comprendre · Evidence Pack EU AI Act">Comprendre</a><a href="../evaluate/index.fr.html" class="on">Évaluer</a><a href="../integrate/index.fr.html">Intégrer</a><a href="../security/index.fr.html">Sécurité &amp; juridique</a><span class="bar-lang"><a href="index.html" id="lang-en-link">EN</a> · <a href="index.fr.html" id="lang-fr-link" class="on" aria-current="true">FR</a> · <a href="index.es.html" id="lang-es-link">ES</a></span></nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <div class="hero">
+    <div class="kicker">Porte 2 · Évaluer</div>
+    <h1>Est-ce solide ? Jugez par vous-même.</h1>
+    <!-- READER_GUIDE_START --><div class="reader-guide" aria-label="Ce que vous y trouvez"><div><span>Ce que vous y trouvez</span><p>Le fonctionnement de NeoMundi, ce qui est démontré aujourd’hui, et comment le vérifier sans nous.</p></div><div><span>Pourquoi c’est utile</span><p>Une preuve n’a de valeur que si vous pouvez la contrôler vous-même.</p></div><div><span>Pour qui</span><p>CTO, architectes, équipes d’audit et de sécurité.</p></div><div><span>Temps</span><p>1 à 2 heures.</p></div></div><!-- READER_GUIDE_END -->
+  </div>
+  <section class="tight">
+    <div class="sec-head"><div class="kicker">Le fonctionnement</div><h2>Une ligne, quatre étapes.</h2><p>Cette partie montre toute la chaîne avant le moindre détail.</p></div>
+    <div class="steps" style="margin-top:0"><div class="step"><div class="n">01</div><h3>Votre stack IA</h3><p>Vos modèles, fournisseurs et outils restent en place.</p></div><div class="step"><div class="n">02</div><h3>API de mesure</h3><p>REST après l’appel, ou flux SSE. Chaque signal porte sa provenance.</p></div><div class="step"><div class="n">03</div><h3>Evidence Pack signé</h3><p>Les observations, rangées face aux exigences du règlement, signées Ed25519.</p></div><div class="step"><div class="n">04</div><h3>Vérificateur public</h3><p>N’importe qui contrôle l’intégrité et l’origine, sans compte ni clé.</p></div></div>
+  </section>
+  <section class="tight">
+    <div class="sec-head"><div class="kicker">Ce qui est démontré</div><h2>Compté seulement s’il y a un témoin.</h2><p>Cette partie montre ce que NeoMundi sait faire aujourd’hui, et la règle qui décide de ce qui est compté.</p></div>
+    <div class="grid g3"><div class="card"><div class="kicker" style="font-size:2rem;letter-spacing:0">41</div><p>capacités déclarées</p></div><div class="card"><div class="kicker" style="font-size:2rem;letter-spacing:0">37</div><p>comptabilisées, chacune avec un témoin résolvable</p></div><div class="card"><div class="kicker" style="font-size:2rem;letter-spacing:0">13</div><p>domaines</p></div></div><ul><li>Aucune capacité n’est comptée sans témoin résolvable. Un document qui affirme une capacité n’en est pas le témoin.</li><li>Un signal non mesuré n’est jamais publié comme un nombre. Il a son propre état, jamais un zéro silencieux.</li><li>Chaque topologie de déploiement affiche son statut réel : démontrée, non supportée ou non testée.</li></ul>
+  </section>
+  <section class="tight">
+    <div class="sec-head"><div class="kicker">Vérifier sans nous faire confiance</div><h2>Deux vérificateurs indépendants. Un corpus public.</h2><p>Cette partie montre comment vos équipes rejouent les contrôles sur leurs propres machines.</p></div>
+    <ul><li>Vérificateurs Python et Rust, en open source. <code>pip install neomundi-evidence-verify</code></li><li>Un corpus public gelé : 50 cas en 7 familles, valides et altérés, pour voir à la fois un PASS et un FAIL correctement refusé.</li><li>Aucun appel réseau hormis l’installation du paquet. La signature reste dans le moteur privé : rien de public ne peut forger une signature.</li></ul>
+  </section>
+  <section class="tight">
+    <div class="sec-head"><div class="kicker">Les frontières</div><h2>Ce que NeoMundi ne fait pas.</h2><p>Cette partie pose les limites, pour que personne ne survende la preuve.</p></div>
+    <ul><li>Il ne juge pas si une réponse est juste. Il mesure un comportement observable.</li><li>Il ne décide pas à votre place. Vos politiques et vos équipes gardent la main.</li><li>Ce n’est pas une certification, et cela ne remplace pas une revue juridique.</li></ul>
+  </section>
+  <section class="tight">
+    <details><summary class="lbl" style="cursor:pointer">Le dossier technique complet</summary>
+      <p class="small" style="margin-top:12px">Chaque détail est dans le dossier technique complet, remis lors d’un pilote. Les pages restent ouvertes à qui veut approfondir dès maintenant :</p>
+      <div class="depth-links"><a href="../overview/index.fr.html">La chaîne, de bout en bout</a><a href="../capability-matrix/index.fr.html">Chaque capacité, avec son témoin</a><a href="../topologies/index.fr.html">Topologies qualifiées</a><a href="../measure-runtime/index.fr.html">La mesure en production</a><a href="../verify/index.fr.html">Les commandes de vérification</a></div>
+    </details>
+    <div class="cta-row"><a class="btn primary" href="https://neomundi.io/fr/contact/?demande=preuve-audit">Discuter d’un pilote →</a><a class="btn ghost" href="https://controltower.neomundi.io/welcome">Créer un compte</a></div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="hr"></div>
+    <p><a href="https://neomundi.io/fr/">neomundi.io</a> · <a href="https://controltower.neomundi.io/welcome">Créer un compte</a></p>
+    <p class="small">NeoMundi Evidence Gateway. Un Evidence Pack ne constitue ni une certification, ni une déclaration de conformité, ni un avis juridique.</p>
+  </div>
+</footer>
+
+<script>window.NEOMUNDI_LANG = "fr";</script>
+<script src="../assets/site.js"></script>
+<script src="../assets/i18n.js"></script>
+<script>
+initLanguageBanner({en: "index.html", fr: "index.fr.html", es: "index.es.html"});
+document.getElementById("lang-en-link").onclick=function(){try{localStorage.setItem("neomundi-lang","en");}catch(e){}};
+document.getElementById("lang-es-link").onclick=function(){try{localStorage.setItem("neomundi-lang","es");}catch(e){}};
+</script>
+</body>
+</html>
