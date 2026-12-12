@@ -6,9 +6,9 @@
 
 Vérifiez indépendamment l’intégrité des mesures et des archives prises en charge.
 
-[![Ouvrir la démonstration Evidence Pack](https://img.shields.io/static/v1?label=Evidence%20Pack&message=Voir%20la%20d%C3%A9monstration&color=a16207&style=flat)](https://neomundi-io.github.io/neomundi-evidence-gateway/demo/)
+[![Vérifier une preuve](https://img.shields.io/static/v1?label=Evidence&message=V%C3%A9rifier%20une%20preuve&color=a16207&style=flat)](#vérifier-une-preuve-en-trois-commandes)
 
-[Télécharger et vérifier](https://neomundi-io.github.io/neomundi-evidence-gateway/demo/#verify) · [Installer le vérificateur](#installer-le-vérificateur-public) · [Limites des vérifications](references/LIMITS.md)
+[Installer le vérificateur](#installer-le-vérificateur-public) · [Limites des vérifications](references/LIMITS.md)
 
 [![Version du vérificateur / Verifier version on PyPI](https://img.shields.io/pypi/v/neomundi-evidence-verify?style=flat-square&label=PyPI)](https://pypi.org/project/neomundi-evidence-verify/) · [Essayer l’API · 500 observations offertes](https://controltower.neomundi.io/welcome)
 
