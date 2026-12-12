@@ -46,6 +46,8 @@ Preserve and verify the integrity of evidence derived from instrumented executio
 **Simple experience.**  
 **Verifiable evidence.**
 
+[Try the measurement API](https://controltower.neomundi.io/welcome)
+
 </div>
 
 ---
