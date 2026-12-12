@@ -4,47 +4,13 @@
 
 # NeoMundi Evidence
 
-**Connectez votre infrastructure IA existante.**  
-**Mesurez le comportement des IA en continu.**  
-**Générez des preuves vérifiables à la demande.**
+Vérifiez indépendamment l’intégrité des mesures et des archives prises en charge.
 
-**[→ Portail documentaire et technique de NeoMundi](https://neomundi-io.github.io/neomundi-evidence-gateway/)** — destiné principalement aux DSI, CTO, architectes et équipes techniques souhaitant explorer l'infrastructure, les capacités, les configurations qualifiées, la couverture réglementaire et les modalités d'intégration de NeoMundi.
+[![Ouvrir la démonstration Evidence Pack](https://img.shields.io/static/v1?label=Evidence%20Pack&message=Voir%20la%20d%C3%A9monstration&color=a16207&style=flat)](https://neomundi-io.github.io/neomundi-evidence-gateway/demo/)
 
-**Des opérations IA aux preuves vérifiables.**
+[Télécharger et vérifier](https://neomundi-io.github.io/neomundi-evidence-gateway/demo/#verify) · [Installer le vérificateur](#installer-le-vérificateur-public) · [Limites des vérifications](references/LIMITS.md)
 
-Le Gateway Evidence permet la vérification indépendante des enregistrements de mesure et des archives pris en charge. Cette couche soutient l'approche Evidence Packs, en commençant par la documentation EU AI Act ; elle ne génère pas les dossiers et ne juge pas la conformité.
-
-**Un résultat d'IA est contesté. Pouvez-vous prouver ce qui s'est passé ?**
-
-Conservez et vérifiez l'intégrité des preuves issues des exécutions instrumentées. La vérification établit l'intégrité des enregistrements, et non la vérité factuelle d'une réponse d'IA.
-
-**INSTALL → TRACE → MEASURE → VERIFY → ACT**
-
-[Architecture produit](https://github.com/neomundi-io/.github/blob/main/docs/PRODUCT_ARCHITECTURE.md) · [Audit des capacités](https://github.com/neomundi-io/.github/blob/main/docs/V2_FUNCTIONAL_AUDIT_2026-11-15.md) · [Tous les composants](https://github.com/orgs/neomundi-io/repositories)
-
-### Donnez à vos clients et auditeurs des preuves à vérifier, pas des affirmations à croire.
-
-[![Evidence Pack EU AI Act](https://img.shields.io/badge/EU_AI_Act-d%C3%A9monstration_Evidence_Pack-D4A545?style=flat-square)](https://neomundi-io.github.io/neomundi-evidence-gateway/demo/) [![Démonstration interactive](https://img.shields.io/badge/D%C3%A9monstration_interactive-248_observations_r%C3%A9elles-2563eb?style=flat-square)](https://neomundi-io.github.io/neomundi-evidence-gateway/demo/) [![Vérificateur indépendant](https://img.shields.io/badge/V%C3%A9rificateur_ind%C3%A9pendant-public-0f766e?style=flat-square)](verifier/README.fr.md)
-
-[![PyPI](https://img.shields.io/pypi/v/neomundi-evidence-verify?style=flat-square&label=PyPI&color=0f766e)](https://pypi.org/project/neomundi-evidence-verify/) [![Statut](https://img.shields.io/badge/Statut-exp%C3%A9rimental-a16207?style=flat-square)](#maturité--à-lire-avant-de-citer-quoi-que-ce-soit) [![Dépendances](https://img.shields.io/badge/D%C3%A9pendances-stdlib_Python-0f766e?style=flat-square)](#prérequis) [![Licence](https://img.shields.io/badge/Licence-Apache_2.0-0f766e?style=flat-square)](LICENSE)
-
-**Mesure → Station → Evidence → Gateway**
-
-[![Mesure](https://img.shields.io/badge/Mesure-Mesurer-2563eb?style=flat-square)](https://github.com/neomundi-io/neomundi-runtime-measurement)
-[![Intégrations](https://img.shields.io/badge/Int%C3%A9grations-Catalogue-7c3aed?style=flat-square)](https://github.com/neomundi-io/neomundi-integrations)
-[![Station](https://img.shields.io/badge/Station-Observer-0f766e?style=flat-square)](https://github.com/neomundi-io/neomundi-station-public)
-[![Evidence](https://img.shields.io/badge/Evidence-Vérifier-D4A545?style=flat-square)](verifier/README.fr.md)
-[![Gateway](https://img.shields.io/badge/Gateway-Intégrer-475569?style=flat-square)](https://github.com/neomundi-io/neomundi-evidence-gateway)
-
-**[Installer le vérificateur](#installer-le-vérificateur-public)** · **[Reproduire les contrôles](#vérifier-une-preuve-en-trois-commandes)** · **[Limites des vérifications](references/LIMITS.md)**
-
-**[neomundi.io](https://neomundi.io/)**
-
-**Une technologie sophistiquée.**  
-**Une expérience simple.**  
-**Des preuves vérifiables.**
-
-[Essayer l’API de mesure](https://controltower.neomundi.io/welcome)
+[![Version du vérificateur / Verifier version on PyPI](https://img.shields.io/pypi/v/neomundi-evidence-verify?style=flat-square&label=PyPI)](https://pypi.org/project/neomundi-evidence-verify/) · [Essayer l’API · 500 observations offertes](https://controltower.neomundi.io/welcome)
 
 </div>
 
