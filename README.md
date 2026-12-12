@@ -6,9 +6,9 @@
 
 Independently verify the integrity of supported measurement records and archives.
 
-[![Open the Evidence Pack demo](https://img.shields.io/static/v1?label=Evidence%20Pack&message=Open%20the%20demo&color=a16207&style=flat)](https://neomundi-io.github.io/neomundi-evidence-gateway/demo/)
+[![Verify evidence](https://img.shields.io/static/v1?label=Evidence&message=Verify%20evidence&color=a16207&style=flat)](#verify-a-proof-in-three-commands)
 
-[Download and verify](https://neomundi-io.github.io/neomundi-evidence-gateway/demo/#verify) · [Install the verifier](#install-the-public-verifier) · [Verification limits](references/LIMITS.md)
+[Install the verifier](#install-the-public-verifier) · [Verification limits](references/LIMITS.md)
 
 [![Version du vérificateur / Verifier version on PyPI](https://img.shields.io/pypi/v/neomundi-evidence-verify?style=flat-square&label=PyPI)](https://pypi.org/project/neomundi-evidence-verify/) · [Try the API · 500 free observations](https://controltower.neomundi.io/welcome)
 
