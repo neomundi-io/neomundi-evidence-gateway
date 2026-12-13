@@ -12,7 +12,7 @@
 <header>
   <div class="wrap bar">
     <a class="brand" href="https://neomundi.io/es/" title="Volver al sitio de NeoMundi">Neo<span>Mundi</span></a>
-    <nav><a href="../index.es.html">El dossier</a><a href="../demo/index.html" title="Comprender · Evidence Pack EU AI Act">Comprender</a><a href="../evaluate/index.es.html">Evaluar</a><a href="../integrate/index.es.html">Integrar</a><a href="../security/index.es.html">Seguridad y jurídico</a><span class="bar-lang"><a href="index.html" id="lang-en-link">EN</a> · <a href="index.fr.html" id="lang-fr-link">FR</a> · <a href="index.es.html" class="on" aria-current="true">ES</a></span>
+    <nav><a href="../index.es.html">El dossier</a><a href="../evaluate/index.es.html">Evaluar</a><a href="../integrate/index.es.html">Integrar</a><a href="../security/index.es.html">Seguridad y jurídico</a><span class="bar-lang"><a href="index.html" id="lang-en-link">EN</a> · <a href="index.fr.html" id="lang-fr-link">FR</a> · <a href="index.es.html" class="on" aria-current="true">ES</a></span>
     </nav>
   </div>
 </header>
@@ -31,6 +31,20 @@
       <a class="btn primary" href="https://pypi.org/project/neomundi-evidence-verify/">pip install neomundi-evidence-verify →</a>
       <a class="btn ghost" href="https://github.com/neomundi-io/neomundi-evidence-gateway/tree/main/verifier">Leer el código fuente →</a>
     </div>
+  </div>
+
+  <div class="note">
+    <h2>Qué establece cada comprobación</h2>
+    <dl>
+      <dt>Integridad</dt>
+      <dd>El archivo coincide con la huella publicada. Esta comprobación por sí sola no establece su origen.</dd>
+      <dt>Autenticidad</dt>
+      <dd>Una firma válida vincula el contenido firmado con la clave identificada.</dd>
+      <dt>Procedencia</dt>
+      <dd>El registro indica el origen y la versión declarados de la medición.</dd>
+      <dt>Cobertura normativa</dt>
+      <dd>La tabla indica las pruebas técnicas disponibles para cada requisito. No expresa un porcentaje de cumplimiento.</dd>
+    </dl>
   </div>
 
   <div class="grid g2" style="margin-bottom:var(--s7)">
@@ -82,11 +96,7 @@ echo $?
   </div>
 
   <div class="note" style="border-left-color:var(--muted)">
-    <p><b>Verificar específicamente el Evidence Pack publicado.</b>
-       <a href="../evidence-packs/index.es.html">Consultar y descargar un expediente de pruebas EU AI Act</a> para los
-       archivos reales, o directamente el
-       <a href="https://neomundi-io.github.io/neomundi-evidence-gateway/demo/#verify">verificador en el navegador</a>
-       en la página de demostración.</p>
+    <p><a href="../evidence-packs/index.es.html">Consultar el Evidence Pack del Reglamento de IA de la UE →</a></p>
   </div>
 
 </div>

@@ -36,7 +36,9 @@ import zipfile
 from pathlib import Path
 
 RACINE = Path(__file__).resolve().parent.parent
-DEMO = RACINE / "docs" / "demo"
+DOCS = RACINE / "docs"
+DEMO = DOCS / "demo"
+PACK = DOCS / "evidence-packs"
 
 BILAN: list[tuple[str, str, str]] = []
 
@@ -122,11 +124,20 @@ def controle_aucun_fichier_sans_empreinte() -> None:
 
 
 def controle_liens() -> None:
-    html = (DEMO / "index.html").read_text(encoding="utf-8")
-    morts = [c for c in set(re.findall(r'(?:href|src)="((?:data|artifacts)/[^"]+)"', html))
-             if not (DEMO / c).is_file()]
-    _dire("FAIL" if morts else "PASS",
-          "aucun lien de telechargement ne pointe dans le vide", f"{morts}" if morts else "")
+    attendus = {
+        f"../demo/{entree['file']}" for entree in _manifeste()["files"]
+        if entree["file"].startswith("artifacts/")
+    }
+    fautes = []
+    for nom in ("index.html", "index.fr.html", "index.es.html"):
+        html = (PACK / nom).read_text(encoding="utf-8")
+        liens = set(re.findall(r'href="(\.\./demo/artifacts/[^"]+)"', html))
+        fautes.extend(f"{nom} : lien absent {lien}" for lien in sorted(attendus - liens))
+        fautes.extend(f"{nom} : fichier absent {lien}" for lien in sorted(liens)
+                      if not (PACK / lien).is_file())
+    _dire("FAIL" if fautes else "PASS",
+          "les trois pages du pack donnent acces aux artefacts publies",
+          "; ".join(fautes))
 
 
 def controle_aucun_verdict_de_conformite() -> None:
@@ -136,7 +147,11 @@ def controle_aucun_verdict_de_conformite() -> None:
     est une denegation, et elle doit rester : un controle par sous-chaine la
     prendrait pour la faute qu elle previent.
     """
-    html = (DEMO / "index.html").read_text(encoding="utf-8").lower()
+    html = " ".join(
+        (DOCS / rubrique / "index.html").read_text(encoding="utf-8")
+        for rubrique in ("evidence-packs", "evidence-coverage", "verify")
+    ).lower()
+    html = " ".join(html.split())
     negations = ("not ", "never ", "no ", "n't ")
     fautes = []
     for interdit in ("is compliant", "fully compliant", "compliance achieved",
@@ -159,24 +174,22 @@ def controle_aucun_verdict_de_conformite() -> None:
 
 
 def controle_observations_historiques() -> None:
-    html = (DEMO / "index.html").read_text(encoding="utf-8").lower()
-    absentes = [p for p in ("historical observations, not a live feed",
-                            "nothing on this page is being measured right now")
-                if p not in html]
+    html = " ".join((PACK / "index.html").read_text(encoding="utf-8").lower().split())
+    absentes = [p for p in ("observations are historical", "not a live feed") if p not in html]
     _dire("FAIL" if absentes else "PASS",
           "le corpus est declare HISTORIQUE, jamais en direct",
           f"{absentes}" if absentes else "")
 
 
 def controle_quatre_notions() -> None:
-    html = (DEMO / "index.html").read_text(encoding="utf-8")
+    html = (DOCS / "verify" / "index.html").read_text(encoding="utf-8")
     manquantes = [n for n in ("Integrity", "Authenticity", "Provenance",
-                              "Regulatory coverage") if f">{n}<" not in html]
-    denegations = [d for d in ("It establishes no origin", "It is not a compliance rate")
-                   if d not in html]
-    _dire("FAIL" if (manquantes or denegations) else "PASS",
-          "les quatre notions sont separees, avec ce qu elles n etablissent PAS",
-          f"{manquantes + denegations}" if (manquantes or denegations) else "")
+                              "Regulatory coverage") if f"<dt>{n}</dt>" not in html]
+    limites = [d for d in ("does not establish its origin", "is not a compliance rate")
+               if d not in html]
+    _dire("FAIL" if (manquantes or limites) else "PASS",
+          "les quatre notions sont distinguees dans le chapitre de verification",
+          f"{manquantes + limites}" if (manquantes or limites) else "")
 
 
 def controle_aucun_secret() -> None:
@@ -276,34 +289,20 @@ def controle_balayage_113_synchronise() -> None:
     )
 
 
-def controle_aucun_niveau_abrege_a_l_envers() -> None:
-    """🔴 Le defaut que ce controle fige, et qui etait EN LIGNE.
-
-    La colonne « v1 » abregeait chaque niveau par son premier mot. Donc
-    `evidence_missing` s affichait « evidence » -- une pastille qui se lit
-    comme une preuve PRESENTE, soit l inverse exact de ce qu elle dit -- et
-    `not_covered` s affichait « not », qui ne dit rien du tout.
-
-    Une absence qui ressemble a une presence : c est la faute que tout ce
-    produit existe pour empecher, et elle etait dans son propre affichage.
-    """
-    html = (DEMO / "index.html").read_text(encoding="utf-8")
-    fautes = []
-    if 'split(" ")[0]' in html:
-        fautes.append("un niveau est encore abrege par son premier mot")
-    for niveau, attendu in (("evidence_missing", "missing"),
-                            ("not_covered", "not covered"),
-                            ("not_assessable", "not assessable"),
-                            ("partially_documented", "partial"),
-                            ("documented_by_measurement", "documented")):
-        if f'{niveau}:"{attendu}"' not in html:
-            fautes.append(f"{niveau} n a pas la forme courte « {attendu} »")
-    for piege in ('"evidence"', '"not"'):
-        if f"_missing:{piege}" in html or f"_covered:{piege}" in html:
-            fautes.append(f"forme courte inversible : {piege}")
-    _dire("FAIL" if fautes else "PASS",
-          "aucun niveau de couverture n est abrege a l envers",
-          f"{fautes}" if fautes else "5 formes courtes, aucune inversible")
+def controle_libelles_couverture() -> None:
+    """Les niveaux negatifs gardent leur sens dans le tableau du dossier."""
+    html = (DOCS / "evidence-coverage" / "index.html").read_text(encoding="utf-8")
+    labels = re.search(r"const LEVEL_LABEL = \{([^}]*)\}", html)
+    publies = dict(re.findall(r'(\w+):\s*"([^"]+)"', labels[1])) if labels else {}
+    attendus = {
+        "documented_by_measurement": "Documented",
+        "partially_documented": "Partially documented",
+        "not_covered": "Not covered",
+        "not_assessable": "Not assessable",
+    }
+    _dire("FAIL" if publies != attendus else "PASS",
+          "les niveaux de couverture du dossier portent leur libelle complet",
+          f"{publies}" if publies != attendus else "")
 
 
 #: Le document qui leve une classification. Son absence VERROUILLE la
@@ -480,7 +479,7 @@ def main() -> int:
     controle_projection()
     controle_couverture()
     controle_balayage_113_synchronise()
-    controle_aucun_niveau_abrege_a_l_envers()
+    controle_libelles_couverture()
     controle_autorisation_de_publication()
     controle_archive_publiee()
 

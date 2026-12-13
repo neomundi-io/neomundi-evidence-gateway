@@ -18,9 +18,9 @@ Prove that an AI measurement record is authentic and unaltered — offline, in o
 
 **Already running LangChain, LiteLLM, MLflow, OpenTelemetry, Langfuse, Google ADK, the OpenAI Agents SDK or the Microsoft Agent Framework?** The observations this page is about can be produced from the hook your framework already gives you — published packages, each with an evidence level computed from a committed proof: **[integration library](https://github.com/neomundi-io/neomundi-integrations)**.
 
-## EU AI Act Evidence Pack — the public demonstration
+## EU AI Act Evidence Pack
 
-**[Open the interactive demonstration (248 real observations) →](https://neomundi-io.github.io/neomundi-evidence-gateway/demo/)** · **[Download & verify →](https://neomundi-io.github.io/neomundi-evidence-gateway/demo/#verify)**
+**[Enterprise evaluation](https://neomundi-io.github.io/neomundi-evidence-gateway/index.html)** · **[Download the files](https://neomundi-io.github.io/neomundi-evidence-gateway/evidence-packs/index.html#downloads)**
 
 A real Evidence Pack, built from **248 instrumented observations** of dossier
 `eu-ai-act-v1-2026-11`, measured under measurement version `3.5.0` and mapped
@@ -40,7 +40,7 @@ the instructions to check it are all public.
 | # | Route | Proves | Result, measured 2026-11-29 |
 | --- | --- | --- | --- |
 | 1 | `sha256sum -c checksums.sha256` inside the archive | the members are internally consistent | 🟢 6/6 OK |
-| 2 | the SHA-256 published on the demonstration page | the bytes you hold are the bytes published | 🟢 catches both a naive alteration and a coherent rewrite |
+| 2 | [SHA-256 · published manifest](https://neomundi-io.github.io/neomundi-evidence-gateway/demo/data/manifest.json) | the bytes you hold are the bytes published | 🟢 catches both a naive alteration and a coherent rewrite |
 | 3 | `GET /v1/rgc/verify/{request_id}` — **no key, no account** | the record was emitted by this instrument and is unaltered | 🟢 `valid`, `payload_hash_match`, `signature_valid`, `key_id neomundi-rgc-2026-01` |
 | 4 | `neomundi-evidence verify <archive.zip>` | the integrity and signature of each of the 248 items | 🟢 248/248 signatures verified with `0.4.2` — [commands below](#verify-the-eu-ai-act-evidence-pack) |
 
