@@ -18,9 +18,9 @@ Prouvez qu’un enregistrement de mesure IA est authentique et inaltéré — ho
 
 **Vous utilisez déjà LangChain, LiteLLM, MLflow, OpenTelemetry, Langfuse, Google ADK, le SDK OpenAI Agents ou le Microsoft Agent Framework ?** Les observations dont parle cette page peuvent être produites depuis le point d'accroche que votre framework vous donne déjà — des paquets publiés, chacun avec un niveau de preuve calculé depuis une preuve versionnée : **[bibliothèque d'intégrations](https://github.com/neomundi-io/neomundi-integrations)**.
 
-## Evidence Pack EU AI Act — la démonstration publique
+## Evidence Pack EU AI Act
 
-**[Ouvrir la démonstration interactive (248 observations réelles) →](https://neomundi-io.github.io/neomundi-evidence-gateway/demo/)** · **[Télécharger et vérifier →](https://neomundi-io.github.io/neomundi-evidence-gateway/demo/#verify)**
+**[Le dossier](https://neomundi-io.github.io/neomundi-evidence-gateway/index.fr.html)** · **[Télécharger les pièces](https://neomundi-io.github.io/neomundi-evidence-gateway/evidence-packs/index.fr.html#downloads)**
 
 Un Evidence Pack réel, bâti sur **248 observations instrumentées** du dossier
 `eu-ai-act-v1-2026-11`, mesurées en version de mesure `3.5.0` et mises en
@@ -40,7 +40,7 @@ facturé : le dossier, son manifeste et de quoi le contrôler sont publics.
 | # | Voie | Prouve | Résultat, mesuré le 2026-11-29 |
 | --- | --- | --- | --- |
 | 1 | `sha256sum -c checksums.sha256` dans l'archive | la cohérence interne des membres | 🟢 6/6 OK |
-| 2 | le SHA-256 publié sur la page de démonstration | que les octets que vous détenez sont ceux publiés | 🟢 détecte une altération naïve comme une réécriture cohérente |
+| 2 | [SHA-256 · manifeste publié](https://neomundi-io.github.io/neomundi-evidence-gateway/demo/data/manifest.json) | que les octets que vous détenez sont ceux publiés | 🟢 détecte une altération naïve comme une réécriture cohérente |
 | 3 | `GET /v1/rgc/verify/{request_id}` — **sans clé, sans compte** | que l'enregistrement a été émis par cet instrument et n'a pas été altéré | 🟢 `valid`, `payload_hash_match`, `signature_valid`, `key_id neomundi-rgc-2026-01` |
 | 4 | `neomundi-evidence verify <archive.zip>` | l'intégrité et la signature de chacun des 248 éléments | 🟢 248/248 signatures vérifiées avec `0.4.2` — [commandes ci-dessous](#vérifier-levidence-pack-eu-ai-act) |
 
