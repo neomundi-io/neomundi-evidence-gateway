@@ -1,21 +1,4 @@
-"""Chaque page EN a son jumeau FR, chaque jumeau porte le selecteur de
-langue et declare la bonne langue au mecanisme partage, et aucune
-evolution future ne peut faire diverger les deux silencieusement.
-
-CE QUE CE FICHIER VERROUILLE
-
-La refonte bilingue du 2026-12-04 a ajoute onze fichiers index.fr.html
-(accueil + neuf rubriques + demo), chacun cote a cote avec son jumeau EN
-existant. La phase espagnole du 2026-12-06 ajoute index.es.html pour
-l accueil et les neuf rubriques documentaires SEULEMENT -- demo reste
-bilingue EN/FR par decision du brief, et n a donc aucun jumeau ES. Ce
-controle n a pas vocation a comparer le TEXTE -- un humain relit la
-traduction -- mais verrouille la STRUCTURE : chaque jumeau attendu existe,
-toutes les langues d une meme page portent le MEME selecteur (a trois
-branches pour les dix pages du hub, a deux pour demo), chaque page FR/ES
-declare la bonne NEOMUNDI_LANG, et toute page qui charge i18n.js avec un
-chemin relatif pointe vers un assets/i18n/ qui existe reellement a ce
-chemin.
+"""Verifie les pages EN/FR/ES du dossier et les anciens liens de demo.
 
     python tests/test_i18n_pages.py
 """
@@ -30,7 +13,7 @@ from pathlib import Path
 RACINE = Path(__file__).resolve().parent.parent
 DOCS = RACINE / "docs"
 
-# Hub : accueil + neuf rubriques documentaires, trilingues EN/FR/ES.
+# Accueil et chapitres du dossier, en anglais, francais et espagnol.
 TRIPLES = [
     ("index.html", "index.fr.html", "index.es.html"),
     ("overview/index.html", "overview/index.fr.html", "overview/index.es.html"),
@@ -42,17 +25,12 @@ TRIPLES = [
     ("measure-runtime/index.html", "measure-runtime/index.fr.html", "measure-runtime/index.es.html"),
     ("connectors/index.html", "connectors/index.fr.html", "connectors/index.es.html"),
     ("quickstart/index.html", "quickstart/index.fr.html", "quickstart/index.es.html"),
+    ("evaluate/index.html", "evaluate/index.fr.html", "evaluate/index.es.html"),
+    ("integrate/index.html", "integrate/index.fr.html", "integrate/index.es.html"),
+    ("security/index.html", "security/index.fr.html", "security/index.es.html"),
 ]
 
-# Demo : bilingue EN/FR seulement -- hors perimetre de la traduction espagnole
-# du Gateway (le brief ne nomme que l accueil et les neuf rubriques).
-PAIRES_BILINGUES = [
-    ("demo/index.html", "demo/index.fr.html"),
-]
-
-# Toutes les paires EN/FR, hub + demo confondus -- pour les controles qui
-# s appliquent a n importe quelle langue non anglaise.
-PAIRES = [(en, fr) for en, fr, _ in TRIPLES] + PAIRES_BILINGUES
+PAIRES = [(en, fr) for en, fr, _ in TRIPLES]
 
 BILAN: list[tuple[str, str, str]] = []
 
@@ -66,13 +44,13 @@ def controle_chaque_page_en_a_ses_jumeaux() -> None:
     manquants += [es for _, _, es in TRIPLES if not (DOCS / es).is_file()]
     nb_attendues = len(PAIRES) + len(TRIPLES)
     _dire("FAIL" if manquants else "PASS",
-          "chaque page EN du hub et de la demo a son jumeau FR, et les dix pages du hub ont aussi leur jumeau ES",
+          "chaque page du dossier a ses versions FR et ES",
           f"{manquants}" if manquants else f"{nb_attendues} jumeaux")
 
 
 def controle_selecteur_present_sur_toutes_les_langues() -> None:
     souci = []
-    toutes = [p for paire in PAIRES for p in paire] + [p for t in TRIPLES for p in t]
+    toutes = [p for triple in TRIPLES for p in triple]
     for rel in toutes:
         p = DOCS / rel
         if not p.is_file():
@@ -85,7 +63,7 @@ def controle_selecteur_present_sur_toutes_les_langues() -> None:
           "; ".join(souci) if souci else f"{len(toutes)} pages verifiees")
 
 
-def controle_selecteur_hub_a_trois_branches_demo_a_deux() -> None:
+def controle_selecteur_hub_a_trois_branches() -> None:
     souci = []
     for en, fr, es in TRIPLES:
         for rel in (en, fr, es):
@@ -95,17 +73,9 @@ def controle_selecteur_hub_a_trois_branches_demo_a_deux() -> None:
             t = p.read_text(encoding="utf-8")
             if 'id="lang-es-link"' not in t and '>ES<' not in t.split("bar-lang", 1)[-1][:160]:
                 souci.append(f"{rel} : le selecteur du hub n a pas sa troisieme branche ES")
-    for en, fr in PAIRES_BILINGUES:
-        for rel in (en, fr):
-            p = DOCS / rel
-            if not p.is_file():
-                continue
-            t = p.read_text(encoding="utf-8")
-            if 'id="lang-es-link"' in t:
-                souci.append(f"{rel} : demo est bilingue EN/FR par decision du brief -- pas de branche ES attendue")
     _dire("FAIL" if souci else "PASS",
-          "les dix pages du hub ont un selecteur a trois branches EN/FR/ES ; demo reste a deux, EN/FR",
-          "; ".join(souci) if souci else f"{len(TRIPLES)} pages hub + {len(PAIRES_BILINGUES)} page(s) demo verifiees")
+          "chaque chapitre du dossier propose les trois langues",
+          "; ".join(souci) if souci else f"{len(TRIPLES)} chapitres verifies")
 
 
 def controle_non_anglais_declare_sa_langue_avant_i18n_js() -> None:
@@ -117,7 +87,7 @@ def controle_non_anglais_declare_sa_langue_avant_i18n_js() -> None:
             continue
         t = p.read_text(encoding="utf-8")
         if "i18n.js" not in t:
-            continue  # demo EN/FR et les pages statiques le chargent toutes ; une absence serait prise plus bas
+            continue
         m_lang = re.search(rf'NEOMUNDI_LANG\s*=\s*"{lang}"', t)
         m_order = t.find('NEOMUNDI_LANG') if m_lang else -1
         m_script = t.find("i18n.js")
@@ -200,37 +170,36 @@ def controle_matrice_a_un_instantane_statique_canonique() -> None:
 
 def controle_dossier_est_une_seule_porte_d_entree_lisible() -> None:
     souci = []
-    pages = [p for triple in TRIPLES for p in triple]
-    for rel in pages:
+    for triple in TRIPLES[1:]:
+        for rel in triple:
+            t = (DOCS / rel).read_text(encoding="utf-8")
+            if t.count("READER_GUIDE_START") != 1 or "reader-guide" not in t:
+                souci.append(f"{rel} : chapeau lecteur absent ou duplique")
+    for rel in TRIPLES[0]:
         t = (DOCS / rel).read_text(encoding="utf-8")
-        if t.count("READER_GUIDE_START") != 1:
-            souci.append(f"{rel} : chapeau lecteur absent ou duplique")
-        for ancre in ("reader-guide", "Evidence Pack"):
-            if ancre not in t:
-                souci.append(f"{rel} : repere {ancre!r} absent")
-    for rel in ("index.html", "index.fr.html", "index.es.html"):
-        t = (DOCS / rel).read_text(encoding="utf-8")
-        if "demo/index" not in t or "dossier-journey" not in t:
-            souci.append(f"{rel} : la demonstration n est pas le premier chapitre visible du dossier")
-        if "Technical &amp; Documentation Portal</h1>" in t:
-            souci.append(f"{rel} : ancien portail technique encore presente comme porte d entree")
-        if t.count("HERO_DEMO_START") != 1 or t.find("HERO_DEMO_START") > t.find("READER_GUIDE_START"):
-            souci.append(f"{rel} : la demonstration n est pas mise en avant avant le chapeau du premier ecran")
-    for rel in ("demo/index.html", "demo/index.fr.html"):
-        t = (DOCS / rel).read_text(encoding="utf-8")
-        if "../index" not in t:
-            souci.append(f"{rel} : aucun retour explicite vers le dossier")
-        if t.count("SECTION_EXPLAINER_START") != 5:
-            souci.append(f"{rel} : {t.count('SECTION_EXPLAINER_START')} chapeaux de partie au lieu de 5")
+        for rubrique in ("evidence-packs", "integrate", "evaluate"):
+            if f'class="card link" href="{rubrique}/{rel}"' not in t:
+                souci.append(f"{rel} : pas d'acces direct vers {rubrique}")
+    for triple in TRIPLES:
+        for rel in triple:
+            t = (DOCS / rel).read_text(encoding="utf-8")
+            if re.search(r'href="(?:\.\./)?demo/(?:index[^"]*|#[^"]*|)"', t):
+                souci.append(f"{rel} : lien de navigation vers la demo retiree")
+    for rel in TRIPLES[0][:2]:
+        t = (DOCS / "demo" / rel).read_text(encoding="utf-8")
+        if f'<meta http-equiv="refresh" content="0; url=../{rel}">' not in t:
+            souci.append(f"demo/{rel} : redirection absente ou mauvaise langue")
+        if f'href="../{rel}"' not in t or "<script" in t:
+            souci.append(f"demo/{rel} : la page doit uniquement mener au dossier")
     _dire("FAIL" if souci else "PASS",
-          "le Gateway a une seule porte d entree, la demo est un chapitre et chaque partie annonce son utilite",
-          "; ".join(souci) if souci else "30 pages guidees + 5 parties expliquees dans chaque demo")
+          "l accueil donne trois acces directs et les anciens liens de demo menent au dossier",
+          "; ".join(souci) if souci else "trois accueils et deux redirections verifies")
 
 
 def main() -> int:
     controle_chaque_page_en_a_ses_jumeaux()
     controle_selecteur_present_sur_toutes_les_langues()
-    controle_selecteur_hub_a_trois_branches_demo_a_deux()
+    controle_selecteur_hub_a_trois_branches()
     controle_non_anglais_declare_sa_langue_avant_i18n_js()
     controle_base_i18n_pointe_vers_un_dictionnaire_reel()
     controle_matrice_a_un_amorcage_resilient()
