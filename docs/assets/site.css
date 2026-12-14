@@ -1,32 +1,9 @@
-/* Shared visual system for the NeoMundi public navigation hub.
-   Tokens and components extracted from docs/demo/index.html so every new
-   section matches the EU AI Act demo exactly -- one palette, not two.
-
-   2026-12-06 -- brand alignment with neomundi.io. The five colors below are
-   read VERBATIM from neomundi-v4/style.css (the theme's single source of
-   truth): navy, black, ivory, sand, orange, plus their two derived tokens
-   for text and non-text elements on a light surface. Nothing here is a
-   fresh choice -- it is the same five values, so the Gateway reads as the
-   same instrument as neomundi.io/fr/eu-ai-act/, not a cousin of it.
-
-   🔴 THE SAME CONTRAST RULE APPLIES HERE AS THERE: --orange fails contrast
-   on an ivory surface (2.14:1, measured on neomundi.io). --orange-ink is
-   for TEXT on light surfaces (4.93:1); --orange-line is for non-text
-   elements -- rules, borders, underlines (3.75:1, meets the 3:1 threshold
-   for non-text contrast). On a dark surface --orange itself is fine
-   (7.33:1) and carries text directly.
-
-   Typography: the three faces neomundi.io uses (Space Grotesk / Inter /
-   IBM Plex Mono) are self-hosted there as licensed woff2 files. Vendoring
-   those binaries into a repository that currently ships zero fonts would
-   be a new dependency this chantier does not introduce. The stacks below
-   name the same faces first -- a visitor who already has them (unlikely)
-   sees them -- and fall back to clean system equivalents everyone else
-   gets for free. Same intent, zero new files. */
+/* Shared theme for the NeoMundi enterprise dossier.
+   Forest surfaces pair with NeoMundi's warm neutrals and orange accent.
+   Light sections use dedicated accent colors for text and borders. */
 
 :root{
-  /* ---- Brand palette, read from neomundi-v4/style.css, 2026-12-06 ---- */
-  --nm-navy:#101722; --nm-navy-2:#18212E; --nm-navy-3:#1E2836;
+  /* ---- NeoMundi brand colors ---- */
   --nm-black:#191919;
   --nm-ivory:#F4EFE6; --nm-ivory-2:#EFE8DC;
   --nm-sand:#D4B58A;
@@ -34,12 +11,13 @@
   --nm-orange-ink:#A54F08;   /* text on light surfaces -- 4.93:1 */
   --nm-orange-line:#C35D09;  /* rules/borders on light surfaces -- 3.75:1 */
 
-  /* ---- Dark surface (unchanged shape, brand hexes) ---- */
-  --night:var(--nm-navy); --surface:var(--nm-navy-2); --surface-2:var(--nm-navy-3);
-  --line:#28374C; --line-soft:#1F2C3D;
-  --ink:var(--nm-ivory); --ink-2:var(--nm-sand); --muted:#8095B0;
+  /* ---- Forest surfaces ---- */
+  --night:#0D2018; --surface:#162C22; --surface-2:#20392C;
+  --forest-glow:#162E23;
+  --line:#385749; --line-soft:#294639; --field-line:#779385;
+  --ink:var(--nm-ivory); --ink-2:#DAD4C3; --muted:#B1C0B4;
   --accent:var(--nm-orange); --accent-soft:var(--nm-orange-lit); --accent-dim:rgba(245,138,50,.14);
-  --ok:#5BC98C; --warn:#E8B33D; --off:#6B7F99;
+  --ok:#70D39A; --warn:#E8B33D; --off:#C0CCC2;
 
   /* ---- Light surface -- "blanc et beige", new 2026-12-06 ----
      Same component classes, different surface: every .card, .note, table
@@ -60,13 +38,16 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
-  margin:0; background:var(--night); color:var(--ink);
+  margin:0;
+  background:radial-gradient(ellipse 66rem 33rem at 85% 0%, var(--forest-glow), transparent), var(--night);
+  color:var(--ink);
   font:16px/1.6 var(--font-body);
   -webkit-font-smoothing:antialiased;
 }
 .wrap{max-width:1140px;margin:0 auto;padding:0 var(--s5)}
 a{color:var(--accent-soft)}
 a:hover{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 code,.mono{font-family:var(--font-mono);font-size:.86em}
 
 /* ---------- light surface sections ----------
@@ -116,7 +97,7 @@ h1 u{text-decoration:none;border-bottom:4px solid var(--accent);padding-bottom:2
 .cta-row{display:flex;gap:var(--s3);flex-wrap:wrap;margin-top:var(--s5)}
 .btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-family:var(--font-display);font-weight:700;font-size:.9rem;
   padding:11px 18px;border-radius:var(--r-s);border:1px solid var(--line)}
-.btn.primary{background:var(--nm-orange);border-color:var(--nm-orange);color:var(--nm-navy)}
+.btn.primary{background:var(--nm-orange);border-color:var(--nm-orange);color:var(--night)}
 .btn.primary:hover{background:var(--nm-orange-lit);border-color:var(--nm-orange-lit)}
 [data-surface="light"] .btn.ghost{color:var(--light-ink);background:var(--light-surface);border-color:var(--light-line)}
 .btn.ghost{color:var(--ink);background:var(--surface)}
@@ -189,7 +170,7 @@ section:not([data-surface="light"]) .note{border-left-color:var(--accent)}
   max-width:100%;line-height:1.45}
 .p-ok{background:rgba(91,201,140,.13);color:var(--ok);border-color:rgba(91,201,140,.3)}
 .p-warn{background:rgba(232,179,61,.13);color:var(--warn);border-color:rgba(232,179,61,.3)}
-.p-off{background:rgba(107,127,153,.13);color:var(--off);border-color:rgba(107,127,153,.3)}
+.p-off{background:rgba(192,204,194,.13);color:var(--off);border-color:rgba(192,204,194,.3)}
 .p-acc{background:var(--accent-dim);color:var(--accent-soft);border-color:rgba(245,138,50,.32)}
 
 /* ---------- tables ---------- */
@@ -203,10 +184,10 @@ tbody tr:hover{background:rgba(245,138,50,.045)}
 /* ---------- controls ---------- */
 .ctrls{display:flex;gap:var(--s3);flex-wrap:wrap;margin-bottom:var(--s4);align-items:center}
 select,input[type=search],button{font:inherit;font-size:.86rem;color:var(--ink);
-  background:var(--surface-2);border:1px solid #39506E;border-radius:var(--r-s);padding:9px 12px}
+  background:var(--surface-2);border:1px solid var(--field-line);border-radius:var(--r-s);padding:9px 12px}
 button{cursor:pointer;font-family:var(--font-display);font-weight:700}
 button:hover{border-color:var(--accent);color:var(--accent-soft)}
-button.primary{background:var(--nm-orange);border-color:var(--nm-orange);color:var(--nm-navy)}
+button.primary{background:var(--nm-orange);border-color:var(--nm-orange);color:var(--night)}
 button.primary:hover{background:var(--nm-orange-lit);border-color:var(--nm-orange-lit)}
 label.lbl{display:block;margin-bottom:5px}
 
