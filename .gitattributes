@@ -3,6 +3,7 @@
 # l interpreteur. On force donc LF pour tout ce qui est texte.
 * text=auto eol=lf
 *.zip binary
+*.png binary
 
 # 🔴 Les artefacts de la demonstration publique portent une empreinte PUBLIEE
 # dans `docs/demo/data/manifest.json`. Toute normalisation de fin de ligne

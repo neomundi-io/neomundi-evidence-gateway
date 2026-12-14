@@ -376,7 +376,8 @@ jobs:
           # faux positif --
           # et les « corriger » casserait leur sha256, donc le manifeste
           # publie qui les annonce.
-          BINAIRES = (".zip", ".jws", ".ots", ".bin", ".lock", ".pdf")
+          # La signature du format PNG inclut elle aussi un CRLF.
+          BINAIRES = (".zip", ".jws", ".ots", ".bin", ".lock", ".pdf", ".png")
 
           # LE CAS QUE L EXTENSION NE SAIT PAS DIRE -- ajoute le 2026-11-30.
           #
