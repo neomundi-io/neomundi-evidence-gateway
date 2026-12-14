@@ -39,7 +39,8 @@
 html{scroll-behavior:smooth}
 body{
   margin:0;
-  background:radial-gradient(ellipse 66rem 33rem at 85% 0%, var(--forest-glow), transparent), var(--night);
+  min-height:100vh;
+  background:var(--night) radial-gradient(ellipse 66rem 33rem at 85% 0%, var(--forest-glow), transparent) no-repeat;
   color:var(--ink);
   font:16px/1.6 var(--font-body);
   -webkit-font-smoothing:antialiased;
