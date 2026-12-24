@@ -1,16 +1,6 @@
-// Shared bilingual mechanism for the public hub and the demonstration.
-//
-// Two layers, on purpose -- see references/ARCHITECTURE_I18N.md section 2.2:
-//   - static chrome (headings, nav, buttons, notes) is a SEPARATE, hand
-//     translated file per language (index.html / index.fr.html). This
-//     module carries none of that: zero risk to the already-validated
-//     English page.
-//   - prose pulled from JSON at render time (a topology's `perimetre`, a
-//     capability's `sait_faire`, a requirement's `method`) goes through
-//     `td()` below, backed by the ONE shared dictionary both languages read.
-//
-// Every page that sets `window.NEOMUNDI_LANG` before loading this script
-// gets the right half of the dictionary automatically.
+// The dossier serves separate EN/FR/ES pages. Static navigation is maintained
+// in tools/dossier_navigation.py. Text from JSON uses the shared dictionary
+// selected by window.NEOMUNDI_LANG before this script loads.
 
 const NEOMUNDI_LANG = window.NEOMUNDI_LANG === "fr" ? "fr"
   : window.NEOMUNDI_LANG === "es" ? "es"
@@ -60,9 +50,10 @@ function td(id, field, fallback) {
 // or a {en, fr, es} map (the hub's three-language pages). Keeping both
 // shapes means the demo's existing calls do not need to change.
 function initLanguageBanner(hrefs) {
+  let stored;
   try {
-    const stored = localStorage.getItem("neomundi-lang");
-    if (!stored || stored === NEOMUNDI_LANG) return;
+    stored = localStorage.getItem("neomundi-lang");
+    if (!["en", "fr", "es"].includes(stored) || stored === NEOMUNDI_LANG) return;
     if (sessionStorage.getItem("neomundi-lang-banner-dismissed")) return;
   } catch (e) {
     return; // localStorage unavailable (private mode, etc.) -- no banner, no harm.
@@ -86,14 +77,10 @@ function initLanguageBanner(hrefs) {
   const label = labels[otherLang] || labels.en;
   const bar = document.createElement("div");
   bar.setAttribute("role", "note");
-  bar.style.cssText = "position:sticky;top:0;z-index:50;background:#13263F;" +
-    "border-bottom:1px solid #1E3350;color:#E9EFF7;font-size:.85rem;" +
-    "padding:10px 24px;display:flex;gap:16px;align-items:center;justify-content:center";
-  bar.innerHTML = `<span>${label}</span>` +
-    `<a href="${otherLangHref}" style="color:#FFA559;font-weight:700;text-decoration:none">→</a>` +
-    `<button type="button" aria-label="Dismiss" style="margin-left:8px;background:none;` +
-    `border:1px solid #39506E;border-radius:6px;color:#AFC1D8;cursor:pointer;` +
-    `font-size:.8rem;padding:2px 8px">✕</button>`;
+  bar.className = "language-note";
+  const dismiss = { en: "Dismiss", fr: "Fermer", es: "Cerrar" };
+  bar.innerHTML = `<a href="${otherLangHref}" lang="${otherLang}">${label} →</a>` +
+    `<button type="button" aria-label="${dismiss[NEOMUNDI_LANG]}">✕</button>`;
   bar.querySelector("button").onclick = () => {
     bar.remove();
     try { sessionStorage.setItem("neomundi-lang-banner-dismissed", "1"); } catch (e) {}

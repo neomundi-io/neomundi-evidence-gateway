@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Evidence Packs — NeoMundi</title>
+<title>EU AI Act example · Enterprise dossier — NeoMundi</title>
 <meta name="description" content="Download, open and verify a real NeoMundi Evidence Pack — executive and detailed reports, manifest and attestation included.">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32.png">
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
@@ -11,22 +11,54 @@
 </head>
 <body>
 
+<!-- dossier-nav -->
+<a class="skip" href="#content">Skip to content</a>
 <header>
-  <div class="wrap bar">
-    <a class="brand" href="https://neomundi.io/" title="Back to the NeoMundi site">Neo<span>Mundi</span></a>
-    <nav><a href="../index.html">Enterprise evaluation</a><a href="../evaluate/index.html">Evaluate</a><a href="../integrate/index.html">Integrate</a><a href="../security/index.html">Security &amp; legal</a><span class="bar-lang"><a href="index.html" class="on" aria-current="true">EN</a> · <a href="index.fr.html" id="lang-fr-link">FR</a> · <a href="index.es.html" id="lang-es-link">ES</a></span>
-    </nav>
+  <div class="frame bar">
+    <a class="brand" href="https://neomundi.io/"><img src="../assets/favicon.svg" width="40" height="40" alt="">NeoMundi</a>
+    <a class="dossier-title" href="../index.html">Enterprise dossier</a>
+    <a class="contact" href="https://neomundi.io/contact-us/?demande=preuve-audit">Discuss a pilot ↗</a>
+    <nav class="bar-lang" aria-label="Language"><a id="lang-fr-link" href="index.fr.html" lang="fr" hreflang="fr">FR</a> <a id="lang-en-link" href="index.html" lang="en" hreflang="en" aria-current="true">EN</a> <a id="lang-es-link" href="index.es.html" lang="es" hreflang="es">ES</a></nav>
   </div>
 </header>
-
-<main>
+<nav class="frame crumb" aria-label="Breadcrumb"><a href="https://neomundi.io/">NeoMundi</a> <span aria-hidden="true">›</span> <a href="../index.html">Enterprise dossier</a> <span aria-hidden="true">›</span> <span aria-current="page">EU AI Act example</span></nav>
+<div class="frame layout">
+  <aside>
+    <button type="button" class="menu-toggle" hidden aria-controls="contents" aria-expanded="false">Contents</button>
+    <nav id="contents" aria-label="Contents">
+      <p class="nav-label">Contents</p>
+      <a href="../index.html">Introduction</a>
+      <details><summary>Evaluate NeoMundi</summary>
+        <a href="../evaluate/index.html">Evaluation criteria</a>
+        <a href="../overview/index.html">How it works</a>
+        <a href="../capability-matrix/index.html">Capabilities and limits</a>
+        <a href="../topologies/index.html">Tested architectures</a>
+      </details>
+      <details><summary>Integrate NeoMundi</summary>
+        <a href="../integrate/index.html">Integration steps</a>
+        <a href="../quickstart/index.html">First measurement</a>
+        <a href="../connectors/index.html">Connectors</a>
+        <a href="../measure-runtime/index.html">Production measurement</a>
+      </details>
+      <details><summary>Security and data</summary>
+        <a href="../security/index.html">Data and legal matters</a>
+        <a href="../evidence-coverage/index.html">Regulatory coverage</a>
+      </details>
+      <p class="nav-label">Evidence and verification</p>
+      <a href="../evidence-packs/index.html" aria-current="page">EU AI Act example</a>
+      <a href="../verify/index.html">Verify evidence</a>
+    </nav>
+  </aside>
+<!-- /dossier-nav -->
+<main id="content" tabindex="-1">
 <div class="wrap">
 
   <div class="hero compact">
-    <div class="kicker">05 · Evidence Packs</div>
-    <h1 class="sm">A real Evidence Pack, <u>not a mockup</u></h1>
-    <!-- READER_GUIDE_START --><div class="reader-guide" aria-label="What you will discover"><div><span>What you will discover</span><p>The concrete contents of an Evidence Pack: files, reports, manifest and verifiable elements.</p></div><div><span>Why it matters</span><p>You see the delivered object, not a marketing promise.</p></div><div><span>At the end, you will know</span><p>Know what can be downloaded, reviewed and shared with a third party.</p></div><div><span>Who this is for</span><p>First-time reader, decision-maker, audit, CIO and CTO.</p></div></div><!-- READER_GUIDE_END -->
+    <h1 class="sm">EU AI Act example</h1>
     <p class="lede">Review the reports, archive and attestation of the EU AI Act Evidence Pack published in November 2026.</p>
+    <details class="reader"><summary>Reading guide</summary>
+      <!-- READER_GUIDE_START --><div class="reader-guide" aria-label="What you will discover"><div><span>What you will discover</span><p>The concrete contents of an Evidence Pack: files, reports, manifest and verifiable elements.</p></div><div><span>Why it matters</span><p>You see the delivered object, not a marketing promise.</p></div><div><span>At the end, you will know</span><p>Know what can be downloaded, reviewed and shared with a third party.</p></div><div><span>Who this is for</span><p>First-time reader, decision-maker, audit, CIO and CTO.</p></div></div><!-- READER_GUIDE_END -->
+    </details>
   </div>
 
   <div class="card" style="margin-bottom:var(--s6)">
@@ -38,26 +70,26 @@
       <code>3.5.0</code>. No account, no API key, no billed call to view it.
     </p>
     <div class="cta-row">
-      <a class="btn primary" href="#downloads">Download the files</a>
-      <a class="btn ghost" href="../verify/">Verify this pack →</a>
+      <a class="btn primary" href="#downloads">Explore the evidence</a>
+      <a class="btn ghost" href="../verify/">Verify this evidence →</a>
     </div>
   </div>
 
-  <div id="downloads" class="grid g2" style="margin-bottom:var(--s7)">
-    <a class="card link" href="../demo/artifacts/evidence-pack-248-original.zip">
-      <div class="lbl">Download</div>
-      <h3 class="hd">Original Evidence Pack (.zip)</h3>
-      <p class="small">The signed archive itself, unmodified, with its detached attestation alongside it.</p>
-    </a>
+  <div id="downloads" tabindex="-1" class="grid g2" style="margin-bottom:var(--s7)">
     <a class="card link" href="../demo/artifacts/executive-report.pdf">
       <div class="lbl">Download</div>
-      <h3 class="hd">Executive report (PDF)</h3>
+      <h3 class="hd">Executive report (PDF in French)</h3>
       <p class="small">Executive report from the 29 November 2026 replay. The recalculation documents 10 of 30 requirements in part. The original ZIP records 5 of 30. The PDF is a separate download with its own public checksum. The signature covers the ZIP.</p>
     </a>
     <a class="card link" href="../demo/artifacts/detailed-evidence-report.pdf">
       <div class="lbl">Download</div>
-      <h3 class="hd">Detailed evidence report (PDF)</h3>
+      <h3 class="hd">Detailed evidence report (PDF in French)</h3>
       <p class="small">Requirement by requirement, the full method and limits behind each coverage level.</p>
+    </a>
+    <a class="card link" href="../demo/artifacts/evidence-pack-248-original.zip">
+      <div class="lbl">Download</div>
+      <h3 class="hd">Original Evidence Pack (.zip)</h3>
+      <p class="small">The signed archive itself, unmodified, with its detached attestation alongside it.</p>
     </a>
     <a class="card link" href="../demo/artifacts/evidence-pack-248-original.zip.jws">
       <div class="lbl">Download</div>
@@ -73,23 +105,31 @@
        attests issuance and integrity, never veracity.</p>
   </div>
 
+  <details class="reader"><summary>File notes</summary>
+    <p class="note"><b>Why does the verifier say “schema unknown”?</b>
+      Version <code>0.2.1</code> rejected this archive. Version <code>0.4.2</code>,
+      released on <time datetime="2026-11-30">30 November 2026</time>, supports
+      the format. Run <code>neomundi-evidence --version</code> to check your version.</p>
   <div class="note" style="border-left-color:var(--muted)">
     <p><b>More referentials, same mechanism.</b> This architecture is built so
        a second Evidence Pack — a different referential, a different pilot —
        slots into the same catalog without a new engine. None exists yet;
        this page will list it here, generated, the day one does.</p>
   </div>
+  </details>
 
 </div>
 </main>
+</div>
 
 <footer>
   <div class="wrap">
     <div class="hr"></div>
-    <p><a href="../evidence-coverage/">← Evidence Coverage</a> · <a href="../verify/">Verify →</a></p>
-    <p class="small"><a href="../index.html">&#8593; Technical &amp; Documentation Portal</a> &middot; <a href="https://neomundi.io/">neomundi.io</a></p>
+    <p><a href="../evidence-coverage/">← Regulatory coverage</a> · <a href="../verify/">Verify evidence →</a></p>
+    <p class="small"><a href="../index.html">↑ Enterprise dossier</a> &middot; <a href="https://neomundi.io/">neomundi.io</a></p>
   </div>
 </footer>
+<script src="../assets/site.js"></script>
 <script src="../assets/i18n.js"></script>
 <script>
 initLanguageBanner({en: "index.html", fr: "index.fr.html", es: "index.es.html"});

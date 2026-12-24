@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Evidence Coverage — NeoMundi</title>
+<title>Cobertura normativa · Dossier de empresa — NeoMundi</title>
 <meta name="description" content="Qué exigencias del EU AI Act pueden documentar hoy las mediciones de NeoMundi — acotadas con honestidad, sin veredicto de conformidad.">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32.png">
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
@@ -11,21 +11,50 @@
 </head>
 <body>
 
+<!-- dossier-nav -->
+<a class="skip" href="#content">Ir al contenido</a>
 <header>
-  <div class="wrap bar">
-    <a class="brand" href="https://neomundi.io/es/" title="Volver al sitio de NeoMundi">Neo<span>Mundi</span></a>
-    <nav><a href="../index.es.html">El dossier</a><a href="../evaluate/index.es.html">Evaluar</a><a href="../integrate/index.es.html">Integrar</a><a href="../security/index.es.html">Seguridad y jurídico</a><span class="bar-lang"><a href="index.html" id="lang-en-link">EN</a> · <a href="index.fr.html" id="lang-fr-link">FR</a> · <a href="index.es.html" class="on" aria-current="true">ES</a></span>
-    </nav>
+  <div class="frame bar">
+    <a class="brand" href="https://neomundi.io/es/"><img src="../assets/favicon.svg" width="40" height="40" alt="">NeoMundi</a>
+    <a class="dossier-title" href="../index.es.html">Dossier de empresa</a>
+    <a class="contact" href="https://neomundi.io/es/contacto/?demande=preuve-audit">Hablar de un piloto ↗</a>
+    <nav class="bar-lang" aria-label="Idioma"><a id="lang-fr-link" href="index.fr.html" lang="fr" hreflang="fr">FR</a> <a id="lang-en-link" href="index.html" lang="en" hreflang="en">EN</a> <a id="lang-es-link" href="index.es.html" lang="es" hreflang="es" aria-current="true">ES</a></nav>
   </div>
 </header>
-
-<main>
+<nav class="frame crumb" aria-label="Ruta de navegación"><a href="https://neomundi.io/es/">NeoMundi</a> <span aria-hidden="true">›</span> <a href="../index.es.html">Dossier de empresa</a> <span aria-hidden="true">›</span> <span aria-current="page">Cobertura normativa</span></nav>
+<div class="frame layout">
+  <aside>
+    <button type="button" class="menu-toggle" hidden aria-controls="contents" aria-expanded="false">Índice</button>
+    <nav id="contents" aria-label="Índice">
+      <p class="nav-label">Índice</p>
+      <a href="../index.es.html">Presentación</a>
+      <details><summary>Evaluar NeoMundi</summary>
+        <a href="../evaluate/index.es.html">Criterios de evaluación</a>
+        <a href="../overview/index.es.html">Cómo funciona</a>
+        <a href="../capability-matrix/index.es.html">Capacidades y límites</a>
+        <a href="../topologies/index.es.html">Arquitecturas probadas</a>
+      </details>
+      <details><summary>Integrar NeoMundi</summary>
+        <a href="../integrate/index.es.html">Etapas de integración</a>
+        <a href="../quickstart/index.es.html">Primera medición</a>
+        <a href="../connectors/index.es.html">Conectores</a>
+        <a href="../measure-runtime/index.es.html">Medición en producción</a>
+      </details>
+      <details open><summary>Seguridad y datos</summary>
+        <a href="../security/index.es.html">Datos y aspectos legales</a>
+        <a href="../evidence-coverage/index.es.html" aria-current="page">Cobertura normativa</a>
+      </details>
+      <p class="nav-label">Pruebas y verificación</p>
+      <a href="../evidence-packs/index.es.html">Ejemplo del Reglamento de IA de la UE</a>
+      <a href="../verify/index.es.html">Verificar una prueba</a>
+    </nav>
+  </aside>
+<!-- /dossier-nav -->
+<main id="content" tabindex="-1">
 <div class="wrap">
 
   <div class="hero compact">
-    <div class="kicker">04 · Evidence Coverage</div>
     <h1 class="sm">Cobertura regulatoria, <u>acotada con honestidad</u></h1>
-    <!-- READER_GUIDE_START --><div class="reader-guide" aria-label="Lo que va a descubrir"><div><span>Lo que va a descubrir</span><p>La lectura de los 113 artículos y la contribución técnica exacta de NeoMundi.</p></div><div><span>Por qué es útil</span><p>Evita confundir prueba técnica, cobertura parcial y conformidad jurídica.</p></div><div><span>Al final, sabrá</span><p>Explicar las 10 contribuciones de 113, las pruebas disponibles y los límites estructurales.</p></div><div><span>Para quién</span><p>Principiante, responsable de decisión, auditoría y jurídico — con revisión jurídica separada.</p></div></div><!-- READER_GUIDE_END -->
     <p class="lede">
       Esta página se construye a partir de los mismos datos de cobertura
       que publica la demostración Evidence Pack EU AI Act — no recalcula
@@ -33,6 +62,9 @@
       <em>contribución</em> a una exigencia, nunca un veredicto de
       conformidad, y esa distinción se mantiene en cada fila a continuación.
     </p>
+    <details class="reader"><summary>Guía de lectura</summary>
+      <!-- READER_GUIDE_START --><div class="reader-guide" aria-label="Lo que va a descubrir"><div><span>Lo que va a descubrir</span><p>La lectura de los 113 artículos y la contribución técnica exacta de NeoMundi.</p></div><div><span>Por qué es útil</span><p>Evita confundir prueba técnica, cobertura parcial y conformidad jurídica.</p></div><div><span>Al final, sabrá</span><p>Explicar las 10 contribuciones de 113, las pruebas disponibles y los límites estructurales.</p></div><div><span>Para quién</span><p>Principiante, responsable de decisión, auditoría y jurídico — con revisión jurídica separada.</p></div></div><!-- READER_GUIDE_END -->
+    </details>
   </div>
 
   <div class="note">
@@ -120,12 +152,13 @@
 
 </div>
 </main>
+</div>
 
 <footer>
   <div class="wrap">
     <div class="hr"></div>
-    <p><a href="../capability-matrix/index.es.html">← Capability Matrix</a> · <a href="../evidence-packs/index.es.html">Evidence Packs →</a></p>
-    <p class="small"><a href="../index.es.html">&#8593; Portal técnico y documental</a> &middot; <a href="https://neomundi.io/es/">neomundi.io</a></p>
+    <p><a href="../capability-matrix/index.es.html">← Capacidades y límites</a> · <a href="../evidence-packs/index.es.html">Ejemplo del Reglamento de IA de la UE →</a></p>
+    <p class="small"><a href="../index.es.html">↑ Dossier de empresa</a> &middot; <a href="https://neomundi.io/es/">neomundi.io</a></p>
   </div>
 </footer>
 

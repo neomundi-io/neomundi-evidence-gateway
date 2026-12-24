@@ -12,6 +12,8 @@ from pathlib import Path
 
 RACINE = Path(__file__).resolve().parent.parent
 DOCS = RACINE / "docs"
+sys.path.insert(0, str(RACINE / "tools"))
+import dossier_navigation
 
 # Accueil et chapitres du dossier, en anglais, francais et espagnol.
 TRIPLES = [
@@ -196,6 +198,27 @@ def controle_dossier_est_une_seule_porte_d_entree_lisible() -> None:
           "; ".join(souci) if souci else "trois accueils et deux redirections verifies")
 
 
+def controle_sommaire_commun() -> None:
+    """Keep the saved HTML usable without JavaScript, in the chosen language."""
+    souci = dossier_navigation.sync()
+    pages = {f for triple in TRIPLES for f in triple}
+    for path in pages:
+        source = (DOCS / path).read_text(encoding="utf-8")
+        nav = source.split('<nav id="contents"', 1)[1].split('</nav>', 1)[0]
+        links = re.findall(r'<a href="([^"]+)"', nav)
+        expected = {p for p in pages if Path(p).name == Path(path).name}
+        actual = {((DOCS / path).parent / href).resolve().relative_to(DOCS).as_posix()
+                  for href in links}
+        if actual != expected or len(links) != len(expected) or nav.count('aria-current="page"') != 1:
+            souci.append(f"{path} : sommaire incomplet, duplique ou langue incorrecte")
+        if path.startswith("evidence-packs/"):
+            files = re.findall(r'href="\.\./demo/artifacts/([^"]+)"', source)
+            if source.count('id="downloads"') != 1 or len(files) != 4 or len(set(files)) != 4:
+                souci.append(f"{path} : les quatre pieces doivent partager une ancre unique")
+    _dire("FAIL" if souci else "PASS", "sommaire du dossier et pieces de reference",
+          "; ".join(souci) if souci else f"{len(pages)} pages verifiees")
+
+
 def main() -> int:
     controle_chaque_page_en_a_ses_jumeaux()
     controle_selecteur_present_sur_toutes_les_langues()
@@ -205,6 +228,7 @@ def main() -> int:
     controle_matrice_a_un_amorcage_resilient()
     controle_matrice_a_un_instantane_statique_canonique()
     controle_dossier_est_une_seule_porte_d_entree_lisible()
+    controle_sommaire_commun()
 
     for etat, intitule, detail in BILAN:
         print(f"[{etat}] {intitule}" + (f" -- {detail}" if detail else ""))

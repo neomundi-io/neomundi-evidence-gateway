@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Evaluate: is it solid? — NeoMundi</title>
+<title>Evaluation criteria · Enterprise dossier — NeoMundi</title>
 <meta name="description" content="How NeoMundi works, what is proven today, and how to check it without us.">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32.png">
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
@@ -11,20 +11,54 @@
 </head>
 <body>
 
+<!-- dossier-nav -->
+<a class="skip" href="#content">Skip to content</a>
 <header>
-  <div class="wrap bar">
-    <a class="brand" href="https://neomundi.io/" title="NeoMundi">Neo<span>Mundi</span></a>
-    <nav><a href="../index.html">Enterprise evaluation</a><a href="../evaluate/index.html" class="on">Evaluate</a><a href="../integrate/index.html">Integrate</a><a href="../security/index.html">Security &amp; legal</a><span class="bar-lang"><a href="index.html" id="lang-en-link" class="on" aria-current="true">EN</a> · <a href="index.fr.html" id="lang-fr-link">FR</a> · <a href="index.es.html" id="lang-es-link">ES</a></span></nav>
+  <div class="frame bar">
+    <a class="brand" href="https://neomundi.io/"><img src="../assets/favicon.svg" width="40" height="40" alt="">NeoMundi</a>
+    <a class="dossier-title" href="../index.html">Enterprise dossier</a>
+    <a class="contact" href="https://neomundi.io/contact-us/?demande=preuve-audit">Discuss a pilot ↗</a>
+    <nav class="bar-lang" aria-label="Language"><a id="lang-fr-link" href="index.fr.html" lang="fr" hreflang="fr">FR</a> <a id="lang-en-link" href="index.html" lang="en" hreflang="en" aria-current="true">EN</a> <a id="lang-es-link" href="index.es.html" lang="es" hreflang="es">ES</a></nav>
   </div>
 </header>
-
-<main>
+<nav class="frame crumb" aria-label="Breadcrumb"><a href="https://neomundi.io/">NeoMundi</a> <span aria-hidden="true">›</span> <a href="../index.html">Enterprise dossier</a> <span aria-hidden="true">›</span> <span aria-current="page">Evaluation criteria</span></nav>
+<div class="frame layout">
+  <aside>
+    <button type="button" class="menu-toggle" hidden aria-controls="contents" aria-expanded="false">Contents</button>
+    <nav id="contents" aria-label="Contents">
+      <p class="nav-label">Contents</p>
+      <a href="../index.html">Introduction</a>
+      <details open><summary>Evaluate NeoMundi</summary>
+        <a href="../evaluate/index.html" aria-current="page">Evaluation criteria</a>
+        <a href="../overview/index.html">How it works</a>
+        <a href="../capability-matrix/index.html">Capabilities and limits</a>
+        <a href="../topologies/index.html">Tested architectures</a>
+      </details>
+      <details><summary>Integrate NeoMundi</summary>
+        <a href="../integrate/index.html">Integration steps</a>
+        <a href="../quickstart/index.html">First measurement</a>
+        <a href="../connectors/index.html">Connectors</a>
+        <a href="../measure-runtime/index.html">Production measurement</a>
+      </details>
+      <details><summary>Security and data</summary>
+        <a href="../security/index.html">Data and legal matters</a>
+        <a href="../evidence-coverage/index.html">Regulatory coverage</a>
+      </details>
+      <p class="nav-label">Evidence and verification</p>
+      <a href="../evidence-packs/index.html">EU AI Act example</a>
+      <a href="../verify/index.html">Verify evidence</a>
+    </nav>
+  </aside>
+<!-- /dossier-nav -->
+<main id="content" tabindex="-1">
 <div class="wrap">
 
   <div class="hero">
-    <div class="kicker">Door 2 · Evaluate</div>
     <h1>Is it solid? Judge for yourself.</h1>
-    <!-- READER_GUIDE_START --><div class="reader-guide" aria-label="What you will find"><div><span>What you will find</span><p>How NeoMundi works, what is proven today, and how to check it without us.</p></div><div><span>Why it matters</span><p>Evidence only has value if you can check it yourself.</p></div><div><span>For whom</span><p>CTO, architects, audit and security teams.</p></div><div><span>Time</span><p>1 to 2 hours.</p></div></div><!-- READER_GUIDE_END -->
+    <p class="lede">How NeoMundi works, what is proven today, and how to check it without us.</p>
+    <details class="reader"><summary>Reading guide</summary>
+      <!-- READER_GUIDE_START --><div class="reader-guide" aria-label="What you will find"><div><span>Why it matters</span><p>Evidence only has value if you can check it yourself.</p></div><div><span>For whom</span><p>CTO, architects, audit and security teams.</p></div><div><span>Time</span><p>1 to 2 hours.</p></div></div><!-- READER_GUIDE_END -->
+    </details>
   </div>
   <section class="tight">
     <div class="sec-head"><div class="kicker">How it works</div><h2>One line, four steps.</h2><p>This section shows the whole chain before any detail.</p></div>
@@ -51,6 +85,7 @@
   </section>
 </div>
 </main>
+</div>
 
 <footer>
   <div class="wrap">
