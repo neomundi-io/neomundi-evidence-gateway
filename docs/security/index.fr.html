@@ -62,7 +62,28 @@
   </div>
   <section class="tight">
     <div class="sec-head"><div class="kicker">Vos données</div><h2>Ce qui circule, ce qui est conservé.</h2><p>Cette partie décrit chaque flux de données, sans promesse globale.</p></div>
-    <div class="grid g2"><div class="card"><h3 style="margin-top:0">Quelles données circulent vers NeoMundi ?</h3><p>Selon le parcours, le prompt et la réponse peuvent être transmis à l’API de mesure. Dans le SDK Python, ces champs texte sont optionnels ; les omettre réduit les mesures sémantiques disponibles. L’interface en lecture seule restitue des empreintes et des longueurs, pas les prompts ni les réponses bruts.</p></div><div class="card"><h3 style="margin-top:0">Qu’est-ce qui est conservé, et comment l’effacer ?</h3><p>La procédure d’effacement documentée purge les données de compte, les clés d’API et les événements d’usage, et les sauvegardes de base expirent sous 14 jours. Les durées de conservation par finalité se fixent avec vous avant un pilote.</p></div><div class="card"><h3 style="margin-top:0">Où sont-elles traitées, et par qui ?</h3><p>Les destinataires et sous-traitants dépendent des contrôles que vous activez. Leur liste pour votre déploiement est établie avec vous avant tout pilote.</p></div><div class="card"><h3 style="margin-top:0">Le hachage et la signature anonymisent-ils les données ?</h3><p>Non. Ils protègent l’intégrité et permettent la vérification. Ce n’est pas une anonymisation.</p></div></div>
+    <div class="grid g2">
+      <div class="card">
+        <h3 style="margin-top:0">Que reçoit l’API de mesure ?</h3>
+        <p>Selon le parcours, vous pouvez transmettre une question, une réponse et des documents de référence. Le SDK Python permet d’omettre la question et la réponse, ce qui limite l’analyse sémantique.</p>
+        <p>Le journal conserve les mesures et peut contenir des extraits de réponses ou de documents. Un extrait peut reprendre en entier une réponse courte.</p>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">Que reste-t-il après la suppression du compte ?</h3>
+        <p>Une intervention administrative clôt le compte. La procédure retire les clés d’API et les événements d’usage. Des mesures, extraits, preuves et traces d’audit peuvent subsister.</p>
+        <p>Les sauvegardes existantes suivent les règles de chaque lieu de stockage. Nous n’avons pas vérifié de délai de suppression commun à toutes les copies.</p>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">Qui traite vos données et à quelles fins ?</h3>
+        <p>Les destinataires et les sous-traitants dépendent des contrôles activés. Pour un pilote, leurs rôles et les durées applicables sont à préciser dans la convention.</p>
+        <p>Si son protocole scientifique l’exige, NeoMundi peut conserver en intégralité les questions et réponses produites pour ses propres expériences. Un appel à l’API ne vaut pas autorisation de réutiliser ou de publier vos échanges.</p>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">Le hachage et la signature anonymisent-ils les données ?</h3>
+        <p>Non. Une empreinte permet de comparer deux contenus. Une signature permet de vérifier leur origine et leur intégrité avec la clé publique appropriée.</p>
+        <p>Dans Station, la consultation habituelle affiche des empreintes et des longueurs. Le registre interne peut conserver les réponses expérimentales intégrales.</p>
+      </div>
+    </div>
   </section>
   <section class="tight">
     <div class="sec-head"><div class="kicker">Position juridique</div><h2>Ce que NeoMundi est, et ce qu’il n’est pas.</h2><p>Cette partie pose les frontières juridiques, pour que rien ne soit surévalué.</p></div>
