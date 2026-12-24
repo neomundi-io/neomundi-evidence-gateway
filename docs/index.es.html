@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>El dossier para empresas — NeoMundi</title>
+<title>Dossier de empresa — NeoMundi</title>
 <meta name="description" content="Todo lo que una empresa comprueba antes de adoptar NeoMundi, el registrador de vuelo de sus IA: lo que aporta, su solidez, su integración y lo que implica para sus datos. Incluye el Evidence Pack EU AI Act.">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
@@ -11,14 +11,46 @@
 </head>
 <body>
 
+<!-- dossier-nav -->
+<a class="skip" href="#content">Ir al contenido</a>
 <header>
-  <div class="wrap bar">
-    <a class="brand" href="https://neomundi.io/es/" title="NeoMundi">Neo<span>Mundi</span></a>
-    <nav><a href="index.es.html" class="on">El dossier</a><a href="evaluate/index.es.html">Evaluar</a><a href="integrate/index.es.html">Integrar</a><a href="security/index.es.html">Seguridad y jurídico</a><span class="bar-lang"><a href="index.html" id="lang-en-link">EN</a> · <a href="index.fr.html" id="lang-fr-link">FR</a> · <a href="index.es.html" id="lang-es-link" class="on" aria-current="true">ES</a></span></nav>
+  <div class="frame bar">
+    <a class="brand" href="https://neomundi.io/es/"><img src="assets/favicon.svg" width="40" height="40" alt="">NeoMundi</a>
+    <a class="dossier-title" href="index.es.html">Dossier de empresa</a>
+    <a class="contact" href="https://neomundi.io/es/contacto/?demande=preuve-audit">Hablar de un piloto ↗</a>
+    <nav class="bar-lang" aria-label="Idioma"><a id="lang-fr-link" href="index.fr.html" lang="fr" hreflang="fr">FR</a> <a id="lang-en-link" href="index.html" lang="en" hreflang="en">EN</a> <a id="lang-es-link" href="index.es.html" lang="es" hreflang="es" aria-current="true">ES</a></nav>
   </div>
 </header>
-
-<main>
+<nav class="frame crumb" aria-label="Ruta de navegación"><a href="https://neomundi.io/es/">NeoMundi</a> <span aria-hidden="true">›</span> <span aria-current="page">Dossier de empresa</span></nav>
+<div class="frame layout">
+  <aside>
+    <button type="button" class="menu-toggle" hidden aria-controls="contents" aria-expanded="false">Índice</button>
+    <nav id="contents" aria-label="Índice">
+      <p class="nav-label">Índice</p>
+      <a href="index.es.html" aria-current="page">Presentación</a>
+      <details><summary>Evaluar NeoMundi</summary>
+        <a href="evaluate/index.es.html">Criterios de evaluación</a>
+        <a href="overview/index.es.html">Cómo funciona</a>
+        <a href="capability-matrix/index.es.html">Capacidades y límites</a>
+        <a href="topologies/index.es.html">Arquitecturas probadas</a>
+      </details>
+      <details><summary>Integrar NeoMundi</summary>
+        <a href="integrate/index.es.html">Etapas de integración</a>
+        <a href="quickstart/index.es.html">Primera medición</a>
+        <a href="connectors/index.es.html">Conectores</a>
+        <a href="measure-runtime/index.es.html">Medición en producción</a>
+      </details>
+      <details><summary>Seguridad y datos</summary>
+        <a href="security/index.es.html">Datos y aspectos legales</a>
+        <a href="evidence-coverage/index.es.html">Cobertura normativa</a>
+      </details>
+      <p class="nav-label">Pruebas y verificación</p>
+      <a href="evidence-packs/index.es.html">Ejemplo del Reglamento de IA de la UE</a>
+      <a href="verify/index.es.html">Verificar una prueba</a>
+    </nav>
+  </aside>
+<!-- /dossier-nav -->
+<main id="content" tabindex="-1" class="home">
   <div class="wrap">
     <div class="hero compact">
       <h1>Todo lo que una empresa comprueba antes de adoptar NeoMundi.</h1>
@@ -30,6 +62,7 @@
         <div class="lbl">Dirección</div>
         <h2>Qué aporta NeoMundi</h2>
         <p>Vea qué pueden entregar sus equipos a un auditor y cuál es su alcance.</p>
+        <span class="sample">Ejemplo del Reglamento de IA de la UE · 248 observaciones</span>
       </a>
       <a class="card link" href="integrate/index.es.html">
         <div class="lbl">DSI</div>
@@ -43,12 +76,13 @@
       </a>
     </div>
 
-    <div class="cta-row" style="margin:var(--s5) 0 var(--s7)">
+    <div class="cta-row">
       <a class="btn ghost" href="security/index.es.html">Seguridad, datos y aspectos jurídicos</a>
-      <a class="btn ghost" href="demo/artifacts/executive-report.pdf">Abrir el informe ejecutivo (PDF, en inglés)</a>
+      <a class="btn ghost" href="demo/artifacts/executive-report.pdf">Informe ejecutivo (PDF en francés)</a>
     </div>
   </div>
 </main>
+</div>
 
 <footer>
   <div class="wrap">

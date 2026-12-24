@@ -71,3 +71,21 @@ function pill(value, label) {
   const cls = ETAT_PILL[value] || "p-off";
   return `<span class="pill ${cls}">${esc(label || value)}</span>`;
 }
+
+// Without JS the complete navigation stays visible, even on small screens.
+function initDossierMenu() {
+  const button = document.querySelector(".menu-toggle");
+  if (!button) return;
+  button.hidden = false;
+  button.addEventListener("click", () => {
+    const expanded = button.getAttribute("aria-expanded") === "true";
+    button.setAttribute("aria-expanded", String(!expanded));
+  });
+  button.parentElement.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && button.getAttribute("aria-expanded") === "true") {
+      button.setAttribute("aria-expanded", "false");
+      button.focus();
+    }
+  });
+}
+initDossierMenu();

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aperçu — NeoMundi</title>
+<title>Fonctionnement · Dossier entreprise — NeoMundi</title>
 <meta name="description" content="L'architecture fonctionnelle de NeoMundi, en une page : mesure, provenance, Evidence Packs, vérification indépendante.">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32.png">
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
@@ -11,24 +11,56 @@
 </head>
 <body>
 
+<!-- dossier-nav -->
+<a class="skip" href="#content">Accéder au contenu</a>
 <header>
-  <div class="wrap bar">
-    <a class="brand" href="https://neomundi.io/fr/" title="Retour au site NeoMundi">Neo<span>Mundi</span></a>
-    <nav><a href="../index.fr.html">Le dossier</a><a href="../evaluate/index.fr.html">Évaluer</a><a href="../integrate/index.fr.html">Intégrer</a><a href="../security/index.fr.html">Sécurité &amp; juridique</a><span class="bar-lang"><a href="index.html" id="lang-en-link">EN</a> · <a href="index.fr.html" class="on" aria-current="true">FR</a> · <a href="index.es.html" id="lang-es-link">ES</a></span>
-    </nav>
+  <div class="frame bar">
+    <a class="brand" href="https://neomundi.io/fr/"><img src="../assets/favicon.svg" width="40" height="40" alt="">NeoMundi</a>
+    <a class="dossier-title" href="../index.fr.html">Dossier entreprise</a>
+    <a class="contact" href="https://neomundi.io/fr/contact/?demande=preuve-audit">Discuter d’un pilote ↗</a>
+    <nav class="bar-lang" aria-label="Langue"><a id="lang-fr-link" href="index.fr.html" lang="fr" hreflang="fr" aria-current="true">FR</a> <a id="lang-en-link" href="index.html" lang="en" hreflang="en">EN</a> <a id="lang-es-link" href="index.es.html" lang="es" hreflang="es">ES</a></nav>
   </div>
 </header>
-
-<main>
+<nav class="frame crumb" aria-label="Fil d’Ariane"><a href="https://neomundi.io/fr/">NeoMundi</a> <span aria-hidden="true">›</span> <a href="../index.fr.html">Dossier entreprise</a> <span aria-hidden="true">›</span> <span aria-current="page">Fonctionnement</span></nav>
+<div class="frame layout">
+  <aside>
+    <button type="button" class="menu-toggle" hidden aria-controls="contents" aria-expanded="false">Sommaire</button>
+    <nav id="contents" aria-label="Sommaire">
+      <p class="nav-label">Sommaire</p>
+      <a href="../index.fr.html">Présentation</a>
+      <details open><summary>Évaluer NeoMundi</summary>
+        <a href="../evaluate/index.fr.html">Critères d’évaluation</a>
+        <a href="../overview/index.fr.html" aria-current="page">Fonctionnement</a>
+        <a href="../capability-matrix/index.fr.html">Capacités et limites</a>
+        <a href="../topologies/index.fr.html">Architectures testées</a>
+      </details>
+      <details><summary>Intégrer NeoMundi</summary>
+        <a href="../integrate/index.fr.html">Étapes d’intégration</a>
+        <a href="../quickstart/index.fr.html">Première mesure</a>
+        <a href="../connectors/index.fr.html">Connecteurs</a>
+        <a href="../measure-runtime/index.fr.html">Mesure en production</a>
+      </details>
+      <details><summary>Sécurité et données</summary>
+        <a href="../security/index.fr.html">Données et cadre juridique</a>
+        <a href="../evidence-coverage/index.fr.html">Couverture réglementaire</a>
+      </details>
+      <p class="nav-label">Pièces et vérification</p>
+      <a href="../evidence-packs/index.fr.html">Exemple EU AI Act</a>
+      <a href="../verify/index.fr.html">Vérifier une preuve</a>
+    </nav>
+  </aside>
+<!-- /dossier-nav -->
+<main id="content" tabindex="-1">
 <div class="wrap">
 
   <div class="hero compact">
-    <div class="kicker">01 · Aperçu</div>
     <h1 class="sm">Une seule couche de mesure. <u>Vérifiable à chaque étape.</u></h1>
-    <!-- READER_GUIDE_START --><div class="reader-guide" aria-label="Ce que vous allez découvrir"><div><span>Ce que vous allez découvrir</span><p>La chaîne complète : observation, mesure, dossier de preuves et vérification.</p></div><div><span>Pourquoi c’est utile</span><p>Elle permet de situer chaque composant avant d’entrer dans les détails.</p></div><div><span>À la fin, vous saurez</span><p>Raconter simplement comment une interaction d’IA devient une preuve technique examinable.</p></div><div><span>Pour qui</span><p>Profane, décideur, DSI et CTO.</p></div></div><!-- READER_GUIDE_END -->
     <p class="lede">
       NeoMundi observe les systèmes d’IA existants et rassemble les résultats dans un dossier de preuves. Chacun peut exécuter les contrôles sans compte ni clé secrète. Pour attribuer la signature à son signataire, le vérificateur utilise les clés publiques publiées par NeoMundi.
     </p>
+    <details class="reader"><summary>Guide de lecture</summary>
+      <!-- READER_GUIDE_START --><div class="reader-guide" aria-label="Ce que vous allez découvrir"><div><span>Ce que vous allez découvrir</span><p>La chaîne complète : observation, mesure, dossier de preuves et vérification.</p></div><div><span>Pourquoi c’est utile</span><p>Elle permet de situer chaque composant avant d’entrer dans les détails.</p></div><div><span>À la fin, vous saurez</span><p>Raconter simplement comment une interaction d’IA devient une preuve technique examinable.</p></div><div><span>Pour qui</span><p>Profane, décideur, DSI et CTO.</p></div></div><!-- READER_GUIDE_END -->
+    </details>
   </div>
 
   <div class="sec-head">
@@ -85,17 +117,19 @@ flowchart LR
 
 </div>
 </main>
+</div>
 
 <footer>
   <div class="wrap">
     <div class="hr"></div>
-    <p><a href="../index.fr.html">← Accueil</a> · <a href="../topologies/index.fr.html">Topologies →</a></p>
-    <p class="small"><a href="../index.fr.html">&#8593; Portail technique et documentaire</a> &middot; <a href="https://neomundi.io/fr/">neomundi.io</a></p>
+    <p><a href="../index.fr.html">← Dossier entreprise</a> · <a href="../topologies/index.fr.html">Architectures testées →</a></p>
+    <p class="small"><a href="https://neomundi.io/fr/">neomundi.io</a></p>
   </div>
 </footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
-<script>mermaid.initialize({ startOnLoad: true, theme: "dark" });</script>
+<script>mermaid.initialize({ startOnLoad: true, theme: "neutral" });</script>
 <script>window.NEOMUNDI_LANG = "fr";</script>
+<script src="../assets/site.js"></script>
 <script src="../assets/i18n.js"></script>
 <script>
 initLanguageBanner({en: "index.html", fr: "index.fr.html", es: "index.es.html"});

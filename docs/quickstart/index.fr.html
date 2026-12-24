@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Quickstart — NeoMundi</title>
+<title>Première mesure · Dossier entreprise — NeoMundi</title>
 <meta name="description" content="Le chemin le plus court entre la découverte de NeoMundi et votre premier Evidence Pack vérifié.">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32.png">
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
@@ -11,26 +11,58 @@
 </head>
 <body>
 
+<!-- dossier-nav -->
+<a class="skip" href="#content">Accéder au contenu</a>
 <header>
-  <div class="wrap bar">
-    <a class="brand" href="https://neomundi.io/fr/" title="Retour au site NeoMundi">Neo<span>Mundi</span></a>
-    <nav><a href="../index.fr.html">Le dossier</a><a href="../evaluate/index.fr.html">Évaluer</a><a href="../integrate/index.fr.html">Intégrer</a><a href="../security/index.fr.html">Sécurité &amp; juridique</a><span class="bar-lang"><a href="index.html" id="lang-en-link">EN</a> · <a href="index.fr.html" class="on" aria-current="true">FR</a> · <a href="index.es.html" id="lang-es-link">ES</a></span>
-    </nav>
+  <div class="frame bar">
+    <a class="brand" href="https://neomundi.io/fr/"><img src="../assets/favicon.svg" width="40" height="40" alt="">NeoMundi</a>
+    <a class="dossier-title" href="../index.fr.html">Dossier entreprise</a>
+    <a class="contact" href="https://neomundi.io/fr/contact/?demande=preuve-audit">Discuter d’un pilote ↗</a>
+    <nav class="bar-lang" aria-label="Langue"><a id="lang-fr-link" href="index.fr.html" lang="fr" hreflang="fr" aria-current="true">FR</a> <a id="lang-en-link" href="index.html" lang="en" hreflang="en">EN</a> <a id="lang-es-link" href="index.es.html" lang="es" hreflang="es">ES</a></nav>
   </div>
 </header>
-
-<main>
+<nav class="frame crumb" aria-label="Fil d’Ariane"><a href="https://neomundi.io/fr/">NeoMundi</a> <span aria-hidden="true">›</span> <a href="../index.fr.html">Dossier entreprise</a> <span aria-hidden="true">›</span> <span aria-current="page">Première mesure</span></nav>
+<div class="frame layout">
+  <aside>
+    <button type="button" class="menu-toggle" hidden aria-controls="contents" aria-expanded="false">Sommaire</button>
+    <nav id="contents" aria-label="Sommaire">
+      <p class="nav-label">Sommaire</p>
+      <a href="../index.fr.html">Présentation</a>
+      <details><summary>Évaluer NeoMundi</summary>
+        <a href="../evaluate/index.fr.html">Critères d’évaluation</a>
+        <a href="../overview/index.fr.html">Fonctionnement</a>
+        <a href="../capability-matrix/index.fr.html">Capacités et limites</a>
+        <a href="../topologies/index.fr.html">Architectures testées</a>
+      </details>
+      <details open><summary>Intégrer NeoMundi</summary>
+        <a href="../integrate/index.fr.html">Étapes d’intégration</a>
+        <a href="../quickstart/index.fr.html" aria-current="page">Première mesure</a>
+        <a href="../connectors/index.fr.html">Connecteurs</a>
+        <a href="../measure-runtime/index.fr.html">Mesure en production</a>
+      </details>
+      <details><summary>Sécurité et données</summary>
+        <a href="../security/index.fr.html">Données et cadre juridique</a>
+        <a href="../evidence-coverage/index.fr.html">Couverture réglementaire</a>
+      </details>
+      <p class="nav-label">Pièces et vérification</p>
+      <a href="../evidence-packs/index.fr.html">Exemple EU AI Act</a>
+      <a href="../verify/index.fr.html">Vérifier une preuve</a>
+    </nav>
+  </aside>
+<!-- /dossier-nav -->
+<main id="content" tabindex="-1">
 <div class="wrap">
 
   <div class="hero compact">
-    <div class="kicker">09 · Quickstart</div>
     <h1 class="sm">De zéro à un résultat vérifié, <u>dans l'ordre</u></h1>
-    <!-- READER_GUIDE_START --><div class="reader-guide" aria-label="Ce que vous allez découvrir"><div><span>Ce que vous allez découvrir</span><p>Le chemin le plus court pour connecter une source, produire une mesure et vérifier le résultat.</p></div><div><span>Pourquoi c’est utile</span><p>Il transforme la documentation en une première exécution ordonnée.</p></div><div><span>À la fin, vous saurez</span><p>Réaliser un premier parcours sans devoir comprendre toute l’architecture.</p></div><div><span>Pour qui</span><p>Équipe technique, développeur, DSI et CTO.</p></div></div><!-- READER_GUIDE_END -->
     <p class="lede">
       Aucune étape ici n'a besoin que la suivante soit devinée. Chacune se
       termine par quelque chose que vous pouvez vérifier vous-même avant de
       continuer.
     </p>
+    <details class="reader"><summary>Guide de lecture</summary>
+      <!-- READER_GUIDE_START --><div class="reader-guide" aria-label="Ce que vous allez découvrir"><div><span>Ce que vous allez découvrir</span><p>Le chemin le plus court pour connecter une source, produire une mesure et vérifier le résultat.</p></div><div><span>Pourquoi c’est utile</span><p>Il transforme la documentation en une première exécution ordonnée.</p></div><div><span>À la fin, vous saurez</span><p>Réaliser un premier parcours sans devoir comprendre toute l’architecture.</p></div><div><span>Pour qui</span><p>Équipe technique, développeur, DSI et CTO.</p></div></div><!-- READER_GUIDE_END -->
+    </details>
   </div>
 
   <div class="steps" style="margin-top:0">
@@ -40,7 +72,7 @@
       <p>Vous utilisez déjà LangChain, LiteLLM, MLflow, OpenTelemetry,
          Langfuse, Google ADK, OpenAI Agents ou Microsoft Agent Framework ?
          Installez le paquet correspondant depuis
-         <a href="../connectors/index.fr.html">Connectors &amp; SDK</a>.
+         <a href="../connectors/index.fr.html">Connecteurs</a>.
          Sinon, <code>pip install neomundi</code> vous donne directement le
          SDK.</p>
     </div>
@@ -50,9 +82,9 @@
       <p>Obtenez une clé d'API sur
          <a href="https://controltower.neomundi.io/welcome">controltower.neomundi.io</a>.
          Aucun compte n'est nécessaire pour quoi que ce soit avant cette
-         étape — tout dans <a href="../topologies/index.fr.html">Topologies</a>,
-         <a href="../capability-matrix/index.fr.html">Capability Matrix</a>
-         et <a href="../evidence-packs/index.fr.html">Evidence Packs</a> est
+         étape — tout dans <a href="../topologies/index.fr.html">Architectures testées</a>,
+         <a href="../capability-matrix/index.fr.html">Capacités et limites</a>
+         et <a href="../evidence-packs/index.fr.html">Exemple EU AI Act</a> est
          public.</p>
     </div>
     <div class="step">
@@ -63,14 +95,14 @@
          Un connecteur ne demande aucun code au-delà du point d'accroche que
          votre framework vous donne déjà ; un appel REST ou SSE direct
          demande votre propre point d'appel — voir
-         <a href="../measure-runtime/index.fr.html">Measure Runtime</a>.</p>
+         <a href="../measure-runtime/index.fr.html">Mesure en production</a>.</p>
     </div>
     <div class="step">
       <div class="n">ÉTAPE 4 · VÉRIFIER</div>
       <h3>Vérifiez-le, ne le croyez pas</h3>
       <p>Exécutez le vérificateur public contre ce que vous avez reçu —
          aucun compte n'est nécessaire pour cette étape non plus. Voir
-         <a href="../verify/index.fr.html">Verify</a> pour les commandes
+         <a href="../verify/index.fr.html">Vérifier une preuve</a> pour les commandes
          exactes, ou essayez-les d'abord contre le pack de démonstration
          publié.</p>
     </div>
@@ -86,15 +118,17 @@
 
 </div>
 </main>
+</div>
 
 <footer>
   <div class="wrap">
     <div class="hr"></div>
-    <p><a href="../connectors/index.fr.html">← Connectors &amp; SDK</a> · <a href="../index.fr.html">Retour à l'aperçu →</a></p>
-    <p class="small"><a href="../index.fr.html">&#8593; Portail technique et documentaire</a> &middot; <a href="https://neomundi.io/fr/">neomundi.io</a></p>
+    <p><a href="../connectors/index.fr.html">← Connecteurs</a> · <a href="../index.fr.html">Dossier entreprise →</a></p>
+    <p class="small"><a href="https://neomundi.io/fr/">neomundi.io</a></p>
   </div>
 </footer>
 <script>window.NEOMUNDI_LANG = "fr";</script>
+<script src="../assets/site.js"></script>
 <script src="../assets/i18n.js"></script>
 <script>
 initLanguageBanner({en: "index.html", fr: "index.fr.html", es: "index.es.html"});

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Verify — NeoMundi</title>
+<title>Vérifier une preuve · Dossier entreprise — NeoMundi</title>
 <meta name="description" content="Vérifiez un Evidence Pack NeoMundi de façon indépendante — sans compte, sans clé, bibliothèque standard seule. Quatre commandes.">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32.png">
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
@@ -11,24 +11,56 @@
 </head>
 <body>
 
+<!-- dossier-nav -->
+<a class="skip" href="#content">Accéder au contenu</a>
 <header>
-  <div class="wrap bar">
-    <a class="brand" href="https://neomundi.io/fr/" title="Retour au site NeoMundi">Neo<span>Mundi</span></a>
-    <nav><a href="../index.fr.html">Le dossier</a><a href="../evaluate/index.fr.html">Évaluer</a><a href="../integrate/index.fr.html">Intégrer</a><a href="../security/index.fr.html">Sécurité &amp; juridique</a><span class="bar-lang"><a href="index.html" id="lang-en-link">EN</a> · <a href="index.fr.html" class="on" aria-current="true">FR</a> · <a href="index.es.html" id="lang-es-link">ES</a></span>
-    </nav>
+  <div class="frame bar">
+    <a class="brand" href="https://neomundi.io/fr/"><img src="../assets/favicon.svg" width="40" height="40" alt="">NeoMundi</a>
+    <a class="dossier-title" href="../index.fr.html">Dossier entreprise</a>
+    <a class="contact" href="https://neomundi.io/fr/contact/?demande=preuve-audit">Discuter d’un pilote ↗</a>
+    <nav class="bar-lang" aria-label="Langue"><a id="lang-fr-link" href="index.fr.html" lang="fr" hreflang="fr" aria-current="true">FR</a> <a id="lang-en-link" href="index.html" lang="en" hreflang="en">EN</a> <a id="lang-es-link" href="index.es.html" lang="es" hreflang="es">ES</a></nav>
   </div>
 </header>
-
-<main>
+<nav class="frame crumb" aria-label="Fil d’Ariane"><a href="https://neomundi.io/fr/">NeoMundi</a> <span aria-hidden="true">›</span> <a href="../index.fr.html">Dossier entreprise</a> <span aria-hidden="true">›</span> <span aria-current="page">Vérifier une preuve</span></nav>
+<div class="frame layout">
+  <aside>
+    <button type="button" class="menu-toggle" hidden aria-controls="contents" aria-expanded="false">Sommaire</button>
+    <nav id="contents" aria-label="Sommaire">
+      <p class="nav-label">Sommaire</p>
+      <a href="../index.fr.html">Présentation</a>
+      <details><summary>Évaluer NeoMundi</summary>
+        <a href="../evaluate/index.fr.html">Critères d’évaluation</a>
+        <a href="../overview/index.fr.html">Fonctionnement</a>
+        <a href="../capability-matrix/index.fr.html">Capacités et limites</a>
+        <a href="../topologies/index.fr.html">Architectures testées</a>
+      </details>
+      <details><summary>Intégrer NeoMundi</summary>
+        <a href="../integrate/index.fr.html">Étapes d’intégration</a>
+        <a href="../quickstart/index.fr.html">Première mesure</a>
+        <a href="../connectors/index.fr.html">Connecteurs</a>
+        <a href="../measure-runtime/index.fr.html">Mesure en production</a>
+      </details>
+      <details><summary>Sécurité et données</summary>
+        <a href="../security/index.fr.html">Données et cadre juridique</a>
+        <a href="../evidence-coverage/index.fr.html">Couverture réglementaire</a>
+      </details>
+      <p class="nav-label">Pièces et vérification</p>
+      <a href="../evidence-packs/index.fr.html">Exemple EU AI Act</a>
+      <a href="../verify/index.fr.html" aria-current="page">Vérifier une preuve</a>
+    </nav>
+  </aside>
+<!-- /dossier-nav -->
+<main id="content" tabindex="-1">
 <div class="wrap">
 
   <div class="hero compact">
-    <div class="kicker">06 · Verify</div>
     <h1 class="sm">Vérifiez notre preuve <u>vous-même</u></h1>
-    <!-- READER_GUIDE_START --><div class="reader-guide" aria-label="Ce que vous allez découvrir"><div><span>Ce que vous allez découvrir</span><p>Comment contrôler l’intégrité, l’authenticité et la cohérence interne d’une preuve.</p></div><div><span>Pourquoi c’est utile</span><p>Une preuve utile doit pouvoir être examinée sans faire confiance à NeoMundi sur parole.</p></div><div><span>À la fin, vous saurez</span><p>Rejouer les contrôles et comprendre exactement ce qu’un résultat “vérifié” signifie.</p></div><div><span>Pour qui</span><p>Audit, sécurité, DSI et CTO.</p></div></div><!-- READER_GUIDE_END -->
     <p class="lede">
       Les contrôles Python de base utilisent la bibliothèque standard. La vérification complète de la signature du dossier requiert l’option <code>[attestations]</code>. Les contrôles s’exécutent localement et utilisent les clés publiques de NeoMundi pour identifier le signataire.
     </p>
+    <details class="reader"><summary>Guide de lecture</summary>
+      <!-- READER_GUIDE_START --><div class="reader-guide" aria-label="Ce que vous allez découvrir"><div><span>Ce que vous allez découvrir</span><p>Comment contrôler l’intégrité, l’authenticité et la cohérence interne d’une preuve.</p></div><div><span>Pourquoi c’est utile</span><p>Une preuve utile doit pouvoir être examinée sans faire confiance à NeoMundi sur parole.</p></div><div><span>À la fin, vous saurez</span><p>Rejouer les contrôles et comprendre exactement ce qu’un résultat “vérifié” signifie.</p></div><div><span>Pour qui</span><p>Audit, sécurité, DSI et CTO.</p></div></div><!-- READER_GUIDE_END -->
+    </details>
     <div class="cta-row">
       <a class="btn primary" href="https://pypi.org/project/neomundi-evidence-verify/">pip install neomundi-evidence-verify →</a>
       <a class="btn ghost" href="https://github.com/neomundi-io/neomundi-evidence-gateway/tree/main/verifier">Lire la source →</a>
@@ -102,15 +134,17 @@ echo $?
 
 </div>
 </main>
+</div>
 
 <footer>
   <div class="wrap">
     <div class="hr"></div>
-    <p><a href="../evidence-packs/index.fr.html">← Evidence Packs</a> · <a href="../measure-runtime/index.fr.html">Measure Runtime →</a></p>
-    <p class="small"><a href="../index.fr.html">&#8593; Portail technique et documentaire</a> &middot; <a href="https://neomundi.io/fr/">neomundi.io</a></p>
+    <p><a href="../evidence-packs/index.fr.html">← Exemple EU AI Act</a> · <a href="../measure-runtime/index.fr.html">Mesure en production →</a></p>
+    <p class="small"><a href="../index.fr.html">↑ Dossier entreprise</a> &middot; <a href="https://neomundi.io/fr/">neomundi.io</a></p>
   </div>
 </footer>
 <script>window.NEOMUNDI_LANG = "fr";</script>
+<script src="../assets/site.js"></script>
 <script src="../assets/i18n.js"></script>
 <script>
 initLanguageBanner({en: "index.html", fr: "index.fr.html", es: "index.es.html"});

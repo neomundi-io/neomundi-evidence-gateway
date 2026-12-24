@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Integrar: ¿cuánto esfuerzo? — NeoMundi</title>
+<title>Etapas de integración · Dossier de empresa — NeoMundi</title>
 <meta name="description" content="Los cuatro pasos hasta un primer resultado verificado y los conectores disponibles hoy.">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32.png">
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
@@ -11,20 +11,54 @@
 </head>
 <body>
 
+<!-- dossier-nav -->
+<a class="skip" href="#content">Ir al contenido</a>
 <header>
-  <div class="wrap bar">
-    <a class="brand" href="https://neomundi.io/es/" title="NeoMundi">Neo<span>Mundi</span></a>
-    <nav><a href="../index.es.html">El dossier</a><a href="../evaluate/index.es.html">Evaluar</a><a href="../integrate/index.es.html" class="on">Integrar</a><a href="../security/index.es.html">Seguridad y jurídico</a><span class="bar-lang"><a href="index.html" id="lang-en-link">EN</a> · <a href="index.fr.html" id="lang-fr-link">FR</a> · <a href="index.es.html" id="lang-es-link" class="on" aria-current="true">ES</a></span></nav>
+  <div class="frame bar">
+    <a class="brand" href="https://neomundi.io/es/"><img src="../assets/favicon.svg" width="40" height="40" alt="">NeoMundi</a>
+    <a class="dossier-title" href="../index.es.html">Dossier de empresa</a>
+    <a class="contact" href="https://neomundi.io/es/contacto/?demande=preuve-audit">Hablar de un piloto ↗</a>
+    <nav class="bar-lang" aria-label="Idioma"><a id="lang-fr-link" href="index.fr.html" lang="fr" hreflang="fr">FR</a> <a id="lang-en-link" href="index.html" lang="en" hreflang="en">EN</a> <a id="lang-es-link" href="index.es.html" lang="es" hreflang="es" aria-current="true">ES</a></nav>
   </div>
 </header>
-
-<main>
+<nav class="frame crumb" aria-label="Ruta de navegación"><a href="https://neomundi.io/es/">NeoMundi</a> <span aria-hidden="true">›</span> <a href="../index.es.html">Dossier de empresa</a> <span aria-hidden="true">›</span> <span aria-current="page">Etapas de integración</span></nav>
+<div class="frame layout">
+  <aside>
+    <button type="button" class="menu-toggle" hidden aria-controls="contents" aria-expanded="false">Índice</button>
+    <nav id="contents" aria-label="Índice">
+      <p class="nav-label">Índice</p>
+      <a href="../index.es.html">Presentación</a>
+      <details><summary>Evaluar NeoMundi</summary>
+        <a href="../evaluate/index.es.html">Criterios de evaluación</a>
+        <a href="../overview/index.es.html">Cómo funciona</a>
+        <a href="../capability-matrix/index.es.html">Capacidades y límites</a>
+        <a href="../topologies/index.es.html">Arquitecturas probadas</a>
+      </details>
+      <details open><summary>Integrar NeoMundi</summary>
+        <a href="../integrate/index.es.html" aria-current="page">Etapas de integración</a>
+        <a href="../quickstart/index.es.html">Primera medición</a>
+        <a href="../connectors/index.es.html">Conectores</a>
+        <a href="../measure-runtime/index.es.html">Medición en producción</a>
+      </details>
+      <details><summary>Seguridad y datos</summary>
+        <a href="../security/index.es.html">Datos y aspectos legales</a>
+        <a href="../evidence-coverage/index.es.html">Cobertura normativa</a>
+      </details>
+      <p class="nav-label">Pruebas y verificación</p>
+      <a href="../evidence-packs/index.es.html">Ejemplo del Reglamento de IA de la UE</a>
+      <a href="../verify/index.es.html">Verificar una prueba</a>
+    </nav>
+  </aside>
+<!-- /dossier-nav -->
+<main id="content" tabindex="-1">
 <div class="wrap">
 
   <div class="hero">
-    <div class="kicker">Puerta 3 · Integrar</div>
     <h1>Conecte una vez. Conserve todo lo demás.</h1>
-    <!-- READER_GUIDE_START --><div class="reader-guide" aria-label="Lo que encontrará"><div><span>Lo que encontrará</span><p>Los cuatro pasos hasta un primer resultado verificado y los conectores disponibles hoy.</p></div><div><span>Por qué es útil</span><p>Conserva sus modelos, proveedores e infraestructura. NeoMundi añade una capa de medición.</p></div><div><span>Para quién</span><p>DSI, equipos de integración, desarrolladores.</p></div><div><span>Tiempo</span><p>Media jornada hasta un primer resultado verificado.</p></div></div><!-- READER_GUIDE_END -->
+    <p class="lede">Los cuatro pasos hasta un primer resultado verificado y los conectores disponibles hoy.</p>
+    <details class="reader"><summary>Guía de lectura</summary>
+      <!-- READER_GUIDE_START --><div class="reader-guide" aria-label="Lo que encontrará"><div><span>Por qué es útil</span><p>Conserva sus modelos, proveedores e infraestructura. NeoMundi añade una capa de medición.</p></div><div><span>Para quién</span><p>DSI, equipos de integración, desarrolladores.</p></div><div><span>Tiempo</span><p>Media jornada hasta un primer resultado verificado.</p></div></div><!-- READER_GUIDE_END -->
+    </details>
   </div>
   <section class="tight">
     <div class="sec-head"><div class="kicker">Cuatro pasos</div><h2>De cero a un resultado verificado, en orden.</h2><p>Cada paso termina con algo que puede comprobar antes de continuar.</p></div>
@@ -47,6 +81,7 @@
   </section>
 </div>
 </main>
+</div>
 
 <footer>
   <div class="wrap">

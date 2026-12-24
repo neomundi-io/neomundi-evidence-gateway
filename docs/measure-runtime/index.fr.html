@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Measure Runtime — NeoMundi</title>
+<title>Mesure en production · Dossier entreprise — NeoMundi</title>
 <meta name="description" content="Ce que l'API de mesure NeoMundi observe en exécution, et comment un compte l'active.">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32.png">
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
@@ -11,27 +11,59 @@
 </head>
 <body>
 
+<!-- dossier-nav -->
+<a class="skip" href="#content">Accéder au contenu</a>
 <header>
-  <div class="wrap bar">
-    <a class="brand" href="https://neomundi.io/fr/" title="Retour au site NeoMundi">Neo<span>Mundi</span></a>
-    <nav><a href="../index.fr.html">Le dossier</a><a href="../evaluate/index.fr.html">Évaluer</a><a href="../integrate/index.fr.html">Intégrer</a><a href="../security/index.fr.html">Sécurité &amp; juridique</a><span class="bar-lang"><a href="index.html" id="lang-en-link">EN</a> · <a href="index.fr.html" class="on" aria-current="true">FR</a> · <a href="index.es.html" id="lang-es-link">ES</a></span>
-    </nav>
+  <div class="frame bar">
+    <a class="brand" href="https://neomundi.io/fr/"><img src="../assets/favicon.svg" width="40" height="40" alt="">NeoMundi</a>
+    <a class="dossier-title" href="../index.fr.html">Dossier entreprise</a>
+    <a class="contact" href="https://neomundi.io/fr/contact/?demande=preuve-audit">Discuter d’un pilote ↗</a>
+    <nav class="bar-lang" aria-label="Langue"><a id="lang-fr-link" href="index.fr.html" lang="fr" hreflang="fr" aria-current="true">FR</a> <a id="lang-en-link" href="index.html" lang="en" hreflang="en">EN</a> <a id="lang-es-link" href="index.es.html" lang="es" hreflang="es">ES</a></nav>
   </div>
 </header>
-
-<main>
+<nav class="frame crumb" aria-label="Fil d’Ariane"><a href="https://neomundi.io/fr/">NeoMundi</a> <span aria-hidden="true">›</span> <a href="../index.fr.html">Dossier entreprise</a> <span aria-hidden="true">›</span> <span aria-current="page">Mesure en production</span></nav>
+<div class="frame layout">
+  <aside>
+    <button type="button" class="menu-toggle" hidden aria-controls="contents" aria-expanded="false">Sommaire</button>
+    <nav id="contents" aria-label="Sommaire">
+      <p class="nav-label">Sommaire</p>
+      <a href="../index.fr.html">Présentation</a>
+      <details><summary>Évaluer NeoMundi</summary>
+        <a href="../evaluate/index.fr.html">Critères d’évaluation</a>
+        <a href="../overview/index.fr.html">Fonctionnement</a>
+        <a href="../capability-matrix/index.fr.html">Capacités et limites</a>
+        <a href="../topologies/index.fr.html">Architectures testées</a>
+      </details>
+      <details open><summary>Intégrer NeoMundi</summary>
+        <a href="../integrate/index.fr.html">Étapes d’intégration</a>
+        <a href="../quickstart/index.fr.html">Première mesure</a>
+        <a href="../connectors/index.fr.html">Connecteurs</a>
+        <a href="../measure-runtime/index.fr.html" aria-current="page">Mesure en production</a>
+      </details>
+      <details><summary>Sécurité et données</summary>
+        <a href="../security/index.fr.html">Données et cadre juridique</a>
+        <a href="../evidence-coverage/index.fr.html">Couverture réglementaire</a>
+      </details>
+      <p class="nav-label">Pièces et vérification</p>
+      <a href="../evidence-packs/index.fr.html">Exemple EU AI Act</a>
+      <a href="../verify/index.fr.html">Vérifier une preuve</a>
+    </nav>
+  </aside>
+<!-- /dossier-nav -->
+<main id="content" tabindex="-1">
 <div class="wrap">
 
   <div class="hero compact">
-    <div class="kicker">07 · Measure Runtime</div>
     <h1 class="sm">La mesure <u>en production</u>, pas dans une démo</h1>
-    <!-- READER_GUIDE_START --><div class="reader-guide" aria-label="Ce que vous allez découvrir"><div><span>Ce que vous allez découvrir</span><p>Ce qui est observé pendant le fonctionnement réel d’un système d’IA.</p></div><div><span>Pourquoi c’est utile</span><p>La preuve dépend de données mesurées dans un périmètre et une période explicites.</p></div><div><span>À la fin, vous saurez</span><p>Distinguer une mesure de production d’une démonstration ou d’une affirmation.</p></div><div><span>Pour qui</span><p>DSI, CTO, exploitation et équipes IA.</p></div></div><!-- READER_GUIDE_END -->
     <p class="lede">
       L'API de mesure fournit des observations traçables et la provenance
       des signaux pour les flux d'audit, de qualité et d'Evidence Pack en
       aval. La politique et son application restent du côté de votre
       application — NeoMundi mesure, il ne décide pas à votre place.
     </p>
+    <details class="reader"><summary>Guide de lecture</summary>
+      <!-- READER_GUIDE_START --><div class="reader-guide" aria-label="Ce que vous allez découvrir"><div><span>Ce que vous allez découvrir</span><p>Ce qui est observé pendant le fonctionnement réel d’un système d’IA.</p></div><div><span>Pourquoi c’est utile</span><p>La preuve dépend de données mesurées dans un périmètre et une période explicites.</p></div><div><span>À la fin, vous saurez</span><p>Distinguer une mesure de production d’une démonstration ou d’une affirmation.</p></div><div><span>Pour qui</span><p>DSI, CTO, exploitation et équipes IA.</p></div></div><!-- READER_GUIDE_END -->
+    </details>
     <div class="cta-row">
       <a class="btn primary" href="https://controltower.neomundi.io/welcome">Créer un compte →</a>
       <a class="btn ghost" href="https://github.com/neomundi-io/neomundi-runtime-measurement">Lire les contrats →</a>
@@ -71,7 +103,7 @@ flowchart LR
        puis suivez le
        <a href="https://github.com/neomundi-io/neomundi-runtime-measurement/blob/main/QUICKSTART.md">guide de première mesure</a>.
        S'accrocher via un connecteur publié (voir
-       <a href="../connectors/index.fr.html">Connectors &amp; SDK</a>) ne
+       <a href="../connectors/index.fr.html">Connecteurs</a>) ne
        demande aucun code au-delà du point d'accroche que votre framework
        vous donne déjà ; une intégration REST ou SSE directe demande votre
        propre point d'appel.</p>
@@ -81,22 +113,24 @@ flowchart LR
     <p><b>Ce que cette page n'affirme pas.</b> C'est la documentation de
        l'instrument de mesure, pas un tableau de bord d'état en direct. Pour
        ce qui a réellement été mesuré et qualifié, topologie par topologie,
-       voir <a href="../topologies/index.fr.html">Topologies</a>.</p>
+       voir <a href="../topologies/index.fr.html">Architectures testées</a>.</p>
   </div>
 
 </div>
 </main>
+</div>
 
 <footer>
   <div class="wrap">
     <div class="hr"></div>
-    <p><a href="../verify/index.fr.html">← Verify</a> · <a href="../connectors/index.fr.html">Connectors &amp; SDK →</a></p>
-    <p class="small"><a href="../index.fr.html">&#8593; Portail technique et documentaire</a> &middot; <a href="https://neomundi.io/fr/">neomundi.io</a></p>
+    <p><a href="../verify/index.fr.html">← Vérifier une preuve</a> · <a href="../connectors/index.fr.html">Connecteurs →</a></p>
+    <p class="small"><a href="../index.fr.html">↑ Dossier entreprise</a> &middot; <a href="https://neomundi.io/fr/">neomundi.io</a></p>
   </div>
 </footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
-<script>mermaid.initialize({ startOnLoad: true, theme: "dark" });</script>
+<script>mermaid.initialize({ startOnLoad: true, theme: "neutral" });</script>
 <script>window.NEOMUNDI_LANG = "fr";</script>
+<script src="../assets/site.js"></script>
 <script src="../assets/i18n.js"></script>
 <script>
 initLanguageBanner({en: "index.html", fr: "index.fr.html", es: "index.es.html"});

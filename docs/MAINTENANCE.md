@@ -1,14 +1,16 @@
-# Maintaining the public navigation hub
+# Maintaining the enterprise dossier
 
-**Live:** <https://neomundi-io.github.io/neomundi-evidence-gateway/>
+**Live:** <https://dossier.neomundi.io/>
 **Source:** `docs/` on `main`. GitHub Pages serves `/docs` from `main`.
 
-This covers `docs/index.html` and the nine section pages
+The home page, three introductions (`evaluate/`, `integrate/`, `security/`)
+and nine reference chapters
 (`overview/`, `topologies/`, `capability-matrix/`, `evidence-coverage/`,
 `evidence-packs/`, `verify/`, `measure-runtime/`, `connectors/`,
-`quickstart/`), `docs/assets/`, and `docs/data/`. `docs/demo/` has its own
-maintenance doc — `docs/demo/MAINTENANCE.md` — and this one does not repeat
-it.
+`quickstart/`) are available in English, French and Spanish. Each language
+has one example in `evidence-packs/`. External links use the stable
+`#downloads` anchor. Keep the two legacy redirects in `demo/` and the
+original files in `demo/artifacts/` and `demo/data/` at their current URLs.
 
 ---
 
@@ -56,12 +58,15 @@ python tests/test_hub_publique.py
 
 ## 3. Adding or editing a page
 
-No build step, no framework — the same choice `docs/demo/` already made.
-Copy the `<header>` block from any existing section page verbatim (it is the
-site nav) and mark the current page's link with `class="on"`. After editing:
+The HTML is served directly with no build step. Edit each translation in
+place. For navigation changes edit `tools/dossier_navigation.py` and run
+`python tools/dossier_navigation.py --write`. This updates only the marked
+navigation block, including the language switcher and breadcrumbs.
+Check the result from the repository root.
 
 ```sh
 python tools/fuite.py --dir docs/<section>
+python tests/test_i18n_pages.py
 python tests/test_hub_publique.py   # checks every internal link resolves
 ```
 
@@ -85,4 +90,3 @@ without noticing a seam:
 |---|---|
 | `data/*.json` regeneration is a human-run script, not scheduled | no `schedule` workflow exists yet; see `references/DECISION_PUBLICATION_HUB.md` §3 |
 | no CI applies `neomundi.publication-1` against what is actually served | the verifier lives in a private repo; wiring it is a `GITHUB-ARCHITECTURE`-side gesture, not made here |
-| the hub is English only | matches `docs/demo/`; the rest of the repository is bilingual |
