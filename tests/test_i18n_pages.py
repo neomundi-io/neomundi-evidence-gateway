@@ -219,6 +219,22 @@ def controle_sommaire_commun() -> None:
           "; ".join(souci) if souci else f"{len(pages)} pages verifiees")
 
 
+def controle_conservation():
+    """Les trois versions distinguent les extraits et les expériences internes."""
+    regles = {
+        "index.fr.html": ("extraits", "propres expériences", "questions et réponses", "14 jours"),
+        "index.html": ("excerpts", "own experiments", "questions and responses", "14 days"),
+        "index.es.html": ("fragmentos", "propios experimentos", "preguntas y respuestas", "14 días"),
+    }
+    soucis = []
+    for fichier, (*attendus, promesse) in regles.items():
+        texte = (DOCS / "security" / fichier).read_text(encoding="utf-8").lower()
+        if promesse in texte or not all(terme in texte for terme in attendus):
+            soucis.append(fichier)
+    _dire("FAIL" if soucis else "PASS", "conservation et campagnes internes",
+          ", ".join(soucis) if soucis else "3 langues")
+
+
 def main() -> int:
     controle_chaque_page_en_a_ses_jumeaux()
     controle_selecteur_present_sur_toutes_les_langues()
@@ -229,6 +245,7 @@ def main() -> int:
     controle_matrice_a_un_instantane_statique_canonique()
     controle_dossier_est_une_seule_porte_d_entree_lisible()
     controle_sommaire_commun()
+    controle_conservation()
 
     for etat, intitule, detail in BILAN:
         print(f"[{etat}] {intitule}" + (f" -- {detail}" if detail else ""))

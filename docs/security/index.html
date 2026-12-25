@@ -62,7 +62,28 @@
   </div>
   <section class="tight">
     <div class="sec-head"><div class="kicker">Your data</div><h2>What flows, what is kept.</h2><p>This section describes each data flow, without a blanket promise.</p></div>
-    <div class="grid g2"><div class="card"><h3 style="margin-top:0">What data flows to NeoMundi?</h3><p>Depending on the route, the prompt and the answer may be sent to the measurement API. In the Python SDK these text fields are optional; leaving them out reduces the semantic measurements available. The read-only interface returns digests and lengths, not raw prompts and answers.</p></div><div class="card"><h3 style="margin-top:0">What is kept, and how is it erased?</h3><p>The documented erasure procedure purges account data, API keys and usage events, and database backups expire within 14 days. Retention periods per purpose are set with you before a pilot.</p></div><div class="card"><h3 style="margin-top:0">Where is it processed, and by whom?</h3><p>Recipients and sub-processors depend on the checks you enable. The list for your deployment is established with you before any pilot.</p></div><div class="card"><h3 style="margin-top:0">Do hashing and signing make data anonymous?</h3><p>No. They protect integrity and allow verification. They are not anonymisation.</p></div></div>
+    <div class="grid g2">
+      <div class="card">
+        <h3 style="margin-top:0">What does the measurement API receive?</h3>
+        <p>Depending on the workflow, you may send a prompt, an answer and reference documents. The Python SDK lets you omit the prompt and answer, which limits semantic analysis.</p>
+        <p>The log stores measurements and may include excerpts from responses or documents. An excerpt can reproduce a short response in full.</p>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">What remains after account deletion?</h3>
+        <p>In the standard account closure process, an administrator removes API keys and usage events. Measurements, excerpts, evidence and audit logs may remain.</p>
+        <p>Existing backups follow the rules of each storage location. We have not verified a common deletion schedule for all copies.</p>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">Who processes your data and for what purposes?</h3>
+        <p>Recipients and subprocessors depend on the checks you enable. For a pilot, their roles and the applicable retention periods should be specified in the agreement.</p>
+        <p>When its scientific protocol requires it, NeoMundi may retain questions and responses generated for its own experiments in full. An API call does not authorise reuse or publication of your exchanges.</p>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">Do hashing and signing anonymise data?</h3>
+        <p>No. A fingerprint helps compare two files. A signature lets you check their origin and integrity with the appropriate public key.</p>
+        <p>The standard Station view shows fingerprints and lengths. The internal ledger may retain experimental responses in full.</p>
+      </div>
+    </div>
   </section>
   <section class="tight">
     <div class="sec-head"><div class="kicker">Legal position</div><h2>What NeoMundi is, and what it is not.</h2><p>This section sets the legal boundaries, so nothing is over-claimed.</p></div>

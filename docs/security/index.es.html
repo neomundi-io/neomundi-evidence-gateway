@@ -62,7 +62,28 @@
   </div>
   <section class="tight">
     <div class="sec-head"><div class="kicker">Sus datos</div><h2>Qué circula, qué se conserva.</h2><p>Esta parte describe cada flujo de datos, sin promesas generales.</p></div>
-    <div class="grid g2"><div class="card"><h3 style="margin-top:0">¿Qué datos circulan hacia NeoMundi?</h3><p>Según el recorrido, el prompt y la respuesta pueden enviarse a la API de medición. En el SDK de Python estos campos de texto son opcionales; omitirlos reduce las mediciones semánticas disponibles. La interfaz de solo lectura devuelve huellas y longitudes, no prompts ni respuestas en bruto.</p></div><div class="card"><h3 style="margin-top:0">¿Qué se conserva y cómo se borra?</h3><p>El procedimiento de borrado documentado purga los datos de cuenta, las claves de API y los eventos de uso, y las copias de seguridad de la base caducan en 14 días. Los plazos de conservación por finalidad se fijan con usted antes de un piloto.</p></div><div class="card"><h3 style="margin-top:0">¿Dónde se tratan y por quién?</h3><p>Los destinatarios y subencargados dependen de los controles que active. Su lista para su despliegue se establece con usted antes de cualquier piloto.</p></div><div class="card"><h3 style="margin-top:0">¿El hash y la firma anonimizan los datos?</h3><p>No. Protegen la integridad y permiten la verificación. No son una anonimización.</p></div></div>
+    <div class="grid g2">
+      <div class="card">
+        <h3 style="margin-top:0">¿Qué recibe la API de medición?</h3>
+        <p>Según el flujo de trabajo, puede enviar una pregunta, una respuesta y documentos de referencia. El SDK de Python permite omitir la pregunta y la respuesta, lo que limita el análisis semántico.</p>
+        <p>El registro conserva las mediciones y puede incluir fragmentos de las respuestas o de los documentos. Un fragmento puede reproducir una respuesta breve en su totalidad.</p>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">¿Qué queda tras eliminar la cuenta?</h3>
+        <p>En el procedimiento habitual de cierre de cuenta, un administrador elimina las claves de API y los eventos de uso. Pueden permanecer mediciones, fragmentos, evidencias y registros de auditoría.</p>
+        <p>Las copias de seguridad existentes siguen las reglas de cada lugar de almacenamiento. No hemos verificado un plazo de eliminación común a todas las copias.</p>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">¿Quién trata sus datos y con qué fines?</h3>
+        <p>Los destinatarios y los subencargados dependen de los controles activados. En un piloto, conviene precisar sus funciones y los plazos aplicables en el acuerdo.</p>
+        <p>Cuando el protocolo científico lo requiera, NeoMundi podrá conservar íntegramente las preguntas y respuestas generadas para sus propios experimentos. Una llamada a la API no autoriza a reutilizar ni publicar sus intercambios.</p>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">¿El hash y la firma anonimizan los datos?</h3>
+        <p>No. Una huella permite comparar dos archivos. Una firma permite verificar su origen e integridad con la clave pública adecuada.</p>
+        <p>La vista habitual de Station muestra huellas y longitudes. El registro interno puede conservar las respuestas experimentales completas.</p>
+      </div>
+    </div>
   </section>
   <section class="tight">
     <div class="sec-head"><div class="kicker">Posición jurídica</div><h2>Lo que NeoMundi es, y lo que no es.</h2><p>Esta parte fija los límites jurídicos, para no exagerar nada.</p></div>
