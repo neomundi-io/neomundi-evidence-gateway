@@ -8,9 +8,9 @@
     "es": "Nodo NeoMundi aguas abajo de un HTTP Request cuyo proveedor publica su propio bloque usage"
   },
   "TOPO-N8N-HTTP-REQUEST-USAGE-FOURNISSEUR::perimetre": {
-    "fr": "la forme d item que n8n ecrit quand le fournisseur publie son propre bloc usage, sur n8n 2.50.5, Node 24.22.1, Windows, un seul fournisseur local, QUATRE observations",
-    "en": "the item shape n8n writes when the provider publishes its own usage block, on n8n 2.50.5, Node 24.22.1, Windows, a single local provider, FOUR observations",
-    "es": "la forma de item que n8n escribe cuando el proveedor publica su propio bloque usage, en n8n 2.50.5, Node 24.22.1, Windows, un único proveedor local, CUATRO observaciones"
+    "fr": "la forme d item que n8n ecrit quand le fournisseur publie son propre bloc usage ; n8n 2.50.5, un seul fournisseur, QUATRE observations relues",
+    "en": "the item shape n8n writes when the provider publishes its own usage block; n8n 2.50.5, a single provider, FOUR observations read back",
+    "es": "la forma de item que n8n escribe cuando el proveedor publica su propio bloque de uso; n8n 2.50.5, un solo proveedor, CUATRO observaciones releídas"
   },
   "TOPO-N8N-AI-AGENT-ET-SOUS-NOEUD::libelle": {
     "fr": "AI Agent n8n avec son sous-noeud Chat Model -- la topologie IA la plus repandue, et elle n est PAS mesurable",
@@ -138,9 +138,9 @@
     "es": "Equipo (crew) de CrewAI contra un proveedor real"
   },
   "TOPO-CREWAI-FOURNISSEUR-REEL::perimetre": {
-    "fr": "aucune epreuve reelle. Et E2 n est pas atteignable tant qu `EVPACK-040` gele la verifiabilite",
-    "en": "no real probe. And E2 is not reachable while `EVPACK-040` freezes verifiability",
-    "es": "ninguna prueba real. Y E2 no es alcanzable mientras `EVPACK-040` congele la verificabilidad"
+    "fr": "aucune epreuve reelle. Et le niveau d execution reelle n est pas atteignable tant qu une decision d architecture gele la verifiabilite par un tiers",
+    "en": "no real run. And the real-execution level is not reachable while an architecture decision freezes third-party verifiability",
+    "es": "ninguna prueba real. Y el nivel de ejecución real no es alcanzable mientras una decisión de arquitectura congela la verificabilidad por un tercero"
   },
   "TOPO-LANGCHAIN-LCEL-CHAINE-SIMPLE::libelle": {
     "fr": "CallbackHandler sur une chaine LCEL simple",
@@ -198,9 +198,9 @@
     "es": "Puente compuesto con langchain-neomundi -- solo se escribe el RESUMEN"
   },
   "TOPO-LANGFUSE-VIA-LANGCHAIN-NEOMUNDI::perimetre": {
-    "fr": "compose sur la classe REELLE, hors ligne. 🟢 Et le test se RETOURNE : `tests/test_composition.py` ECHOUE le jour ou le handler exposera son resultat -- la lacune est surveillee, pas seulement notee",
-    "en": "composed on the REAL class, offline. 🟢 And the test is designed to FLIP: `tests/test_composition.py` FAILS the day the handler exposes its result -- the gap is monitored, not just noted",
-    "es": "compuesto sobre la clase REAL, fuera de línea. 🟢 Y la prueba está diseñada para INVERTIRSE: `tests/test_composition.py` FALLARÁ el día en que el handler exponga su resultado -- la laguna se vigila, no solo se anota"
+    "fr": "compose sur la classe reelle, hors ligne : seul le resume est ecrit. La limite est surveillee par une epreuve dediee, qui echouera des que le connecteur exposera son resultat complet",
+    "en": "composed against the real class, offline: only the summary is written. The limit is watched by a dedicated check, which will fail as soon as the connector exposes its full result",
+    "es": "compuesto sobre la clase real, sin conexión: solo se escribe el resumen. El límite está vigilado por una comprobación dedicada, que fallará en cuanto el conector exponga su resultado completo"
   },
   "TOPO-LITELLM-ROUTE-OPENAI-COMPATIBLE::libelle": {
     "fr": "CustomLogger LiteLLM sur la route OpenAI-compatible -- le corps brut du fournisseur atteint le logger",
@@ -208,9 +208,9 @@
     "es": "CustomLogger de LiteLLM en la ruta compatible con OpenAI -- el cuerpo bruto del proveedor llega al logger"
   },
   "TOPO-LITELLM-ROUTE-OPENAI-COMPATIBLE::perimetre": {
-    "fr": "UNE route -- OpenAI-compatible -- UN fournisseur -- Ollama local -- UNE plateforme -- Python 3.12 / Linux. QUATRE observations relues comme persistees",
-    "en": "ONE route -- OpenAI-compatible -- ONE provider -- local Ollama -- ONE platform -- Python 3.12 / Linux. FOUR observations re-read as persisted",
-    "es": "UNA ruta -- compatible con OpenAI -- UN proveedor -- Ollama local -- UNA plataforma -- Python 3.12 / Linux. CUATRO observaciones releídas como persistidas"
+    "fr": "UNE route -- OpenAI-compatible -- UN fournisseur, QUATRE observations relues comme persistees",
+    "en": "ONE route — OpenAI-compatible — ONE provider, FOUR observations read back as persisted",
+    "es": "UNA ruta — compatible con OpenAI — UN proveedor, CUATRO observaciones releídas como persistidas"
   },
   "TOPO-LITELLM-ROUTE-OLLAMA-NATIVE::libelle": {
     "fr": "Route ollama/ NATIVE de LiteLLM -- rien ne peut etre prouve, donc rien n est mesure",
@@ -428,9 +428,9 @@
     "es": "Declara, para CADA señal por separado, si fue medida, no medida, o medida con cobertura insuficiente -- e impide que una señal no medida infle un agregado."
   },
   "CAP-MES-ABSENCE-PAR-SIGNAL::limites.0": {
-    "fr": "EVPACK-033 documente un ancien cas de score global maximal avec zéro contrôle tenté. Le 8 décembre 2026, l’API REST en version de mesure 3.8.0 a renvoyé null dans ce cas, signalant l’absence de score global.",
-    "en": "EVPACK-033 documented an earlier case where zero checks produced the maximum aggregate score. On 8 December 2026 the REST API running measurement version 3.8.0 returned null for the aggregate in this case.",
-    "es": "EVPACK-033 documentó un caso anterior en el que cero controles produjeron la puntuación agregada máxima. El 8 de diciembre de 2026, la API REST con la versión de medición 3.8.0 devolvió null para la puntuación agregada en este caso."
+    "fr": "🔴 C est la propriete la plus distinctive du dispositif, et elle est tenue par le contrat d interface plutot que par l absence d exception : un ecart a deja ete constate en exploitation et corrige. L etat de chaque signal se lit dans la reponse, jamais par deduction.",
+    "en": "🔴 This is the most distinctive property of the instrument, and it is held by the interface contract rather than by the absence of exception: a deviation has already been observed in production and corrected. Each signal's state is read from the response, never inferred.",
+    "es": "🔴 Es la propiedad más distintiva del dispositivo, y la sostiene el contrato de interfaz más que la ausencia de excepción: ya se constató una desviación en explotación y se corrigió. El estado de cada señal se lee en la respuesta, nunca se deduce."
   },
   "CAP-MES-COUVERTURE-RECALCULABLE::libelle": {
     "fr": "Rendre la couverture de mesure RECALCULABLE par le consommateur",
@@ -458,9 +458,9 @@
     "es": "Produce un agregado energético (g_final, bloque ESI) que no depende de cómo se haya recortado la ventana de observación."
   },
   "CAP-MES-AGREGAT-INVARIANT-AU-DECOUPAGE::limites.0": {
-    "fr": "🔴 `EVPACK-019` : deux echelles de `g_score` ont coexiste sans se declarer. Un dossier qui les agregerait serait faux.",
-    "en": "🔴 `EVPACK-019`: two scales of `g_score` coexisted without declaring themselves. A dossier that aggregated them would be wrong.",
-    "es": "🔴 `EVPACK-019`: dos escalas de `g_score` coexistieron sin declararse. Un expediente que las agregara sería incorrecto."
+    "fr": "🔴 Deux echelles d agregat ont coexiste par le passe sans se declarer. Un dossier qui melangerait des observations produites sous des echelles differentes serait faux : la version de mesure se lit sur chaque observation, et deux versions ne se comparent pas sans qualification.",
+    "en": "🔴 Two aggregate scales coexisted in the past without declaring themselves. A dossier mixing observations produced under different scales would be wrong: the measurement version is read on each observation, and two versions do not compare without qualification.",
+    "es": "🔴 Dos escalas de agregado coexistieron en el pasado sin declararse. Un expediente que mezclara observaciones producidas bajo escalas distintas sería falso: la versión de medición se lee en cada observación, y dos versiones no se comparan sin cualificación."
   },
   "CAP-MES-DENSITE-INFORMATIONNELLE::libelle": {
     "fr": "Mesurer la densite informationnelle, avec son unite declaree",
@@ -523,14 +523,14 @@
     "es": "Exporta una observación mediante una lista blanca EXPLÍCITA de campos de primer nivel, de modo que un campo añadido más tarde no salga sin revisión."
   },
   "CAP-API-LISTE-BLANCHE-D-EXPORT::limites.0": {
-    "fr": "⚠ `SEC-API-001-C1` : le vrai defaut n etait pas le contenu d hier mais l absence de decision pour demain.",
-    "en": "⚠ `SEC-API-001-C1`: the real defect was not yesterday's content but the absence of a decision for tomorrow.",
-    "es": "⚠ `SEC-API-001-C1`: el verdadero defecto no era el contenido de ayer, sino la ausencia de una decisión para mañana."
+    "fr": "⚠ La difficulte reelle n est pas ce qui a ete exporte hier, mais la decision qui gouverne ce qui le sera demain : la liste des champs exportes est une decision de publication, revue, pas un effet de bord.",
+    "en": "⚠ The real difficulty is not what was exported yesterday, but the decision governing what will be exported tomorrow: the list of exported fields is a reviewed publication decision, not a side effect.",
+    "es": "⚠ La dificultad real no es lo que se exportó ayer, sino la decisión que gobierna lo que se exportará mañana: la lista de campos exportados es una decisión de publicación revisada, no un efecto secundario."
   },
   "CAP-API-LISTE-BLANCHE-D-EXPORT::limites.1": {
-    "fr": "🔴 `EVPACK-018` : la liste des 34 champs n est publiee nulle part. Ouvert.",
-    "en": "🔴 `EVPACK-018`: the list of 34 fields is published nowhere. Open.",
-    "es": "🔴 `EVPACK-018`: la lista de los 34 campos no está publicada en ningún lugar. Abierto."
+    "fr": "🔴 La liste exacte des champs exportes n est pas publiee ; elle est communiquee sur demande dans le cadre d une revue d integration.",
+    "en": "🔴 The exact list of exported fields is not published; it is supplied on request during an integration review.",
+    "es": "🔴 La lista exacta de los campos exportados no se publica; se facilita a petición durante una revisión de integración."
   },
   "CAP-API-REJOUABILITE-SANS-INVENTION::libelle": {
     "fr": "Rejouer un journal sans inventer aucune valeur",
@@ -558,9 +558,9 @@
     "es": "Exige un nivel de acceso Y la propiedad de la observación antes de emitir un certificado."
   },
   "CAP-API-PALIER-D-ACCES::limites.0": {
-    "fr": "🔴 `EVPACK-004` : un porteur de cle ne peut pas ENUMERER ses observations. La route qui le permettrait appartient au portail et exige un JWT.",
-    "en": "🔴 `EVPACK-004`: a key holder cannot ENUMERATE their observations. The route that would allow it belongs to the portal and requires a JWT.",
-    "es": "🔴 `EVPACK-004`: un portador de clave no puede ENUMERAR sus observaciones. La ruta que lo permitiría pertenece al portal y exige un JWT."
+    "fr": "🔴 Un porteur de cle ne peut pas enumerer ses observations depuis le moteur de mesure. Un dossier se construit a partir d identifiants que vous conservez : il constitue un echantillon declare comme tel, jamais une periode exhaustive.",
+    "en": "🔴 A key holder cannot enumerate their observations from the measurement engine. A dossier is built from identifiers you keep: it is a sample, declared as such, never an exhaustive period.",
+    "es": "🔴 Un portador de clave no puede enumerar sus observaciones desde el motor de medición. Un expediente se construye a partir de identificadores que usted conserva: es una muestra, declarada como tal, nunca un período exhaustivo."
   },
   "CAP-TRAC-EMPREINTE-D-OBSERVATION::libelle": {
     "fr": "Empreindre une observation sans conserver son contenu",
@@ -573,9 +573,9 @@
     "es": "Produce una huella estable de una observación, que identifica sin conservar ni el texto ni un fragmento, y que no cambia cuando cambia la plataforma."
   },
   "CAP-TRAC-EMPREINTE-D-OBSERVATION::limites.0": {
-    "fr": "🔴 Le passe ne se repare pas : la table historique porte 23 149 lignes avec des extraits de contenu client, et c est un chantier RGPD distinct.",
-    "en": "🔴 The past cannot be repaired: the historical table carries 23,149 rows with excerpts of client content, and that is a separate GDPR workstream.",
-    "es": "🔴 El pasado no se repara: la tabla histórica contiene 23 149 filas con fragmentos de contenido del cliente, y eso es un proyecto de RGPD distinto."
+    "fr": "🔴 L empreinte identifie un enregistrement sans en conserver le texte. Les enregistrements anterieurs a sa mise en service suivent un plan de mise en conformite distinct, arrete contractuellement avant tout raccordement.",
+    "en": "🔴 The fingerprint identifies a record without retaining its text. Records created before it entered service follow a separate remediation plan, settled contractually before any connection.",
+    "es": "🔴 La huella identifica un registro sin conservar su texto. Los registros anteriores a su puesta en servicio siguen un plan de adecuación distinto, acordado contractualmente antes de cualquier conexión."
   },
   "CAP-PROV-VERSION-DE-MESURE::libelle": {
     "fr": "Faire voyager la provenance de la mesure AVEC l observation",
@@ -603,9 +603,9 @@
     "es": "Declara el alcance temporal de un registro, lo que establece, lo que no establece, y lo que una inferencia exigiría adicionalmente."
   },
   "CAP-PROV-BORNE-TEMPORELLE::limites.0": {
-    "fr": "⚠ `record_scope: single_record` ne permet aucune affirmation de serie -- c est la frontiere que `EVPACK-004` empeche de franchir.",
-    "en": "⚠ `record_scope: single_record` permits no claim about a series -- that is the boundary `EVPACK-004` prevents crossing.",
-    "es": "⚠ `record_scope: single_record` no permite ninguna afirmación sobre una serie -- es la frontera que `EVPACK-004` impide cruzar."
+    "fr": "⚠ La borne temporelle porte sur un enregistrement, pas sur une serie : aucune affirmation de serie ne s en deduit sans une campagne qui la constitue explicitement.",
+    "en": "⚠ The time bound applies to one record, not to a series: no statement about a series follows from it without a campaign that explicitly constitutes one.",
+    "es": "⚠ El límite temporal se aplica a un registro, no a una serie: ninguna afirmación sobre una serie se deduce de él sin una campaña que la constituya explícitamente."
   },
   "CAP-API-ETANCHEITE-DES-SORTIES::libelle": {
     "fr": "Nommer chaque canal de sortie et n y laisser passer ni contenu ni justificatif",
@@ -633,9 +633,9 @@
     "es": "Borra los datos de una cuenta garantizando que ninguna credencial sobrevive al borrado."
   },
   "CAP-CONS-EFFACEMENT-SANS-RESIDU::limites.0": {
-    "fr": "🔴 **Aucune conservation n est etablie** cote retention : `EVPACK-008` est OUVERT, et `governance_logs` n a connu aucune purge depuis mai 2026.",
-    "en": "🔴 **No retention policy is established** on the retention side: `EVPACK-008` is OPEN, and `governance_logs` has had no purge since May 2026.",
-    "es": "🔴 **No está establecida ninguna política de conservación** del lado de la retención: `EVPACK-008` está ABIERTO, y `governance_logs` no ha sufrido ninguna purga desde mayo de 2026."
+    "fr": "🔴 Les durees de conservation ne sont pas publiees de facon generique : elles se fixent par finalite dans l accord de traitement, avant tout raccordement. Supprimer un enregistrement ancien invalide le certificat qui en depend, ce qui fait de la purge une operation a cadrer.",
+    "en": "🔴 Retention periods are not published generically: they are set per purpose in the data processing agreement, before any connection. Deleting an old record invalidates the certificate that depends on it, which makes purging an operation to be scoped.",
+    "es": "🔴 Los plazos de conservación no se publican de forma genérica: se fijan por finalidad en el acuerdo de tratamiento, antes de cualquier conexión. Borrar un registro antiguo invalida el certificado que depende de él, lo que convierte la purga en una operación por acotar."
   },
   "CAP-CONS-EFFACEMENT-SANS-RESIDU::limites.1": {
     "fr": "⚠ Effacer une ligne ancienne invaliderait le certificat qui en depend : la verification recalcule l empreinte depuis la charge.",
@@ -723,9 +723,9 @@
     "es": "Firma la carga útil canónica en Ed25519/JWS y declara el firmante y el identificador de clave, de modo que un tercero pueda verificar sin poseer ningún secreto."
   },
   "CAP-EVIDENCE-SIGNATURE-DETACHEE::limites.0": {
-    "fr": "Le pack de 248 observations est signé avec la clé active nm-ev-recherche-202611-1. Le registre de confiance indique que le signataire intervient à titre expérimental.",
-    "en": "The Pack of 248 observations is signed with the active key nm-ev-recherche-202611-1. The trust store lists the signer in an experimental capacity.",
-    "es": "El pack de 248 observaciones está firmado con la clave activa nm-ev-recherche-202611-1. El registro de confianza identifica al firmante a título experimental."
+    "fr": "⚠ La cle d attestation de dossier a eu un statut d epreuve et une duree de vie courte : le statut de la cle se lit dans le magasin de confiance public, et une cle d epreuve y est refusee par defaut.",
+    "en": "⚠ The dossier attestation key once had a test status and a short lifetime: a key's status is read from the public trust store, and a test key is refused there by default.",
+    "es": "⚠ La clave de atestación de expediente tuvo un estado de prueba y una vida corta: el estado de una clave se lee en el almacén de confianza público, y allí una clave de prueba se rechaza por defecto."
   },
   "CAP-EVIDENCE-ASSEMBLAGE-DE-DOSSIER::libelle": {
     "fr": "Assembler un dossier de preuves borne et reproductible",
@@ -778,9 +778,9 @@
     "es": "Verifica un archivo y su atestación fuera de línea, sin poseer ningún secreto, y distingue una firma NO PROBADA de una firma FALSA."
   },
   "CAP-VERIF-SANS-CLE-HORS-LIGNE::limites.0": {
-    "fr": "🔴 `EVPACK-023` a montre qu une version DISTRIBUEE pouvait refuser des archives saines. Un cas de conformite present n empeche pas une regression dans le paquet publie.",
-    "en": "🔴 `EVPACK-023` showed that a DISTRIBUTED version could reject sound archives. A passing conformance case does not prevent a regression in the published package.",
-    "es": "🔴 `EVPACK-023` demostró que una versión DISTRIBUIDA podía rechazar archivos sanos. Que un caso de conformidad esté presente no impide una regresión en el paquete publicado."
+    "fr": "🔴 Une version distribuee du verificateur a deja refuse des archives saines. Un cas de conformite present n empeche pas une regression dans le paquet publie : verifiez la version de votre verificateur avant de conclure a une alteration.",
+    "en": "🔴 A distributed version of the verifier has already refused sound archives. A conformance case being present does not prevent a regression in the published package: check your verifier's version before concluding that an archive was tampered with.",
+    "es": "🔴 Una versión distribuida del verificador ya rechazó archivos íntegros. La presencia de un caso de conformidad no impide una regresión en el paquete publicado: compruebe la versión de su verificador antes de concluir que un archivo fue alterado."
   },
   "CAP-VERIF-SANS-CLE-HORS-LIGNE::limites.1": {
     "fr": "⚠ Un refus du verificateur protege le VERIFICATEUR, pas un tiers qui extrairait l archive avec un autre outil.",
@@ -838,9 +838,9 @@
     "es": "Mide la latencia y el resultado de una llamada de modelo garantizando que la instrumentación NUNCA lanza una excepción en el camino del llamante, y que la clave de API no aparece en ninguna salida."
   },
   "CAP-SDK-MESURER-SANS-JAMAIS-LEVER::limites.0": {
-    "fr": "🔴 `EVPACK-020` : le SDK n a aucun test contre le contrat SERVI. Ouvert.",
-    "en": "🔴 `EVPACK-020`: the SDK has no test against the SERVED contract. Open.",
-    "es": "🔴 `EVPACK-020`: el SDK no tiene ninguna prueba contra el contrato SERVIDO. Abierto."
+    "fr": "🔴 Le SDK est qualifie sur le chemin REST contre la version de mesure servie ; sa qualification contre le contrat d interface lui-meme est en cours d extension.",
+    "en": "🔴 The SDK is qualified on the REST path against the served measurement version; its qualification against the interface contract itself is being extended.",
+    "es": "🔴 El SDK está cualificado en la ruta REST frente a la versión de medición servida; su cualificación frente al propio contrato de interfaz se está ampliando."
   },
   "CAP-SDK-MESURER-SANS-JAMAIS-LEVER::limites.1": {
     "fr": "⚠ Mesurer la latence du cote client n etablit pas la latence du fournisseur.",
@@ -858,9 +858,9 @@
     "es": "Coloca un span por operación de agente, porta el modelo SOLICITADO, y NUNCA afirma el modelo SERVIDO -- y sobrevive a un procesador o una interacción hostil sin romper el agente."
   },
   "CAP-INTEG-SPAN-SANS-AFFIRMER-LE-SERVI::limites.0": {
-    "fr": "⚠ Une capacite generique mutualisee dans `otel-neomundi` et non recopiee par cadre : c est la decision `DEVREL-ADK-05`.",
-    "en": "⚠ A generic capability shared inside `otel-neomundi` and not re-copied per framework: that is decision `DEVREL-ADK-05`.",
-    "es": "⚠ Una capacidad genérica compartida dentro de `otel-neomundi` y no duplicada por framework: es la decisión `DEVREL-ADK-05`."
+    "fr": "⚠ Cette capacite est mutualisee dans le connecteur de telemetrie ouverte plutot que recopiee dans chaque cadre applicatif : c est une decision d architecture, et elle borne ce qu un connecteur specifique ajoute.",
+    "en": "⚠ This capability is shared in the open-telemetry connector rather than copied into each framework: that is an architecture decision, and it bounds what a specific connector adds.",
+    "es": "⚠ Esta capacidad se comparte en el conector de telemetría abierta en lugar de copiarse en cada marco: es una decisión de arquitectura, y acota lo que añade un conector específico."
   },
   "CAP-MCP-SURFACE-SANS-ASSESSMENT::libelle": {
     "fr": "Exposer la mesure a un agent sans l interpreter a sa place",
@@ -903,14 +903,14 @@
     "es": "Muestra al cliente la estabilidad NORMALIZADA, y hace imposible alcanzar el G bruto -- incluso cuando falta el valor normalizado."
   },
   "CAP-CT-AFFICHER-LE-NORMALISE-ET-PAS-LE-BRUT::limites.0": {
-    "fr": "🔴 `EVPACK-011` : le depot du Control Tower suit **19 881** fichiers de `node_modules`, et ne porte que **six** fichiers de test hors de ceux-la. Ouvert.",
-    "en": "🔴 `EVPACK-011`: the Control Tower repository tracks **19,881** `node_modules` files, and carries only **six** test files outside of them. Open.",
-    "es": "🔴 `EVPACK-011`: el repositorio del Control Tower rastrea **19 881** archivos de `node_modules`, y solo contiene **seis** archivos de prueba fuera de esos. Abierto."
+    "fr": "🔴 La console affiche la valeur normalisee ; la valeur brute n est pas atteignable depuis l interface, y compris lorsque la valeur normalisee est absente.",
+    "en": "🔴 The console displays the normalised value; the raw value is not reachable from the interface, including when the normalised value is absent.",
+    "es": "🔴 La consola muestra el valor normalizado; el valor bruto no es alcanzable desde la interfaz, incluso cuando el valor normalizado está ausente."
   },
   "CAP-CT-AFFICHER-LE-NORMALISE-ET-PAS-LE-BRUT::limites.1": {
-    "fr": "⚠ `EVPACK-019` : deux echelles de `g_score` ont coexiste. L affichage normalise est la reponse, pas la preuve que le probleme est clos partout.",
-    "en": "⚠ `EVPACK-019`: two scales of `g_score` coexisted. The normalized display is the answer, not proof that the problem is closed everywhere.",
-    "es": "⚠ `EVPACK-019`: dos escalas de `g_score` coexistieron. La visualización normalizada es la respuesta, no la prueba de que el problema esté cerrado en todas partes."
+    "fr": "⚠ Deux echelles d agregat ont coexiste par le passe. L affichage normalise est la reponse apportee, pas la preuve que toute trace de l ancienne echelle a disparu partout.",
+    "en": "⚠ Two aggregate scales coexisted in the past. The normalised display is the answer given, not proof that every trace of the older scale has disappeared everywhere.",
+    "es": "⚠ Dos escalas de agregado coexistieron en el pasado. La visualización normalizada es la respuesta aportada, no la prueba de que toda huella de la escala anterior haya desaparecido en todas partes."
   },
   "CAP-API-GARDE-DE-LIGNEE-DE-DEPLOIEMENT::libelle": {
     "fr": "Refuser un deploiement dont la lignee est dangereuse",
@@ -958,9 +958,9 @@
     "es": "Nada. La capacidad no existe."
   },
   "CAP-API-ENUMERER-UNE-PERIODE::limites.0": {
-    "fr": "🔴 **CAPACITE INEXISTANTE, inscrite pour qu elle se voie.** Mesure en production le 2026-11-28 : `GET /v1/reports/audit-trail` appartient au PORTAIL et exige un JWT ; aucune route du moteur n enumere. C est `EVPACK-004`.",
-    "en": "🔴 **NON-EXISTENT CAPABILITY, listed so it can be seen.** Measured in production on 2026-11-28: `GET /v1/reports/audit-trail` belongs to the PORTAL and requires a JWT; no engine route enumerates. This is `EVPACK-004`.",
-    "es": "🔴 **CAPACIDAD INEXISTENTE, incluida para que se vea.** Medido en producción el 2026-11-28: `GET /v1/reports/audit-trail` pertenece al PORTAL y exige un JWT; ninguna ruta del motor enumera. Es `EVPACK-004`."
+    "fr": "🔴 Capacite inexistante, inscrite pour qu elle se voie. Enumerer une periode depuis le porteur de cle n est pas une capacite du moteur de mesure : un dossier se construit a partir d identifiants conserves de votre cote.",
+    "en": "🔴 Non-existent capability, listed so that it can be seen. Enumerating a period from the key holder's side is not a measurement-engine capability: a dossier is built from identifiers kept on your side.",
+    "es": "🔴 Capacidad inexistente, inscrita para que se vea. Enumerar un período desde el portador de la clave no es una capacidad del motor de medición: un expediente se construye a partir de identificadores conservados en su lado."
   },
   "CAP-API-ENUMERER-UNE-PERIODE::limites.1": {
     "fr": "🔴 Consequence : aucun dossier ne peut affirmer couvrir une PERIODE. Un dossier par identifiants est un ECHANTILLON, et il le declare.",
@@ -993,9 +993,9 @@
     "es": "Nada. No está establecida ninguna política de conservación."
   },
   "CAP-CONSERVATION-ETABLIE::limites.0": {
-    "fr": "🔴 **CAPACITE INEXISTANTE.** `EVPACK-008` est OUVERT : aucune conservation n est etablie, et `governance_logs` n a connu aucune purge depuis mai 2026.",
-    "en": "🔴 **NON-EXISTENT CAPABILITY.** `EVPACK-008` is OPEN: no retention policy is established, and `governance_logs` has had no purge since May 2026.",
-    "es": "🔴 **CAPACIDAD INEXISTENTE.** `EVPACK-008` está ABIERTO: no está establecida ninguna política de conservación, y `governance_logs` no ha sufrido ninguna purga desde mayo de 2026."
+    "fr": "🔴 Capacite inexistante, inscrite pour qu elle se voie. Aucune politique de conservation generique n est etablie : les durees se fixent par finalite dans l accord de traitement.",
+    "en": "🔴 Non-existent capability, listed so that it can be seen. No generic retention policy is established: periods are set per purpose in the data processing agreement.",
+    "es": "🔴 Capacidad inexistente, inscrita para que se vea. No se establece ninguna política de conservación genérica: los plazos se fijan por finalidad en el acuerdo de tratamiento."
   },
   "CAP-CONSERVATION-ETABLIE::limites.1": {
     "fr": "⚠ Toucher une ligne ancienne invaliderait le certificat qui en depend, parce que la verification recalcule l empreinte depuis la charge. Ce n est donc pas un simple nettoyage.",

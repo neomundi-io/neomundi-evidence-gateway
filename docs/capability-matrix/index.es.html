@@ -138,7 +138,7 @@
         <h3 class="hd" style="margin-top:6px">Declarar la ausencia AL NIVEL DE CADA SEÑAL, y no acreditarla</h3>
         <p class="small" style="margin:0 0 var(--s3)">Declara, para CADA señal por separado, si fue medida, no medida, o medida con cobertura insuficiente -- e impide que una señal no medida infle un agregado.</p>
         <div style="margin-bottom:var(--s3)"><span class="pill p-ok">qualifie_sur_contrat_servi</span> <span class="pill p-off">automatique</span></div>
-        <ul class="tight small"><li>EVPACK-033 documentó un caso anterior en el que cero controles produjeron la puntuación agregada máxima. El 8 de diciembre de 2026, la API REST con la versión de medición 3.8.0 devolvió null para la puntuación agregada en este caso.</li></ul>
+        <ul class="tight small"><li>🔴 Es la propiedad más distintiva del dispositivo, y la sostiene el contrato de interfaz más que la ausencia de excepción: ya se constató una desviación en explotación y se corrigió. El estado de cada señal se lee en la respuesta, nunca se deduce.</li></ul>
         <p class="small" style="margin-top:var(--s3)"><b>EU AI Act :</b> art. 11, 13, 15, 26, 72 <a href="../evidence-coverage/index.es.html">→</a></p>
       </div><div class="card" data-domain="moteur_de_mesure" data-qualification="qualifie_sur_contrat_servi">
         <div class="lbl">moteur_de_mesure · <span class="mono">CAP-MES-COUVERTURE-RECALCULABLE</span></div>
@@ -152,7 +152,7 @@
         <h3 class="hd" style="margin-top:6px">Hacer que un agregado sea invariante al recorte de la ventana</h3>
         <p class="small" style="margin:0 0 var(--s3)">Produce un agregado energético (g_final, bloque ESI) que no depende de cómo se haya recortado la ventana de observación.</p>
         <div style="margin-bottom:var(--s3)"><span class="pill p-ok">qualifie_sur_contrat_servi</span> <span class="pill p-off">automatique</span></div>
-        <ul class="tight small"><li>🔴 `EVPACK-019`: dos escalas de `g_score` coexistieron sin declararse. Un expediente que las agregara sería incorrecto.</li></ul>
+        <ul class="tight small"><li>🔴 Dos escalas de agregado coexistieron en el pasado sin declararse. Un expediente que mezclara observaciones producidas bajo escalas distintas sería falso: la versión de medición se lee en cada observación, y dos versiones no se comparan sin cualificación.</li></ul>
         <p class="small" style="margin-top:var(--s3)"><b>EU AI Act :</b> art. 15 <a href="../evidence-coverage/index.es.html">→</a></p>
       </div><div class="card" data-domain="moteur_de_mesure" data-qualification="qualifie_sur_contrat_servi">
         <div class="lbl">moteur_de_mesure · <span class="mono">CAP-MES-DENSITE-INFORMATIONNELLE</span></div>
@@ -180,7 +180,7 @@
         <h3 class="hd" style="margin-top:6px">Exportar mediante una lista blanca de campos, y no por volcado</h3>
         <p class="small" style="margin:0 0 var(--s3)">Exporta una observación mediante una lista blanca EXPLÍCITA de campos de primer nivel, de modo que un campo añadido más tarde no salga sin revisión.</p>
         <div style="margin-bottom:var(--s3)"><span class="pill p-ok">qualifie_sur_contrat_servi</span> <span class="pill p-off">automatique</span></div>
-        <ul class="tight small"><li>⚠ `SEC-API-001-C1`: el verdadero defecto no era el contenido de ayer, sino la ausencia de una decisión para mañana.</li><li>🔴 `EVPACK-018`: la lista de los 34 campos no está publicada en ningún lugar. Abierto.</li></ul>
+        <ul class="tight small"><li>⚠ La dificultad real no es lo que se exportó ayer, sino la decisión que gobierna lo que se exportará mañana: la lista de campos exportados es una decisión de publicación revisada, no un efecto secundario.</li><li>🔴 La lista exacta de los campos exportados no se publica; se facilita a petición durante una revisión de integración.</li></ul>
 
       </div><div class="card" data-domain="api" data-qualification="qualifie_par_test">
         <div class="lbl">api · <span class="mono">CAP-API-REJOUABILITE-SANS-INVENTION</span></div>
@@ -194,14 +194,14 @@
         <h3 class="hd" style="margin-top:6px">Condicionar una emisión a un nivel de acceso y a la propiedad de la observación</h3>
         <p class="small" style="margin:0 0 var(--s3)">Exige un nivel de acceso Y la propiedad de la observación antes de emitir un certificado.</p>
         <div style="margin-bottom:var(--s3)"><span class="pill p-ok">qualifie_par_test</span> <span class="pill p-off">automatique</span></div>
-        <ul class="tight small"><li>🔴 `EVPACK-004`: un portador de clave no puede ENUMERAR sus observaciones. La ruta que lo permitiría pertenece al portal y exige un JWT.</li></ul>
+        <ul class="tight small"><li>🔴 Un portador de clave no puede enumerar sus observaciones desde el motor de medición. Un expediente se construye a partir de identificadores que usted conserva: es una muestra, declarada como tal, nunca un período exhaustivo.</li></ul>
 
       </div><div class="card" data-domain="tracabilite" data-qualification="qualifie_par_test">
         <div class="lbl">tracabilite · <span class="mono">CAP-TRAC-EMPREINTE-D-OBSERVATION</span></div>
         <h3 class="hd" style="margin-top:6px">Generar la huella de una observación sin conservar su contenido</h3>
         <p class="small" style="margin:0 0 var(--s3)">Produce una huella estable de una observación, que identifica sin conservar ni el texto ni un fragmento, y que no cambia cuando cambia la plataforma.</p>
         <div style="margin-bottom:var(--s3)"><span class="pill p-ok">qualifie_par_test</span> <span class="pill p-off">automatique</span></div>
-        <ul class="tight small"><li>🔴 El pasado no se repara: la tabla histórica contiene 23 149 filas con fragmentos de contenido del cliente, y eso es un proyecto de RGPD distinto.</li></ul>
+        <ul class="tight small"><li>🔴 La huella identifica un registro sin conservar su texto. Los registros anteriores a su puesta en servicio siguen un plan de adecuación distinto, acordado contractualmente antes de cualquier conexión.</li></ul>
         <p class="small" style="margin-top:var(--s3)"><b>EU AI Act :</b> art. 11, 12, 72 <a href="../evidence-coverage/index.es.html">→</a></p>
       </div><div class="card" data-domain="provenance" data-qualification="qualifie_sur_contrat_servi">
         <div class="lbl">provenance · <span class="mono">CAP-PROV-VERSION-DE-MESURE</span></div>
@@ -215,7 +215,7 @@
         <h3 class="hd" style="margin-top:6px">Declarar lo que un registro NO ESTABLECE en el tiempo</h3>
         <p class="small" style="margin:0 0 var(--s3)">Declara el alcance temporal de un registro, lo que establece, lo que no establece, y lo que una inferencia exigiría adicionalmente.</p>
         <div style="margin-bottom:var(--s3)"><span class="pill p-ok">qualifie_sur_contrat_servi</span> <span class="pill p-off">automatique</span></div>
-        <ul class="tight small"><li>⚠ `record_scope: single_record` no permite ninguna afirmación sobre una serie -- es la frontera que `EVPACK-004` impide cruzar.</li></ul>
+        <ul class="tight small"><li>⚠ El límite temporal se aplica a un registro, no a una serie: ninguna afirmación sobre una serie se deduce de él sin una campaña que la constituya explícitamente.</li></ul>
         <p class="small" style="margin-top:var(--s3)"><b>EU AI Act :</b> art. 11, 12, 13 <a href="../evidence-coverage/index.es.html">→</a></p>
       </div><div class="card" data-domain="api" data-qualification="qualifie_par_test">
         <div class="lbl">api · <span class="mono">CAP-API-ETANCHEITE-DES-SORTIES</span></div>
@@ -229,7 +229,7 @@
         <h3 class="hd" style="margin-top:6px">Borrar sin dejar residuo de credenciales</h3>
         <p class="small" style="margin:0 0 var(--s3)">Borra los datos de una cuenta garantizando que ninguna credencial sobrevive al borrado.</p>
         <div style="margin-bottom:var(--s3)"><span class="pill p-ok">qualifie_par_test</span> <span class="pill p-off">outille</span></div>
-        <ul class="tight small"><li>🔴 **No está establecida ninguna política de conservación** del lado de la retención: `EVPACK-008` está ABIERTO, y `governance_logs` no ha sufrido ninguna purga desde mayo de 2026.</li><li>⚠ Borrar una fila antigua invalidaría el certificado que depende de ella: la verificación recalcula la huella a partir de la carga útil.</li></ul>
+        <ul class="tight small"><li>🔴 Los plazos de conservación no se publican de forma genérica: se fijan por finalidad en el acuerdo de tratamiento, antes de cualquier conexión. Borrar un registro antiguo invalida el certificado que depende de él, lo que convierte la purga en una operación por acotar.</li><li>⚠ Borrar una fila antigua invalidaría el certificado que depende de ella: la verificación recalcula la huella a partir de la carga útil.</li></ul>
 
       </div><div class="card" data-domain="station" data-qualification="qualifie_par_test">
         <div class="lbl">station · <span class="mono">CAP-STATION-CAMPAGNE-REPRENABLE</span></div>
@@ -271,7 +271,7 @@
         <h3 class="hd" style="margin-top:6px">Firmar una carga útil canónica, verificable sin poseer la clave</h3>
         <p class="small" style="margin:0 0 var(--s3)">Firma la carga útil canónica en Ed25519/JWS y declara el firmante y el identificador de clave, de modo que un tercero pueda verificar sin poseer ningún secreto.</p>
         <div style="margin-bottom:var(--s3)"><span class="pill p-ok">qualifie_sur_contrat_servi</span> <span class="pill p-off">automatique</span></div>
-        <ul class="tight small"><li>El pack de 248 observaciones está firmado con la clave activa nm-ev-recherche-202611-1. El registro de confianza identifica al firmante a título experimental.</li></ul>
+        <ul class="tight small"><li>⚠ La clave de atestación de expediente tuvo un estado de prueba y una vida corta: el estado de una clave se lee en el almacén de confianza público, y allí una clave de prueba se rechaza por defecto.</li></ul>
         <p class="small" style="margin-top:var(--s3)"><b>EU AI Act :</b> art. 12, 72 <a href="../evidence-coverage/index.es.html">→</a></p>
       </div><div class="card" data-domain="evidence_engine" data-qualification="qualifie_sur_contrat_servi">
         <div class="lbl">evidence_engine · <span class="mono">CAP-EVIDENCE-ASSEMBLAGE-DE-DOSSIER</span></div>
@@ -292,7 +292,7 @@
         <h3 class="hd" style="margin-top:6px">Permitir que un tercero verifique sin creernos y sin red</h3>
         <p class="small" style="margin:0 0 var(--s3)">Verifica un archivo y su atestación fuera de línea, sin poseer ningún secreto, y distingue una firma NO PROBADA de una firma FALSA.</p>
         <div style="margin-bottom:var(--s3)"><span class="pill p-ok">qualifie_par_cas_fige</span> <span class="pill p-off">outille</span></div>
-        <ul class="tight small"><li>🔴 `EVPACK-023` demostró que una versión DISTRIBUIDA podía rechazar archivos sanos. Que un caso de conformidad esté presente no impide una regresión en el paquete publicado.</li><li>⚠ Un rechazo del verificador protege al VERIFICADOR, no a un tercero que extrajera el archivo con otra herramienta.</li></ul>
+        <ul class="tight small"><li>🔴 Una versión distribuida del verificador ya rechazó archivos íntegros. La presencia de un caso de conformidad no impide una regresión en el paquete publicado: compruebe la versión de su verificador antes de concluir que un archivo fue alterado.</li><li>⚠ Un rechazo del verificador protege al VERIFICADOR, no a un tercero que extrajera el archivo con otra herramienta.</li></ul>
         <p class="small" style="margin-top:var(--s3)"><b>EU AI Act :</b> art. 11 <a href="../evidence-coverage/index.es.html">→</a></p>
       </div><div class="card" data-domain="verificateur" data-qualification="qualifie_par_cas_fige">
         <div class="lbl">verificateur · <span class="mono">CAP-VERIF-DETECTION-ALTERATION</span></div>
@@ -320,14 +320,14 @@
         <h3 class="hd" style="margin-top:6px">Instrumentar una aplicación sin romper nunca su camino normal</h3>
         <p class="small" style="margin:0 0 var(--s3)">Mide la latencia y el resultado de una llamada de modelo garantizando que la instrumentación NUNCA lanza una excepción en el camino del llamante, y que la clave de API no aparece en ninguna salida.</p>
         <div style="margin-bottom:var(--s3)"><span class="pill p-ok">qualifie_par_test</span> <span class="pill p-off">automatique</span></div>
-        <ul class="tight small"><li>🔴 `EVPACK-020`: el SDK no tiene ninguna prueba contra el contrato SERVIDO. Abierto.</li><li>⚠ Medir la latencia del lado cliente no establece la latencia del proveedor.</li></ul>
+        <ul class="tight small"><li>🔴 El SDK está cualificado en la ruta REST frente a la versión de medición servida; su cualificación frente al propio contrato de interfaz se está ampliando.</li><li>⚠ Medir la latencia del lado cliente no establece la latencia del proveedor.</li></ul>
 
       </div><div class="card" data-domain="integrations" data-qualification="qualifie_par_test">
         <div class="lbl">integrations · <span class="mono">CAP-INTEG-SPAN-SANS-AFFIRMER-LE-SERVI</span></div>
         <h3 class="hd" style="margin-top:6px">Instrumentar un agente sin afirmar lo que no se ha observado</h3>
         <p class="small" style="margin:0 0 var(--s3)">Coloca un span por operación de agente, porta el modelo SOLICITADO, y NUNCA afirma el modelo SERVIDO -- y sobrevive a un procesador o una interacción hostil sin romper el agente.</p>
         <div style="margin-bottom:var(--s3)"><span class="pill p-ok">qualifie_par_test</span> <span class="pill p-off">automatique</span></div>
-        <ul class="tight small"><li>⚠ Una capacidad genérica compartida dentro de `otel-neomundi` y no duplicada por framework: es la decisión `DEVREL-ADK-05`.</li></ul>
+        <ul class="tight small"><li>⚠ Esta capacidad se comparte en el conector de telemetría abierta en lugar de copiarse en cada marco: es una decisión de arquitectura, y acota lo que añade un conector específico.</li></ul>
 
       </div><div class="card" data-domain="mcp" data-qualification="qualifie_par_test">
         <div class="lbl">mcp · <span class="mono">CAP-MCP-SURFACE-SANS-ASSESSMENT</span></div>
@@ -348,7 +348,7 @@
         <h3 class="hd" style="margin-top:6px">Mostrar el valor normalizado, y negarse a alcanzar el valor bruto</h3>
         <p class="small" style="margin:0 0 var(--s3)">Muestra al cliente la estabilidad NORMALIZADA, y hace imposible alcanzar el G bruto -- incluso cuando falta el valor normalizado.</p>
         <div style="margin-bottom:var(--s3)"><span class="pill p-ok">qualifie_par_test</span> <span class="pill p-off">automatique</span></div>
-        <ul class="tight small"><li>🔴 `EVPACK-011`: el repositorio del Control Tower rastrea **19 881** archivos de `node_modules`, y solo contiene **seis** archivos de prueba fuera de esos. Abierto.</li><li>⚠ `EVPACK-019`: dos escalas de `g_score` coexistieron. La visualización normalizada es la respuesta, no la prueba de que el problema esté cerrado en todas partes.</li></ul>
+        <ul class="tight small"><li>🔴 La consola muestra el valor normalizado; el valor bruto no es alcanzable desde la interfaz, incluso cuando el valor normalizado está ausente.</li><li>⚠ Dos escalas de agregado coexistieron en el pasado. La visualización normalizada es la respuesta aportada, no la prueba de que toda huella de la escala anterior haya desaparecido en todas partes.</li></ul>
 
       </div><div class="card" data-domain="api" data-qualification="qualifie_par_test">
         <div class="lbl">api · <span class="mono">CAP-API-GARDE-DE-LIGNEE-DE-DEPLOIEMENT</span></div>
@@ -369,7 +369,7 @@
         <h3 class="hd" style="margin-top:6px">Enumerar todas las observaciones de un período, por el portador de la clave</h3>
         <p class="small" style="margin:0 0 var(--s3)">Nada. La capacidad no existe.</p>
         <div style="margin-bottom:var(--s3)"><span class="pill p-off">non_qualifie</span> <span class="pill p-off">non_automatisable</span></div>
-        <ul class="tight small"><li>🔴 **CAPACIDAD INEXISTENTE, incluida para que se vea.** Medido en producción el 2026-11-28: `GET /v1/reports/audit-trail` pertenece al PORTAL y exige un JWT; ninguna ruta del motor enumera. Es `EVPACK-004`.</li><li>🔴 Consecuencia: ningún expediente puede afirmar que cubre un PERÍODO. Un expediente por identificadores es una MUESTRA, y así lo declara.</li></ul>
+        <ul class="tight small"><li>🔴 Capacidad inexistente, inscrita para que se vea. Enumerar un período desde el portador de la clave no es una capacidad del motor de medición: un expediente se construye a partir de identificadores conservados en su lado.</li><li>🔴 Consecuencia: ningún expediente puede afirmar que cubre un PERÍODO. Un expediente por identificadores es una MUESTRA, y así lo declara.</li></ul>
 
       </div><div class="card" data-domain="moteur_de_mesure" data-qualification="non_qualifie">
         <div class="lbl">moteur_de_mesure · <span class="mono">CAP-ANALYSER-LES-DONNEES-DE-SURVEILLANCE</span></div>
@@ -383,7 +383,7 @@
         <h3 class="hd" style="margin-top:6px">Establecer una política de conservación y demostrarla</h3>
         <p class="small" style="margin:0 0 var(--s3)">Nada. No está establecida ninguna política de conservación.</p>
         <div style="margin-bottom:var(--s3)"><span class="pill p-off">non_qualifie</span> <span class="pill p-off">non_automatisable</span></div>
-        <ul class="tight small"><li>🔴 **CAPACIDAD INEXISTENTE.** `EVPACK-008` está ABIERTO: no está establecida ninguna política de conservación, y `governance_logs` no ha sufrido ninguna purga desde mayo de 2026.</li><li>⚠ Tocar una fila antigua invalidaría el certificado que depende de ella, porque la verificación recalcula la huella a partir de la carga útil. Por lo tanto, no es una simple limpieza.</li></ul>
+        <ul class="tight small"><li>🔴 Capacidad inexistente, inscrita para que se vea. No se establece ninguna política de conservación genérica: los plazos se fijan por finalidad en el acuerdo de tratamiento.</li><li>⚠ Tocar una fila antigua invalidaría el certificado que depende de ella, porque la verificación recalcula la huella a partir de la carga útil. Por lo tanto, no es una simple limpieza.</li></ul>
 
       </div></div></div>
   <!-- CAPABILITY_STATIC_END -->

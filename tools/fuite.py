@@ -70,6 +70,38 @@ ALWAYS_PATTERNS: dict[str, str] = {
     "retention pointer into internal tables": r"\bgovernance_logs:[0-9a-fA-F-]{8,}",
 }
 
+# --------------------------------------------------------------------------
+# AUDIENCE_PATTERNS -- opt-in, via --audience.
+#
+# 🔴 Ces motifs ne decrivent PAS un secret. Ils decrivent du vocabulaire
+# destine a un lecteur INTERNE, qui n a rien a faire sur une surface servie :
+# identifiants de defauts, noms de depots fermes, citations de pull requests
+# fermees, chemins de code de depots fermes, noms de tables de production.
+#
+# Pourquoi une famille separee et non ALWAYS_PATTERNS : ces motifs sont
+# parfaitement legitimes dans ARCHITECTURE.md, references/ ou un test, qui ne
+# sont pas servis. Les y interdire ferait un controle faux par defaut --
+# exactement le defaut que le docstring ci-dessus documente pour les URL
+# externes. On vise donc la surface SERVIE, pas le depot.
+#
+# Mesure du 2026-12-26 : applique a docs/, ce controle releve ce qu un
+# balayage limite aux rubriques nouvellement ajoutees avait laisse passer.
+# --------------------------------------------------------------------------
+AUDIENCE_PATTERNS: dict[str, str] = {
+    "internal defect or decision identifier": (
+        r"\b(EVPACK|APIREM|SEC-API|DEVREL|TEAM|ARCH-MAITRE|KASRE|D-PUB|GITHUB-I18N)"
+        r"-[A-Z0-9-]*\d"
+    ),
+    "closed repository named": (
+        r"\bneomundi-(technical-architecture|evidence-dossiers|evidence-coverage|"
+        r"enterprise-readiness|evidence-public|capability-registry|station|library|"
+        r"autonomous-engine|devrel|team)\b"
+    ),
+    "pull request of a closed repository": r"\b(Dossiers|Coverage|Architecture|Registry)\s+#\d+",
+    "code path of a closed repository": r"\b(govern-v3|portal)/[a-z_]+/|\bsrc/station/[a-z_]+/",
+    "production table name": r"\b(governance_logs|usage_events|api_keys)\b",
+}
+
 # Opt-in only -- see the module docstring for why this is unsound as a
 # general rule for either pages or catalog-style data.
 OBSERVATION_PATTERNS: dict[str, str] = {
@@ -94,13 +126,15 @@ def _is_known_jws(candidate: str) -> bool:
     return bool(_JWS_COMPACT.match(candidate.strip()))
 
 
-def scan_text(text: str, *, check_external_urls: bool = False) -> list[tuple[str, str]]:
+def scan_text(text: str, *, check_external_urls: bool = False, audience: bool = False) -> list[tuple[str, str]]:
     """Return (pattern_name, matched_text) for every real hit.
 
     `check_external_urls=True` additionally applies OBSERVATION_PATTERNS --
     see the module docstring for why that is opt-in, not default.
     """
     patterns = dict(ALWAYS_PATTERNS)
+    if audience:
+        patterns.update(AUDIENCE_PATTERNS)
     if check_external_urls:
         patterns.update(OBSERVATION_PATTERNS)
     hits: list[tuple[str, str]] = []
@@ -116,22 +150,54 @@ def scan_text(text: str, *, check_external_urls: bool = False) -> list[tuple[str
     return hits
 
 
-def scan_file(path: Path, *, check_external_urls: bool = False) -> list[tuple[str, str]]:
+def scan_file(path: Path, *, check_external_urls: bool = False, audience: bool = False) -> list[tuple[str, str]]:
     if path.suffix.lower() in (".pdf", ".zip", ".jws"):
         return []
     try:
         text = path.read_text(encoding="utf-8", errors="replace")
     except OSError as exc:
         return [("unreadable", str(exc))]
-    return scan_text(text, check_external_urls=check_external_urls)
+    return scan_text(text, check_external_urls=check_external_urls, audience=audience)
 
 
-def scan_path(root: Path, *, check_external_urls: bool = False) -> list[tuple[Path, str, str]]:
+# Chemins qu un balayage d AUDIENCE ne doit pas juger, et pourquoi. Ce n est
+# pas une liste de pardon : ce sont des surfaces qui ne sont pas servies, ou
+# qui relevent d une declaration de publication distincte.
+AUDIENCE_HORS_PERIMETRE = (
+    # Exclus de la publication par docs/_config.yml : presents dans le depot,
+    # lisibles sur GitHub, jamais servis par le site.
+    "MAINTENANCE.md",
+    "ENGINE_ACCESS.md",
+    "ENGINE_ACCESS.fr.md",
+    "INTERFACE.md",
+    "INTERFACE.fr.md",
+    "demo/MAINTENANCE.md",
+    "demo/DEMO_HANDOVER.md",
+    # 🔴 Les pieces de demonstration sont engagees par empreinte dans
+    # docs/demo/data/manifest.json et couvertes par une declaration de
+    # publication. Les modifier est une DECISION DE PUBLICATION, pas une
+    # edition documentaire : ce balayage les signale ailleurs, il ne les
+    # juge pas ici.
+    "demo/data/",
+    "demo/artifacts/",
+)
+
+
+def _hors_perimetre_audience(path: Path, root: Path) -> bool:
+    try:
+        relatif = path.relative_to(root).as_posix()
+    except ValueError:
+        return False
+    return any(relatif == x or relatif.startswith(x) for x in AUDIENCE_HORS_PERIMETRE)
+
+
+def scan_path(root: Path, *, check_external_urls: bool = False, audience: bool = False) -> list[tuple[Path, str, str]]:
     """Scan one file, or every file under a directory. Returns (path, pattern, match)."""
     targets = [root] if root.is_file() else sorted(p for p in root.rglob("*") if p.is_file())
     results: list[tuple[Path, str, str]] = []
     for target in targets:
-        for name, matched in scan_file(target, check_external_urls=check_external_urls):
+        cible_audience = audience and not _hors_perimetre_audience(target, root)
+        for name, matched in scan_file(target, check_external_urls=check_external_urls, audience=cible_audience):
             results.append((target, name, matched))
     return results
 
@@ -144,6 +210,11 @@ def main() -> int:
         "--check-external-urls", action="store_true",
         help="also flag any URL outside the published domains -- ONLY sound for a freshly-projected "
              "observations dossier, see the module docstring before using this on anything else",
+    )
+    parser.add_argument(
+        "--audience", action="store_true",
+        help="also flag internal-audience vocabulary -- defect identifiers, closed repository names, "
+             "closed-repository code paths, production table names. Intended for a SERVED surface",
     )
     args = parser.parse_args()
 
@@ -160,7 +231,7 @@ def main() -> int:
 
     total_hits = 0
     for target in targets:
-        for path, name, matched in scan_path(target, check_external_urls=args.check_external_urls):
+        for path, name, matched in scan_path(target, check_external_urls=args.check_external_urls, audience=args.audience):
             total_hits += 1
             print(f"[LEAK] {path} :: {name} :: {matched[:80]!r}")
 

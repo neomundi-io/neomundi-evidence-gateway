@@ -111,7 +111,7 @@ flowchart TB
           <tr><td>Portail</td><td>comptes, clés d'API, quotas, usages, rapports, facturation</td><td><span class="pill p-ok">en service</span></td></tr>
           <tr><td>Console opérateur</td><td>interface de pilotage et de consultation</td><td><span class="pill p-ok">en service</span></td></tr>
           <tr><td>SDK Python</td><td>transport et exposition des mesures, jamais leur interprétation</td><td><span class="pill p-ok">publié</span> qualifié sur le chemin REST contre la version de mesure servie</td></tr>
-          <tr><td>Connecteurs d'écosystème</td><td>capter, structurer, transmettre depuis votre cadre applicatif</td><td><span class="pill p-ok">20 connecteurs</span> 9 distribués en paquets, 11 depuis la source</td></tr>
+          <tr><td>Connecteurs d'écosystème</td><td>capter, structurer et transmettre depuis votre cadre applicatif</td><td><span class="pill p-ok">10 intégrations actives</span> 9 au niveau d'exécution réelle, 8 distribuées en paquet</td></tr>
           <tr><td>Outil MCP</td><td>accès à la mesure depuis un agent, avec validation du contrat de réponse</td><td><span class="pill p-warn">transport validé</span> conformité de contrat en cours de qualification</td></tr>
           <tr><td>Campagnes d'observation</td><td>protocoles gelés, exécution reprenable, registre en ajout seul chaîné</td><td><span class="pill p-ok">en service</span></td></tr>
           <tr><td>Protocole Evidence et vérificateur</td><td>intégrité et origine d'une archive, hors ligne et sans clé</td><td><span class="pill p-ok">public</span> corpus de conformité figé</td></tr>
@@ -124,7 +124,7 @@ flowchart TB
   </section>
 
   <section class="tight">
-    <div class="sec-head"><div class="kicker">Contrats d'interface</div><h2>Ce que le service applique, et ce qui est seulement publié.</h2><p>La distinction est volontaire : un contrat servi est opposable, un contrat publié ne l'est pas tant qu'il n'est pas produit.</p></div>
+    <div class="sec-head"><div class="kicker">Contrats d'interface</div><h2>Ce que le service applique, et ce qui est seulement publié.</h2><p>La distinction est volontaire : un contrat que le service <b>applique réellement</b> vous est opposable ; un contrat seulement publié ne l'est pas tant qu'il n'est pas produit.</p></div>
     <div class="tw">
       <table>
         <thead><tr><th>Contrat</th><th>Portée</th><th>État</th></tr></thead>
@@ -141,7 +141,7 @@ flowchart TB
     <div class="grid g2" style="margin-top:var(--s6)">
       <div class="card">
         <div class="lbl">Comment lire le contrat</div>
-        <p class="small">Les schémas JSON des deux fils de mesure et le schéma du contrat de preuve sont servis publiquement et sans clé : vos équipes peuvent les récupérer et les valider par outillage avant tout engagement. Aucun document OpenAPI n'est exposé ; ce sont ces schémas qui font foi sur le fil.</p>
+        <p class="small">Les schémas JSON des deux interfaces de mesure et le schéma du contrat de preuve sont servis publiquement et sans clé : vos équipes peuvent les récupérer et les valider par outillage avant tout engagement. Ils sont pleinement lisibles par machine. Aucun document OpenAPI n'est exposé à l'adresse habituelle ; ce sont ces schémas qui font foi.</p>
       </div>
       <div class="card">
         <div class="lbl">Une limite que le contrat expose</div>

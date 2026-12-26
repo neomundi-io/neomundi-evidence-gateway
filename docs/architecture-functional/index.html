@@ -84,7 +84,8 @@
       <div class="card">
         <div class="lbl">During generation</div>
         <h3 class="hd">Streaming, with checks emitted along the way</h3>
-        <p class="small">Text streams as it is produced and check events are emitted during generation. The terminal payload carries the number of checks emitted, the trajectory points, the response fingerprint and whether the stream was interrupted.</p>
+        <p class="small">Text streams as it is produced and check events are emitted during generation. A live qualification recorded six event types in a single stream — provider information, text chunks, coherence check, hallucination check, density, completion — with integrity verified. The terminal payload carries the number of checks emitted, the trajectory points, the response fingerprint and whether the stream was interrupted.</p>
+        <p class="small"><b>Scope of that qualification:</b> it was performed against measurement version <code>3.5.0</code>. The streaming path has not been re-qualified live against the version served today; the after-response path has.</p>
       </div>
       <div class="card">
         <div class="lbl">After the response</div>
@@ -103,21 +104,21 @@
       <table>
         <thead><tr><th>Family</th><th>What it describes</th><th>Maturity</th></tr></thead>
         <tbody>
-          <tr><td><b>Stability</b></td><td>how regular the observed behaviour is on a given response</td><td><span class="pill p-ok">qualified on served contract</span></td></tr>
-          <tr><td><b>Coherence</b></td><td>how the response holds together with respect to the request</td><td><span class="pill p-ok">qualified on served contract</span></td></tr>
-          <tr><td><b>Semantic risk</b></td><td>presence of content that calls for review</td><td><span class="pill p-ok">qualified on served contract</span></td></tr>
-          <tr><td><b>Factual hallucination</b></td><td>an indicator of unsupported statements, with suspect excerpts where applicable</td><td><span class="pill p-ok">qualified on served contract</span></td></tr>
-          <tr><td><b>Semantic instability</b></td><td>the variation in meaning observed across the response</td><td><span class="pill p-ok">qualified on served contract</span></td></tr>
-          <tr><td><b>Information density</b></td><td>informational richness relative to the volume produced</td><td><span class="pill p-ok">qualified on served contract</span></td></tr>
-          <tr><td><b>Document grounding</b></td><td>how a response attaches to the documents supplied, with the best-matching document and the ungrounded passages</td><td><span class="pill p-ok">qualified on served contract</span></td></tr>
-          <tr><td><b>Measurement coverage</b></td><td>how many checks were attempted, how many succeeded, and on what basis confidence is stated</td><td><span class="pill p-ok">qualified on served contract</span></td></tr>
+          <tr><td><b>Stability</b></td><td>how regular the observed behaviour is on a given response</td><td><span class="pill p-ok">qualified on interface contract</span></td></tr>
+          <tr><td><b>Coherence</b></td><td>how the response holds together with respect to the request</td><td><span class="pill p-ok">qualified on interface contract</span></td></tr>
+          <tr><td><b>Semantic risk</b></td><td>presence of content that calls for review</td><td><span class="pill p-ok">qualified on interface contract</span></td></tr>
+          <tr><td><b>Factual hallucination</b></td><td>an indicator of unsupported statements, with suspect excerpts where applicable</td><td><span class="pill p-ok">qualified on interface contract</span></td></tr>
+          <tr><td><b>Semantic instability</b></td><td>the variation in meaning observed across the response</td><td><span class="pill p-ok">qualified on interface contract</span></td></tr>
+          <tr><td><b>Information density</b></td><td>informational richness relative to the volume produced</td><td><span class="pill p-ok">qualified on interface contract</span></td></tr>
+          <tr><td><b>Document grounding</b></td><td>how a response attaches to the documents supplied, with the best-matching document and the ungrounded passages</td><td><span class="pill p-ok">qualified on interface contract</span></td></tr>
+          <tr><td><b>Measurement coverage</b></td><td>how many checks were attempted, how many succeeded, and on what basis confidence is stated</td><td><span class="pill p-ok">qualified on interface contract</span></td></tr>
         </tbody>
       </table>
     </div>
     <div class="grid g3" style="margin-top:var(--s6)">
       <div class="card">
         <div class="lbl">The rule that makes the numbers usable</div>
-        <p class="small">A signal that was not measured is not published as a number. It carries its own state and the reason it is absent; a withheld aggregate is <code>null</code>, not zero. This is a contract rule, continuously checked.</p>
+        <p class="small">A signal that was not measured is not published as a number. It carries its own state and the reason it is absent; a withheld aggregate is <code>null</code>, not zero. <b>This is a rule of the interface contract</b>, expressed in the schema and watched by automated checks — and that is what makes it binding, rather than a property no exception has ever put in default.</p>
       </div>
       <div class="card">
         <div class="lbl">What makes two measurements comparable</div>
@@ -217,19 +218,19 @@ sequenceDiagram
   </section>
 
   <section class="tight">
-    <div class="sec-head"><div class="kicker">Maturity</div><h2>Counted only when a witness resolves.</h2><p>The capability register is the single source of this count. Values read on 26 December 2026.</p></div>
+    <div class="sec-head"><div class="kicker">Maturity</div><h2>What is counted, and on what evidence.</h2><p>The capability register is the single source of this count. Values read on 26 December 2026.</p></div>
     <div class="grid g4">
       <div class="card"><div class="kicker" style="font-size:2rem;letter-spacing:0">41</div><p>capabilities declared</p></div>
       <div class="card"><div class="kicker" style="font-size:2rem;letter-spacing:0">37</div><p>counted, each with a resolvable witness</p></div>
-      <div class="card"><div class="kicker" style="font-size:2rem;letter-spacing:0">34</div><p>qualified topologies, at their real level</p></div>
-      <div class="card"><div class="kicker" style="font-size:2rem;letter-spacing:0">20</div><p>ecosystem connectors</p></div>
+      <div class="card"><div class="kicker" style="font-size:2rem;letter-spacing:0">14</div><p>demonstrated topologies, out of 34 documented</p></div>
+      <div class="card"><div class="kicker" style="font-size:2rem;letter-spacing:0">10</div><p>active integrations, 9 at real-execution level</p></div>
     </div>
     <ul style="margin-top:var(--s6)">
-      <li><b>A witness is a served contract, a frozen conformance case or a named test</b> — three forms, and a document claiming a capability is not one of them.</li>
-      <li><b>Four capabilities remain declared and visible without being counted</b>, for want of a resolvable witness to date. They are not removed from the inventory: they are distinguished within it.</li>
-      <li><b>The detail is public, capability by capability</b>, with the witness that supports it.</li>
+      <li><b>A capability is counted only when evidence supports it</b>: a surface present in a published interface contract, a frozen conformance case with its expected verdict, or a named test that watches it. A document asserting a capability is not enough.</li>
+      <li><b>Four capabilities remain declared and visible without being counted</b>, for want of evidence to date. They are not removed from the inventory: they are distinguished within it.</li>
+      <li><b>The detail is public, capability by capability</b>, with the evidence that supports it.</li>
     </ul>
-    <div class="depth-links" style="margin-top:var(--s6)"><a href="../capability-matrix/index.html">Every capability, with its witness</a><a href="../topologies/index.html">Tested architectures</a><a href="../connectors/index.html">Connectors</a></div>
+    <div class="depth-links" style="margin-top:var(--s6)"><a href="../capability-matrix/index.html">Every capability, with its evidence</a><a href="../topologies/index.html">Tested architectures</a><a href="../connectors/index.html">Connectors</a></div>
   </section>
 
   <section class="tight">

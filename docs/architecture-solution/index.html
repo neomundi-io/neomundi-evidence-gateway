@@ -89,7 +89,7 @@ flowchart LR
   POL -->|"decides and acts"| APP
     </pre>
     <div class="grid g3">
-      <div class="card"><div class="lbl">No added latency</div><p class="small">In after-the-response mode, measurement is not on the path served to your user. In streaming mode, checks are emitted during generation without interrupting delivery of the text.</p></div>
+      <div class="card"><div class="lbl">Off the user path</div><p class="small">In after-the-response mode, measurement is decoupled from the path served to your user: it adds no latency there. In streaming mode, checks are emitted during generation and the text keeps being delivered; the effect on perceived latency depends on your provider and your deployment, and is measured in your own environment.</p></div>
       <div class="card"><div class="lbl">No change of provider</div><p class="small">No connector requires routing your traffic through NeoMundi. A model gateway is one possible connection point, not a prerequisite.</p></div>
       <div class="card"><div class="lbl">No inbound access</div><p class="small">The connection is outbound. No inbound access to your estate is requested, and no execution authority is transferred.</p></div>
     </div>
@@ -99,12 +99,13 @@ flowchart LR
     <div class="sec-head"><div class="kicker">Reference patterns</div><h2>Four ways to connect.</h2><p>Each with its real level of evidence: real execution against production, or offline validation.</p></div>
     <div class="steps" style="margin-top:0">
       <div class="step"><div class="n">A</div><h3>Application instrumentation <span class="pill p-ok">real execution</span></h3><p>You control the code that calls the model. The Python SDK submits the interaction and returns the signals, in after-the-response or streaming mode. This is the most direct pattern and the richest in signals.</p></div>
-      <div class="step"><div class="n">B</div><h3>Ecosystem connector <span class="pill p-ok">14 in real execution</span></h3><p>Your application already runs through an instrumentable framework — agent chains, orchestrators, experiment tracking, open telemetry, workflow automation. 14 connectors are qualified by a real execution against production with dated evidence; 6 are validated offline.</p></div>
+      <div class="step"><div class="n">B</div><h3>Ecosystem connector <span class="pill p-ok">14 in real execution</span></h3><p>Your application already runs through an instrumentable framework — agent chains, orchestrators, experiment tracking, open telemetry, workflow automation. 9 of the 10 active integrations are at real-execution level — real calls against production, evidence committed and re-read — and 8 ship as an installable package.</p></div>
       <div class="step"><div class="n">C</div><h3>Collection from a model gateway <span class="pill p-warn">qualified on a test instance</span></h3><p>Your applications cannot be modified, but a gateway centralises the calls: a cursor-based collector turns every line of the usage log into an observation. Qualified on a self-hosted instance with a controlled request set, each observation read back individually.</p></div>
-      <div class="step"><div class="n">D</div><h3>Inventory from a network log or CASB <span class="pill p-warn">usage mapping</span></h3><p>For mapping undeclared AI usage from the metadata of your own equipment. This pattern produces an <b>inventory</b>, not a behavioural measurement: those logs carry neither the content nor the token count that measurement requires.</p></div>
+      <div class="step"><div class="n">D</div><h3>Shadow AI — inventory from a network log or CASB <span class="pill p-warn">usage mapping</span></h3><p>Map undeclared AI usage across your organisation, from the metadata your security equipment already produces. Connectors exist for the main gateway and access-broker families, validated offline against their log formats.</p><p>This pattern answers a governance question — <i>which AI services are actually used, by whom, at what volume</i> — and produces an <b>inventory</b>. It does not produce behavioural measurement: those logs carry neither the interaction content nor the token count that measurement requires. The two axes complement each other: the inventory reveals the perimeter, measurement qualifies what happens inside it.</p></div>
     </div>
     <div class="note" style="margin-top:var(--s6)">
-      <p><b>Three notions not to confuse in a scoping exercise.</b> <b>Usage observation</b> says which AI systems are called and by whom. <b>Behavioural measurement</b> says how a response behaves. <b>Evidence</b> makes a record checkable by a third party. Pattern D covers the first; patterns A to C cover all three.</p>
+      <p><b>Three notions to distinguish in a scoping exercise, because they do not attach at the same points.</b> <b>Usage observation</b> says which AI systems are called, by whom and at what volume. <b>Behavioural measurement</b> says how a response behaves, and requires access to the text of that response. <b>Verifiable technical evidence</b> makes a record checkable by a third party, and follows from any submitted measurement.</p>
+      <div class="tw" style="margin-top:var(--s5)"><table><thead><tr><th>Pattern</th><th>Usage observation</th><th>Behavioural measurement</th><th>Verifiable evidence</th></tr></thead><tbody><tr><td><b>A</b> application instrumentation</td><td>yes</td><td>yes</td><td>yes</td></tr><tr><td><b>B</b> ecosystem connector</td><td>yes</td><td>yes</td><td>yes</td></tr><tr><td><b>C</b> collection from a gateway</td><td>yes</td><td>depends on what the gateway exposes — interaction content is not always available</td><td>on the measurements actually submitted</td></tr><tr><td><b>D</b> network or CASB log</td><td>yes</td><td>no</td><td>no</td></tr></tbody></table></div>
     </div>
   </section>
 
@@ -127,7 +128,7 @@ flowchart LR
       </div>
       <div class="card">
         <div class="lbl">Scenario 3</div>
-        <h3 class="hd">Produce evidence that holds up technically</h3>
+        <h3 class="hd">Produce verifiable technical evidence</h3>
         <p class="small"><b>Question:</b> how do we show an auditor or a partner what our AI did, without them having to take our word for it?</p>
         <p class="small"><b>What you get:</b> signed records, a deterministic audit identifier, and a public verifier your auditor runs themselves, with no account and no key.</p>
         <p class="small"><b>What that establishes:</b> the integrity and origin of the records — a technical foundation for your dossier, not a conformity verdict.</p>
@@ -177,7 +178,7 @@ flowchart TB
     E3["response excerpts beyond the factuality threshold"]
   end
   subgraph Z3["Public zone — verification with no key"]
-    F1["served contracts"]
+    F1["published interface contracts"]
     F2["public signing key"]
     F3["integrity and origin check"]
   end
