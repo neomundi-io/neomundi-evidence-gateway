@@ -1,7 +1,7 @@
 {
   "document": "neomundi.topologies.public-1",
   "schema_version": 1,
-  "generated_on": "2026-12-04",
+  "generated_on": "2026-12-26",
   "source_schema_version": 1,
   "source_matrice_version": "2026-12-03",
   "ce_que_ce_fichier_est": "Projection publique, allow-listée, des topologies qualifiées par NeoMundi — générée par tools/generate_public_data.py, jamais éditée à la main.",
@@ -62,7 +62,7 @@
           "provenance": "absente",
           "disponibilite": "jamais",
           "unite": "sans objet",
-          "note": "🔴 `EVPACK-040` : le chemin de mesure n emet aucun contrat. Mesure le 2026-12-01 : HTTP 404 sur les quatre request_id"
+          "note": "🔴 Le chemin de mesure n emet pas de contrat de preuve : les quatre identifiants mesures le 2026-12-01 ne se verifient pas sur la route publique. La mesure est persistee et relisible ; l attestation detachee, elle, n est pas emise sur ce chemin."
         }
       ],
       "mesure": {
@@ -84,7 +84,7 @@
       "etat_de_qualification": {
         "etat": "demontre",
         "niveau_de_preuve": "e2",
-        "perimetre": "la forme d item que n8n ecrit quand le fournisseur publie son propre bloc usage, sur n8n 2.50.5, Node 24.22.1, Windows, un seul fournisseur local, QUATRE observations",
+        "perimetre": "la forme d item que n8n ecrit quand le fournisseur publie son propre bloc usage ; n8n 2.50.5, un seul fournisseur, QUATRE observations relues",
         "ne_signifie_pas": "🔴 ni que quatre observations soient un echantillon, ni que la plomberie d identifiants de n8n fonctionne (elle n est PAS exercee : la cle a ete lue de l environnement en cours de processus), ni qu un tiers puisse verifier ces mesures sans cle"
       },
       "preuves": {
@@ -518,7 +518,7 @@
         "integrite": "non_teste",
         "authenticite": "non_teste",
         "verification_autonome": "non_demontre",
-        "note": "4/4 relues comme persistees. 🔴 Et les quatre `request_id` rendent HTTP 404 sur `GET /v1/rgc/verify/{request_id}` -- mesure le 2026-11-30. ⚠ La difference avec les observations du 2026-11-26 n est pas l integration, c est la DATE : `EVPACK-040` a gele l emission entretemps."
+        "note": "4/4 relues comme persistees. 🔴 Les quatre identifiants ne rendent pas d attestation detachee sur la route publique -- mesure le 2026-11-30 : la mesure est acquise, l attestation ne l est pas sur ce chemin."
       },
       "limites": [
         "🔴 La jointure modele-outil exige `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT=SPAN_ONLY` ou `SPAN_AND_EVENT`. Deux valeurs echouent EN SILENCE, et c est un defaut de l hote : `true` resout vers `EVENT_ONLY`, la faute de frappe `SPAN_AND_EVENTS` vers `NO_CONTENT`. Signale en amont : google/adk-python#8432.",
@@ -951,7 +951,7 @@
         "integrite": "non_teste",
         "authenticite": "non_teste",
         "verification_autonome": "non_teste",
-        "note": "🔴 E2 n est PAS atteignable aujourd hui, quel que soit l hote : la cinquieme capacite exigee -- la verifiabilite par un tiers -- est bloquee en amont par `EVPACK-040`."
+        "note": "🔴 Le niveau d execution reelle n est pas atteignable aujourd hui, quel que soit l hote : la cinquieme capacite exigee -- la verifiabilite par un tiers -- est bloquee en amont par une decision d architecture encore ouverte."
       },
       "limites": [
         "⚠ La detection de double instrumentation est GROSSIERE : elle lit les noms des traceurs deja obtenus du provider. Un tracage CrewAI active APRES le cablage ne serait pas vu.",
@@ -962,7 +962,7 @@
         {
           "quoi": "atteindre E2",
           "ce_qui_manque": "une campagne reelle facturee, un seul fournisseur, un corpus scelle -- et la verifiabilite, bloquee en amont",
-          "qualifiable_comment": "quatre des cinq capacites sont qualifiables aujourd hui ; la cinquieme attend la levee d `EVPACK-040`. Declarer E2 avant serait faux"
+          "qualifiable_comment": "quatre des cinq capacites sont qualifiables aujourd hui ; la cinquieme attend la levee d une decision d architecture. Declarer le niveau d execution reelle avant serait faux"
         },
         {
           "quoi": "ecouter LLMStreamChunkEvent",
@@ -1010,7 +1010,7 @@
       "etat_de_qualification": {
         "etat": "non_teste",
         "niveau_de_preuve": "e0",
-        "perimetre": "aucune epreuve reelle. Et E2 n est pas atteignable tant qu `EVPACK-040` gele la verifiabilite",
+        "perimetre": "aucune epreuve reelle. Et le niveau d execution reelle n est pas atteignable tant qu une decision d architecture gele la verifiabilite par un tiers",
         "ne_signifie_pas": "⚠ l absence d epreuve n est ni un echec demontre ni une capacite acquise"
       },
       "preuves": {
@@ -1466,7 +1466,7 @@
       "etat_de_qualification": {
         "etat": "non_supporte",
         "niveau_de_preuve": "e1",
-        "perimetre": "compose sur la classe REELLE, hors ligne. 🟢 Et le test se RETOURNE : `tests/test_composition.py` ECHOUE le jour ou le handler exposera son resultat -- la lacune est surveillee, pas seulement notee",
+        "perimetre": "compose sur la classe reelle, hors ligne : seul le resume est ecrit. La limite est surveillee par une epreuve dediee, qui echouera des que le connecteur exposera son resultat complet",
         "ne_signifie_pas": "ce n est pas un defaut du pont : lever cette limite demande un changement a `langchain-neomundi`, pas ici"
       },
       "preuves": {
@@ -1554,7 +1554,7 @@
       "etat_de_qualification": {
         "etat": "demontre",
         "niveau_de_preuve": "e2",
-        "perimetre": "UNE route -- OpenAI-compatible -- UN fournisseur -- Ollama local -- UNE plateforme -- Python 3.12 / Linux. QUATRE observations relues comme persistees",
+        "perimetre": "UNE route -- OpenAI-compatible -- UN fournisseur, QUATRE observations relues comme persistees",
         "ne_signifie_pas": "🔴 les fournisseurs payes et le bloc d usage d Anthropic n ont ete eprouves que par transports simules"
       },
       "preuves": {

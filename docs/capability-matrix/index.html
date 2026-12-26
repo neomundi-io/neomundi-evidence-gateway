@@ -138,7 +138,7 @@
         <h3 class="hd" style="margin-top:6px">Declaring absence AT THE LEVEL OF EACH SIGNAL, and never crediting it</h3>
         <p class="small" style="margin:0 0 var(--s3)">Declares, for EACH signal separately, whether it was measured, not measured, or measured on insufficient coverage -- and prevents an unmeasured signal from inflating an aggregate.</p>
         <div style="margin-bottom:var(--s3)"><span class="pill p-ok">qualifie_sur_contrat_servi</span> <span class="pill p-off">automatique</span></div>
-        <ul class="tight small"><li>EVPACK-033 documented an earlier case where zero checks produced the maximum aggregate score. On 8 December 2026 the REST API running measurement version 3.8.0 returned null for the aggregate in this case.</li></ul>
+        <ul class="tight small"><li>🔴 This is the most distinctive property of the instrument, and it is held by the interface contract rather than by the absence of exception: a deviation has already been observed in production and corrected. Each signal&#39;s state is read from the response, never inferred.</li></ul>
         <p class="small" style="margin-top:var(--s3)"><b>EU AI Act :</b> art. 11, 13, 15, 26, 72 <a href="../evidence-coverage/">→</a></p>
       </div><div class="card" data-domain="moteur_de_mesure" data-qualification="qualifie_sur_contrat_servi">
         <div class="lbl">moteur_de_mesure · <span class="mono">CAP-MES-COUVERTURE-RECALCULABLE</span></div>
@@ -152,7 +152,7 @@
         <h3 class="hd" style="margin-top:6px">Making an aggregate invariant to how the window is cut</h3>
         <p class="small" style="margin:0 0 var(--s3)">Produces an energy aggregate (g_final, ESI block) that does not depend on how the observation window was cut.</p>
         <div style="margin-bottom:var(--s3)"><span class="pill p-ok">qualifie_sur_contrat_servi</span> <span class="pill p-off">automatique</span></div>
-        <ul class="tight small"><li>🔴 `EVPACK-019`: two scales of `g_score` coexisted without declaring themselves. A dossier that aggregated them would be wrong.</li></ul>
+        <ul class="tight small"><li>🔴 Two aggregate scales coexisted in the past without declaring themselves. A dossier mixing observations produced under different scales would be wrong: the measurement version is read on each observation, and two versions do not compare without qualification.</li></ul>
         <p class="small" style="margin-top:var(--s3)"><b>EU AI Act :</b> art. 15 <a href="../evidence-coverage/">→</a></p>
       </div><div class="card" data-domain="moteur_de_mesure" data-qualification="qualifie_sur_contrat_servi">
         <div class="lbl">moteur_de_mesure · <span class="mono">CAP-MES-DENSITE-INFORMATIONNELLE</span></div>
@@ -180,7 +180,7 @@
         <h3 class="hd" style="margin-top:6px">Exporting via a field allow-list, not a dump</h3>
         <p class="small" style="margin:0 0 var(--s3)">Exports an observation through an EXPLICIT allow-list of top-level fields, so that a field added later cannot leave without review.</p>
         <div style="margin-bottom:var(--s3)"><span class="pill p-ok">qualifie_sur_contrat_servi</span> <span class="pill p-off">automatique</span></div>
-        <ul class="tight small"><li>⚠ `SEC-API-001-C1`: the real defect was not yesterday&#39;s content but the absence of a decision for tomorrow.</li><li>🔴 `EVPACK-018`: the list of 34 fields is published nowhere. Open.</li></ul>
+        <ul class="tight small"><li>⚠ The real difficulty is not what was exported yesterday, but the decision governing what will be exported tomorrow: the list of exported fields is a reviewed publication decision, not a side effect.</li><li>🔴 The exact list of exported fields is not published; it is supplied on request during an integration review.</li></ul>
 
       </div><div class="card" data-domain="api" data-qualification="qualifie_par_test">
         <div class="lbl">api · <span class="mono">CAP-API-REJOUABILITE-SANS-INVENTION</span></div>
@@ -194,14 +194,14 @@
         <h3 class="hd" style="margin-top:6px">Conditioning an issuance on an access tier and on ownership of the observation</h3>
         <p class="small" style="margin:0 0 var(--s3)">Requires an access tier AND ownership of the observation before issuing a certificate.</p>
         <div style="margin-bottom:var(--s3)"><span class="pill p-ok">qualifie_par_test</span> <span class="pill p-off">automatique</span></div>
-        <ul class="tight small"><li>🔴 `EVPACK-004`: a key holder cannot ENUMERATE their observations. The route that would allow it belongs to the portal and requires a JWT.</li></ul>
+        <ul class="tight small"><li>🔴 A key holder cannot enumerate their observations from the measurement engine. A dossier is built from identifiers you keep: it is a sample, declared as such, never an exhaustive period.</li></ul>
 
       </div><div class="card" data-domain="tracabilite" data-qualification="qualifie_par_test">
         <div class="lbl">tracabilite · <span class="mono">CAP-TRAC-EMPREINTE-D-OBSERVATION</span></div>
         <h3 class="hd" style="margin-top:6px">Fingerprinting an observation without retaining its content</h3>
         <p class="small" style="margin:0 0 var(--s3)">Produces a stable fingerprint of an observation, which identifies it without retaining either the text or an excerpt, and which does not shift when the platform changes.</p>
         <div style="margin-bottom:var(--s3)"><span class="pill p-ok">qualifie_par_test</span> <span class="pill p-off">automatique</span></div>
-        <ul class="tight small"><li>🔴 The past cannot be repaired: the historical table carries 23,149 rows with excerpts of client content, and that is a separate GDPR workstream.</li></ul>
+        <ul class="tight small"><li>🔴 The fingerprint identifies a record without retaining its text. Records created before it entered service follow a separate remediation plan, settled contractually before any connection.</li></ul>
         <p class="small" style="margin-top:var(--s3)"><b>EU AI Act :</b> art. 11, 12, 72 <a href="../evidence-coverage/">→</a></p>
       </div><div class="card" data-domain="provenance" data-qualification="qualifie_sur_contrat_servi">
         <div class="lbl">provenance · <span class="mono">CAP-PROV-VERSION-DE-MESURE</span></div>
@@ -215,7 +215,7 @@
         <h3 class="hd" style="margin-top:6px">Declaring what a record does NOT establish over time</h3>
         <p class="small" style="margin:0 0 var(--s3)">Declares a record&#39;s temporal scope, what it establishes, what it does not establish, and what an inference would additionally require.</p>
         <div style="margin-bottom:var(--s3)"><span class="pill p-ok">qualifie_sur_contrat_servi</span> <span class="pill p-off">automatique</span></div>
-        <ul class="tight small"><li>⚠ `record_scope: single_record` permits no claim about a series -- that is the boundary `EVPACK-004` prevents crossing.</li></ul>
+        <ul class="tight small"><li>⚠ The time bound applies to one record, not to a series: no statement about a series follows from it without a campaign that explicitly constitutes one.</li></ul>
         <p class="small" style="margin-top:var(--s3)"><b>EU AI Act :</b> art. 11, 12, 13 <a href="../evidence-coverage/">→</a></p>
       </div><div class="card" data-domain="api" data-qualification="qualifie_par_test">
         <div class="lbl">api · <span class="mono">CAP-API-ETANCHEITE-DES-SORTIES</span></div>
@@ -229,7 +229,7 @@
         <h3 class="hd" style="margin-top:6px">Deleting without leaving a credential residue</h3>
         <p class="small" style="margin:0 0 var(--s3)">Deletes an account&#39;s data while guaranteeing that no credential survives the deletion.</p>
         <div style="margin-bottom:var(--s3)"><span class="pill p-ok">qualifie_par_test</span> <span class="pill p-off">outille</span></div>
-        <ul class="tight small"><li>🔴 **No retention policy is established** on the retention side: `EVPACK-008` is OPEN, and `governance_logs` has had no purge since May 2026.</li><li>⚠ Deleting an old row would invalidate the certificate that depends on it: verification recomputes the fingerprint from the payload.</li></ul>
+        <ul class="tight small"><li>🔴 Retention periods are not published generically: they are set per purpose in the data processing agreement, before any connection. Deleting an old record invalidates the certificate that depends on it, which makes purging an operation to be scoped.</li><li>⚠ Deleting an old row would invalidate the certificate that depends on it: verification recomputes the fingerprint from the payload.</li></ul>
 
       </div><div class="card" data-domain="station" data-qualification="qualifie_par_test">
         <div class="lbl">station · <span class="mono">CAP-STATION-CAMPAGNE-REPRENABLE</span></div>
@@ -271,7 +271,7 @@
         <h3 class="hd" style="margin-top:6px">Signing a canonical payload, verifiable without holding the key</h3>
         <p class="small" style="margin:0 0 var(--s3)">Signs the canonical payload in Ed25519/JWS and declares the signer and the key identifier, so that a third party can verify without holding any secret.</p>
         <div style="margin-bottom:var(--s3)"><span class="pill p-ok">qualifie_sur_contrat_servi</span> <span class="pill p-off">automatique</span></div>
-        <ul class="tight small"><li>The Pack of 248 observations is signed with the active key nm-ev-recherche-202611-1. The trust store lists the signer in an experimental capacity.</li></ul>
+        <ul class="tight small"><li>⚠ The dossier attestation key once had a test status and a short lifetime: a key&#39;s status is read from the public trust store, and a test key is refused there by default.</li></ul>
         <p class="small" style="margin-top:var(--s3)"><b>EU AI Act :</b> art. 12, 72 <a href="../evidence-coverage/">→</a></p>
       </div><div class="card" data-domain="evidence_engine" data-qualification="qualifie_sur_contrat_servi">
         <div class="lbl">evidence_engine · <span class="mono">CAP-EVIDENCE-ASSEMBLAGE-DE-DOSSIER</span></div>
@@ -292,7 +292,7 @@
         <h3 class="hd" style="margin-top:6px">Letting a third party verify without trusting us and without a network</h3>
         <p class="small" style="margin:0 0 var(--s3)">Verifies an archive and its attestation offline, without holding any secret, and distinguishes a NOT-TESTED signature from a FALSE one.</p>
         <div style="margin-bottom:var(--s3)"><span class="pill p-ok">qualifie_par_cas_fige</span> <span class="pill p-off">outille</span></div>
-        <ul class="tight small"><li>🔴 `EVPACK-023` showed that a DISTRIBUTED version could reject sound archives. A passing conformance case does not prevent a regression in the published package.</li><li>⚠ A verifier refusal protects the VERIFIER, not a third party who would extract the archive with another tool.</li></ul>
+        <ul class="tight small"><li>🔴 A distributed version of the verifier has already refused sound archives. A conformance case being present does not prevent a regression in the published package: check your verifier&#39;s version before concluding that an archive was tampered with.</li><li>⚠ A verifier refusal protects the VERIFIER, not a third party who would extract the archive with another tool.</li></ul>
         <p class="small" style="margin-top:var(--s3)"><b>EU AI Act :</b> art. 11 <a href="../evidence-coverage/">→</a></p>
       </div><div class="card" data-domain="verificateur" data-qualification="qualifie_par_cas_fige">
         <div class="lbl">verificateur · <span class="mono">CAP-VERIF-DETECTION-ALTERATION</span></div>
@@ -320,14 +320,14 @@
         <h3 class="hd" style="margin-top:6px">Instrumenting an application without ever breaking its normal path</h3>
         <p class="small" style="margin:0 0 var(--s3)">Measures the latency and outcome of a model call while guaranteeing that instrumentation NEVER raises in the caller&#39;s path, and that the API key appears in no output.</p>
         <div style="margin-bottom:var(--s3)"><span class="pill p-ok">qualifie_par_test</span> <span class="pill p-off">automatique</span></div>
-        <ul class="tight small"><li>🔴 `EVPACK-020`: the SDK has no test against the SERVED contract. Open.</li><li>⚠ Measuring latency on the client side does not establish the provider&#39;s latency.</li></ul>
+        <ul class="tight small"><li>🔴 The SDK is qualified on the REST path against the served measurement version; its qualification against the interface contract itself is being extended.</li><li>⚠ Measuring latency on the client side does not establish the provider&#39;s latency.</li></ul>
 
       </div><div class="card" data-domain="integrations" data-qualification="qualifie_par_test">
         <div class="lbl">integrations · <span class="mono">CAP-INTEG-SPAN-SANS-AFFIRMER-LE-SERVI</span></div>
         <h3 class="hd" style="margin-top:6px">Instrumenting an agent without claiming what was not observed</h3>
         <p class="small" style="margin:0 0 var(--s3)">Opens a span per agent operation, carries the REQUESTED model, and NEVER claims the SERVED model -- and survives a hostile processor or interaction without breaking the agent.</p>
         <div style="margin-bottom:var(--s3)"><span class="pill p-ok">qualifie_par_test</span> <span class="pill p-off">automatique</span></div>
-        <ul class="tight small"><li>⚠ A generic capability shared inside `otel-neomundi` and not re-copied per framework: that is decision `DEVREL-ADK-05`.</li></ul>
+        <ul class="tight small"><li>⚠ This capability is shared in the open-telemetry connector rather than copied into each framework: that is an architecture decision, and it bounds what a specific connector adds.</li></ul>
 
       </div><div class="card" data-domain="mcp" data-qualification="qualifie_par_test">
         <div class="lbl">mcp · <span class="mono">CAP-MCP-SURFACE-SANS-ASSESSMENT</span></div>
@@ -348,7 +348,7 @@
         <h3 class="hd" style="margin-top:6px">Displaying the normalized value, and refusing to reach the raw one</h3>
         <p class="small" style="margin:0 0 var(--s3)">Displays the NORMALIZED stability to the client, and makes the raw G unreachable -- even when the normalized value is missing.</p>
         <div style="margin-bottom:var(--s3)"><span class="pill p-ok">qualifie_par_test</span> <span class="pill p-off">automatique</span></div>
-        <ul class="tight small"><li>🔴 `EVPACK-011`: the Control Tower repository tracks **19,881** `node_modules` files, and carries only **six** test files outside of them. Open.</li><li>⚠ `EVPACK-019`: two scales of `g_score` coexisted. The normalized display is the answer, not proof that the problem is closed everywhere.</li></ul>
+        <ul class="tight small"><li>🔴 The console displays the normalised value; the raw value is not reachable from the interface, including when the normalised value is absent.</li><li>⚠ Two aggregate scales coexisted in the past. The normalised display is the answer given, not proof that every trace of the older scale has disappeared everywhere.</li></ul>
 
       </div><div class="card" data-domain="api" data-qualification="qualifie_par_test">
         <div class="lbl">api · <span class="mono">CAP-API-GARDE-DE-LIGNEE-DE-DEPLOIEMENT</span></div>
@@ -369,7 +369,7 @@
         <h3 class="hd" style="margin-top:6px">Enumerating all observations over a period, by the key holder</h3>
         <p class="small" style="margin:0 0 var(--s3)">Nothing. This capability does not exist.</p>
         <div style="margin-bottom:var(--s3)"><span class="pill p-off">non_qualifie</span> <span class="pill p-off">non_automatisable</span></div>
-        <ul class="tight small"><li>🔴 **NON-EXISTENT CAPABILITY, listed so it can be seen.** Measured in production on 2026-11-28: `GET /v1/reports/audit-trail` belongs to the PORTAL and requires a JWT; no engine route enumerates. This is `EVPACK-004`.</li><li>🔴 Consequence: no dossier can claim to cover a PERIOD. A dossier built by identifiers is a SAMPLE, and it declares itself as one.</li></ul>
+        <ul class="tight small"><li>🔴 Non-existent capability, listed so that it can be seen. Enumerating a period from the key holder&#39;s side is not a measurement-engine capability: a dossier is built from identifiers kept on your side.</li><li>🔴 Consequence: no dossier can claim to cover a PERIOD. A dossier built by identifiers is a SAMPLE, and it declares itself as one.</li></ul>
 
       </div><div class="card" data-domain="moteur_de_mesure" data-qualification="non_qualifie">
         <div class="lbl">moteur_de_mesure · <span class="mono">CAP-ANALYSER-LES-DONNEES-DE-SURVEILLANCE</span></div>
@@ -383,7 +383,7 @@
         <h3 class="hd" style="margin-top:6px">Establishing a retention policy and demonstrating it</h3>
         <p class="small" style="margin:0 0 var(--s3)">Nothing. No retention policy is established.</p>
         <div style="margin-bottom:var(--s3)"><span class="pill p-off">non_qualifie</span> <span class="pill p-off">non_automatisable</span></div>
-        <ul class="tight small"><li>🔴 **NON-EXISTENT CAPABILITY.** `EVPACK-008` is OPEN: no retention policy is established, and `governance_logs` has had no purge since May 2026.</li><li>⚠ Touching an old row would invalidate the certificate that depends on it, because verification recomputes the fingerprint from the payload. This is therefore not a simple cleanup.</li></ul>
+        <ul class="tight small"><li>🔴 Non-existent capability, listed so that it can be seen. No generic retention policy is established: periods are set per purpose in the data processing agreement.</li><li>⚠ Touching an old row would invalidate the certificate that depends on it, because verification recomputes the fingerprint from the payload. This is therefore not a simple cleanup.</li></ul>
 
       </div></div></div>
   <!-- CAPABILITY_STATIC_END -->

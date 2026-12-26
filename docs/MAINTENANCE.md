@@ -14,40 +14,41 @@ language has one example in `evidence-packs/`. External links use the stable
 `#downloads` anchor. Keep the two legacy redirects in `demo/` and the
 original files in `demo/artifacts/` and `demo/data/` at their current URLs.
 
-### 🔴 How a limit is published — the rule these three chapters follow
+### How a page is written
 
-Their first version failed this, and the failure is worth stating so it is not
-repeated. It was written with **internal-register reflexes**: every capability
-escorted by its debt, every claim doubled by an admission, internal defect
-identifiers quoted, and operational weaknesses described in enough detail to be
-useful to the wrong reader.
+Assertive, honest, professional. A page shows the **consolidated surface**:
+the capabilities actually available, the functionality demonstrated, the
+integrations qualified, the documented situations of use, and the results a
+reader can verify.
 
-That is an **audience** error, not a truthfulness one. A CIO evaluating a
-vendor and an engineer avoiding a regression need the same truth — they do not
-need the same document.
+Every page follows the same spine — **contextualised observation → behavioural
+measurement, with method, provenance and limits → an actionable result**, for
+three uses: steering, evaluation, and verifiable technical evidence.
 
-| 🟢 do | 🔴 do not |
-|---|---|
-| state a limit **once**, in a dedicated *Scope and limits* section | scatter admissions through every paragraph |
-| phrase it as a **scope boundary**: what the instrument establishes, and what it does not | phrase it as a confession, or as "the raw material exists, the product does not" |
-| publish a limit that is **material to a client's decision** | publish internal defect identifiers, debt tables with severity, or incident chronologies |
-| describe a weakness at a level a client can act on | describe the precise mechanism of an isolation or rate-limiting weakness |
-| lead with the **value chain** — observation, measurement, actionable result, verifiable evidence | lead with what is missing |
-| leave commercial terms to the commercial conversation | assert that pricing, contracts or reversibility are "not settled" |
+A limit is stated **once**, as a scope boundary, in a dedicated *Scope and
+limits* section: what the instrument establishes, and what it does not. It is
+phrased for a reader who has to make a decision, at the level that decision
+needs.
 
-⚠ **Nothing here licenses hiding a material risk.** Every limit that changes a
-client's decision stays on the page. What changes is where it sits and how it
-reads.
+Two symmetrical faults, and both are faults: **never minimise a capability
+that is demonstrated**, and **never claim one that is not**. A figure carries
+the date it was read and comes from a source a reader can reach.
 
-🔴 **The three architecture chapters are derivations, not sources.** Their
-master documents are private, in `neomundi-technical-architecture`:
-`architecture/ARCHITECTURE_FONCTIONNELLE_REFERENCE_<date>.md`,
-`…_TECHNIQUE_…`, `…_SOLUTION_…`, carrying the identifiers
-`ARCH-FONCTIONNELLE-`, `ARCH-TECHNIQUE-` and `ARCH-SOLUTION-`. On a
-significant architecture change, **update the master first**, then the three
-languages of the matching chapter — never the reverse, and never only one
-language. Each page names its master in its own *Where this page comes from*
-section, so the correspondence stays readable from the page itself.
+⚠ **None of this licenses hiding a material risk.** A limit that changes a
+client's decision stays on the page, in full. What is governed here is where
+it sits and how it reads — never whether it is said.
+
+The full doctrine, the four confidentiality levels and the vocabulary table
+are maintained once, in NeoMundi's internal documentation procedure. This file
+carries the operational part that applies to `docs/`.
+
+🔴 **The three architecture chapters are derivations, not sources.** Each one
+derives from an internal master document, held in NeoMundi's architecture
+documentation. On a significant architecture change, **update the master
+first**, then the three languages of the matching chapter — never the reverse,
+and never only one language. Each page states its public version and date in
+its own *Provenance* section, so a reader can tell which revision they are
+looking at.
 
 ---
 

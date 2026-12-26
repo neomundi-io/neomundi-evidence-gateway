@@ -64,7 +64,7 @@
       The measurement chain as it is actually built: the components and what each one answers for, the interface contracts genuinely served, how data moves and what is kept, what the signatures establish, and the deployment topologies available. Values read on 26 December 2026.
     </p>
     <details class="reader"><summary>Reading guide</summary>
-      <!-- READER_GUIDE_START --><div class="reader-guide" aria-label="What you will find"><div><span>What you will discover</span><p>The components, the served contracts, the data model and the evidence chain.</p></div><div><span>Why it matters</span><p>An architecture review needs the real interfaces and their level of qualification.</p></div><div><span>For whom</span><p>CTO, enterprise and security architects, integrators, technical auditors.</p></div></div><!-- READER_GUIDE_END -->
+      <!-- READER_GUIDE_START --><div class="reader-guide" aria-label="What you will find"><div><span>What you will discover</span><p>The components, the contracts actually applied, the data model and the evidence chain.</p></div><div><span>Why it matters</span><p>An architecture review needs the real interfaces and their level of qualification.</p></div><div><span>For whom</span><p>CTO, enterprise and security architects, integrators, technical auditors.</p></div></div><!-- READER_GUIDE_END -->
     </details>
   </div>
 
@@ -111,7 +111,7 @@ flowchart TB
           <tr><td>Portal</td><td>accounts, API keys, quotas, usage, reports, billing</td><td><span class="pill p-ok">in service</span></td></tr>
           <tr><td>Operator console</td><td>interface for monitoring and consultation</td><td><span class="pill p-ok">in service</span></td></tr>
           <tr><td>Python SDK</td><td>transporting and surfacing measurements, never interpreting them</td><td><span class="pill p-ok">published</span> qualified on the REST path against the served measurement version</td></tr>
-          <tr><td>Ecosystem connectors</td><td>capture, structure and transmit from your application framework</td><td><span class="pill p-ok">20 connectors</span> 9 distributed as packages, 11 from source</td></tr>
+          <tr><td>Ecosystem connectors</td><td>capture, structure and transmit from your application framework</td><td><span class="pill p-ok">10 active integrations</span> 9 at real-execution level, 8 shipped as a package</td></tr>
           <tr><td>MCP tool</td><td>access to measurement from an agent, with response contract validation</td><td><span class="pill p-warn">transport validated</span> contract conformance under qualification</td></tr>
           <tr><td>Observation campaigns</td><td>frozen protocols, resumable execution, chained append-only ledger</td><td><span class="pill p-ok">in service</span></td></tr>
           <tr><td>Evidence protocol and verifier</td><td>integrity and origin of an archive, offline and with no key</td><td><span class="pill p-ok">public</span> frozen conformance corpus</td></tr>
@@ -124,7 +124,7 @@ flowchart TB
   </section>
 
   <section class="tight">
-    <div class="sec-head"><div class="kicker">Interface contracts</div><h2>What the service enforces, and what is only published.</h2><p>The distinction is deliberate: a served contract can be held against us, a published contract cannot until it is actually produced.</p></div>
+    <div class="sec-head"><div class="kicker">Interface contracts</div><h2>What the service enforces, and what is only published.</h2><p>The distinction is deliberate: a contract the service <b>actually applies</b> is binding on us; a contract that is merely published is not, until it is actually produced.</p></div>
     <div class="tw">
       <table>
         <thead><tr><th>Contract</th><th>Scope</th><th>State</th></tr></thead>
@@ -141,7 +141,7 @@ flowchart TB
     <div class="grid g2" style="margin-top:var(--s6)">
       <div class="card">
         <div class="lbl">How to read the contract</div>
-        <p class="small">The JSON schemas of both measurement wires and the evidence contract schema are served publicly and with no key: your teams can fetch them and validate them with their own tooling before any commitment. No OpenAPI document is exposed; it is these schemas that are authoritative on the wire.</p>
+        <p class="small">The JSON schemas of both measurement interfaces and the evidence contract schema are served publicly and with no key: your teams can fetch them and validate them with their own tooling before any commitment. They are fully machine-readable. No OpenAPI document is exposed at the usual address; these schemas are the authoritative description.</p>
       </div>
       <div class="card">
         <div class="lbl">A limit the contract exposes</div>

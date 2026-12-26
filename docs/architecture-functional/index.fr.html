@@ -84,7 +84,8 @@
       <div class="card">
         <div class="lbl">Pendant la génération</div>
         <h3 class="hd">Flux avec contrôles en cours de route</h3>
-        <p class="small">Le texte est diffusé au fil de l'eau et des événements de contrôle sont émis pendant la génération. La charge terminale porte le nombre de contrôles émis, les points de trajectoire, l'empreinte de la réponse et l'état d'interruption du flux.</p>
+        <p class="small">Le texte est diffusé au fil de l'eau et des événements de contrôle sont émis pendant la génération. Une qualification en conditions réelles a relevé six types d'événements dans un même flux — information fournisseur, fragments de texte, contrôle de cohérence, contrôle d'hallucination, densité, clôture — avec intégrité vérifiée. La charge terminale porte le nombre de contrôles émis, les points de trajectoire, l'empreinte de la réponse et l'état d'interruption.</p>
+        <p class="small"><b>Périmètre de cette qualification :</b> elle a été conduite contre la version de mesure <code>3.5.0</code>. Le chemin en flux n'a pas été re-qualifié en conditions réelles contre la version servie aujourd'hui ; le chemin après-réponse, lui, l'a été.</p>
       </div>
       <div class="card">
         <div class="lbl">Après la réponse</div>
@@ -103,21 +104,21 @@
       <table>
         <thead><tr><th>Famille</th><th>Ce qu'elle décrit</th><th>Maturité</th></tr></thead>
         <tbody>
-          <tr><td><b>Stabilité</b></td><td>la régularité du comportement observé sur une réponse donnée</td><td><span class="pill p-ok">qualifiée sur contrat servi</span></td></tr>
-          <tr><td><b>Cohérence</b></td><td>la tenue interne de la réponse au regard de la demande</td><td><span class="pill p-ok">qualifiée sur contrat servi</span></td></tr>
-          <tr><td><b>Risque sémantique</b></td><td>la présence de contenus appelant une revue</td><td><span class="pill p-ok">qualifiée sur contrat servi</span></td></tr>
-          <tr><td><b>Hallucination factuelle</b></td><td>un indice de formulation non étayée, accompagné le cas échéant d'extraits suspects</td><td><span class="pill p-ok">qualifiée sur contrat servi</span></td></tr>
-          <tr><td><b>Instabilité sémantique</b></td><td>la variation de sens observée sur la réponse</td><td><span class="pill p-ok">qualifiée sur contrat servi</span></td></tr>
-          <tr><td><b>Densité d'information</b></td><td>la richesse informationnelle rapportée au volume produit</td><td><span class="pill p-ok">qualifiée sur contrat servi</span></td></tr>
-          <tr><td><b>Ancrage documentaire</b></td><td>le rattachement d'une réponse aux documents fournis, avec le document le mieux apparié et les passages non ancrés</td><td><span class="pill p-ok">qualifiée sur contrat servi</span></td></tr>
-          <tr><td><b>Couverture de mesure</b></td><td>combien de contrôles ont été tentés, combien ont abouti, et sur quelle base la confiance est établie</td><td><span class="pill p-ok">qualifiée sur contrat servi</span></td></tr>
+          <tr><td><b>Stabilité</b></td><td>la régularité du comportement observé sur une réponse donnée</td><td><span class="pill p-ok">qualifiée sur contrat d'interface</span></td></tr>
+          <tr><td><b>Cohérence</b></td><td>la tenue interne de la réponse au regard de la demande</td><td><span class="pill p-ok">qualifiée sur contrat d'interface</span></td></tr>
+          <tr><td><b>Risque sémantique</b></td><td>la présence de contenus appelant une revue</td><td><span class="pill p-ok">qualifiée sur contrat d'interface</span></td></tr>
+          <tr><td><b>Hallucination factuelle</b></td><td>un indice de formulation non étayée, accompagné le cas échéant d'extraits suspects</td><td><span class="pill p-ok">qualifiée sur contrat d'interface</span></td></tr>
+          <tr><td><b>Instabilité sémantique</b></td><td>la variation de sens observée sur la réponse</td><td><span class="pill p-ok">qualifiée sur contrat d'interface</span></td></tr>
+          <tr><td><b>Densité d'information</b></td><td>la richesse informationnelle rapportée au volume produit</td><td><span class="pill p-ok">qualifiée sur contrat d'interface</span></td></tr>
+          <tr><td><b>Ancrage documentaire</b></td><td>le rattachement d'une réponse aux documents fournis, avec le document le mieux apparié et les passages non ancrés</td><td><span class="pill p-ok">qualifiée sur contrat d'interface</span></td></tr>
+          <tr><td><b>Couverture de mesure</b></td><td>combien de contrôles ont été tentés, combien ont abouti, et sur quelle base la confiance est établie</td><td><span class="pill p-ok">qualifiée sur contrat d'interface</span></td></tr>
         </tbody>
       </table>
     </div>
     <div class="grid g3" style="margin-top:var(--s6)">
       <div class="card">
         <div class="lbl">Le principe qui rend les nombres utilisables</div>
-        <p class="small">Un signal qui n'a pas été mesuré n'est pas publié comme un nombre. Il porte son propre état et la raison de son absence ; un agrégat retenu vaut <code>null</code>, pas zéro. C'est une règle du contrat, contrôlée en continu.</p>
+        <p class="small">Un signal qui n'a pas été mesuré n'est pas publié comme un nombre. Il porte son propre état et la raison de son absence ; un agrégat retenu vaut <code>null</code>, pas zéro. <b>C'est une règle du contrat d'interface</b>, exprimée dans le schéma et surveillée par des contrôles automatiques — et c'est à ce titre qu'elle est opposable, plutôt que comme une propriété qu'aucune exception n'aurait jamais mise en défaut.</p>
       </div>
       <div class="card">
         <div class="lbl">Ce qui rend deux mesures comparables</div>
@@ -217,19 +218,19 @@ sequenceDiagram
   </section>
 
   <section class="tight">
-    <div class="sec-head"><div class="kicker">Maturité</div><h2>Compté seulement quand un témoin résout.</h2><p>Le registre des capacités est la source unique de ce décompte. Valeurs lues le 26 décembre 2026.</p></div>
+    <div class="sec-head"><div class="kicker">Maturité</div><h2>Ce qui est compté, et sur quelle preuve.</h2><p>Le registre des capacités est la source unique de ce décompte. Valeurs lues le 26 décembre 2026.</p></div>
     <div class="grid g4">
       <div class="card"><div class="kicker" style="font-size:2rem;letter-spacing:0">41</div><p>capacités déclarées</p></div>
       <div class="card"><div class="kicker" style="font-size:2rem;letter-spacing:0">37</div><p>comptées, chacune avec un témoin résolvable</p></div>
-      <div class="card"><div class="kicker" style="font-size:2rem;letter-spacing:0">34</div><p>topologies qualifiées, à leur niveau réel</p></div>
-      <div class="card"><div class="kicker" style="font-size:2rem;letter-spacing:0">20</div><p>connecteurs d'écosystème</p></div>
+      <div class="card"><div class="kicker" style="font-size:2rem;letter-spacing:0">14</div><p>topologies démontrées, sur 34 documentées</p></div>
+      <div class="card"><div class="kicker" style="font-size:2rem;letter-spacing:0">10</div><p>intégrations actives, 9 au niveau d'exécution réelle</p></div>
     </div>
     <ul style="margin-top:var(--s6)">
-      <li><b>Un témoin est un contrat servi, un cas de conformité figé ou un test nommé</b> — trois formes, et un document qui affirme une capacité n'en est pas une.</li>
-      <li><b>Quatre capacités restent déclarées et visibles sans être comptées</b>, faute de témoin résolvable à ce jour. Elles ne sont pas retirées de l'inventaire : elles en sont distinguées.</li>
-      <li><b>Le détail est public, capacité par capacité</b>, avec le témoin qui la soutient.</li>
+      <li><b>Une capacité n'est comptée que si une preuve la soutient</b> : une surface présente dans un contrat d'interface publié, un cas d'épreuve figé avec son verdict attendu, ou un test nommé qui la surveille. Un document qui affirme une capacité ne suffit pas.</li>
+      <li><b>Quatre capacités restent déclarées et visibles sans être comptées</b>, faute de preuve à ce jour. Elles ne sont pas retirées de l'inventaire : elles y sont distinguées.</li>
+      <li><b>Le détail est public, capacité par capacité</b>, avec la preuve qui la soutient.</li>
     </ul>
-    <div class="depth-links" style="margin-top:var(--s6)"><a href="../capability-matrix/index.fr.html">Chaque capacité, avec son témoin</a><a href="../topologies/index.fr.html">Architectures testées</a><a href="../connectors/index.fr.html">Connecteurs</a></div>
+    <div class="depth-links" style="margin-top:var(--s6)"><a href="../capability-matrix/index.fr.html">Chaque capacité, avec sa preuve</a><a href="../topologies/index.fr.html">Architectures testées</a><a href="../connectors/index.fr.html">Connecteurs</a></div>
   </section>
 
   <section class="tight">

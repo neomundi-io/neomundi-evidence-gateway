@@ -146,6 +146,47 @@ jobs:
       - name: Chaque page EN a son jumeau FR, le selecteur partout, la langue declaree avant le script partage
         run: python tests/test_i18n_pages.py
 
+      # 🔴 COHERENCE DOCUMENTAIRE, ajoutee le 2026-12-26.
+      #
+      # Un chiffre juste le jour ou il est ecrit devient faux sans que
+      # personne ne le voie. Defaut reel paye : une page annoncait « 34
+      # topologies qualifiees » quand la matrice en porte 34 DOCUMENTEES et
+      # 14 DEMONTREES -- une surdeclaration d un facteur 2,4 qu aucun test
+      # existant ne pouvait attraper. Une autre annoncait 20 connecteurs
+      # quand la source publique du dossier en publie 10 actifs.
+      #
+      # Ce controle compare ce que les PAGES affirment a ce que les DONNEES
+      # canoniques portent, et refuse l ecart. Il tourne sans reseau.
+      #
+      # ⚠ La ligne reseau est volontairement separee ci-dessous et NON
+      # BLOQUANTE : elle rend visible qu une qualification a ete conduite
+      # sous une version de mesure anterieure a celle servie aujourd hui.
+      # 🔴 Elle ne doit JAMAIS conduire a reecrire ces versions : dans la
+      # matrice, une version de mesure est le RELEVE de ce que l API servait
+      # pendant cette epreuve. La remplacer falsifierait la preuve.
+      - name: Les chiffres publies viennent des donnees canoniques, dans les trois langues
+        run: python tests/test_coherence_documentaire.py
+
+      # 🔴 BALAYAGE D AUDIENCE SUR TOUTE LA SURFACE SERVIE, pas seulement sur
+      # les rubriques qu une mission vient d ajouter. C est precisement cette
+      # limitation de perimetre qui a laisse passer, le 2026-12-26, des
+      # identifiants de defauts internes, des noms de depots fermes et des
+      # numeros de pull request fermees -- sur un balayage qui annoncait
+      # pourtant « 0 match ».
+      #
+      # ⚠ Ce controle ne cherche pas un SECRET : `tools/fuite.py` sans drapeau
+      # s en charge. Il cherche du vocabulaire destine a un lecteur INTERNE.
+      - name: Aucun vocabulaire interne sur la surface publique servie
+        run: python tools/fuite.py --dir docs --audience
+
+      # 🔴 Ce depot est PUBLIC : il ne tourne jamais sur un runner
+      # auto-heberge, conformement a la regle permanente de la migration OVH.
+      # La sonde ci-dessous n appelle qu une route publique, sans cle et non
+      # facturee, et son echec n arrete pas la chaine.
+      - name: Version de mesure servie confrontee aux versions des qualifications publiees
+        continue-on-error: true
+        run: python tests/test_coherence_documentaire.py --api https://api.neomundi.io
+
       # 🔴 L ANCRAGE DE LA COMPOSITION, ET SEIZE FALSIFICATIONS CONTRE LUI.
       #
       # Avant cette garantie, le pack public ampute de DIX observations --

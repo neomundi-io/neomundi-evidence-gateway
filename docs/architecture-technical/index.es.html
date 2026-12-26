@@ -111,7 +111,7 @@ flowchart TB
           <tr><td>Portal</td><td>cuentas, claves de API, cuotas, usos, informes, facturación</td><td><span class="pill p-ok">en servicio</span></td></tr>
           <tr><td>Consola de operador</td><td>interfaz de gobierno y de consulta</td><td><span class="pill p-ok">en servicio</span></td></tr>
           <tr><td>SDK de Python</td><td>transportar y exponer las mediciones, nunca interpretarlas</td><td><span class="pill p-ok">publicado</span> cualificado en la ruta REST frente a la versión de medición servida</td></tr>
-          <tr><td>Conectores de ecosistema</td><td>captar, estructurar y transmitir desde su marco de aplicación</td><td><span class="pill p-ok">20 conectores</span> 9 distribuidos como paquetes, 11 desde el código fuente</td></tr>
+          <tr><td>Conectores de ecosistema</td><td>captar, estructurar y transmitir desde su marco de aplicación</td><td><span class="pill p-ok">10 integraciones activas</span> 9 en nivel de ejecucion real, 8 distribuidas como paquete</td></tr>
           <tr><td>Herramienta MCP</td><td>acceso a la medición desde un agente, con validación del contrato de respuesta</td><td><span class="pill p-warn">transporte validado</span> conformidad de contrato en cualificación</td></tr>
           <tr><td>Campañas de observación</td><td>protocolos congelados, ejecución reanudable, registro encadenado de solo anexado</td><td><span class="pill p-ok">en servicio</span></td></tr>
           <tr><td>Protocolo Evidence y verificador</td><td>integridad y origen de un archivo, sin conexión y sin clave</td><td><span class="pill p-ok">público</span> corpus de conformidad congelado</td></tr>
@@ -124,7 +124,7 @@ flowchart TB
   </section>
 
   <section class="tight">
-    <div class="sec-head"><div class="kicker">Contratos de interfaz</div><h2>Lo que el servicio aplica, y lo que solo está publicado.</h2><p>La distinción es deliberada: un contrato servido es exigible; un contrato publicado no lo es mientras no se produzca.</p></div>
+    <div class="sec-head"><div class="kicker">Contratos de interfaz</div><h2>Lo que el servicio aplica, y lo que solo está publicado.</h2><p>La distinción es deliberada: un contrato que el servicio <b>aplica realmente</b> es exigible; un contrato solo publicado no lo es mientras no se produzca.</p></div>
     <div class="tw">
       <table>
         <thead><tr><th>Contrato</th><th>Alcance</th><th>Estado</th></tr></thead>
@@ -141,7 +141,7 @@ flowchart TB
     <div class="grid g2" style="margin-top:var(--s6)">
       <div class="card">
         <div class="lbl">Cómo leer el contrato</div>
-        <p class="small">Los esquemas JSON de ambos canales de medición y el esquema del contrato de prueba se sirven públicamente y sin clave: sus equipos pueden recuperarlos y validarlos con sus propias herramientas antes de cualquier compromiso. No se expone ningún documento OpenAPI; son estos esquemas los que dan fe en el canal.</p>
+        <p class="small">Los esquemas JSON de ambas interfaces de medición y el esquema del contrato de prueba se sirven públicamente y sin clave: sus equipos pueden recuperarlos y validarlos con sus propias herramientas antes de cualquier compromiso. Son plenamente legibles por máquina. No se expone ningún documento OpenAPI en la dirección habitual; son estos esquemas los que dan fe.</p>
       </div>
       <div class="card">
         <div class="lbl">Un límite que el contrato expone</div>

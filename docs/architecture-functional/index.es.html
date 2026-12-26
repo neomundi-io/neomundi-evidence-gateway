@@ -84,7 +84,8 @@
       <div class="card">
         <div class="lbl">Durante la generación</div>
         <h3 class="hd">Flujo continuo, con controles emitidos sobre la marcha</h3>
-        <p class="small">El texto se difunde a medida que se produce y se emiten eventos de control durante la generación. La carga final lleva el número de controles emitidos, los puntos de trayectoria, la huella de la respuesta y si el flujo se interrumpió.</p>
+        <p class="small">El texto se difunde a medida que se produce y se emiten eventos de control durante la generación. Una cualificación en condiciones reales registró seis tipos de evento en un mismo flujo — información del proveedor, fragmentos de texto, control de coherencia, control de alucinación, densidad y cierre — con integridad verificada. La carga final lleva el número de controles emitidos, los puntos de trayectoria, la huella de la respuesta y si el flujo se interrumpió.</p>
+        <p class="small"><b>Alcance de esa cualificación:</b> se realizó contra la versión de medición <code>3.5.0</code>. La vía en flujo no se ha vuelto a cualificar en condiciones reales contra la versión servida hoy; la vía posterior a la respuesta sí.</p>
       </div>
       <div class="card">
         <div class="lbl">Después de la respuesta</div>
@@ -103,21 +104,21 @@
       <table>
         <thead><tr><th>Familia</th><th>Lo que describe</th><th>Madurez</th></tr></thead>
         <tbody>
-          <tr><td><b>Estabilidad</b></td><td>la regularidad del comportamiento observado en una respuesta dada</td><td><span class="pill p-ok">cualificada sobre contrato servido</span></td></tr>
-          <tr><td><b>Coherencia</b></td><td>la consistencia interna de la respuesta respecto a la petición</td><td><span class="pill p-ok">cualificada sobre contrato servido</span></td></tr>
-          <tr><td><b>Riesgo semántico</b></td><td>la presencia de contenidos que requieren revisión</td><td><span class="pill p-ok">cualificada sobre contrato servido</span></td></tr>
-          <tr><td><b>Alucinación factual</b></td><td>un indicador de afirmaciones no respaldadas, con extractos sospechosos cuando procede</td><td><span class="pill p-ok">cualificada sobre contrato servido</span></td></tr>
-          <tr><td><b>Inestabilidad semántica</b></td><td>la variación de sentido observada a lo largo de la respuesta</td><td><span class="pill p-ok">cualificada sobre contrato servido</span></td></tr>
-          <tr><td><b>Densidad de información</b></td><td>la riqueza informativa en relación con el volumen producido</td><td><span class="pill p-ok">cualificada sobre contrato servido</span></td></tr>
-          <tr><td><b>Anclaje documental</b></td><td>la vinculación de una respuesta con los documentos aportados, con el documento mejor emparejado y los pasajes sin anclaje</td><td><span class="pill p-ok">cualificada sobre contrato servido</span></td></tr>
-          <tr><td><b>Cobertura de medición</b></td><td>cuántos controles se intentaron, cuántos culminaron y sobre qué base se establece la confianza</td><td><span class="pill p-ok">cualificada sobre contrato servido</span></td></tr>
+          <tr><td><b>Estabilidad</b></td><td>la regularidad del comportamiento observado en una respuesta dada</td><td><span class="pill p-ok">cualificada sobre contrato de interfaz</span></td></tr>
+          <tr><td><b>Coherencia</b></td><td>la consistencia interna de la respuesta respecto a la petición</td><td><span class="pill p-ok">cualificada sobre contrato de interfaz</span></td></tr>
+          <tr><td><b>Riesgo semántico</b></td><td>la presencia de contenidos que requieren revisión</td><td><span class="pill p-ok">cualificada sobre contrato de interfaz</span></td></tr>
+          <tr><td><b>Alucinación factual</b></td><td>un indicador de afirmaciones no respaldadas, con extractos sospechosos cuando procede</td><td><span class="pill p-ok">cualificada sobre contrato de interfaz</span></td></tr>
+          <tr><td><b>Inestabilidad semántica</b></td><td>la variación de sentido observada a lo largo de la respuesta</td><td><span class="pill p-ok">cualificada sobre contrato de interfaz</span></td></tr>
+          <tr><td><b>Densidad de información</b></td><td>la riqueza informativa en relación con el volumen producido</td><td><span class="pill p-ok">cualificada sobre contrato de interfaz</span></td></tr>
+          <tr><td><b>Anclaje documental</b></td><td>la vinculación de una respuesta con los documentos aportados, con el documento mejor emparejado y los pasajes sin anclaje</td><td><span class="pill p-ok">cualificada sobre contrato de interfaz</span></td></tr>
+          <tr><td><b>Cobertura de medición</b></td><td>cuántos controles se intentaron, cuántos culminaron y sobre qué base se establece la confianza</td><td><span class="pill p-ok">cualificada sobre contrato de interfaz</span></td></tr>
         </tbody>
       </table>
     </div>
     <div class="grid g3" style="margin-top:var(--s6)">
       <div class="card">
         <div class="lbl">El principio que hace utilizables las cifras</div>
-        <p class="small">Una señal que no se ha medido no se publica como una cifra. Lleva su propio estado y el motivo de su ausencia; un agregado retenido vale <code>null</code>, no cero. Es una regla del contrato, controlada de forma continua.</p>
+        <p class="small">Una señal que no se ha medido no se publica como una cifra. Lleva su propio estado y el motivo de su ausencia; un agregado retenido vale <code>null</code>, no cero. <b>Es una regla del contrato de interfaz</b>, expresada en el esquema y vigilada por controles automáticos — y eso es lo que la hace exigible, más que una propiedad que ninguna excepción hubiera puesto nunca en falta.</p>
       </div>
       <div class="card">
         <div class="lbl">Lo que hace comparables dos mediciones</div>
@@ -217,19 +218,19 @@ sequenceDiagram
   </section>
 
   <section class="tight">
-    <div class="sec-head"><div class="kicker">Madurez</div><h2>Contabilizado solo cuando un testigo resuelve.</h2><p>El registro de capacidades es la fuente única de este recuento. Valores leídos el 26 de diciembre de 2026.</p></div>
+    <div class="sec-head"><div class="kicker">Madurez</div><h2>Qué se contabiliza, y con qué prueba.</h2><p>El registro de capacidades es la fuente única de este recuento. Valores leídos el 26 de diciembre de 2026.</p></div>
     <div class="grid g4">
       <div class="card"><div class="kicker" style="font-size:2rem;letter-spacing:0">41</div><p>capacidades declaradas</p></div>
       <div class="card"><div class="kicker" style="font-size:2rem;letter-spacing:0">37</div><p>contabilizadas, cada una con un testigo resoluble</p></div>
-      <div class="card"><div class="kicker" style="font-size:2rem;letter-spacing:0">34</div><p>topologías cualificadas, en su nivel real</p></div>
-      <div class="card"><div class="kicker" style="font-size:2rem;letter-spacing:0">20</div><p>conectores de ecosistema</p></div>
+      <div class="card"><div class="kicker" style="font-size:2rem;letter-spacing:0">14</div><p>topologías demostradas, de 34 documentadas</p></div>
+      <div class="card"><div class="kicker" style="font-size:2rem;letter-spacing:0">10</div><p>integraciones activas, 9 en nivel de ejecución real</p></div>
     </div>
     <ul style="margin-top:var(--s6)">
-      <li><b>Un testigo es un contrato servido, un caso de conformidad congelado o una prueba nombrada</b>: tres formas, y un documento que afirma una capacidad no es ninguna de ellas.</li>
-      <li><b>Cuatro capacidades siguen declaradas y visibles sin ser contabilizadas</b>, a falta de un testigo resoluble a día de hoy. No se retiran del inventario: se distinguen dentro de él.</li>
-      <li><b>El detalle es público, capacidad por capacidad</b>, con el testigo que la sostiene.</li>
+      <li><b>Una capacidad solo se contabiliza si una prueba la sostiene</b>: una superficie presente en un contrato de interfaz publicado, un caso de ensayo congelado con su veredicto esperado, o una prueba nombrada que la vigila. Un documento que afirma una capacidad no basta.</li>
+      <li><b>Cuatro capacidades siguen declaradas y visibles sin contabilizarse</b>, a falta de prueba a día de hoy. No se retiran del inventario: se distinguen dentro de él.</li>
+      <li><b>El detalle es público, capacidad por capacidad</b>, con la prueba que la sostiene.</li>
     </ul>
-    <div class="depth-links" style="margin-top:var(--s6)"><a href="../capability-matrix/index.es.html">Cada capacidad, con su testigo</a><a href="../topologies/index.es.html">Arquitecturas probadas</a><a href="../connectors/index.es.html">Conectores</a></div>
+    <div class="depth-links" style="margin-top:var(--s6)"><a href="../capability-matrix/index.es.html">Cada capacidad, con su prueba</a><a href="../topologies/index.es.html">Arquitecturas probadas</a><a href="../connectors/index.es.html">Conectores</a></div>
   </section>
 
   <section class="tight">

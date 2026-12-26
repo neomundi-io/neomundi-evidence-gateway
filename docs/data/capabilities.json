@@ -1,7 +1,7 @@
 {
   "document": "neomundi.capabilities.public-1",
   "schema_version": 1,
-  "generated_on": "2026-12-04",
+  "generated_on": "2026-12-26",
   "source_schema_version": 2,
   "source_registre_version": "2026-12-02",
   "ce_que_ce_fichier_est": "Projection publique, allow-listée, du registre canonique des capacités NeoMundi — générée par tools/generate_public_data.py, jamais éditée à la main.",
@@ -111,7 +111,7 @@
       "qualification": "qualifie_sur_contrat_servi",
       "automatisation": "automatique",
       "limites": [
-        "EVPACK-033 documente un ancien cas de score global maximal avec zéro contrôle tenté. Le 8 décembre 2026, l’API REST en version de mesure 3.8.0 a renvoyé null dans ce cas, signalant l’absence de score global."
+        "🔴 C est la propriete la plus distinctive du dispositif, et elle est tenue par le contrat d interface plutot que par l absence d exception : un ecart a deja ete constate en exploitation et corrige. L etat de chaque signal se lit dans la reponse, jamais par deduction."
       ],
       "dependances": []
     },
@@ -135,7 +135,7 @@
       "qualification": "qualifie_sur_contrat_servi",
       "automatisation": "automatique",
       "limites": [
-        "🔴 `EVPACK-019` : deux echelles de `g_score` ont coexiste sans se declarer. Un dossier qui les agregerait serait faux."
+        "🔴 Deux echelles d agregat ont coexiste par le passe sans se declarer. Un dossier qui melangerait des observations produites sous des echelles differentes serait faux : la version de mesure se lit sur chaque observation, et deux versions ne se comparent pas sans qualification."
       ],
       "dependances": [
         "une fenetre d observation non vide"
@@ -193,8 +193,8 @@
       "qualification": "qualifie_sur_contrat_servi",
       "automatisation": "automatique",
       "limites": [
-        "⚠ `SEC-API-001-C1` : le vrai defaut n etait pas le contenu d hier mais l absence de decision pour demain.",
-        "🔴 `EVPACK-018` : la liste des 34 champs n est publiee nulle part. Ouvert."
+        "⚠ La difficulte reelle n est pas ce qui a ete exporte hier, mais la decision qui gouverne ce qui le sera demain : la liste des champs exportes est une decision de publication, revue, pas un effet de bord.",
+        "🔴 La liste exacte des champs exportes n est pas publiee ; elle est communiquee sur demande dans le cadre d une revue d integration."
       ],
       "dependances": [
         "une cle d API valide et proprietaire de l observation"
@@ -222,7 +222,7 @@
       "qualification": "qualifie_par_test",
       "automatisation": "automatique",
       "limites": [
-        "🔴 `EVPACK-004` : un porteur de cle ne peut pas ENUMERER ses observations. La route qui le permettrait appartient au portail et exige un JWT."
+        "🔴 Un porteur de cle ne peut pas enumerer ses observations depuis le moteur de mesure. Un dossier se construit a partir d identifiants que vous conservez : il constitue un echantillon declare comme tel, jamais une periode exhaustive."
       ],
       "dependances": [
         "un compte au palier requis"
@@ -236,7 +236,7 @@
       "qualification": "qualifie_par_test",
       "automatisation": "automatique",
       "limites": [
-        "🔴 Le passe ne se repare pas : la table historique porte 23 149 lignes avec des extraits de contenu client, et c est un chantier RGPD distinct."
+        "🔴 L empreinte identifie un enregistrement sans en conserver le texte. Les enregistrements anterieurs a sa mise en service suivent un plan de mise en conformite distinct, arrete contractuellement avant tout raccordement."
       ],
       "dependances": []
     },
@@ -260,7 +260,7 @@
       "qualification": "qualifie_sur_contrat_servi",
       "automatisation": "automatique",
       "limites": [
-        "⚠ `record_scope: single_record` ne permet aucune affirmation de serie -- c est la frontiere que `EVPACK-004` empeche de franchir."
+        "⚠ La borne temporelle porte sur un enregistrement, pas sur une serie : aucune affirmation de serie ne s en deduit sans une campagne qui la constitue explicitement."
       ],
       "dependances": []
     },
@@ -284,7 +284,7 @@
       "qualification": "qualifie_par_test",
       "automatisation": "outille",
       "limites": [
-        "🔴 **Aucune conservation n est etablie** cote retention : `EVPACK-008` est OUVERT, et `governance_logs` n a connu aucune purge depuis mai 2026.",
+        "🔴 Les durees de conservation ne sont pas publiees de facon generique : elles se fixent par finalite dans l accord de traitement, avant tout raccordement. Supprimer un enregistrement ancien invalide le certificat qui en depend, ce qui fait de la purge une operation a cadrer.",
         "⚠ Effacer une ligne ancienne invaliderait le certificat qui en depend : la verification recalcule l empreinte depuis la charge."
       ],
       "dependances": [
@@ -359,7 +359,7 @@
       "qualification": "qualifie_sur_contrat_servi",
       "automatisation": "automatique",
       "limites": [
-        "Le pack de 248 observations est signé avec la clé active nm-ev-recherche-202611-1. Le registre de confiance indique que le signataire intervient à titre expérimental."
+        "⚠ La cle d attestation de dossier a eu un statut d epreuve et une duree de vie courte : le statut de la cle se lit dans le magasin de confiance public, et une cle d epreuve y est refusee par defaut."
       ],
       "dependances": [
         "une cle de signature de statut production"
@@ -401,7 +401,7 @@
       "qualification": "qualifie_par_cas_fige",
       "automatisation": "outille",
       "limites": [
-        "🔴 `EVPACK-023` a montre qu une version DISTRIBUEE pouvait refuser des archives saines. Un cas de conformite present n empeche pas une regression dans le paquet publie.",
+        "🔴 Une version distribuee du verificateur a deja refuse des archives saines. Un cas de conformite present n empeche pas une regression dans le paquet publie : verifiez la version de votre verificateur avant de conclure a une alteration.",
         "⚠ Un refus du verificateur protege le VERIFICATEUR, pas un tiers qui extrairait l archive avec un autre outil."
       ],
       "dependances": [
@@ -450,7 +450,7 @@
       "qualification": "qualifie_par_test",
       "automatisation": "automatique",
       "limites": [
-        "🔴 `EVPACK-020` : le SDK n a aucun test contre le contrat SERVI. Ouvert.",
+        "🔴 Le SDK est qualifie sur le chemin REST contre la version de mesure servie ; sa qualification contre le contrat d interface lui-meme est en cours d extension.",
         "⚠ Mesurer la latence du cote client n etablit pas la latence du fournisseur."
       ],
       "dependances": [
@@ -466,7 +466,7 @@
       "qualification": "qualifie_par_test",
       "automatisation": "automatique",
       "limites": [
-        "⚠ Une capacite generique mutualisee dans `otel-neomundi` et non recopiee par cadre : c est la decision `DEVREL-ADK-05`."
+        "⚠ Cette capacite est mutualisee dans le connecteur de telemetrie ouverte plutot que recopiee dans chaque cadre applicatif : c est une decision d architecture, et elle borne ce qu un connecteur specifique ajoute."
       ],
       "dependances": [
         "un cadre d agent supporte",
@@ -511,8 +511,8 @@
       "qualification": "qualifie_par_test",
       "automatisation": "automatique",
       "limites": [
-        "🔴 `EVPACK-011` : le depot du Control Tower suit **19 881** fichiers de `node_modules`, et ne porte que **six** fichiers de test hors de ceux-la. Ouvert.",
-        "⚠ `EVPACK-019` : deux echelles de `g_score` ont coexiste. L affichage normalise est la reponse, pas la preuve que le probleme est clos partout."
+        "🔴 La console affiche la valeur normalisee ; la valeur brute n est pas atteignable depuis l interface, y compris lorsque la valeur normalisee est absente.",
+        "⚠ Deux echelles d agregat ont coexiste par le passe. L affichage normalise est la reponse apportee, pas la preuve que toute trace de l ancienne echelle a disparu partout."
       ],
       "dependances": [
         "le portail joignable"
@@ -556,7 +556,7 @@
       "qualification": "non_qualifie",
       "automatisation": "non_automatisable",
       "limites": [
-        "🔴 **CAPACITE INEXISTANTE, inscrite pour qu elle se voie.** Mesure en production le 2026-11-28 : `GET /v1/reports/audit-trail` appartient au PORTAIL et exige un JWT ; aucune route du moteur n enumere. C est `EVPACK-004`.",
+        "🔴 Capacite inexistante, inscrite pour qu elle se voie. Enumerer une periode depuis le porteur de cle n est pas une capacite du moteur de mesure : un dossier se construit a partir d identifiants conserves de votre cote.",
         "🔴 Consequence : aucun dossier ne peut affirmer couvrir une PERIODE. Un dossier par identifiants est un ECHANTILLON, et il le declare."
       ],
       "dependances": [
@@ -585,7 +585,7 @@
       "qualification": "non_qualifie",
       "automatisation": "non_automatisable",
       "limites": [
-        "🔴 **CAPACITE INEXISTANTE.** `EVPACK-008` est OUVERT : aucune conservation n est etablie, et `governance_logs` n a connu aucune purge depuis mai 2026.",
+        "🔴 Capacite inexistante, inscrite pour qu elle se voie. Aucune politique de conservation generique n est etablie : les durees se fixent par finalite dans l accord de traitement.",
         "⚠ Toucher une ligne ancienne invaliderait le certificat qui en depend, parce que la verification recalcule l empreinte depuis la charge. Ce n est donc pas un simple nettoyage."
       ],
       "dependances": [

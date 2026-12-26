@@ -89,7 +89,7 @@ flowchart LR
   POL -->|"décide et agit"| APP
     </pre>
     <div class="grid g3">
-      <div class="card"><div class="lbl">Sans latence ajoutée</div><p class="small">En mode après-réponse, la mesure n'est pas sur le chemin servi à l'utilisateur. En mode flux, les contrôles sont émis pendant la génération sans interrompre la diffusion du texte.</p></div>
+      <div class="card"><div class="lbl">Hors du chemin utilisateur</div><p class="small">En mode après-réponse, la mesure est découplée du chemin servi à l'utilisateur : elle n'y ajoute pas de latence. En mode flux, les contrôles sont émis pendant la génération et le texte continue d'être diffusé ; l'effet sur la latence perçue dépend de votre fournisseur et de votre déploiement, et se mesure chez vous.</p></div>
       <div class="card"><div class="lbl">Sans changement de fournisseur</div><p class="small">Aucun connecteur n'exige de router votre trafic par NeoMundi. Une passerelle de modèles est un point de raccordement possible, pas un prérequis.</p></div>
       <div class="card"><div class="lbl">Sans accès entrant</div><p class="small">Le raccordement est sortant. Aucun accès entrant vers votre SI n'est demandé, et aucune autorisation d'exécution n'est transférée.</p></div>
     </div>
@@ -99,12 +99,13 @@ flowchart LR
     <div class="sec-head"><div class="kicker">Motifs de référence</div><h2>Quatre façons de se raccorder.</h2><p>Chacun avec son niveau de preuve réel : exécution réelle contre la production, ou validation hors ligne.</p></div>
     <div class="steps" style="margin-top:0">
       <div class="step"><div class="n">A</div><h3>Instrumentation applicative <span class="pill p-ok">exécution réelle</span></h3><p>Vous maîtrisez le code qui appelle le modèle. Le SDK Python soumet l'interaction et rend les signaux, en mode après-réponse ou en flux. C'est le motif le plus direct et le plus riche en signaux.</p></div>
-      <div class="step"><div class="n">B</div><h3>Connecteur d'écosystème <span class="pill p-ok">14 en exécution réelle</span></h3><p>Votre application passe déjà par un cadre instrumentable — chaînes d'agents, orchestrateurs, suivi d'expériences, télémétrie ouverte, automatisation de flux. 14 connecteurs sont qualifiés par une exécution réelle contre la production avec preuve datée ; 6 sont validés hors ligne.</p></div>
+      <div class="step"><div class="n">B</div><h3>Connecteur d'écosystème <span class="pill p-ok">14 en exécution réelle</span></h3><p>Votre application passe déjà par un cadre instrumentable — chaînes d'agents, orchestrateurs, suivi d'expériences, télémétrie ouverte, automatisation de flux. 9 des 10 intégrations actives sont au niveau d'exécution réelle — appels réels contre la production, preuve commitée et relue — et 8 sont distribuées en paquet installable.</p></div>
       <div class="step"><div class="n">C</div><h3>Collecte depuis une passerelle de modèles <span class="pill p-warn">qualifié sur instance de test</span></h3><p>Vos applications ne sont pas modifiables, mais une passerelle centralise les appels : un collecteur à curseur transforme chaque ligne du journal d'usage en observation. Qualifié sur une instance auto-hébergée avec jeu de requêtes contrôlé, chaque observation relue individuellement.</p></div>
-      <div class="step"><div class="n">D</div><h3>Inventaire depuis un journal réseau ou CASB <span class="pill p-warn">cartographie d usage</span></h3><p>Pour cartographier l'usage d'IA non déclaré à partir des métadonnées de vos équipements. Ce motif produit un <b>inventaire</b>, pas une mesure comportementale : ces journaux ne portent pas le contenu ni le comptage de jetons que la mesure exige.</p></div>
+      <div class="step"><div class="n">D</div><h3>Shadow IA — inventaire depuis un journal réseau ou CASB <span class="pill p-warn">cartographie d usage</span></h3><p>Cartographier l'usage d'IA non déclaré dans votre organisation, à partir des métadonnées que produisent déjà vos équipements de sécurité. Des connecteurs existent pour les principales familles de passerelles et de courtiers d'accès, validés hors ligne sur leurs formats de journal.</p><p>Ce motif répond à une question de gouvernance — <i>quels services d'IA sont réellement utilisés, par qui, à quel volume</i> — et produit un <b>inventaire</b>. Il ne produit pas de mesure comportementale : ces journaux ne portent ni le contenu des interactions ni le comptage de jetons que la mesure exige. Les deux axes se complètent : l'inventaire révèle le périmètre, la mesure qualifie ce qui s'y passe.</p></div>
     </div>
     <div class="note" style="margin-top:var(--s6)">
-      <p><b>Trois notions à ne pas confondre dans un cadrage.</b> L'<b>observation d'usage</b> dit quels systèmes d'IA sont appelés et par qui. La <b>mesure comportementale</b> dit comment une réponse se comporte. La <b>preuve</b> rend un enregistrement contrôlable par un tiers. Le motif D couvre la première, les motifs A à C couvrent les trois.</p>
+      <p><b>Trois notions à distinguer dans un cadrage, car elles ne se raccordent pas aux mêmes endroits.</b> L'<b>observation d'usage</b> dit quels systèmes d'IA sont appelés, par qui et à quel volume. La <b>mesure comportementale</b> dit comment une réponse se comporte, et exige d'avoir accès au texte de cette réponse. La <b>preuve technique vérifiable</b> rend un enregistrement contrôlable par un tiers, et découle de toute mesure soumise.</p>
+      <div class="tw" style="margin-top:var(--s5)"><table><thead><tr><th>Motif</th><th>Observation d'usage</th><th>Mesure comportementale</th><th>Preuve vérifiable</th></tr></thead><tbody><tr><td><b>A</b> instrumentation applicative</td><td>oui</td><td>oui</td><td>oui</td></tr><tr><td><b>B</b> connecteur d'écosystème</td><td>oui</td><td>oui</td><td>oui</td></tr><tr><td><b>C</b> collecte depuis une passerelle</td><td>oui</td><td>selon ce que la passerelle expose — le contenu des interactions n'est pas toujours disponible</td><td>sur les mesures effectivement soumises</td></tr><tr><td><b>D</b> journal réseau ou CASB</td><td>oui</td><td>non</td><td>non</td></tr></tbody></table></div>
     </div>
   </section>
 
@@ -127,7 +128,7 @@ flowchart LR
       </div>
       <div class="card">
         <div class="lbl">Scénario 3</div>
-        <h3 class="hd">Produire une preuve opposable techniquement</h3>
+        <h3 class="hd">Produire une preuve technique vérifiable</h3>
         <p class="small"><b>Question :</b> comment démontrer à un auditeur ou à un partenaire ce que notre IA a fait, sans qu'il ait à nous croire ?</p>
         <p class="small"><b>Ce que vous obtenez :</b> des enregistrements signés, un identifiant d'audit déterministe, et un vérificateur public que votre auditeur exécute lui-même, sans compte et sans clé.</p>
         <p class="small"><b>Ce que cela établit :</b> l'intégrité et l'origine des enregistrements — un socle technique pour votre dossier, pas un verdict de conformité.</p>
@@ -177,7 +178,7 @@ flowchart TB
     E3["extraits de réponse au-delà du seuil de factualité"]
   end
   subgraph Z3["Zone publique — vérification sans clé"]
-    F1["contrats servis"]
+    F1["contrats d interface publies"]
     F2["clé publique de signature"]
     F3["contrôle d intégrité et d origine"]
   end

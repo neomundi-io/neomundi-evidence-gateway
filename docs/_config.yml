@@ -1,0 +1,35 @@
+# Configuration de publication du dossier entreprise.
+#
+# 🔴 POURQUOI CE FICHIER EXISTE. GitHub Pages passe ce dossier par Jekyll, qui
+# recopie et convertit TOUT ce qu'il y trouve. Les notes de maintenance du
+# dossier, le guide d'acces au moteur et la description d'interface vivent
+# dans `docs/` pour etre a cote de ce qu'elles documentent — et se
+# retrouvaient donc servies publiquement, en clair, a deux adresses chacune
+# (`/MAINTENANCE` converti, et `/MAINTENANCE.md` brut).
+#
+# Mesure du 2026-12-26 : les sept fichiers ci-dessous rendaient HTTP 200.
+# Ils s'adressent a une equipe interne, pas a un lecteur entreprise : ils
+# portent la doctrine editoriale, des variables d'environnement d'execution
+# et des conventions de nommage internes.
+#
+# 🟢 Ils restent dans le depot, a leur place, et restent lisibles sur GitHub.
+# Ils cessent seulement d'etre SERVIS par le site public.
+#
+# ⚠ Ne pas les deplacer : ils sont references par `tests/test_demo_publique.py`,
+# `tools/fuite.py`, `tools/generate_manifest.py`, `ARCHITECTURE.md`,
+# `README.md`, `engine.py`, `gateway.py` et plusieurs documents de
+# `references/`. L'exclusion de publication ne casse aucun de ces renvois.
+
+exclude:
+  - MAINTENANCE.md
+  - ENGINE_ACCESS.md
+  - ENGINE_ACCESS.fr.md
+  - INTERFACE.md
+  - INTERFACE.fr.md
+  - demo/MAINTENANCE.md
+  - demo/DEMO_HANDOVER.md
+
+# 🔴 Rien d'autre n'est exclu, et c'est delibere : `data/`, `assets/`,
+# `demo/artifacts/` et `demo/data/` portent les pieces que le dossier publie
+# et que son manifeste engage par empreinte. Les exclure casserait la
+# verification publique.

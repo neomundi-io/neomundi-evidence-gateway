@@ -89,7 +89,7 @@ flowchart LR
   POL -->|"decide y actúa"| APP
     </pre>
     <div class="grid g3">
-      <div class="card"><div class="lbl">Sin latencia añadida</div><p class="small">En modo posterior a la respuesta, la medición no está en la ruta servida al usuario. En modo de flujo continuo, los controles se emiten durante la generación sin interrumpir la difusión del texto.</p></div>
+      <div class="card"><div class="lbl">Fuera de la ruta del usuario</div><p class="small">En modo posterior a la respuesta, la medición está desacoplada de la ruta servida al usuario: no añade latencia en ella. En modo de flujo continuo, los controles se emiten durante la generación y el texto sigue difundiéndose; el efecto sobre la latencia percibida depende de su proveedor y de su despliegue, y se mide en su propio entorno.</p></div>
       <div class="card"><div class="lbl">Sin cambiar de proveedor</div><p class="small">Ningún conector exige enrutar su tráfico a través de NeoMundi. Una pasarela de modelos es un punto de conexión posible, no un requisito.</p></div>
       <div class="card"><div class="lbl">Sin acceso entrante</div><p class="small">La conexión es saliente. No se solicita ningún acceso entrante a su sistema de información, y no se transfiere ninguna autoridad de ejecución.</p></div>
     </div>
@@ -99,12 +99,13 @@ flowchart LR
     <div class="sec-head"><div class="kicker">Patrones de referencia</div><h2>Cuatro formas de conectarse.</h2><p>Cada una con su nivel real de prueba: ejecución real contra producción, o validación sin conexión.</p></div>
     <div class="steps" style="margin-top:0">
       <div class="step"><div class="n">A</div><h3>Instrumentación de la aplicación <span class="pill p-ok">ejecución real</span></h3><p>Usted controla el código que llama al modelo. El SDK de Python envía la interacción y devuelve las señales, en modo posterior a la respuesta o en flujo continuo. Es el patrón más directo y el más rico en señales.</p></div>
-      <div class="step"><div class="n">B</div><h3>Conector de ecosistema <span class="pill p-ok">14 en ejecución real</span></h3><p>Su aplicación ya pasa por un marco instrumentable: cadenas de agentes, orquestadores, seguimiento de experimentos, telemetría abierta, automatización de flujos de trabajo. 14 conectores están cualificados mediante una ejecución real contra producción con prueba fechada; 6 están validados sin conexión.</p></div>
+      <div class="step"><div class="n">B</div><h3>Conector de ecosistema <span class="pill p-ok">14 en ejecución real</span></h3><p>Su aplicación ya pasa por un marco instrumentable: cadenas de agentes, orquestadores, seguimiento de experimentos, telemetría abierta, automatización de flujos de trabajo. 9 de las 10 integraciones activas están en nivel de ejecución real — llamadas reales contra producción, prueba comprometida y releída — y 8 se distribuyen como paquete instalable.</p></div>
       <div class="step"><div class="n">C</div><h3>Recolección desde una pasarela de modelos <span class="pill p-warn">cualificado en instancia de prueba</span></h3><p>Sus aplicaciones no se pueden modificar, pero una pasarela centraliza las llamadas: un recolector con cursor convierte cada línea del registro de uso en una observación. Cualificado en una instancia autoalojada con un conjunto de peticiones controlado, con cada observación releída individualmente.</p></div>
-      <div class="step"><div class="n">D</div><h3>Inventario desde un registro de red o un CASB <span class="pill p-warn">cartografía de uso</span></h3><p>Para cartografiar el uso de IA no declarado a partir de los metadatos de sus equipos. Este patrón produce un <b>inventario</b>, no una medición del comportamiento: esos registros no llevan ni el contenido ni el recuento de tokens que la medición exige.</p></div>
+      <div class="step"><div class="n">D</div><h3>Shadow IA — inventario desde un registro de red o un CASB <span class="pill p-warn">cartografía de uso</span></h3><p>Cartografíe el uso de IA no declarado en su organización, a partir de los metadatos que sus equipos de seguridad ya producen. Existen conectores para las principales familias de pasarelas y corredores de acceso, validados sin conexión contra sus formatos de registro.</p><p>Este patrón responde a una pregunta de gobernanza — <i>qué servicios de IA se usan realmente, quién los usa y con qué volumen</i> — y produce un <b>inventario</b>. No produce medición del comportamiento: esos registros no llevan ni el contenido de las interacciones ni el recuento de tokens que la medición exige. Ambos ejes se complementan: el inventario revela el perímetro, la medición cualifica lo que ocurre dentro.</p></div>
     </div>
     <div class="note" style="margin-top:var(--s6)">
-      <p><b>Tres nociones que no deben confundirse al definir el alcance.</b> La <b>observación de uso</b> dice qué sistemas de IA se invocan y quién los invoca. La <b>medición del comportamiento</b> dice cómo se comporta una respuesta. La <b>prueba</b> hace que un registro sea comprobable por un tercero. El patrón D cubre la primera; los patrones A a C cubren las tres.</p>
+      <p><b>Tres nociones que conviene distinguir al definir el alcance, porque no se conectan en los mismos puntos.</b> La <b>observación de uso</b> dice qué sistemas de IA se invocan, quién los invoca y con qué volumen. La <b>medición del comportamiento</b> dice cómo se comporta una respuesta, y exige acceso al texto de esa respuesta. La <b>prueba técnica verificable</b> hace que un registro sea comprobable por un tercero, y se deriva de toda medición enviada.</p>
+      <div class="tw" style="margin-top:var(--s5)"><table><thead><tr><th>Patrón</th><th>Observación de uso</th><th>Medición del comportamiento</th><th>Prueba verificable</th></tr></thead><tbody><tr><td><b>A</b> instrumentación de la aplicación</td><td>sí</td><td>sí</td><td>sí</td></tr><tr><td><b>B</b> conector de ecosistema</td><td>sí</td><td>sí</td><td>sí</td></tr><tr><td><b>C</b> recolección desde una pasarela</td><td>sí</td><td>según lo que exponga la pasarela — el contenido de las interacciones no siempre está disponible</td><td>sobre las mediciones realmente enviadas</td></tr><tr><td><b>D</b> registro de red o CASB</td><td>sí</td><td>no</td><td>no</td></tr></tbody></table></div>
     </div>
   </section>
 
@@ -127,7 +128,7 @@ flowchart LR
       </div>
       <div class="card">
         <div class="lbl">Escenario 3</div>
-        <h3 class="hd">Producir una prueba que se sostenga técnicamente</h3>
+        <h3 class="hd">Producir una prueba técnica verificable</h3>
         <p class="small"><b>Pregunta:</b> ¿cómo demostrar a un auditor o a un socio lo que ha hecho nuestra IA, sin que tenga que creernos?</p>
         <p class="small"><b>Lo que obtiene:</b> registros firmados, un identificador de auditoría determinista y un verificador público que su auditor ejecuta él mismo, sin cuenta y sin clave.</p>
         <p class="small"><b>Lo que eso establece:</b> la integridad y el origen de los registros: una base técnica para su dossier, no un veredicto de conformidad.</p>
@@ -177,7 +178,7 @@ flowchart TB
     E3["extractos de respuesta más allá del umbral de factualidad"]
   end
   subgraph Z3["Zona pública — verificación sin clave"]
-    F1["contratos servidos"]
+    F1["contratos de interfaz publicados"]
     F2["clave pública de firma"]
     F3["control de integridad y de origen"]
   end
