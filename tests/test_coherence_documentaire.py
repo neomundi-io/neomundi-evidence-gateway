@@ -103,6 +103,89 @@ def controle_les_trois_langues_portent_les_memes_chiffres() -> None:
           "; ".join(souci) if souci else f"{len(ARCHI)} rubrique(s) alignee(s)")
 
 
+def _chiffres_connecteurs(texte: str) -> set[tuple[int, ...]]:
+    """Les triplets « actifs / execution reelle / distribues » annonces dans la prose.
+
+    Une page les ecrit de trois facons -- pastille, phrase, tableau -- et c est
+    justement la que la contradiction se loge : une pastille disait 14 pendant
+    que le corps de la meme page disait « 9 des 10 ».
+    """
+    vus: set[tuple[int, ...]] = set()
+    for motif in (
+        r"(\d+)\s+(?:active connectors|connecteurs actifs|conectores activos)"
+        r"</span>\s*(\d+)\s+\S+\s+\S+[^0-9]{0,40}?(\d+)",
+        r"(\d+)\s+of the\s+(\d+)\s+active connectors[^.]*?(\d+)\s+ship",
+        r"(\d+)\s+des\s+(\d+)\s+connecteurs actifs[^.]*?(\d+)\s+sont distribu",
+        r"(\d+)\s+de los\s+(\d+)\s+conectores activos[^.]*?(\d+)\s+se distribu",
+    ):
+        for trouve in re.findall(motif, texte, flags=re.S):
+            vus.add(tuple(sorted(int(n) for n in trouve)))
+    return vus
+
+
+def controle_les_chiffres_de_connecteurs_ne_se_contredisent_pas() -> None:
+    """Un meme triplet partout, ou la page ment a un endroit.
+
+    🔴 Ce controle existe parce que l erreur a ete commise : les pages ont ete
+    « alignees » sur une projection de demonstration qui ne portait que 10 des
+    20 connecteurs du registre canonique. Elle SOUS-DECLARAIT une capacite
+    demontree, ce qui est une faute de meme gravite qu une surdeclaration.
+    """
+    souci: list[str] = []
+    vus: dict[str, set[tuple[int, ...]]] = {}
+    for rubrique in ARCHI:
+        triplets: set[tuple[int, ...]] = set()
+        for fichier in LANGUES:
+            triplets |= _chiffres_connecteurs(
+                (DOCS / rubrique / fichier).read_text(encoding="utf-8"))
+        if len(triplets) > 1:
+            souci.append(f"{rubrique} : " + " vs ".join(
+                "/".join(map(str, t)) for t in sorted(triplets)))
+        vus[rubrique] = triplets
+    if not any(vus.values()):
+        souci.append("aucun triplet trouve : le motif ne reconnait plus la prose publiee")
+    _dire("FAIL" if souci else "PASS",
+          "les chiffres de connecteurs ne se contredisent pas, dans une page ni entre langues",
+          "; ".join(souci) if souci else "triplet unique "
+          + "/".join(map(str, sorted(set().union(*vus.values()))[0]))
+          + f" sur {sum(1 for v in vus.values() if v)} rubrique(s) qui l annoncent")
+
+
+def controle_projection_de_demonstration_vs_pages() -> None:
+    """Non bloquant, et volontairement.
+
+    La projection `docs/demo/data/integrations.json` est empreintee dans le
+    manifeste de demonstration et couverte par une declaration de publication :
+    la regenerer est une decision de publication, pas un geste de maintenance.
+    🔴 Ce controle rend donc l ecart VISIBLE sans toucher a la donnee -- comme
+    celui des versions de mesure, et pour la meme raison.
+    """
+    chemin = DOCS / "demo" / "data" / "integrations.json"
+    if not chemin.exists():
+        _dire("NOT TESTED", "projection de demonstration des connecteurs",
+              "fichier absent")
+        return
+    comptes = json.loads(chemin.read_text(encoding="utf-8")).get("counts", {})
+    projete = tuple(sorted(
+        comptes.get(cle, 0) for cle in ("active", "evidence_e2_or_better", "published")))
+    pages: set[tuple[int, ...]] = set()
+    for page in _pages_architecture():
+        pages |= _chiffres_connecteurs(page.read_text(encoding="utf-8"))
+    if not pages:
+        _dire("NOT TESTED", "projection de demonstration des connecteurs",
+              "aucun triplet trouve dans les pages")
+        return
+    ecart = [t for t in pages if t != projete]
+    detail = ("pages " + " ".join("/".join(map(str, t)) for t in sorted(pages))
+              + " ; projection de demonstration " + "/".join(map(str, projete)))
+    if ecart:
+        detail += (" -- la projection est un instantane plus ancien ;"
+                   " NE PAS aligner les pages dessus : l autorite est le"
+                   " registre canonique de la bibliotheque de connecteurs")
+    _dire("PASS", "ecart entre la projection de demonstration et les pages (non bloquant)",
+          detail)
+
+
 def controle_le_decompte_des_topologies_ne_confond_pas_documente_et_demontre() -> None:
     """🔴 Le defaut reel paye ici : 34 topologies DOCUMENTEES, 14 DEMONTREES.
 
@@ -223,6 +306,8 @@ def main() -> int:
 
     controle_les_chiffres_publies_viennent_des_donnees()
     controle_les_trois_langues_portent_les_memes_chiffres()
+    controle_les_chiffres_de_connecteurs_ne_se_contredisent_pas()
+    controle_projection_de_demonstration_vs_pages()
     controle_le_decompte_des_topologies_ne_confond_pas_documente_et_demontre()
     controle_aucun_identifiant_interne_publie()
     controle_les_projections_citent_leur_source_et_sa_date()
