@@ -1,5 +1,5 @@
 {
-  "note": "Projection documentee des 248 observations du dossier eu-ai-act-v1-2026-11. Les items originaux sont dans artifacts/evidence-pack-248-original.zip. Le champ integrity.retention_reference est retire : il nomme une table interne, il est hors de l'attestation (APIREM-031) et il n'apprend rien a un verificateur.",
+  "note": "Projection documentee des 248 observations du dossier eu-ai-act-v1-2026-11. Les items originaux sont dans artifacts/evidence-pack-248-original.zip. Le champ integrity.retention_reference est retire : il nomme une table interne, il est hors de l'attestation et il n'apprend rien a un verificateur.",
   "source_dossier_id": "eu-ai-act-v1-2026-11",
   "generated_from": "archive originale du 2026-11-28, items inchanges",
   "count": 248,

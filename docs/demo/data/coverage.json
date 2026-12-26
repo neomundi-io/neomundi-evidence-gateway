@@ -1,5 +1,5 @@
 {
-  "note": "level_v1 : la couverture telle que l'archive originale du 2026-11-28 la publie. level_v3 : la meme, recalculee le 2026-11-29 par le moteur corrige (EVPACK-046), sur les MEMES items et le MEME referentiel. Aucune mesure n'a ete refaite.",
+  "note": "level_v1 : la couverture telle que l'archive originale du 2026-11-28 la publie. level_v3 : la meme, recalculee le 2026-11-29 par le moteur corrige le 2026-11-29, sur les MEMES items et le MEME referentiel. Aucune mesure n'a ete refaite.",
   "referential": {
     "id": "eu-ai-act",
     "version": "2026-07-27",
