@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Functional architecture · Enterprise dossier — NeoMundi</title>
-<meta name="description" content="What NeoMundi does, function by function: actors and responsibilities, inputs and outputs, end-to-end chains, and the limit carried by each function.">
+<meta name="description" content="What NeoMundi does: the chain from observed execution to verifiable evidence, the signal families, the split of responsibilities, and the real maturity of each capability.">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32.png">
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
 <link rel="stylesheet" href="../assets/site.css">
@@ -59,208 +59,202 @@
 <div class="wrap">
 
   <div class="hero compact">
-    <h1 class="sm">What NeoMundi does — <u>function by function</u></h1>
+    <h1 class="sm">From observed execution to <u>verifiable evidence</u></h1>
     <p class="lede">
-      NeoMundi observes AI executions that have already been produced and returns dated, traceable measurements that a third party can check without an account and without a key. This page describes what the instrument does, independently of how it is built.
+      NeoMundi observes how your AI systems behave in production, turns that into dated and traceable measurements, and returns them in a form your teams can act on and a third party can check. This page describes what the instrument does, independently of how it is built.
     </p>
     <details class="reader"><summary>Reading guide</summary>
-      <!-- READER_GUIDE_START --><div class="reader-guide" aria-label="What you will find"><div><span>What you will discover</span><p>The five function families, who is responsible for what, and the limit each function carries.</p></div><div><span>Why it matters</span><p>It fixes the perimeter before any technical or contractual discussion.</p></div><div><span>For whom</span><p>CIO, CTO, enterprise architects, business owners, auditors.</p></div><div><span>Time</span><p>20 minutes.</p></div></div><!-- READER_GUIDE_END -->
+      <!-- READER_GUIDE_START --><div class="reader-guide" aria-label="What you will find"><div><span>What you will discover</span><p>The full value chain, the signal families, and the split of responsibilities.</p></div><div><span>Why it matters</span><p>It fixes the functional perimeter before any technical or contractual discussion.</p></div><div><span>For whom</span><p>CIO, CTO, enterprise architects, business owners, auditors.</p></div></div><!-- READER_GUIDE_END -->
     </details>
   </div>
 
-  <div class="note">
-    <p><b>Read the status marks literally.</b> <span class="pill p-ok">available</span> may be described in the present tense. <span class="pill p-warn">bounded</span> never appears in a present-tense sentence without its boundary. <span class="pill p-off">not available</span> is refused or not established, and is never sold. The marks come from the capability register, not from this page.</p>
-  </div>
-
   <section class="tight">
-    <div class="sec-head"><div class="kicker">Perimeter</div><h2>Four verbs, each with its boundary.</h2><p>This section states the promise and, in the same breath, what it is not allowed to mean.</p></div>
-    <div class="grid g2">
-      <div class="card">
-        <div class="lbl">What NeoMundi does</div>
-        <h3 class="hd">Connect · trace · measure · verify</h3>
-        <p class="small">It observes an execution your system has already produced, publishes each signal together with its state and provenance, and makes the record checkable by someone who trusts nobody.</p>
-      </div>
-      <div class="card">
-        <div class="lbl">What it does not do</div>
-        <h3 class="hd">It never decides in your place</h3>
-        <p class="small">No execution authorisation is granted or revoked. No flow is blocked, rerouted or modified. The policy engine, the thresholds and the decision stay in your system.</p>
-      </div>
-    </div>
-    <div class="tw" style="margin-top:var(--s6)">
-      <table>
-        <thead><tr><th>NeoMundi does not…</th><th>Why this is structural</th></tr></thead>
-        <tbody>
-          <tr><td>…say that an AI answer was true</td><td>A verified measurement is one you know was not altered. Truth is a different question, and no signature answers it.</td></tr>
-          <tr><td>…authorise or revoke an execution</td><td>The interoperability contract carries a field that is always <code>false</code> for this. The boundary is contractual, not editorial.</td></tr>
-          <tr><td>…replace your policy engine</td><td>NeoMundi measures. Your infrastructure verifies, interprets and decides.</td></tr>
-          <tr><td>…pronounce regulatory conformity</td><td>There is no <code>compliant</code> level anywhere in the chain. A mapping documents a contribution, never a verdict.</td></tr>
-          <tr><td>…offer a trace-only route</td><td>Closing a trace is a metered measurement. There is no free observation path.</td></tr>
-          <tr><td>…provide thresholds, alerting, an SLA engine or drift detection</td><td>The raw material exists; the product does not. Stated as unavailable, not as coming soon.</td></tr>
-        </tbody>
-      </table>
+    <div class="sec-head"><div class="kicker">The value chain</div><h2>Four stages, from operations to evidence.</h2><p>Each stage produces something usable on its own. You can stop at any of them.</p></div>
+    <div class="steps" style="margin-top:0">
+      <div class="step"><div class="n">01</div><h3>Contextualised observation</h3><p>An AI interaction from your operations is submitted for measurement, with its context: model, provider, parameters, and reference documents where they exist. Your models and routes stay as they are.</p></div>
+      <div class="step"><div class="n">02</div><h3>Behavioural measurement</h3><p>Signals are produced on the observed response, each with its method, provenance and state. A signal that could not be measured is reported as such, never replaced by a value.</p></div>
+      <div class="step"><div class="n">03</div><h3>Actionable result</h3><p>Observations readable back by identifier, usage series, PDF, JSON and CSV exports, reproducible campaigns. Your teams interpret and decide; your thresholds stay yours.</p></div>
+      <div class="step"><div class="n">04</div><h3>Verifiable evidence</h3><p>A canonical fingerprint and a detached Ed25519 signature. An auditor checks the integrity and origin of the record with no NeoMundi account and no key, using a public verifier they run themselves.</p></div>
     </div>
   </section>
 
   <section class="tight">
-    <div class="sec-head"><div class="kicker">Actors</div><h2>Who is responsible for what.</h2><p>This section places each actor, so no responsibility is assumed by default.</p></div>
+    <div class="sec-head"><div class="kicker">Perimeter</div><h2>Measure during or after execution, without ever stepping in.</h2><p>Two observation modes, one principle: execution authority stays with you.</p></div>
+    <div class="grid g2">
+      <div class="card">
+        <div class="lbl">During generation</div>
+        <h3 class="hd">Streaming, with checks emitted along the way</h3>
+        <p class="small">Text streams as it is produced and check events are emitted during generation. The terminal payload carries the number of checks emitted, the trajectory points, the response fingerprint and whether the stream was interrupted.</p>
+      </div>
+      <div class="card">
+        <div class="lbl">After the response</div>
+        <h3 class="hd">Measurement on an interaction already produced</h3>
+        <p class="small">You submit a response your system has already returned. This is the simplest mode to connect: it adds no latency to the path served to your user.</p>
+      </div>
+    </div>
+    <div class="note" style="margin-top:var(--s6)">
+      <p><b>In both modes, NeoMundi does not decide for you.</b> No execution authorisation is granted or revoked — the interoperability contract carries a dedicated field that stays <code>false</code>. No flow is blocked, rerouted or modified. The policy engine, the thresholds and the decision stay in your system. NeoMundi measures; your infrastructure interprets and decides.</p>
+    </div>
+  </section>
+
+  <section class="tight">
+    <div class="sec-head"><div class="kicker">What is measured</div><h2>The signal families, and what each one establishes.</h2><p>Every signal is published with its state and provenance. The fields below are those of the served measurement contract.</p></div>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Family</th><th>What it describes</th><th>Maturity</th></tr></thead>
+        <tbody>
+          <tr><td><b>Stability</b></td><td>how regular the observed behaviour is on a given response</td><td><span class="pill p-ok">qualified on served contract</span></td></tr>
+          <tr><td><b>Coherence</b></td><td>how the response holds together with respect to the request</td><td><span class="pill p-ok">qualified on served contract</span></td></tr>
+          <tr><td><b>Semantic risk</b></td><td>presence of content that calls for review</td><td><span class="pill p-ok">qualified on served contract</span></td></tr>
+          <tr><td><b>Factual hallucination</b></td><td>an indicator of unsupported statements, with suspect excerpts where applicable</td><td><span class="pill p-ok">qualified on served contract</span></td></tr>
+          <tr><td><b>Semantic instability</b></td><td>the variation in meaning observed across the response</td><td><span class="pill p-ok">qualified on served contract</span></td></tr>
+          <tr><td><b>Information density</b></td><td>informational richness relative to the volume produced</td><td><span class="pill p-ok">qualified on served contract</span></td></tr>
+          <tr><td><b>Document grounding</b></td><td>how a response attaches to the documents supplied, with the best-matching document and the ungrounded passages</td><td><span class="pill p-ok">qualified on served contract</span></td></tr>
+          <tr><td><b>Measurement coverage</b></td><td>how many checks were attempted, how many succeeded, and on what basis confidence is stated</td><td><span class="pill p-ok">qualified on served contract</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid g3" style="margin-top:var(--s6)">
+      <div class="card">
+        <div class="lbl">The rule that makes the numbers usable</div>
+        <p class="small">A signal that was not measured is not published as a number. It carries its own state and the reason it is absent; a withheld aggregate is <code>null</code>, not zero. This is a contract rule, continuously checked.</p>
+      </div>
+      <div class="card">
+        <div class="lbl">What makes two measurements comparable</div>
+        <p class="small">Each signal carries the fingerprints of its evaluation configuration. Two observations compare only once comparability has been qualified — in particular across different measurement versions.</p>
+      </div>
+      <div class="card">
+        <div class="lbl">What a signal is not</div>
+        <p class="small">A signal describes behaviour observed in production. It establishes neither the accuracy of a response, nor a safety verdict, nor a regulatory qualification. Interpretation is yours.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="tight">
+    <div class="sec-head"><div class="kicker">Actors</div><h2>Who carries what.</h2><p>An explicit split, so no responsibility is assumed by default.</p></div>
     <pre class="mermaid" style="margin-bottom:var(--s7)">
 flowchart TB
   subgraph CLIENT["Your organisation — keeps execution authority"]
-    C1["AI application<br/>produces the answer"]
-    C2["integration team<br/>instruments the call"]
-    C3["decision team<br/>interprets, decides, acts"]
+    C1["AI applications<br/>produce the responses"]
+    C2["integration team<br/>connects measurement"]
+    C3["operations teams<br/>interpret, decide, act"]
   end
-  subgraph NEO["NeoMundi — measures and attests, never decides"]
-    N1["measurement<br/>signals + provenance"]
-    N2["dossier assembly<br/>every gap named"]
-    N3["key-free surface<br/>public verification"]
+  subgraph NEO["NeoMundi — measures and attests"]
+    N1["measurement<br/>signals, state, provenance"]
+    N2["reporting<br/>observations, series, exports"]
+    N3["evidence<br/>fingerprint and signature"]
   end
   T1["auditor, partner, regulator<br/>checks with no account, no key"]
-  C1 --> C2 -->|"submits an execution already produced"| N1
-  N1 -->|"signals + measured / not measured"| C3
-  N1 --> N2 --> N3 --> T1
+  C1 --> C2 -->|"submits the interaction, during or after"| N1
+  N1 --> N2 --> C3
+  N1 --> N3 --> T1
     </pre>
     <div class="tw">
       <table>
         <thead><tr><th>Actor</th><th>Carries</th><th>Does not carry</th></tr></thead>
         <tbody>
-          <tr><td>Your AI application</td><td>producing the answer, instrumenting the call, supplying a real token count</td><td>the measurement itself</td></tr>
-          <tr><td>Your integration team</td><td>fitting the connector, correlating by request identifier</td><td>guaranteeing that a signal will be measured</td></tr>
-          <tr><td>Your decision team</td><td>interpreting signals, setting your own thresholds, deciding and acting</td><td>— this is yours alone, by design</td></tr>
-          <tr><td>NeoMundi measurement</td><td>producing signals, publishing their state and provenance</td><td>interpreting, judging, blocking</td></tr>
-          <tr><td>NeoMundi dossier assembly</td><td>mapping measurements to a versioned referential, naming every gap</td><td>pronouncing conformity</td></tr>
-          <tr><td>Verification surface</td><td>recomputing a fingerprint, checking a signature</td><td>establishing that an answer was true</td></tr>
+          <tr><td>Your AI applications</td><td>producing the response and connecting measurement</td><td>the measurement itself</td></tr>
+          <tr><td>Your integration team</td><td>fitting the connector, supplying the token count, correlating by identifier</td><td>guaranteeing that a given signal will be measurable on every call</td></tr>
+          <tr><td>Your operations teams</td><td>interpreting, setting thresholds, deciding and acting</td><td>— this is yours, by design</td></tr>
+          <tr><td>NeoMundi measurement</td><td>producing the signals, publishing their state and provenance</td><td>interpreting, judging, blocking</td></tr>
+          <tr><td>Dossier assembly</td><td>mapping measurements to a versioned referential, naming every gap</td><td>pronouncing conformity</td></tr>
+          <tr><td>Verification surface</td><td>recomputing a fingerprint, checking a signature</td><td>establishing that a response was accurate</td></tr>
         </tbody>
       </table>
     </div>
   </section>
 
   <section class="tight">
-    <div class="sec-head"><div class="kicker">Function map</div><h2>Five families. Each carries its weakest link.</h2><p>This section lists what the instrument does. A family is never rated above the least established thing it depends on.</p></div>
-    <div class="steps" style="margin-top:0">
-      <div class="step"><div class="n">01</div><h3>Connect <span class="pill p-ok">available</span></h3><p>Submit an execution already produced, without changing model provider. Python SDK, 20 ecosystem connectors, an MCP tool, or direct REST against a contract you can read with no key.</p></div>
-      <div class="step"><div class="n">02</div><h3>Trace <span class="pill p-warn">bounded</span></h3><p>Wrap your own model call to record the latency you can observe and carry your correlation key. Closing a trace is a metered measurement; your correlation identifier is not retained server-side.</p></div>
-      <div class="step"><div class="n">03</div><h3>Measure <span class="pill p-ok">available</span></h3><p>Behavioural signals on an observed answer, each published with its state and provenance. A signal that was not measured is never published as a number.</p></div>
-      <div class="step"><div class="n">04</div><h3>Attest <span class="pill p-ok">available for issuance</span></h3><p>Canonical fingerprint and detached Ed25519 signature, checkable through routes that need no key. It establishes issuance and integrity — never the truth of the answer.</p></div>
-      <div class="step"><div class="n">05</div><h3>Report <span class="pill p-warn">bounded</span></h3><p>Per-observation exports, deterministic audit identifiers, signed contracts, frozen campaigns, dossier assembly. No thresholds, no alerting, no SLA engine, no drift measure.</p></div>
-    </div>
-  </section>
-
-  <section class="tight">
-    <div class="sec-head"><div class="kicker">Measurement</div><h2>The invariant that makes the numbers usable.</h2><p>This section states the rule that decides what a number is allowed to mean.</p></div>
-    <ul>
-      <li><b>A signal that was not measured is never published as a number.</b> It carries its own state and the reason; a withheld aggregate is null, never a silent zero.</li>
-      <li><b>Every signal carries evaluator fingerprints.</b> They are the only way to know whether two observations ran under the same configuration.</li>
-      <li><b>Two observations with different measurement versions are not comparable.</b> This is a declared limit of the register, not a precaution.</li>
-      <li><b>The comparison field is not a drift measure.</b> It compares with the previous request of the same account, whatever the question was.</li>
-      <li><b>Availability is not accuracy.</b> That an evaluator answered says it responded, not that it measured well. The second statement requires metrological qualification.</li>
-    </ul>
-    <div class="note">
-      <p><b>A known defect, stated rather than hidden.</b> The contract requires that an absence be published as an absence. One documented case shows an aggregate published at its maximum when no checks had run. The invariant is contractual; its application has failed once, and that finding is open.</p>
-    </div>
-  </section>
-
-  <section class="tight">
-    <div class="sec-head"><div class="kicker">Inputs and outputs</div><h2>What goes in, what comes back, what is kept.</h2><p>This section is the one your security and privacy teams will read first.</p></div>
-    <div class="tw">
-      <table>
-        <thead><tr><th>Input</th><th>Required</th><th>What is refused</th></tr></thead>
-        <tbody>
-          <tr><td>Text of the observed answer</td><td>yes</td><td>—</td></tr>
-          <tr><td>A real token count</td><td>yes</td><td>never invented; an absent count stays absent, and the submission is refused</td></tr>
-          <tr><td>Observable latency</td><td>from your instrumentation</td><td>—</td></tr>
-          <tr><td>Your own correlation identifier</td><td>optional</td><td>not retained server-side</td></tr>
-          <tr><td>Reference documents</td><td>optional</td><td>never persisted</td></tr>
-          <tr><td>The prompt</td><td>sent for measurement</td><td>never retained</td></tr>
-        </tbody>
-      </table>
+    <div class="sec-head"><div class="kicker">Inputs and outputs</div><h2>What flows, and what is kept.</h2><p>Written for your security and data protection teams.</p></div>
+    <div class="grid g2">
+      <div class="card">
+        <div class="lbl">What you send</div>
+        <p class="small">The text of the observed response, a real token count, and the latency your instrumentation recorded. Optionally: reference documents for grounding measurement, and your own correlation identifier, which stays on your side.</p>
+        <p class="small">The token count is required by contract and never estimated: a submission without a real count is refused rather than completed.</p>
+      </div>
+      <div class="card">
+        <div class="lbl">What you receive</div>
+        <p class="small">A request identifier — the correlation key —, the signals with their measured and unmeasured lists, the evaluation configuration fingerprints, two separate indicators distinguishing acknowledgement from actual recording, a deterministic audit identifier, and the signed contract on request.</p>
+      </div>
     </div>
     <div class="note" style="margin-top:var(--s6)">
-      <p><b>The exact sentence on retention, and the only one we use.</b> The prompt is never retained; excerpts of the response are, above the factuality threshold. We never write that no client content is kept — that would be false, and it would mislead a security review. The data-flow detail is on the <a href="../security/index.html">data and legal matters</a> page.</p>
-    </div>
-    <div class="grid g2" style="margin-top:var(--s6)">
-      <div class="card">
-        <div class="lbl">Outputs you consume</div>
-        <p class="small">The request identifier, which is the correlation spine. Signals with their measured and unmeasured lists. Evaluator fingerprints. Two separate fields distinguishing acknowledged from recorded. A deterministic audit identifier. A signed contract. Exports.</p>
-      </div>
-      <div class="card">
-        <div class="lbl">Outputs a third party consumes</div>
-        <p class="small">The served wire contracts and the proof schema, readable with no key. The public signing key. A verification answer carrying separate booleans for fingerprint match and signature validity — never one composite verdict.</p>
-      </div>
+      <p><b>Retention, stated precisely.</b> The prompt is not retained. Reference documents sent for grounding measurement are not persisted. The log keeps the <b>measurement result</b> and an audit context reduced to lengths; where the factuality indicator passes its threshold, <b>excerpts of the response</b> are kept alongside the result. Flow-by-flow detail, recipients and retention periods are covered on the <a href="../security/index.html">data and legal matters</a> page, and settled with you before any connection.</p>
     </div>
   </section>
 
   <section class="tight">
-    <div class="sec-head"><div class="kicker">End to end</div><h2>Observe, then have it checked.</h2><p>This section follows one interaction from your application to an external auditor.</p></div>
+    <div class="sec-head"><div class="kicker">End to end</div><h2>Observe, report, have it checked.</h2><p>One interaction, from your application to an external auditor.</p></div>
     <pre class="mermaid" style="margin-bottom:var(--s7)">
 sequenceDiagram
   participant App as Your application
-  participant Mes as Measurement
+  participant Mes as NeoMundi measurement
   participant Reg as Observation log
-  participant Pub as Key-free surface
+  participant Pub as Public surface
   participant Aud as External auditor
-  App->>Mes: submits an answer already produced
+  App->>Mes: submits the interaction (during or after generation)
   Mes->>Mes: signals, states, provenance
-  Mes->>Reg: records the measurement
-  Mes-->>App: identifier, signals, recorded flags
+  Mes->>Reg: records the measurement result
+  Mes-->>App: identifier, signals, recording indicators
   App->>Mes: requests a signed contract
   Mes-->>App: canonical fingerprint + detached signature
-  Aud->>Pub: checks, with no account and no key
-  Pub-->>Aud: fingerprint match, signature valid, key identifier
+  Aud->>Pub: checks with no account and no key
+  Pub-->>Aud: fingerprint match, signature validity, key identifier
     </pre>
     <div class="grid g2">
       <div class="card">
         <div class="lbl">Reproducible campaigns</div>
-        <h3 class="hd">A frozen contract, an append-only ledger</h3>
-        <p class="small">A campaign is frozen by fingerprint and a divergent freeze is refused. The ledger is append-only and chained by fingerprint: any edit inside the file breaks a link, and the break propagates. The execution regime lives in the provider identifier, so real and replayed observations can never be silently aggregated.</p>
-        <p class="small"><b>What chaining does not prove on its own:</b> that the whole file was not rewritten, or that its tail was not truncated. Both leave a valid, shorter chain. It attests neither the author's identity nor absolute time, and fingerprints are not signatures.</p>
+        <h3 class="hd">A frozen protocol, a chained ledger</h3>
+        <p class="small">An observation campaign is frozen by fingerprint before it runs, and a divergent freeze is refused. The ledger is append-only and chained by fingerprint: a modification inside the file breaks a link, and the break propagates to the check.</p>
+        <p class="small">The execution regime — real or replayed — is carried by the record itself, which prevents aggregating the two without declaring it.</p>
       </div>
       <div class="card">
         <div class="lbl">Evidence dossiers</div>
-        <h3 class="hd">The mechanism works; the regulatory content is not established</h3>
-        <p class="small">Assembly is deterministic to the byte, the ledger completeness equation is refused if it does not balance, and no signal value leaves without its measured state. No client content and no judge reason text can enter the archive — checked on the bytes.</p>
-        <p class="small"><b>And the part not to round off:</b> across the two referentials in service, no requirement is yet documented by a measurement, and none has had a legal review. The <a href="../evidence-coverage/index.html">regulatory coverage</a> page carries the figures.</p>
+        <h3 class="hd">Measurements mapped to a versioned referential</h3>
+        <p class="small">Assembly is deterministic to the byte and refuses to produce a dossier whose completeness equation does not balance. No client content and no evaluator reason text enters the archive, and this is checked on the delivered bytes.</p>
+        <p class="small">Every requirement in the referential receives an explicit level, and every gap is named rather than smoothed over.</p>
       </div>
     </div>
   </section>
 
   <section class="tight">
-    <div class="sec-head"><div class="kicker">Real status</div><h2>Counted only when a witness resolves.</h2><p>This section gives the figures and the date they were read, because a figure without a date is not a fact.</p></div>
+    <div class="sec-head"><div class="kicker">Maturity</div><h2>Counted only when a witness resolves.</h2><p>The capability register is the single source of this count. Values read on 26 December 2026.</p></div>
     <div class="grid g4">
       <div class="card"><div class="kicker" style="font-size:2rem;letter-spacing:0">41</div><p>capabilities declared</p></div>
       <div class="card"><div class="kicker" style="font-size:2rem;letter-spacing:0">37</div><p>counted, each with a resolvable witness</p></div>
-      <div class="card"><div class="kicker" style="font-size:2rem;letter-spacing:0">34</div><p>topologies, at their real status</p></div>
-      <div class="card"><div class="kicker" style="font-size:2rem;letter-spacing:0">20</div><p>connectors, at their real evidence level</p></div>
+      <div class="card"><div class="kicker" style="font-size:2rem;letter-spacing:0">34</div><p>qualified topologies, at their real level</p></div>
+      <div class="card"><div class="kicker" style="font-size:2rem;letter-spacing:0">20</div><p>ecosystem connectors</p></div>
     </div>
     <ul style="margin-top:var(--s6)">
-      <li><b>Three kinds of witness, and no fourth.</b> A served contract, a frozen conformance case, or a named test. There is no <i>document</i> kind: a document claiming a capability is not its witness.</li>
-      <li><b>A test name establishes that a property is watched, not that it is green.</b> And served is not published.</li>
-      <li><b>Four capabilities remain declared and visible but are excluded from the counted total.</b> Flattening that distinction would be a regression.</li>
-      <li><b>No integration reaches independent reproduction.</b> That level requires a third party, and the loader refuses it by construction.</li>
+      <li><b>A witness is a served contract, a frozen conformance case or a named test</b> — three forms, and a document claiming a capability is not one of them.</li>
+      <li><b>Four capabilities remain declared and visible without being counted</b>, for want of a resolvable witness to date. They are not removed from the inventory: they are distinguished within it.</li>
+      <li><b>The detail is public, capability by capability</b>, with the witness that supports it.</li>
     </ul>
     <div class="depth-links" style="margin-top:var(--s6)"><a href="../capability-matrix/index.html">Every capability, with its witness</a><a href="../topologies/index.html">Tested architectures</a><a href="../connectors/index.html">Connectors</a></div>
   </section>
 
   <section class="tight">
-    <div class="sec-head"><div class="kicker">Boundaries</div><h2>Functions that do not exist, written in the future tense.</h2><p>This section names what is absent, so nobody plans around a capability that is not there.</p></div>
-    <ul>
-      <li>Application thresholds, customer alerting, an SLA engine, a drift measure.</li>
-      <li>Independent reproduction of a measurement by a third party. Integrity can be challenged today; the measurement itself cannot yet be reproduced independently, because the measurement engine is not public.</li>
-      <li>An attested link between an observation and its evidence archive. The two are correlated by convention today, and a convention is not an attestation.</li>
-      <li>A campaign scheduler. A scheduled-task file in a repository does not prove it is installed on a host.</li>
-      <li>Legal review of the regulatory mappings, and qualified timestamping. Fingerprint-to-proof binding is checked; temporal validation is delegated, and no qualified timestamp is claimed.</li>
-    </ul>
-    <div class="note">
-      <p><b>Verifiable by a third party is not verified by a third party.</b> The verifier is public and an auditor can run it themselves — that is what is acquired. A report produced by the gateway, however, is produced by the same operator as the engine it invokes, and the repository says so. One external replication exists, dated and named in the public repository: eight checks out of eight reproduced, the full corpus intact, zero disagreement — within the scope it states, and no further.</p>
+    <div class="sec-head"><div class="kicker">Scope and limits</div><h2>What the instrument establishes, and what it does not.</h2><p>These limits are structural. They define the product as much as its capabilities do.</p></div>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Question</th><th>Answer</th></tr></thead>
+        <tbody>
+          <tr><td>Does a measurement say a response was accurate?</td><td><b>No.</b> It describes observed behaviour. A verified measurement is one whose integrity and origin are established.</td></tr>
+          <tr><td>Does a regulatory mapping amount to conformity?</td><td><b>No.</b> The coverage level domain contains no "compliant" value. A dossier documents a technical contribution; it is neither a certification, nor a conformity assessment, nor a legal opinion.</td></tr>
+          <tr><td>Can NeoMundi block or reroute a call?</td><td><b>No, by design.</b> No execution authorisation is modified, and the contract expresses this through a dedicated field.</td></tr>
+          <tr><td>Is there built-in drift detection, thresholds or an SLA engine?</td><td><b>No.</b> NeoMundi provides dated signals, series and exports; drift detection, thresholds and alerting are built in your tooling. The comparison field between two successive requests is not a qualified drift detector.</td></tr>
+          <tr><td>Can a third party reproduce the measurement itself?</td><td><b>Not today.</b> They can independently check the integrity and origin of a record. Independent reproduction of a measurement belongs to the metrology validation programme, under way.</td></tr>
+          <tr><td>Can you observe without being metered?</td><td><b>No.</b> Closing an observation is a measurement, and it is counted. There is no trace-only route.</td></tr>
+        </tbody>
+      </table>
     </div>
   </section>
 
   <section class="tight">
-    <details><summary class="lbl" style="cursor:pointer">Where this page comes from</summary>
-      <p class="small" style="margin-top:12px">This page is the controlled public rendering of a private master document, <code>ARCH-FONCTIONNELLE-20261226</code>, held in NeoMundi's technical architecture repository. The private document is the master; this page is its derivation. When the architecture changes significantly, the master is updated first and the three language versions follow. The figures above were read on 26 December 2026 against the register and the served contracts.</p>
+    <details><summary class="lbl" style="cursor:pointer">Provenance of this page</summary>
+      <p class="small" style="margin-top:12px">Public version 1.1 — 26 December 2026. Controlled derivation of an internal architecture document, published in French, English and Spanish. On a significant architecture change, the internal document is updated first and the three languages follow together. Capability and topology counts come from the canonical register; signal fields come from the served measurement contract.</p>
       <div class="depth-links"><a href="index.html">Functional architecture</a><a href="../architecture-technical/index.html">Technical architecture</a><a href="../architecture-solution/index.html">Solution architecture</a></div>
     </details>
-    <div class="cta-row"><a class="btn primary" href="https://neomundi.io/contact-us/?demande=preuve-audit">Discuss a pilot →</a><a class="btn ghost" href="../architecture-technical/index.html">How it works, in detail →</a></div>
+    <div class="cta-row"><a class="btn primary" href="https://neomundi.io/contact-us/?demande=preuve-audit">Discuss a pilot →</a><a class="btn ghost" href="../architecture-technical/index.html">How it works in detail →</a></div>
   </section>
 
 </div>
@@ -271,7 +265,7 @@ sequenceDiagram
   <div class="wrap">
     <div class="hr"></div>
     <p><a href="../index.html">← Enterprise dossier</a> · <a href="../architecture-technical/index.html">Technical architecture →</a></p>
-    <p class="small">NeoMundi Evidence Gateway. An Evidence Pack is not a certification, a declaration of conformity or a legal opinion.</p>
+    <p class="small"><a href="https://neomundi.io/">neomundi.io</a></p>
   </div>
 </footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>

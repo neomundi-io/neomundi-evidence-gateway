@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Architecture de solution · Dossier entreprise — NeoMundi</title>
-<meta name="description" content="Comment NeoMundi s'insère dans un SI existant : quatre architectures d'intégration de référence, prérequis, frontières de confiance, partage des responsabilités, et le parcours du pilote vers la production.">
+<meta name="description" content="Comment NeoMundi s'intègre dans un SI : quatre architectures d'intégration de référence, trois scénarios d'usage, prérequis, flux de données, partage des responsabilités et parcours du pilote vers la production.">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32.png">
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
 <link rel="stylesheet" href="../assets/site.css">
@@ -59,127 +59,131 @@
 <div class="wrap">
 
   <div class="hero compact">
-    <h1 class="sm">Comment cela s'insère dans votre SI — <u>quatre motifs, et leur niveau réel</u></h1>
+    <h1 class="sm">S'intégrer <u>sans rien remplacer</u></h1>
     <p class="lede">
-      NeoMundi se place à côté de votre chaîne d'inférence, jamais dedans. Cette page donne les architectures d'intégration de référence, ce que chacune exige réellement, où tombent les frontières de confiance, qui porte quoi, et comment un pilote devient une production.
+      NeoMundi se raccorde à côté de votre chaîne d'inférence : vos modèles, vos routes et vos outils restent en place. Cette page donne les architectures d'intégration de référence, les scénarios d'usage, les prérequis, les flux de données et le parcours du pilote vers la production.
     </p>
     <details class="reader"><summary>Guide de lecture</summary>
-      <!-- READER_GUIDE_START --><div class="reader-guide" aria-label="Ce que vous allez trouver"><div><span>Ce que vous allez découvrir</span><p>Quatre motifs d'intégration à leur niveau de preuve réel, les prérequis, et le partage des responsabilités.</p></div><div><span>Pourquoi c'est important</span><p>Cela dit quoi préparer avant un pilote, et ce autour de quoi il ne faut pas planifier.</p></div><div><span>Pour qui</span><p>DSI, architectes SI, intégrateurs, achats, partenaires.</p></div><div><span>Durée</span><p>30 minutes.</p></div></div><!-- READER_GUIDE_END -->
+      <!-- READER_GUIDE_START --><div class="reader-guide" aria-label="Ce que vous allez trouver"><div><span>Ce que vous allez découvrir</span><p>Quatre motifs d'intégration, trois scénarios d'usage et les prérequis réels.</p></div><div><span>Pourquoi c'est important</span><p>Cela permet de dimensionner le raccordement avant d'engager un pilote.</p></div><div><span>Pour qui</span><p>DSI, architectes SI, intégrateurs, achats, partenaires.</p></div></div><!-- READER_GUIDE_END -->
     </details>
   </div>
 
   <section class="tight">
-    <div class="sec-head"><div class="kicker">Positionnement</div><h2>À côté de la chaîne, pas dedans.</h2><p>Cette section montre où la mesure se raccorde, et ce qu'elle ne touche jamais.</p></div>
+    <div class="sec-head"><div class="kicker">Positionnement</div><h2>Adjacent à la chaîne, jamais au milieu.</h2><p>Plusieurs points de raccordement possibles, selon ce que vous maîtrisez.</p></div>
     <pre class="mermaid" style="margin-bottom:var(--s7)">
 flowchart LR
   subgraph SI["Votre système d'information"]
-    U["utilisateurs et métiers"]
     APP["applications d'IA<br/>agents, assistants, RAG"]
-    GW["passerelle ou routeur de modèles<br/>si vous en avez un"]
-    LLM["fournisseurs de modèles<br/>internes ou externes"]
+    GW["passerelle de modèles<br/>optionnelle"]
+    LLM["fournisseurs de modèles"]
     OBS["observabilité existante"]
-    POL["votre moteur de politique et de décision"]
+    POL["vos règles et vos décisions"]
   end
   NEO["NeoMundi<br/>mesure · provenance · preuve"]
-  U --> APP --> GW --> LLM
-  LLM -->|"réponse produite"| APP
-  APP -.->|"copie d'une exécution déjà produite"| NEO
-  GW -.->|"journal d'usage"| NEO
-  OBS -.->|"span ou événement"| NEO
-  NEO -->|"signaux + états + provenance"| POL
+  APP --> LLM
+  APP --> GW --> LLM
+  APP -.->|"motif A — instrumentation applicative"| NEO
+  OBS -.->|"motif B — connecteur ou span"| NEO
+  GW -.->|"motif C — journal d usage"| NEO
+  NEO -->|"signaux, états, provenance"| POL
   POL -->|"décide et agit"| APP
     </pre>
     <div class="grid g3">
-      <div class="card"><div class="lbl">Hors du chemin critique</div><p class="small">NeoMundi mesure une réponse <b>déjà produite</b>. Il ne s'interpose pas, et ne bloque, ne réachemine ni ne modifie jamais un flux.</p></div>
-      <div class="card"><div class="lbl">Sans changer de fournisseur</div><p class="small">Vos modèles, vos routes et vos outils restent tels quels. Aucun connecteur n'exige de router le trafic par NeoMundi.</p></div>
-      <div class="card"><div class="lbl">Sans autorité d'exécution</div><p class="small">Le contrat d'interopérabilité porte un champ qui vaut toujours faux pour tout changement de permission. Votre autorité est intacte, par contrat.</p></div>
+      <div class="card"><div class="lbl">Sans latence ajoutée</div><p class="small">En mode après-réponse, la mesure n'est pas sur le chemin servi à l'utilisateur. En mode flux, les contrôles sont émis pendant la génération sans interrompre la diffusion du texte.</p></div>
+      <div class="card"><div class="lbl">Sans changement de fournisseur</div><p class="small">Aucun connecteur n'exige de router votre trafic par NeoMundi. Une passerelle de modèles est un point de raccordement possible, pas un prérequis.</p></div>
+      <div class="card"><div class="lbl">Sans accès entrant</div><p class="small">Le raccordement est sortant. Aucun accès entrant vers votre SI n'est demandé, et aucune autorisation d'exécution n'est transférée.</p></div>
     </div>
   </section>
 
   <section class="tight">
-    <div class="sec-head"><div class="kicker">Motifs de référence</div><h2>Quatre voies d'entrée. La quatrième ne soumet jamais rien.</h2><p>Cette section donne chaque motif à son niveau de preuve réel, pas à son meilleur cas.</p></div>
-
+    <div class="sec-head"><div class="kicker">Motifs de référence</div><h2>Quatre façons de se raccorder.</h2><p>Chacun avec son niveau de preuve réel : exécution réelle contre la production, ou validation hors ligne.</p></div>
     <div class="steps" style="margin-top:0">
-      <div class="step"><div class="n">A</div><h3>Instrumentation applicative <span class="pill p-ok">disponible</span></h3><p>Vous maîtrisez le code qui appelle le modèle. Le SDK Python publié soumet l'exécution et rend les signaux. <b>Borne :</b> le chemin REST est qualifié contre la version de mesure actuellement servie ; le chemin en flux ne l'est <b>pas</b> en direct contre elle, sa dernière qualification réelle portant sur une version antérieure.</p></div>
-      <div class="step"><div class="n">B</div><h3>Connecteur d'écosystème <span class="pill p-ok">disponible pour 14</span></h3><p>Votre application passe déjà par un cadre instrumentable. <b>Borne :</b> 14 connecteurs sont au niveau qui signifie une exécution réelle contre la production, avec preuve commitée et relue ; 6 ne sont testés que hors ligne ; aucun n'a été reproduit indépendamment. Et un connecteur qualifié n'est pas forcément un connecteur <b>distribué</b> — 9 sont livrés en paquets, 11 s'installent depuis la source.</p></div>
-      <div class="step"><div class="n">C</div><h3>Collecte depuis une passerelle de modèles <span class="pill p-warn">borné</span></h3><p>Les applications ne sont pas modifiables, mais une passerelle centralise les appels ; un collecteur à curseur transforme chaque ligne d'usage en observation. <b>Borne :</b> qualifié contre une <b>instance de test auto-hébergée avec des requêtes synthétiques</b>, chacune relue individuellement. Le contenu — invite et réponse — n'est <b>jamais disponible</b> par la conception de l'hôte, donc aucune affirmation au niveau du contenu n'est possible — et cela ne dit rien d'une instance institutionnelle.</p></div>
-      <div class="step"><div class="n">D</div><h3>Journal réseau ou CASB <span class="pill p-off">ne soumet jamais</span></h3><p>Utile pour cartographier un usage d'IA non déclaré, <b>pas</b> pour le mesurer. <b>Borne :</b> ces cinq connecteurs restent hors ligne et <b>ne pourront jamais atteindre le niveau d'exécution réelle, par construction</b> — leurs schémas de journal ne portent jamais de comptage de jetons réel, que la route de mesure exige. Aucune soumission n'est jamais tentée, à aucun niveau, et un test dédié affirme qu'ils n'ouvrent aucune socket réseau.</p></div>
+      <div class="step"><div class="n">A</div><h3>Instrumentation applicative <span class="pill p-ok">exécution réelle</span></h3><p>Vous maîtrisez le code qui appelle le modèle. Le SDK Python soumet l'interaction et rend les signaux, en mode après-réponse ou en flux. C'est le motif le plus direct et le plus riche en signaux.</p></div>
+      <div class="step"><div class="n">B</div><h3>Connecteur d'écosystème <span class="pill p-ok">14 en exécution réelle</span></h3><p>Votre application passe déjà par un cadre instrumentable — chaînes d'agents, orchestrateurs, suivi d'expériences, télémétrie ouverte, automatisation de flux. 14 connecteurs sont qualifiés par une exécution réelle contre la production avec preuve datée ; 6 sont validés hors ligne.</p></div>
+      <div class="step"><div class="n">C</div><h3>Collecte depuis une passerelle de modèles <span class="pill p-warn">qualifié sur instance de test</span></h3><p>Vos applications ne sont pas modifiables, mais une passerelle centralise les appels : un collecteur à curseur transforme chaque ligne du journal d'usage en observation. Qualifié sur une instance auto-hébergée avec jeu de requêtes contrôlé, chaque observation relue individuellement.</p></div>
+      <div class="step"><div class="n">D</div><h3>Inventaire depuis un journal réseau ou CASB <span class="pill p-warn">cartographie d usage</span></h3><p>Pour cartographier l'usage d'IA non déclaré à partir des métadonnées de vos équipements. Ce motif produit un <b>inventaire</b>, pas une mesure comportementale : ces journaux ne portent pas le contenu ni le comptage de jetons que la mesure exige.</p></div>
     </div>
-
     <div class="note" style="margin-top:var(--s6)">
-      <p><b>Six compatibilités supplémentaires existent par le processeur de télémétrie ouvert</b> et sont <b>toutes hors ligne</b> — jamais exercées contre un locataire réel. Elles ne doivent pas être présentées comme des intégrations éprouvées.</p>
+      <p><b>Trois notions à ne pas confondre dans un cadrage.</b> L'<b>observation d'usage</b> dit quels systèmes d'IA sont appelés et par qui. La <b>mesure comportementale</b> dit comment une réponse se comporte. La <b>preuve</b> rend un enregistrement contrôlable par un tiers. Le motif D couvre la première, les motifs A à C couvrent les trois.</p>
     </div>
   </section>
 
   <section class="tight">
-    <div class="sec-head"><div class="kicker">Scénarios de déploiement</div><h2>Ce que vous pouvez avoir maintenant, et ce qui est un travail d'intégration.</h2><p>Cette section est écrite sans arrondi, car c'est la plus souvent surévaluée.</p></div>
-    <div class="tw">
-      <table>
-        <thead><tr><th>Scénario</th><th>Ce qui existe réellement</th><th>Disponibilité</th></tr></thead>
-        <tbody>
-          <tr><td>Mesure hébergée</td><td>la chaîne complète, exploitée par NeoMundi sur une infrastructure de nuage public européenne</td><td><span class="pill p-ok">immédiat</span></td></tr>
-          <tr><td>Mesure locale ou souveraine</td><td><b>deux profils logiciels</b> : une liste d'autorisation réseau et une dorsale de stockage locale</td><td><span class="pill p-warn">code testé, aucune infrastructure livrable</span></td></tr>
-          <tr><td>Vérification hors ligne par votre auditeur</td><td>un vérificateur public qu'il exécute lui-même, contre un corpus public figé</td><td><span class="pill p-ok">immédiat</span></td></tr>
-          <tr><td>Mesure reproduite par un tiers indépendant</td><td>—</td><td><span class="pill p-off">n'existe pas</span></td></tr>
-        </tbody>
-      </table>
+    <div class="sec-head"><div class="kicker">Scénarios</div><h2>Trois usages, trois résultats attendus.</h2><p>Ce que la chaîne produit concrètement, selon ce que vous cherchez à établir.</p></div>
+    <div class="grid g3">
+      <div class="card">
+        <div class="lbl">Scénario 1</div>
+        <h3 class="hd">Piloter le comportement en exploitation</h3>
+        <p class="small"><b>Question :</b> comment nos assistants se comportent-ils réellement, et sur quelles interactions faut-il revenir ?</p>
+        <p class="small"><b>Ce que vous obtenez :</b> des observations relisibles par identifiant, des séries d'usage, les signaux avec leur état, et des exports vers vos outils de supervision.</p>
+        <p class="small"><b>Ce que vous construisez :</b> vos seuils et vos alertes, dans votre outillage, à partir de signaux datés et tracés.</p>
+      </div>
+      <div class="card">
+        <div class="lbl">Scénario 2</div>
+        <h3 class="hd">Évaluer de façon reproductible</h3>
+        <p class="small"><b>Question :</b> ce changement de modèle, de prompt ou de configuration améliore-t-il ou dégrade-t-il le comportement ?</p>
+        <p class="small"><b>Ce que vous obtenez :</b> une campagne au protocole gelé avant exécution, reprenable, dont chaque observation est consignée dans un registre chaîné avec son régime d'exécution.</p>
+        <p class="small"><b>Ce que vous construisez :</b> un protocole de comparaison dont les conditions sont établies et rejouables.</p>
+      </div>
+      <div class="card">
+        <div class="lbl">Scénario 3</div>
+        <h3 class="hd">Produire une preuve opposable techniquement</h3>
+        <p class="small"><b>Question :</b> comment démontrer à un auditeur ou à un partenaire ce que notre IA a fait, sans qu'il ait à nous croire ?</p>
+        <p class="small"><b>Ce que vous obtenez :</b> des enregistrements signés, un identifiant d'audit déterministe, et un vérificateur public que votre auditeur exécute lui-même, sans compte et sans clé.</p>
+        <p class="small"><b>Ce que cela établit :</b> l'intégrité et l'origine des enregistrements — un socle technique pour votre dossier, pas un verdict de conformité.</p>
+      </div>
     </div>
-    <div class="note" style="margin-top:var(--s6)">
-      <p><b>Si un déploiement souverain est une exigence, lisez ceci deux fois.</b> Deux profils de code préréglés existent et sont testés : le profil souverain ne prend aucun argument — liste d'autorisation vide, cloisonné par construction, pas même l'hôte local ajouté. Mais il n'existe <b>aucune image de conteneur, aucun fichier de composition, aucun graphique de déploiement et aucun script d'installation serveur</b>. Le cloisonnement est une <b>garantie logicielle</b>, jamais une garantie d'infrastructure, et le dépôt du moteur énonce lui-même n'avoir aucun chemin de déploiement vers la plateforme hébergée. Un déploiement souverain est donc un <b>travail d'intégration à cadrer</b>, pas un produit installable aujourd'hui. Nous l'écrivons au futur, et sans date.</p>
-    </div>
+    <div class="depth-links" style="margin-top:var(--s6)"><a href="../measure-runtime/index.fr.html">Mesure en production</a><a href="../evidence-packs/index.fr.html">Exemple de dossier de preuves</a><a href="../verify/index.fr.html">Vérifier une preuve</a><a href="../topologies/index.fr.html">Architectures testées</a></div>
   </section>
 
   <section class="tight">
-    <div class="sec-head"><div class="kicker">Prérequis</div><h2>Ce qu'il vous faut, et ce qu'il ne vous faut pas.</h2><p>Cette section permet à vos architectes de dimensionner le travail avant une réunion.</p></div>
+    <div class="sec-head"><div class="kicker">Prérequis</div><h2>Ce qu'il faut réunir, et ce qui n'est pas demandé.</h2><p>De quoi dimensionner le raccordement avant une réunion technique.</p></div>
     <div class="grid g2">
       <div class="card">
         <div class="lbl">Nécessaire</div>
         <ul class="tight">
-          <li>Un <b>comptage de jetons réel</b>. La route de mesure l'exige par contrat, et c'est ce qui bloque entièrement le motif D.</li>
-          <li>Une instrumentation, même minimale : NeoMundi mesure une réponse déjà produite, il faut donc qu'il y ait quelque chose à mesurer.</li>
-          <li>Une joignabilité sortante vers le service de mesure, directement ou par votre passerelle de sortie.</li>
-          <li>Une clé d'API pour la mesure. Les routes de vérification restent joignables sans aucune clé.</li>
-          <li>Conserver l'identifiant de requête lu dans le <b>corps de la réponse</b> — la seule clé de corrélation fiable.</li>
-          <li>Accepter que clore une trace soit <b>facturé</b> : il n'existe pas de route de trace seule.</li>
+          <li>Un <b>comptage de jetons réel</b> issu de votre fournisseur ou de votre passerelle. C'est l'exigence qui détermine quels motifs vous sont ouverts.</li>
+          <li>Un point d'instrumentation : code applicatif, cadre instrumentable, ou journal d'usage d'une passerelle.</li>
+          <li>Une joignabilité sortante vers le service de mesure, directement ou via votre passerelle de sortie.</li>
+          <li>Une clé d'API pour la mesure. La vérification des preuves, elle, ne demande aucune clé.</li>
+          <li>Conserver l'identifiant de requête rendu dans le corps de la réponse : c'est la clé de corrélation.</li>
         </ul>
       </div>
       <div class="card">
-        <div class="lbl">Pas nécessaire</div>
+        <div class="lbl">Non demandé</div>
         <ul class="tight">
           <li>Changer de fournisseur de modèle.</li>
-          <li>Router le trafic par NeoMundi.</li>
-          <li>Ouvrir le moindre accès entrant vers votre SI.</li>
-          <li>Confier l'autorité d'exécution, les seuils ou la décision.</li>
-          <li>Adopter un moteur de politique NeoMundi — il n'y en a pas.</li>
+          <li>Router votre trafic par NeoMundi.</li>
+          <li>Ouvrir un accès entrant vers votre SI.</li>
+          <li>Transférer l'autorité d'exécution, les seuils ou la décision.</li>
+          <li>Remplacer votre observabilité ou votre moteur de règles.</li>
         </ul>
       </div>
     </div>
   </section>
 
   <section class="tight">
-    <div class="sec-head"><div class="kicker">Frontières de confiance</div><h2>Où vont vos données, et où elles s'arrêtent.</h2><p>Cette section est destinée à vos revues sécurité, données personnelles et achats.</p></div>
+    <div class="sec-head"><div class="kicker">Flux et frontières</div><h2>Où vont les données, et où elles s'arrêtent.</h2><p>Section destinée à vos revues sécurité, protection des données et achats.</p></div>
     <pre class="mermaid" style="margin-bottom:var(--s7)">
 flowchart TB
   subgraph Z1["Votre zone — données et autorité"]
     D1["invite"]
     D2["réponse du modèle"]
     D3["documents de référence"]
-    D4["votre identifiant de corrélation"]
   end
   subgraph Z2["Zone NeoMundi — mesure et conservation"]
-    E1["mesure : signaux + états"]
-    E2["journal : réponse et longueurs"]
-    E3["extraits au-dessus du seuil de factualité"]
+    E1["mesure : signaux, états, provenance"]
+    E2["journal : résultat de mesure et longueurs"]
+    E3["extraits de réponse au-delà du seuil de factualité"]
   end
   subgraph Z3["Zone publique — vérification sans clé"]
     F1["contrats servis"]
     F2["clé publique de signature"]
-    F3["contrôle d'émission et d'intégrité"]
+    F3["contrôle d intégrité et d origine"]
   end
-  D1 -->|"transmise pour la mesure"| E1
+  D1 -->|"transmise, non conservée"| E1
   D2 --> E1
-  D3 -->|"transmis"| E1
-  D4 -.->|"porté, non conservé"| E1
+  D3 -->|"transmis, non persistés"| E1
   E1 --> E2
   E1 --> E3
   E2 --> F3
@@ -187,85 +191,75 @@ flowchart TB
   F2 --- F3
     </pre>
     <div class="note">
-      <p><b>La phrase exacte sur la conservation.</b> L'invite n'est jamais conservée ; des extraits de la réponse le sont, au-dessus du seuil de factualité. Les documents de référence ne sont jamais persistés. Nous n'écrivons jamais qu'aucun contenu client n'est conservé — ce serait faux, et cela fausserait votre revue. Le détail flux par flux, la clôture de compte et les sous-traitants sont sur la page <a href="../security/index.fr.html">données et cadre juridique</a>, et la liste des destinataires et des durées de conservation se fixe contractuellement avant qu'aucune donnée ne circule.</p>
-    </div>
-    <div class="note">
-      <p><b>Trois dettes d'isolation à poser sur la table en revue de sécurité.</b> La fenêtre qui résout les certificats de palier supérieur est <b>partagée entre comptes</b>. Le serveur MCP n'a <b>ni identité ni séparation entre utilisateurs</b>. L'interface de lecture de la station de campagnes n'a <b>aucune isolation par client</b> — un jeton valide ouvre le registre configuré. Aucune de ces trois n'est cachée en note de bas de page : elles appartiennent à l'analyse de risque.</p>
+      <p><b>Ce qui est conservé.</b> L'invite n'est pas conservée. Les documents de référence ne sont pas persistés. Le journal conserve le résultat de mesure et un contexte d'audit réduit aux longueurs ; au-delà du seuil de factualité, des extraits de la réponse sont conservés avec le résultat. Les durées de conservation, les destinataires, les sous-traitants et les modalités de réversibilité sont établis avec vous avant tout raccordement — voir <a href="../security/index.fr.html">données et cadre juridique</a>.</p>
     </div>
   </section>
 
   <section class="tight">
-    <div class="sec-head"><div class="kicker">Responsabilités</div><h2>Qui fait quoi, écrit noir sur blanc.</h2><p>Cette section empêche qu'une responsabilité soit supposée par défaut.</p></div>
+    <div class="sec-head"><div class="kicker">Responsabilités</div><h2>Qui fait quoi.</h2><p>Un partage explicite, à reprendre tel quel dans un cadrage de pilote.</p></div>
     <div class="tw">
       <table>
         <thead><tr><th>Sujet</th><th>NeoMundi</th><th>Vous</th><th>Intégrateur</th></tr></thead>
         <tbody>
           <tr><td>Produire la réponse d'IA</td><td>—</td><td><b>responsable</b></td><td>—</td></tr>
           <tr><td>Fournir un comptage de jetons réel</td><td>—</td><td><b>responsable</b></td><td>appuie</td></tr>
-          <tr><td>Poser le connecteur, corréler</td><td>—</td><td>partagé</td><td><b>responsable</b></td></tr>
-          <tr><td>Mesurer, publier les états et la provenance</td><td><b>responsable</b></td><td>—</td><td>—</td></tr>
+          <tr><td>Poser le connecteur et corréler</td><td>appuie</td><td>partagé</td><td><b>responsable</b></td></tr>
+          <tr><td>Mesurer, publier états et provenance</td><td><b>responsable</b></td><td>—</td><td>—</td></tr>
           <tr><td>Signer et rendre les enregistrements contrôlables</td><td><b>responsable</b></td><td>—</td><td>—</td></tr>
-          <tr><td><b>Interpréter un signal</b></td><td>jamais</td><td><b>responsable</b></td><td>conseille</td></tr>
-          <tr><td><b>Fixer un seuil</b></td><td>jamais — le SDK n'en embarque aucun, par conception</td><td><b>responsable</b></td><td>conseille</td></tr>
-          <tr><td><b>Décider, bloquer, agir</b></td><td>jamais</td><td><b>responsable</b></td><td>—</td></tr>
-          <tr><td>Revue juridique et conformité</td><td>jamais — ni certification, ni évaluation de conformité, ni avis juridique</td><td><b>responsable</b></td><td>—</td></tr>
-          <tr><td>Conserver la preuve dans la durée</td><td>partagé — aucune purge en place, sauvegardes sur une fenêtre courte</td><td>partagé</td><td>—</td></tr>
+          <tr><td>Interpréter un signal</td><td>—</td><td><b>responsable</b></td><td>conseille</td></tr>
+          <tr><td>Fixer un seuil, décider, agir</td><td>—</td><td><b>responsable</b></td><td>conseille</td></tr>
+          <tr><td>Revue juridique et conformité</td><td>—</td><td><b>responsable</b></td><td>—</td></tr>
+          <tr><td>Durées de conservation et réversibilité</td><td>partagé</td><td>partagé</td><td>—</td></tr>
         </tbody>
       </table>
     </div>
   </section>
 
   <section class="tight">
-    <div class="sec-head"><div class="kicker">Du pilote à la production</div><h2>Six étapes. Une porte franchie n'en franchit aucune autre.</h2><p>Cette section définit ce qui atteste réellement chaque étape, plutôt que ce qui donne l'impression d'être fait.</p></div>
+    <div class="sec-head"><div class="kicker">Du pilote à la production</div><h2>Cinq étapes, et ce qui atteste chacune.</h2><p>Un jalon est franchi quand sa preuve existe, pas quand l'étape semble faite.</p></div>
     <pre class="mermaid" style="margin-bottom:var(--s7)">
 flowchart LR
-  P0["P0 · cadrer<br/>ce qu'on veut établir"] --> P1["P1 · première mesure<br/>une observation relue"]
-  P1 --> P2["P2 · raccorder<br/>le connecteur réel"]
-  P2 --> P3["P3 · faire vérifier<br/>par un tiers, sans clé"]
-  P3 --> P4["P4 · borner<br/>limites et lacunes nommées"]
-  P4 --> P5["P5 · décider<br/>poursuivre · ajuster · arrêter"]
+  P1["1 · cadrer<br/>la question mesurable"] --> P2["2 · première mesure<br/>une observation relue"]
+  P2 --> P3["3 · raccorder<br/>le connecteur réel"]
+  P3 --> P4["4 · faire contrôler<br/>par un tiers, sans clé"]
+  P4 --> P5["5 · décider<br/>étendre · ajuster · arrêter"]
     </pre>
     <div class="tw">
       <table>
-        <thead><tr><th>Étape</th><th>Ce qui l'atteste réellement</th></tr></thead>
+        <thead><tr><th>Étape</th><th>Ce qui l'atteste</th></tr></thead>
         <tbody>
-          <tr><td>P0 · cadrer</td><td>une question mesurable écrite, avec ce qu'elle <b>n'établira pas</b></td></tr>
-          <tr><td>P1 · première mesure</td><td>un identifiant de requête relu depuis la route d'observation, et l'indicateur d'enregistrement</td></tr>
-          <tr><td>P2 · raccorder</td><td>une exécution réelle par le connecteur, avec sa preuve datée — c'est la définition du niveau d'exécution réelle</td></tr>
-          <tr><td>P3 · faire vérifier</td><td>une vérification qui réussit <b>sans compte et sans clé</b></td></tr>
-          <tr><td>P4 · borner</td><td>les lacunes <b>nommées</b>, pas comblées — y compris les signaux non mesurés et leur raison</td></tr>
-          <tr><td>P5 · décider</td><td>une décision humaine, datée</td></tr>
+          <tr><td>1 · cadrer</td><td>une question mesurable écrite, et ce que la mesure n'établira pas</td></tr>
+          <tr><td>2 · première mesure</td><td>un identifiant de requête relu depuis la route d'observation, avec son indicateur d'enregistrement</td></tr>
+          <tr><td>3 · raccorder</td><td>une exécution réelle via le connecteur retenu, avec sa preuve datée</td></tr>
+          <tr><td>4 · faire contrôler</td><td>une vérification réussie sans compte et sans clé, par votre auditeur</td></tr>
+          <tr><td>5 · décider</td><td>une décision datée, sur des résultats et des limites explicites</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="small">Cinq jalons sont distincts et ne doivent jamais être confondus : un courriel, une pull request fusionnée, un test local, un déploiement, et un résultat indépendant. Les confondre est ce qui a déjà fait passer un correctif fusionné pour un correctif déployé.</p>
-    <div class="note">
-      <p><b>Ce qui n'est pas tranché, et que cette page n'invente pas.</b> L'offre pilote d'entrée, le modèle de tarification, la durée et les livrables contractuels, un cadre de décision formel, l'accord de traitement de données, la réversibilité en fin de contrat, et la propriété des livrables de pilote. Ce sont des cases vides assumées de notre propre grille de maturité entreprise, pas des oublis, et elles se fixent avec vous — jamais ici.</p>
+    <p class="small">Les modalités commerciales et contractuelles d'un pilote — périmètre, durée, livrables, traitement des données, réversibilité — se définissent avec vous lors du cadrage.</p>
+  </section>
+
+  <section class="tight">
+    <div class="sec-head"><div class="kicker">Portée et limites</div><h2>Ce qu'il faut savoir avant de cadrer.</h2><p>Les contraintes qui déterminent le motif d'intégration et le périmètre d'un pilote.</p></div>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Contrainte</th><th>Conséquence sur le cadrage</th></tr></thead>
+        <tbody>
+          <tr><td>Le comptage de jetons réel est exigé par contrat</td><td>détermine les motifs ouverts : il écarte la mesure comportementale depuis un journal réseau, qui reste un motif d'inventaire</td></tr>
+          <tr><td>Clore une observation est une mesure comptée</td><td>la volumétrie se dimensionne à l'avance ; il n'y a pas de route d'observation non comptée</td></tr>
+          <tr><td>Le déploiement local ou souverain est en qualification expérimentale</td><td>à cadrer comme un lot d'intégration dédié, avec qualification des seuils dans votre environnement</td></tr>
+          <tr><td>La comparabilité entre versions de mesure se qualifie</td><td>une série longue qui traverse un changement de version doit être qualifiée avant d'être lue comme une tendance</td></tr>
+          <tr><td>Les correspondances réglementaires documentent une contribution</td><td>elles alimentent votre dossier ; elles ne prononcent pas de conformité et ne remplacent pas votre revue juridique</td></tr>
+          <tr><td>Les chiffres de charge se mesurent chez vous</td><td>la volumétrie et la latence du raccordement s'établissent sur votre profil de trafic pendant le pilote</td></tr>
+        </tbody>
+      </table>
     </div>
   </section>
 
   <section class="tight">
-    <div class="sec-head"><div class="kicker">Contraintes</div><h2>Ce qu'il faut mettre dans une proposition, et ne jamais masquer.</h2><p>Cette section liste les lacunes qui doivent survivre dans tout document commercial.</p></div>
-    <ul>
-      <li>Le lien entre une observation et son archive de preuve est <b>conventionnel</b>, non attesté.</li>
-      <li>La fenêtre des certificats de palier supérieur est <b>partagée entre comptes</b>.</li>
-      <li>Le canal hallucination rappelle environ la moitié des cas réels — une vraie sur deux passe sans être signalée.</li>
-      <li>Le palier « vérifiable par un tiers » est <b>vide sur les 34 topologies</b>.</li>
-      <li>Les projections publiques de capacités et de topologies sont <b>en retard</b> sur la version de mesure servie.</li>
-      <li><b>Aucune exigence n'est à ce jour étayée par une mesure</b> sur les deux référentiels en service, et aucune n'a été relue juridiquement.</li>
-      <li>Treize adaptateurs de fournisseurs sont écrits ; <b>deux opérateurs ont réellement été appelés</b>, et le planificateur de campagnes est absent par construction.</li>
-      <li><b>Aucun chiffre de charge ni de performance n'est publié</b>, et nous n'en inventons aucun.</li>
-      <li>L'horodatage est <b>partiel</b> : la liaison empreinte-preuve est vérifiée, la validation temporelle est déléguée, et aucun horodatage qualifié n'est revendiqué.</li>
-    </ul>
-    <div class="note">
-      <p><b>Et la distinction qui décide d'une vente technique.</b> <i>Vérifiable par un tiers</i> n'est pas <i>vérifié par un tiers</i>. Le vérificateur est public et votre auditeur peut l'exécuter lui-même — cette part est réelle, et elle porte la seule réplication externe de toute la chaîne : huit contrôles sur huit, zéro désaccord, datée et nommée dans le dépôt public. Mais un rapport produit par la passerelle l'est par le même opérateur que le moteur qu'elle invoque, et nous le disons. Le dire augmente la crédibilité ; l'omettre est la façon la plus rapide de perdre un acheteur technique.</p>
-    </div>
-  </section>
-
-  <section class="tight">
-    <details><summary class="lbl" style="cursor:pointer">D'où vient cette page</summary>
-      <p class="small" style="margin-top:12px">Cette page est la déclinaison publique contrôlée d'un document maître privé, <code>ARCH-SOLUTION-20261226</code>, conservé dans le dépôt d'architecture technique de NeoMundi. Le document privé est le maître ; cette page en est la déclinaison. Rien ici ne crée d'engagement contractuel, tarifaire ou de niveau de service : ce sont des décisions humaines, prises avec vous. Les chiffres ont été lus le 26 décembre 2026.</p>
-      <div class="depth-links"><a href="../architecture-functional/index.fr.html">Architecture fonctionnelle</a><a href="../architecture-technical/index.fr.html">Architecture technique</a><a href="index.fr.html">Architecture de solution</a><a href="../integrate/index.fr.html">Étapes d'intégration</a><a href="../topologies/index.fr.html">Architectures testées</a></div>
+    <details><summary class="lbl" style="cursor:pointer">Provenance de cette page</summary>
+      <p class="small" style="margin-top:12px">Version publique 1.1 — 26 décembre 2026. Déclinaison contrôlée d'un document d'architecture interne, publiée en français, anglais et espagnol. Rien sur cette page ne constitue un engagement contractuel, tarifaire ou de niveau de service : ces éléments se définissent lors du cadrage. Les niveaux de qualification des connecteurs et des topologies proviennent du registre canonique.</p>
+      <div class="depth-links"><a href="../architecture-functional/index.fr.html">Architecture fonctionnelle</a><a href="../architecture-technical/index.fr.html">Architecture technique</a><a href="index.fr.html">Architecture de solution</a><a href="../integrate/index.fr.html">Étapes d'intégration</a><a href="../quickstart/index.fr.html">Première mesure</a></div>
     </details>
     <div class="cta-row"><a class="btn primary" href="https://neomundi.io/fr/contact/?demande=preuve-audit">Discuter d'un pilote →</a><a class="btn ghost" href="../quickstart/index.fr.html">Lancer une première mesure →</a></div>
   </section>

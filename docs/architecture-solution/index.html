@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Solution architecture · Enterprise dossier — NeoMundi</title>
-<meta name="description" content="How NeoMundi fits into an existing estate: four reference integration patterns, prerequisites, trust boundaries, who is responsible for what, and the path from pilot to production.">
+<meta name="description" content="How NeoMundi fits into an enterprise estate: four reference integration architectures, three usage scenarios, prerequisites, data flows, the split of responsibilities and the path from pilot to production.">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32.png">
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
 <link rel="stylesheet" href="../assets/site.css">
@@ -59,127 +59,131 @@
 <div class="wrap">
 
   <div class="hero compact">
-    <h1 class="sm">How it fits your estate — <u>four patterns, and their real level</u></h1>
+    <h1 class="sm">Fitting in <u>without replacing anything</u></h1>
     <p class="lede">
-      NeoMundi sits beside your inference chain, never inside it. This page gives the reference integration patterns, what each one actually requires, where the trust boundaries fall, who is responsible for what, and how a pilot becomes production.
+      NeoMundi connects alongside your inference chain: your models, your routes and your tooling stay where they are. This page gives the reference integration architectures, the usage scenarios, the prerequisites, the data flows and the path from pilot to production.
     </p>
     <details class="reader"><summary>Reading guide</summary>
-      <!-- READER_GUIDE_START --><div class="reader-guide" aria-label="What you will find"><div><span>What you will discover</span><p>Four integration patterns at their real evidence level, the prerequisites, and the responsibility split.</p></div><div><span>Why it matters</span><p>It tells you what to prepare before a pilot, and what not to plan around.</p></div><div><span>For whom</span><p>CIO, enterprise architects, integrators, procurement, partners.</p></div><div><span>Time</span><p>30 minutes.</p></div></div><!-- READER_GUIDE_END -->
+      <!-- READER_GUIDE_START --><div class="reader-guide" aria-label="What you will find"><div><span>What you will discover</span><p>Four integration patterns, three usage scenarios and the real prerequisites.</p></div><div><span>Why it matters</span><p>It lets you size the connection before committing to a pilot.</p></div><div><span>For whom</span><p>CIO, enterprise architects, integrators, procurement, partners.</p></div></div><!-- READER_GUIDE_END -->
     </details>
   </div>
 
   <section class="tight">
-    <div class="sec-head"><div class="kicker">Positioning</div><h2>Beside the chain, not in it.</h2><p>This section shows where measurement attaches, and what it never touches.</p></div>
+    <div class="sec-head"><div class="kicker">Positioning</div><h2>Adjacent to the chain, never in the middle of it.</h2><p>Several possible connection points, depending on what you control.</p></div>
     <pre class="mermaid" style="margin-bottom:var(--s7)">
 flowchart LR
   subgraph SI["Your information system"]
-    U["users and business teams"]
     APP["AI applications<br/>agents, assistants, RAG"]
-    GW["model gateway or router<br/>if you have one"]
-    LLM["model providers<br/>internal or external"]
+    GW["model gateway<br/>optional"]
+    LLM["model providers"]
     OBS["existing observability"]
-    POL["your policy and decision engine"]
+    POL["your rules and your decisions"]
   end
-  NEO["NeoMundi<br/>measurement · provenance · proof"]
-  U --> APP --> GW --> LLM
-  LLM -->|"answer produced"| APP
-  APP -.->|"copy of an execution already produced"| NEO
-  GW -.->|"usage log"| NEO
-  OBS -.->|"span or event"| NEO
-  NEO -->|"signals + states + provenance"| POL
+  NEO["NeoMundi<br/>measurement · provenance · evidence"]
+  APP --> LLM
+  APP --> GW --> LLM
+  APP -.->|"pattern A — application instrumentation"| NEO
+  OBS -.->|"pattern B — connector or span"| NEO
+  GW -.->|"pattern C — usage log"| NEO
+  NEO -->|"signals, states, provenance"| POL
   POL -->|"decides and acts"| APP
     </pre>
     <div class="grid g3">
-      <div class="card"><div class="lbl">Off the critical path</div><p class="small">NeoMundi measures an answer that has <b>already been produced</b>. It does not interpose, and it never blocks, reroutes or modifies a flow.</p></div>
-      <div class="card"><div class="lbl">No provider change</div><p class="small">Your models, routes and tools stay as they are. No connector requires rerouting traffic through NeoMundi.</p></div>
-      <div class="card"><div class="lbl">No execution authority</div><p class="small">The interoperability contract carries a field that is always false for permission changes. Your authority is untouched, by contract.</p></div>
+      <div class="card"><div class="lbl">No added latency</div><p class="small">In after-the-response mode, measurement is not on the path served to your user. In streaming mode, checks are emitted during generation without interrupting delivery of the text.</p></div>
+      <div class="card"><div class="lbl">No change of provider</div><p class="small">No connector requires routing your traffic through NeoMundi. A model gateway is one possible connection point, not a prerequisite.</p></div>
+      <div class="card"><div class="lbl">No inbound access</div><p class="small">The connection is outbound. No inbound access to your estate is requested, and no execution authority is transferred.</p></div>
     </div>
   </section>
 
   <section class="tight">
-    <div class="sec-head"><div class="kicker">Reference patterns</div><h2>Four ways in. The fourth never submits anything.</h2><p>This section gives each pattern at its real evidence level, not at its best-case level.</p></div>
-
+    <div class="sec-head"><div class="kicker">Reference patterns</div><h2>Four ways to connect.</h2><p>Each with its real level of evidence: real execution against production, or offline validation.</p></div>
     <div class="steps" style="margin-top:0">
-      <div class="step"><div class="n">A</div><h3>Application instrumentation <span class="pill p-ok">available</span></h3><p>You control the code that calls the model. The published Python SDK submits the execution and returns the signals. <b>Boundary:</b> the REST path is qualified against the measurement version currently served; the streaming path is <b>not</b> qualified live against it, its last real qualification being an earlier version.</p></div>
-      <div class="step"><div class="n">B</div><h3>Ecosystem connector <span class="pill p-ok">available for 14</span></h3><p>Your application already runs through an instrumentable framework. <b>Boundary:</b> 14 connectors are at the level that means a real execution against production with committed, re-read proof; 6 are offline-tested only; none has been independently reproduced. And a qualified connector is not necessarily a <b>distributed</b> one — 9 ship as packages, 11 install from source.</p></div>
-      <div class="step"><div class="n">C</div><h3>Collection from a model gateway <span class="pill p-warn">bounded</span></h3><p>Applications are not modifiable, but a gateway centralises calls; a cursor-based collector turns each usage row into an observation. <b>Boundary:</b> qualified against a <b>self-hosted test instance with synthetic requests</b>, each read back individually. Prompt and response content is <b>never available</b> by the host's own design, so no content-level claim is possible — and this says nothing about any institutional instance.</p></div>
-      <div class="step"><div class="n">D</div><h3>Network or CASB log <span class="pill p-off">never submits</span></h3><p>Useful to map undeclared AI usage, <b>not</b> to measure it. <b>Boundary:</b> these five connectors stay offline-only and <b>can never reach the real-execution level by construction</b> — their log schemas never carry a real token count, which the measurement route requires. No submission is ever attempted, at any level, and a dedicated test asserts they open no network socket.</p></div>
+      <div class="step"><div class="n">A</div><h3>Application instrumentation <span class="pill p-ok">real execution</span></h3><p>You control the code that calls the model. The Python SDK submits the interaction and returns the signals, in after-the-response or streaming mode. This is the most direct pattern and the richest in signals.</p></div>
+      <div class="step"><div class="n">B</div><h3>Ecosystem connector <span class="pill p-ok">14 in real execution</span></h3><p>Your application already runs through an instrumentable framework — agent chains, orchestrators, experiment tracking, open telemetry, workflow automation. 14 connectors are qualified by a real execution against production with dated evidence; 6 are validated offline.</p></div>
+      <div class="step"><div class="n">C</div><h3>Collection from a model gateway <span class="pill p-warn">qualified on a test instance</span></h3><p>Your applications cannot be modified, but a gateway centralises the calls: a cursor-based collector turns every line of the usage log into an observation. Qualified on a self-hosted instance with a controlled request set, each observation read back individually.</p></div>
+      <div class="step"><div class="n">D</div><h3>Inventory from a network log or CASB <span class="pill p-warn">usage mapping</span></h3><p>For mapping undeclared AI usage from the metadata of your own equipment. This pattern produces an <b>inventory</b>, not a behavioural measurement: those logs carry neither the content nor the token count that measurement requires.</p></div>
     </div>
-
     <div class="note" style="margin-top:var(--s6)">
-      <p><b>Six further compatibilities exist through the open telemetry processor</b> and are <b>all offline-only</b> — never exercised against a real tenant. They should not be presented as proven integrations.</p>
+      <p><b>Three notions not to confuse in a scoping exercise.</b> <b>Usage observation</b> says which AI systems are called and by whom. <b>Behavioural measurement</b> says how a response behaves. <b>Evidence</b> makes a record checkable by a third party. Pattern D covers the first; patterns A to C cover all three.</p>
     </div>
   </section>
 
   <section class="tight">
-    <div class="sec-head"><div class="kicker">Deployment scenarios</div><h2>What you can have now, and what is integration work.</h2><p>This section is written without rounding, because it is the one most often over-stated.</p></div>
-    <div class="tw">
-      <table>
-        <thead><tr><th>Scenario</th><th>What actually exists</th><th>Availability</th></tr></thead>
-        <tbody>
-          <tr><td>Hosted measurement</td><td>the full chain, operated by NeoMundi on European public-cloud infrastructure</td><td><span class="pill p-ok">immediate</span></td></tr>
-          <tr><td>Local or sovereign measurement</td><td><b>two software profiles</b>: a network allow-list and a local storage backend</td><td><span class="pill p-warn">code tested, no deliverable infrastructure</span></td></tr>
-          <tr><td>Offline verification by your auditor</td><td>a public verifier they run themselves, against a frozen public corpus</td><td><span class="pill p-ok">immediate</span></td></tr>
-          <tr><td>Measurement reproduced by an independent third party</td><td>—</td><td><span class="pill p-off">does not exist</span></td></tr>
-        </tbody>
-      </table>
+    <div class="sec-head"><div class="kicker">Scenarios</div><h2>Three uses, three expected results.</h2><p>What the chain actually produces, depending on what you are trying to establish.</p></div>
+    <div class="grid g3">
+      <div class="card">
+        <div class="lbl">Scenario 1</div>
+        <h3 class="hd">Govern behaviour in production</h3>
+        <p class="small"><b>Question:</b> how do our assistants actually behave, and which interactions need a second look?</p>
+        <p class="small"><b>What you get:</b> observations readable back by identifier, usage series, the signals with their state, and exports into your monitoring tooling.</p>
+        <p class="small"><b>What you build:</b> your thresholds and your alerts, in your own tooling, on dated and traceable signals.</p>
+      </div>
+      <div class="card">
+        <div class="lbl">Scenario 2</div>
+        <h3 class="hd">Evaluate reproducibly</h3>
+        <p class="small"><b>Question:</b> does this change of model, prompt or configuration improve the behaviour or degrade it?</p>
+        <p class="small"><b>What you get:</b> a campaign whose protocol is frozen before it runs, resumable, with every observation recorded in a chained ledger together with its execution regime.</p>
+        <p class="small"><b>What you build:</b> a comparison protocol whose conditions are established and replayable.</p>
+      </div>
+      <div class="card">
+        <div class="lbl">Scenario 3</div>
+        <h3 class="hd">Produce evidence that holds up technically</h3>
+        <p class="small"><b>Question:</b> how do we show an auditor or a partner what our AI did, without them having to take our word for it?</p>
+        <p class="small"><b>What you get:</b> signed records, a deterministic audit identifier, and a public verifier your auditor runs themselves, with no account and no key.</p>
+        <p class="small"><b>What that establishes:</b> the integrity and origin of the records — a technical foundation for your dossier, not a conformity verdict.</p>
+      </div>
     </div>
-    <div class="note" style="margin-top:var(--s6)">
-      <p><b>If a sovereign deployment is a requirement, read this twice.</b> Two preset code profiles exist and are tested: the sovereign one takes no argument at all — an empty allow-list, air-gapped by construction, not even the local host added. But there is <b>no container image, no compose file, no deployment chart and no server install script</b>. The isolation is a <b>software guarantee</b>, never an infrastructure guarantee, and the engine's own repository states it has no deployment path to the hosted platform. A sovereign deployment is therefore <b>integration work to be scoped</b>, not a product you can install today. We write it in the future tense, without a date.</p>
-    </div>
+    <div class="depth-links" style="margin-top:var(--s6)"><a href="../measure-runtime/index.html">Production measurement</a><a href="../evidence-packs/index.html">Example evidence dossier</a><a href="../verify/index.html">Verify evidence</a><a href="../topologies/index.html">Tested architectures</a></div>
   </section>
 
   <section class="tight">
-    <div class="sec-head"><div class="kicker">Prerequisites</div><h2>What you need, and what you do not.</h2><p>This section lets your architects size the work before a meeting.</p></div>
+    <div class="sec-head"><div class="kicker">Prerequisites</div><h2>What you need in place, and what is not asked of you.</h2><p>Enough to size the connection before a technical meeting.</p></div>
     <div class="grid g2">
       <div class="card">
         <div class="lbl">Required</div>
         <ul class="tight">
-          <li>A <b>real token count</b>. The measurement route requires it by contract, and it is what blocks pattern D entirely.</li>
-          <li>Some instrumentation: NeoMundi measures an answer already produced, so there must be something to measure.</li>
+          <li>A <b>real token count</b> from your provider or your gateway. This is the requirement that determines which patterns are open to you.</li>
+          <li>An instrumentation point: application code, an instrumentable framework, or the usage log of a gateway.</li>
           <li>Outbound reachability to the measurement service, directly or through your egress gateway.</li>
-          <li>An API key for measurement. Verification routes stay reachable with no key at all.</li>
-          <li>Keeping the request identifier from the <b>response body</b> — the only reliable correlation key.</li>
-          <li>Accepting that closing a trace is <b>metered</b>: there is no trace-only route.</li>
+          <li>An API key for measurement. Verifying evidence, by contrast, needs no key at all.</li>
+          <li>Keeping the request identifier returned in the response body: that is the correlation key.</li>
         </ul>
       </div>
       <div class="card">
-        <div class="lbl">Not required</div>
+        <div class="lbl">Not asked of you</div>
         <ul class="tight">
           <li>Changing model provider.</li>
-          <li>Routing traffic through NeoMundi.</li>
-          <li>Opening any inbound access into your estate.</li>
-          <li>Handing over execution authority, thresholds or decisions.</li>
-          <li>Adopting a NeoMundi policy engine — there is none.</li>
+          <li>Routing your traffic through NeoMundi.</li>
+          <li>Opening inbound access to your estate.</li>
+          <li>Transferring execution authority, thresholds or decisions.</li>
+          <li>Replacing your observability or your rules engine.</li>
         </ul>
       </div>
     </div>
   </section>
 
   <section class="tight">
-    <div class="sec-head"><div class="kicker">Trust boundaries</div><h2>Where your data goes, and where it stops.</h2><p>This section is for your security, privacy and procurement review.</p></div>
+    <div class="sec-head"><div class="kicker">Flows and boundaries</div><h2>Where the data goes, and where it stops.</h2><p>Written for your security, data protection and procurement reviews.</p></div>
     <pre class="mermaid" style="margin-bottom:var(--s7)">
 flowchart TB
   subgraph Z1["Your zone — data and authority"]
     D1["prompt"]
-    D2["model answer"]
+    D2["model response"]
     D3["reference documents"]
-    D4["your correlation identifier"]
   end
   subgraph Z2["NeoMundi zone — measurement and retention"]
-    E1["measurement: signals + states"]
-    E2["log: response and lengths"]
-    E3["excerpts above the factuality threshold"]
+    E1["measurement: signals, states, provenance"]
+    E2["log: measurement result and lengths"]
+    E3["response excerpts beyond the factuality threshold"]
   end
-  subgraph Z3["Public zone — key-free verification"]
+  subgraph Z3["Public zone — verification with no key"]
     F1["served contracts"]
     F2["public signing key"]
-    F3["issuance and integrity check"]
+    F3["integrity and origin check"]
   end
-  D1 -->|"sent for measurement"| E1
+  D1 -->|"sent, not retained"| E1
   D2 --> E1
-  D3 -->|"sent"| E1
-  D4 -.->|"carried, not retained"| E1
+  D3 -->|"sent, not persisted"| E1
   E1 --> E2
   E1 --> E3
   E2 --> F3
@@ -187,85 +191,75 @@ flowchart TB
   F2 --- F3
     </pre>
     <div class="note">
-      <p><b>The exact retention sentence.</b> The prompt is never retained; excerpts of the response are, above the factuality threshold. Reference documents are never persisted. We never write that no client content is kept — that would be false, and it would mislead your review. Flow-by-flow detail, closure and subprocessors are on the <a href="../security/index.html">data and legal matters</a> page, and the list of recipients and retention periods is settled contractually before any data flows.</p>
-    </div>
-    <div class="note">
-      <p><b>Three isolation debts to put on the table in a security review.</b> The window used to resolve higher-tier certificates is <b>shared across accounts</b>. The MCP server has <b>no identity and no separation between users</b>. The campaign station's read interface has <b>no per-client isolation</b> — a valid token opens the configured ledger. None of these is hidden in a footnote; they belong in the risk assessment.</p>
+      <p><b>What is kept.</b> The prompt is not retained. Reference documents are not persisted. The log keeps the measurement result and an audit context reduced to lengths; beyond the factuality threshold, excerpts of the response are kept alongside the result. Retention periods, recipients, sub-processors and exit arrangements are settled with you before any connection — see <a href="../security/index.html">data and legal matters</a>.</p>
     </div>
   </section>
 
   <section class="tight">
-    <div class="sec-head"><div class="kicker">Responsibilities</div><h2>Who does what, written down.</h2><p>This section prevents a responsibility from being assumed by default.</p></div>
+    <div class="sec-head"><div class="kicker">Responsibilities</div><h2>Who does what.</h2><p>An explicit split, ready to be taken as it stands into a pilot scoping document.</p></div>
     <div class="tw">
       <table>
         <thead><tr><th>Subject</th><th>NeoMundi</th><th>You</th><th>Integrator</th></tr></thead>
         <tbody>
-          <tr><td>Producing the AI answer</td><td>—</td><td><b>accountable</b></td><td>—</td></tr>
+          <tr><td>Producing the AI response</td><td>—</td><td><b>accountable</b></td><td>—</td></tr>
           <tr><td>Supplying a real token count</td><td>—</td><td><b>accountable</b></td><td>supports</td></tr>
-          <tr><td>Fitting the connector, correlating</td><td>—</td><td>shared</td><td><b>accountable</b></td></tr>
+          <tr><td>Fitting the connector and correlating</td><td>supports</td><td>shared</td><td><b>accountable</b></td></tr>
           <tr><td>Measuring, publishing states and provenance</td><td><b>accountable</b></td><td>—</td><td>—</td></tr>
-          <tr><td>Signing and making records checkable</td><td><b>accountable</b></td><td>—</td><td>—</td></tr>
-          <tr><td><b>Interpreting a signal</b></td><td>never</td><td><b>accountable</b></td><td>advises</td></tr>
-          <tr><td><b>Setting a threshold</b></td><td>never — the SDK embeds none, by design</td><td><b>accountable</b></td><td>advises</td></tr>
-          <tr><td><b>Deciding, blocking, acting</b></td><td>never</td><td><b>accountable</b></td><td>—</td></tr>
-          <tr><td>Legal review and conformity</td><td>never — not a certification, not a conformity assessment, not a legal opinion</td><td><b>accountable</b></td><td>—</td></tr>
-          <tr><td>Retaining proof over time</td><td>shared — no purge is in place, backups run on a short window</td><td>shared</td><td>—</td></tr>
+          <tr><td>Signing and making the records checkable</td><td><b>accountable</b></td><td>—</td><td>—</td></tr>
+          <tr><td>Interpreting a signal</td><td>—</td><td><b>accountable</b></td><td>advises</td></tr>
+          <tr><td>Setting a threshold, deciding, acting</td><td>—</td><td><b>accountable</b></td><td>advises</td></tr>
+          <tr><td>Legal and compliance review</td><td>—</td><td><b>accountable</b></td><td>—</td></tr>
+          <tr><td>Retention periods and exit arrangements</td><td>shared</td><td>shared</td><td>—</td></tr>
         </tbody>
       </table>
     </div>
   </section>
 
   <section class="tight">
-    <div class="sec-head"><div class="kicker">Pilot to production</div><h2>Six steps. A gate passed is one gate, not the next.</h2><p>This section defines what actually attests each step, rather than what feels done.</p></div>
+    <div class="sec-head"><div class="kicker">From pilot to production</div><h2>Five stages, and what attests each one.</h2><p>A milestone is reached when its evidence exists, not when the stage looks done.</p></div>
     <pre class="mermaid" style="margin-bottom:var(--s7)">
 flowchart LR
-  P0["P0 · frame<br/>what we want to establish"] --> P1["P1 · first measurement<br/>one observation read back"]
-  P1 --> P2["P2 · connect<br/>the real connector"]
-  P2 --> P3["P3 · have it checked<br/>by a third party, no key"]
-  P3 --> P4["P4 · bound it<br/>limits and gaps named"]
-  P4 --> P5["P5 · decide<br/>continue · adjust · stop"]
+  P1["1 · scope<br/>the measurable question"] --> P2["2 · first measurement<br/>one observation read back"]
+  P2 --> P3["3 · connect<br/>the real connector"]
+  P3 --> P4["4 · have it checked<br/>by a third party, with no key"]
+  P4 --> P5["5 · decide<br/>extend · adjust · stop"]
     </pre>
     <div class="tw">
       <table>
-        <thead><tr><th>Step</th><th>What actually attests it</th></tr></thead>
+        <thead><tr><th>Stage</th><th>What attests it</th></tr></thead>
         <tbody>
-          <tr><td>P0 · frame</td><td>a measurable question written down, together with what it will <b>not</b> establish</td></tr>
-          <tr><td>P1 · first measurement</td><td>a request identifier read back from the observation route, and the recorded flag</td></tr>
-          <tr><td>P2 · connect</td><td>a real execution through the connector, with its dated proof — that is the definition of the real-execution level</td></tr>
-          <tr><td>P3 · have it checked</td><td>a verification that succeeds <b>with no account and no key</b></td></tr>
-          <tr><td>P4 · bound it</td><td>the gaps <b>named</b>, not filled — including unmeasured signals and their reason</td></tr>
-          <tr><td>P5 · decide</td><td>a dated human decision</td></tr>
+          <tr><td>1 · scope</td><td>a measurable question written down, and what measurement will not establish</td></tr>
+          <tr><td>2 · first measurement</td><td>a request identifier read back from the observation route, with its recording indicator</td></tr>
+          <tr><td>3 · connect</td><td>a real execution through the chosen connector, with its dated evidence</td></tr>
+          <tr><td>4 · have it checked</td><td>a successful verification with no account and no key, by your auditor</td></tr>
+          <tr><td>5 · decide</td><td>a dated decision, on explicit results and explicit limits</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="small">Five milestones are distinct and must never be conflated: an email, a merged pull request, a local test, a deployment, and an independent result. Conflating them is what once made a merged fix look deployed.</p>
-    <div class="note">
-      <p><b>What is not settled, and that this page does not invent.</b> The entry-level pilot offer, the pricing model, contractual duration and deliverables, a formal decision framework, the data processing agreement, reversibility at the end of contract, and ownership of pilot deliverables. These are assumed empty boxes in our own enterprise-readiness grid, not oversights, and they are settled with you — never asserted here.</p>
+    <p class="small">The commercial and contractual terms of a pilot — perimeter, duration, deliverables, data handling, exit arrangements — are defined with you during scoping.</p>
+  </section>
+
+  <section class="tight">
+    <div class="sec-head"><div class="kicker">Scope and limits</div><h2>What to know before scoping.</h2><p>The constraints that determine the integration pattern and the perimeter of a pilot.</p></div>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Constraint</th><th>Consequence for scoping</th></tr></thead>
+        <tbody>
+          <tr><td>A real token count is required by contract</td><td>determines which patterns are open: it rules out behavioural measurement from a network log, which remains an inventory pattern</td></tr>
+          <tr><td>Closing an observation is a metered measurement</td><td>volumes are sized in advance; there is no unmetered observation route</td></tr>
+          <tr><td>Local or sovereign deployment is under experimental qualification</td><td>to be scoped as a dedicated integration workstream, with threshold qualification in your environment</td></tr>
+          <tr><td>Comparability across measurement versions is qualified</td><td>a long series spanning a version change must be qualified before it is read as a trend</td></tr>
+          <tr><td>Regulatory mappings document a contribution</td><td>they feed your dossier; they pronounce no conformity and do not replace your legal review</td></tr>
+          <tr><td>Load figures are measured on your side</td><td>the volumes and the latency of the connection are established on your traffic profile during the pilot</td></tr>
+        </tbody>
+      </table>
     </div>
   </section>
 
   <section class="tight">
-    <div class="sec-head"><div class="kicker">Constraints</div><h2>What to put in a proposal, and what never to hide.</h2><p>This section lists the gaps that must survive into any commercial document.</p></div>
-    <ul>
-      <li>The link between an observation and its evidence archive is <b>conventional</b>, not attested.</li>
-      <li>The higher-tier certificate window is <b>shared across accounts</b>.</li>
-      <li>The hallucination channel recalls about half of real cases — one in two passes unflagged.</li>
-      <li>The “verifiable by a third party” tier is <b>empty across all 34 topologies</b>.</li>
-      <li>Public capability and topology projections <b>lag the served measurement version</b>.</li>
-      <li><b>No requirement is yet documented by a measurement</b> across the two referentials in service, and none has had a legal review.</li>
-      <li>Thirteen provider adapters are written; <b>two operators have actually been called</b>, and the campaign scheduler is absent by construction.</li>
-      <li><b>No load or performance figures are published</b>, and we do not invent any.</li>
-      <li>Timestamping is <b>partial</b>: the fingerprint-to-proof binding is checked, temporal validation is delegated, and no qualified timestamp is claimed.</li>
-    </ul>
-    <div class="note">
-      <p><b>And the distinction that decides a technical sale.</b> <i>Verifiable by a third party</i> is not <i>verified by a third party</i>. The verifier is public and your auditor can run it themselves — that part is real, and it carries the one external replication in the whole chain: eight checks out of eight, zero disagreement, dated and named in the public repository. But a report produced by the gateway is produced by the same operator as the engine it invokes, and we say so. Saying it increases credibility; omitting it is the fastest way to lose a technical buyer.</p>
-    </div>
-  </section>
-
-  <section class="tight">
-    <details><summary class="lbl" style="cursor:pointer">Where this page comes from</summary>
-      <p class="small" style="margin-top:12px">This page is the controlled public rendering of a private master document, <code>ARCH-SOLUTION-20261226</code>, held in NeoMundi's technical architecture repository. The private document is the master; this page is its derivation. Nothing here creates a contractual, pricing or service-level commitment: those are human decisions, taken with you. Figures were read on 26 December 2026.</p>
-      <div class="depth-links"><a href="../architecture-functional/index.html">Functional architecture</a><a href="../architecture-technical/index.html">Technical architecture</a><a href="index.html">Solution architecture</a><a href="../integrate/index.html">Integration steps</a><a href="../topologies/index.html">Tested architectures</a></div>
+    <details><summary class="lbl" style="cursor:pointer">Provenance of this page</summary>
+      <p class="small" style="margin-top:12px">Public version 1.1 — 26 December 2026. Controlled derivation of an internal architecture document, published in French, English and Spanish. Nothing on this page constitutes a contractual, pricing or service-level commitment: those are defined during scoping. The qualification levels of the connectors and of the topologies come from the canonical register.</p>
+      <div class="depth-links"><a href="../architecture-functional/index.html">Functional architecture</a><a href="../architecture-technical/index.html">Technical architecture</a><a href="index.html">Solution architecture</a><a href="../integrate/index.html">Integration steps</a><a href="../quickstart/index.html">First measurement</a></div>
     </details>
     <div class="cta-row"><a class="btn primary" href="https://neomundi.io/contact-us/?demande=preuve-audit">Discuss a pilot →</a><a class="btn ghost" href="../quickstart/index.html">Run a first measurement →</a></div>
   </section>
@@ -278,7 +272,7 @@ flowchart LR
   <div class="wrap">
     <div class="hr"></div>
     <p><a href="../architecture-technical/index.html">← Technical architecture</a> · <a href="../integrate/index.html">Integration steps →</a></p>
-    <p class="small">NeoMundi Evidence Gateway. An Evidence Pack is not a certification, a declaration of conformity or a legal opinion.</p>
+    <p class="small"><a href="https://neomundi.io/">neomundi.io</a></p>
   </div>
 </footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>

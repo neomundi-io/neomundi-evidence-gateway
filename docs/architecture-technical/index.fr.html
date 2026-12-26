@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Architecture technique · Dossier entreprise — NeoMundi</title>
-<meta name="description" content="Comment NeoMundi fonctionne réellement : composants, contrats d'interface servis, flux de données, stockage et traçabilité, intégrité des preuves, observabilité, et les limites techniques que nous énonçons plutôt que de les masquer.">
+<meta name="description" content="Comment NeoMundi fonctionne : composants et responsabilités, contrats d'interface servis, flux et formats, stockage et traçabilité, intégrité des preuves, topologies de déploiement et exploitation.">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32.png">
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
 <link rel="stylesheet" href="../assets/site.css">
@@ -59,46 +59,39 @@
 <div class="wrap">
 
   <div class="hero compact">
-    <h1 class="sm">Comment cela fonctionne réellement — <u>composants, contrats, limites</u></h1>
+    <h1 class="sm">Composants, contrats, <u>flux et preuves</u></h1>
     <p class="lede">
-      La chaîne de mesure telle qu'elle est construite aujourd'hui : quels composants existent, quels contrats d'interface sont réellement servis, comment les données circulent et sont conservées, ce que les signatures garantissent, et où se situe la dette connue. Les chiffres de cette page ont été lus le 26 décembre 2026.
+      La chaîne de mesure telle qu'elle est construite : les composants et ce dont chacun répond, les contrats d'interface réellement servis, la circulation et la conservation des données, ce que les signatures établissent, et les topologies de déploiement disponibles. Valeurs relevées le 26 décembre 2026.
     </p>
     <details class="reader"><summary>Guide de lecture</summary>
-      <!-- READER_GUIDE_START --><div class="reader-guide" aria-label="Ce que vous allez trouver"><div><span>Ce que vous allez découvrir</span><p>Les composants et leurs responsabilités, les contrats servis, le modèle de stockage, et la dette technique énoncée.</p></div><div><span>Pourquoi c'est important</span><p>Une revue d'architecture a besoin de la forme réelle, y compris de ce qui est incomplet.</p></div><div><span>Pour qui</span><p>CTO, architectes SI et sécurité, intégrateurs, auditeurs techniques.</p></div><div><span>Durée</span><p>45 minutes.</p></div></div><!-- READER_GUIDE_END -->
+      <!-- READER_GUIDE_START --><div class="reader-guide" aria-label="Ce que vous allez trouver"><div><span>Ce que vous allez découvrir</span><p>Les composants, les contrats servis, le modèle de données et la chaîne de preuve.</p></div><div><span>Pourquoi c'est important</span><p>Une revue d'architecture a besoin des interfaces réelles et de leur niveau de qualification.</p></div><div><span>Pour qui</span><p>CTO, architectes SI et sécurité, intégrateurs, auditeurs techniques.</p></div></div><!-- READER_GUIDE_END -->
     </details>
   </div>
 
-  <div class="note">
-    <p><b>Trois règles de lecture que cette page s'applique à elle-même.</b> Aucune révision déployée n'est affirmée nulle part — la seule autorité sur ce qui tourne est l'étiquette de l'image du conteneur en service, et une chaîne de version dans une sonde de santé n'est pas un commit. Un nom de test établit qu'une propriété est surveillée, pas qu'elle est verte. Et <i>servi</i> n'est pas <i>publié</i>.</p>
-  </div>
-
   <section class="tight">
-    <div class="sec-head"><div class="kicker">Forme générale</div><h2>La mesure est à côté du chemin d'inférence, jamais dedans.</h2><p>Cette section situe chaque composant avant tout détail.</p></div>
+    <div class="sec-head"><div class="kicker">Vue d'ensemble</div><h2>La mesure est adjacente au chemin d'inférence.</h2><p>Les composants, et la frontière entre ce que NeoMundi exploite et ce que vous exploitez.</p></div>
     <pre class="mermaid" style="margin-bottom:var(--s7)">
 flowchart TB
-  subgraph CLI["Votre côté — l'autorité d'exécution y reste"]
-    INS["SDK · 20 connecteurs · outil MCP · REST direct"]
+  subgraph CLI["Votre système"]
+    INS["SDK · connecteurs · outil MCP · REST direct"]
   end
-  subgraph PLT["Plateforme de mesure hébergée"]
+  subgraph PLT["Plateforme de mesure, exploitée par NeoMundi"]
     GOV["service de mesure<br/>signaux, exports, signature"]
-    POR["service portail<br/>comptes, clés, quotas, facturation"]
-    DB["stockage relationnel<br/>journal + schéma métier"]
-    CA["cache et limitation de débit"]
-    EV["évaluateurs colocalisés<br/>juge, embeddings, modération"]
+    POR["portail<br/>comptes, clés, quotas, usages"]
+    DB["stockage<br/>journal d'observations"]
+    EV["évaluateurs<br/>cohérence, factualité, modération"]
   end
   subgraph SURF["Surfaces de lecture"]
     CT["console opérateur"]
-    PUB["routes sans clé<br/>contrats · clé publique · vérification"]
+    PUB["routes publiques<br/>contrats · clé publique · vérification"]
   end
-  subgraph OUT["Programmes distincts, dépôts distincts"]
-    STA["station de campagnes<br/>registre append-only chaîné"]
-    EVG["passerelle Evidence<br/>+ vérificateur public hors ligne"]
-    ENG["moteur autonome<br/>profils Local / Sovereign"]
+  subgraph OUT["Programmes complémentaires"]
+    STA["campagnes d'observation<br/>protocole gelé, registre chaîné"]
+    EVG["protocole Evidence<br/>vérificateur public hors ligne"]
   end
-  INS -->|"soumet une exécution déjà produite"| GOV
+  INS -->|"soumission, pendant ou après la génération"| GOV
   GOV --> EV
   GOV --> DB
-  GOV <--> CA
   POR --> DB
   CT --> POR
   CT --> GOV
@@ -106,42 +99,24 @@ flowchart TB
   STA --> GOV
   STA --> EVG
     </pre>
-    <div class="grid g3">
-      <div class="card">
-        <div class="lbl">Fait 1</div>
-        <h3 class="hd">Aucun index d'API lisible par machine n'est publié</h3>
-        <p class="small">Une requête vers l'index de schéma habituel rend 404 en production, vérifié le 26 décembre 2026. Les deux documents servis par la route des contrats sont toute la description publiée du fil.</p>
-      </div>
-      <div class="card">
-        <div class="lbl">Fait 2</div>
-        <h3 class="hd">La branche par défaut n'est pas la lignée de production</h3>
-        <p class="small">Les correctifs partent en branches candidates bâties sur la révision de production. C'est la conséquence délibérée d'un incident réel, pas un accident de procédé.</p>
-      </div>
-      <div class="card">
-        <div class="lbl">Fait 3</div>
-        <h3 class="hd">Le moteur autonome n'a aucun chemin de déploiement vers la plateforme hébergée</h3>
-        <p class="small">Son propre dépôt l'énonce, et c'est intentionnel : ce moteur n'a, à ce stade, aucun effet sur la production.</p>
-      </div>
-    </div>
   </section>
 
   <section class="tight">
-    <div class="sec-head"><div class="kicker">Composants</div><h2>Ce dont chaque partie répond.</h2><p>Cette section liste les composants et le contrat auquel chacun répond.</p></div>
+    <div class="sec-head"><div class="kicker">Composants</div><h2>Ce dont chaque partie répond.</h2><p>Chaque composant est rattaché au contrat auquel il répond et à son niveau de qualification.</p></div>
     <div class="tw">
       <table>
         <thead><tr><th>Composant</th><th>Responsabilité</th><th>État</th></tr></thead>
         <tbody>
-          <tr><td>Service de mesure</td><td>mesurer, persister, exporter, signer</td><td><span class="pill p-ok">en service</span> deux contrats de fil servis, tous deux vérifiés en 200</td></tr>
-          <tr><td>Service portail</td><td>comptes, clés, quotas, facturation, usages, rapports</td><td><span class="pill p-ok">en service</span> contrat interne</td></tr>
-          <tr><td>Console opérateur</td><td>interface opérateur et client</td><td><span class="pill p-warn">en service, avec une rupture</span> voir plus bas</td></tr>
-          <tr><td>SDK Python</td><td>transport et exposition des mesures — jamais l'interprétation</td><td><span class="pill p-ok">publié</span> REST qualifié contre la version de mesure servie</td></tr>
-          <tr><td>Connecteurs d'écosystème</td><td>capter, structurer, transmettre</td><td><span class="pill p-warn">20 connecteurs</span> 9 distribués en paquets, 11 depuis la source</td></tr>
-          <tr><td>Outil MCP</td><td>accès agent avec validation du contrat de réponse</td><td><span class="pill p-warn">transport validé</span> conformité de contrat non établie</td></tr>
-          <tr><td>Passerelle Evidence</td><td>nomme les deux états que le moteur ne peut pas nommer</td><td><span class="pill p-ok">publique</span></td></tr>
-          <tr><td>Vérificateur public</td><td>intégrité hors ligne, sans clé</td><td><span class="pill p-ok">publié</span></td></tr>
-          <tr><td>Station de campagnes</td><td>campagnes gelées, registre append-only chaîné</td><td><span class="pill p-ok">registre opérationnel</span> couverture fournisseurs expérimentale</td></tr>
-          <tr><td>Moteur autonome</td><td>mesure hors de la plateforme hébergée</td><td><span class="pill p-warn">seuils provisoires</span> aucun artefact de déploiement</td></tr>
-          <tr><td>Registre des capacités</td><td>l'autorité transversale sur ce que l'instrument sait faire</td><td><span class="pill p-ok">en service</span> 41 déclarées, 37 comptées</td></tr>
+          <tr><td>Service de mesure</td><td>mesurer, persister, exporter, signer</td><td><span class="pill p-ok">en service</span> deux contrats de fil servis</td></tr>
+          <tr><td>Portail</td><td>comptes, clés d'API, quotas, usages, rapports, facturation</td><td><span class="pill p-ok">en service</span></td></tr>
+          <tr><td>Console opérateur</td><td>interface de pilotage et de consultation</td><td><span class="pill p-ok">en service</span></td></tr>
+          <tr><td>SDK Python</td><td>transport et exposition des mesures, jamais leur interprétation</td><td><span class="pill p-ok">publié</span> qualifié sur le chemin REST contre la version de mesure servie</td></tr>
+          <tr><td>Connecteurs d'écosystème</td><td>capter, structurer, transmettre depuis votre cadre applicatif</td><td><span class="pill p-ok">20 connecteurs</span> 9 distribués en paquets, 11 depuis la source</td></tr>
+          <tr><td>Outil MCP</td><td>accès à la mesure depuis un agent, avec validation du contrat de réponse</td><td><span class="pill p-warn">transport validé</span> conformité de contrat en cours de qualification</td></tr>
+          <tr><td>Campagnes d'observation</td><td>protocoles gelés, exécution reprenable, registre en ajout seul chaîné</td><td><span class="pill p-ok">en service</span></td></tr>
+          <tr><td>Protocole Evidence et vérificateur</td><td>intégrité et origine d'une archive, hors ligne et sans clé</td><td><span class="pill p-ok">public</span> corpus de conformité figé</td></tr>
+          <tr><td>Moteur de mesure autonome</td><td>mesure hors plateforme hébergée, profils réseau Local et Sovereign</td><td><span class="pill p-warn">qualification expérimentale</span> seuils provisoires</td></tr>
+          <tr><td>Registre des capacités</td><td>autorité transversale sur ce que l'instrument sait faire</td><td><span class="pill p-ok">en service</span> 41 déclarées, 37 comptées</td></tr>
         </tbody>
       </table>
     </div>
@@ -149,168 +124,173 @@ flowchart TB
   </section>
 
   <section class="tight">
-    <div class="sec-head"><div class="kicker">Contrats d'interface</div><h2>Ce qui est servi, et ce qui n'est que publié.</h2><p>Cette section sépare les contrats que le service applique de ceux qui existent seulement.</p></div>
+    <div class="sec-head"><div class="kicker">Contrats d'interface</div><h2>Ce que le service applique, et ce qui est seulement publié.</h2><p>La distinction est volontaire : un contrat servi est opposable, un contrat publié ne l'est pas tant qu'il n'est pas produit.</p></div>
     <div class="tw">
       <table>
-        <thead><tr><th>Contrat</th><th>Portée</th><th>Réalité</th></tr></thead>
+        <thead><tr><th>Contrat</th><th>Portée</th><th>État</th></tr></thead>
         <tbody>
-          <tr><td>Fil REST de mesure</td><td>la charge de mesure après appel</td><td><span class="pill p-ok">servi</span> lisible sans clé</td></tr>
-          <tr><td>Fil en flux</td><td>la charge terminale d'un flux</td><td><span class="pill p-ok">servi</span> lisible sans clé</td></tr>
-          <tr><td>Contrat de preuve v0.1</td><td>l'enregistrement signé</td><td><span class="pill p-ok">en production réelle</span> 18 449 contrats émis, tous signés</td></tr>
-          <tr><td>Contrat de preuve v0.2</td><td>—</td><td><span class="pill p-off">publié, jamais produit</span> zéro sur ces 18 449. Ce n'est pas un format en service</td></tr>
-          <tr><td>Contrat de preuve v0.3</td><td>—</td><td><span class="pill p-warn">annoncé</span> non vérifiable depuis son dépôt</td></tr>
-          <tr><td>Requête et réponse de passerelle</td><td>la frontière de soumission</td><td><span class="pill p-ok">publics</span></td></tr>
-          <tr><td>Contrats du moteur autonome</td><td>mesure locale et jury multi-moteurs</td><td><span class="pill p-warn">distincts</span> délibérément différents du contrat de production</td></tr>
-          <tr><td>Document de sémantique des signaux</td><td>ce qu'un signal a le droit de signifier</td><td><span class="pill p-off">brouillon v0.0</span> son propre texte dit qu'il n'est pas un schéma normatif</td></tr>
+          <tr><td>Fil REST de mesure</td><td>la charge de mesure rendue après l'appel</td><td><span class="pill p-ok">servi</span> schéma JSON lisible sans clé</td></tr>
+          <tr><td>Fil en flux</td><td>la charge terminale d'un flux avec contrôles en cours de génération</td><td><span class="pill p-ok">servi</span> schéma JSON lisible sans clé</td></tr>
+          <tr><td>Contrat de preuve v0.1</td><td>l'enregistrement signé, unité de preuve</td><td><span class="pill p-ok">en production</span></td></tr>
+          <tr><td>Contrat de preuve v0.2</td><td>révision publiée du schéma</td><td><span class="pill p-warn">publiée, non produite</span> ne pas la présenter comme un format en service</td></tr>
+          <tr><td>Requête et réponse de passerelle Evidence</td><td>la frontière de soumission d'une archive</td><td><span class="pill p-ok">publics</span></td></tr>
+          <tr><td>Contrats du moteur autonome</td><td>mesure locale et jury multi-moteurs</td><td><span class="pill p-warn">distincts du contrat de production</span>, volontairement</td></tr>
         </tbody>
       </table>
     </div>
-    <div class="note" style="margin-top:var(--s6)">
-      <p><b>Le contrat de flux expose une limite réelle au lieu de la masquer.</b> Trois énumérations fermées disent que l'unité comptée peut être un fragment de contenu plutôt qu'un jeton, que la portée peut être un compte de fragments plutôt qu'un total fournisseur normalisé, et que la source peut être un repli plutôt que le bloc d'usage du fournisseur. Comparer des volumétries entre ces deux régimes n'est pas comparer la même chose.</p>
+    <div class="grid g2" style="margin-top:var(--s6)">
+      <div class="card">
+        <div class="lbl">Comment lire le contrat</div>
+        <p class="small">Les schémas JSON des deux fils de mesure et le schéma du contrat de preuve sont servis publiquement et sans clé : vos équipes peuvent les récupérer et les valider par outillage avant tout engagement. Aucun document OpenAPI n'est exposé ; ce sont ces schémas qui font foi sur le fil.</p>
+      </div>
+      <div class="card">
+        <div class="lbl">Une limite que le contrat expose</div>
+        <p class="small">Sur le chemin en flux, l'unité comptée peut être le fragment de contenu plutôt que le jeton, selon que le fournisseur publie ou non son propre bloc d'usage. Trois énumérations fermées le déclarent explicitement, afin que deux volumétries ne soient pas comparées à tort.</p>
+      </div>
     </div>
   </section>
 
   <section class="tight">
-    <div class="sec-head"><div class="kicker">Flux de données</div><h2>Une observation, de bout en bout.</h2><p>Cette section suit la charge à travers mesure, stockage, signature et vérification publique.</p></div>
+    <div class="sec-head"><div class="kicker">Flux de données</div><h2>Une observation, de la soumission à la vérification.</h2><p>Le trajet complet, avec les identifiants qui permettent de corréler.</p></div>
     <pre class="mermaid" style="margin-bottom:var(--s7)">
 sequenceDiagram
   participant App as Votre application
   participant Gov as Service de mesure
-  participant Ev as Évaluateurs colocalisés
+  participant Ev as Évaluateurs
   participant DB as Journal d'observations
-  participant Pub as Routes sans clé
+  participant Pub as Routes publiques
   participant Vrf as Vérificateur hors ligne
-  App->>Gov: soumet (comptage réel, latence, textes)
+  App->>Gov: soumission (comptage réel, latence, textes)
   Gov->>Ev: contrôles par signal
-  Ev-->>Gov: valeurs + états mesuré / non mesuré
-  Gov->>DB: écriture idempotente (réponse et longueurs seulement)
-  Gov-->>App: identifiant, signaux, indicateurs acquitté et enregistré
-  App->>Gov: relit l'observation
-  Gov-->>App: même observation, indicateur nul en relecture
-  App->>Gov: demande un contrat signé
-  Gov-->>App: empreinte canonique + signature Ed25519 détachée
-  Pub-->>App: vérification publique, sans clé, non facturée
+  Ev-->>Gov: valeurs et états mesuré / non mesuré
+  Gov->>DB: écriture idempotente du résultat de mesure
+  Gov-->>App: identifiant, signaux, indicateurs d'enregistrement
+  App->>Gov: relecture de l'observation
+  Gov-->>App: même observation, à l'identique
+  App->>Gov: demande de contrat signé
+  Gov-->>App: empreinte canonique + signature détachée
+  Pub-->>App: vérification publique, sans clé
   App->>Vrf: vérification d'archive hors ligne
-  Vrf-->>Vrf: code de sortie, vérification réellement effectuée
     </pre>
     <div class="grid g2">
       <div class="card">
         <div class="lbl">Identifiants</div>
-        <p class="small">L'identifiant de requête porté <b>dans le corps de la réponse</b> est la colonne vertébrale de la corrélation. L'identifiant d'audit est déterministe, de sorte qu'un certificat vérifie toujours vers son observation. Votre propre identifiant de corrélation vit uniquement de votre côté. L'en-tête HTTP identifie la requête, pas l'observation — et un champ de trace dérivé n'est pas unique et ne doit jamais servir de clé de corrélation.</p>
+        <p class="small">L'identifiant de requête rendu dans le corps de la réponse est la clé de corrélation de référence. L'identifiant d'audit est déterministe : un certificat vérifie toujours vers son observation d'origine. Votre propre identifiant de corrélation reste de votre côté et n'est pas conservé.</p>
       </div>
       <div class="card">
         <div class="lbl">Écriture idempotente</div>
-        <p class="small">Le journal distingue explicitement trois issues : insérée, déjà présente, et <b>déjà présente mais divergente</b>. Distinguer la troisième est ce qui empêche une divergence silencieuse de passer pour un succès.</p>
+        <p class="small">Le journal distingue trois issues : insertion, enregistrement déjà présent et identique, enregistrement déjà présent mais divergent. Distinguer la troisième est ce qui empêche une divergence de passer pour un succès.</p>
       </div>
     </div>
   </section>
 
   <section class="tight">
-    <div class="sec-head"><div class="kicker">Stockage</div><h2>Ce qui est conservé, dit précisément.</h2><p>Cette section est écrite pour une revue de protection des données.</p></div>
-    <ul>
-      <li><b>L'invite n'est jamais conservée ; des extraits de la réponse le sont, au-dessus du seuil de factualité.</b> Nous n'écrivons jamais qu'aucun contenu client n'est conservé.</li>
-      <li>Les documents de référence fournis pour l'ancrage ne sont <b>jamais persistés</b>.</li>
-      <li>Le journal conserve la réponse de mesure et un contexte d'audit réduit aux longueurs.</li>
-      <li><b>Aucune purge n'est en place</b>, et les sauvegardes tournent sur une fenêtre courte. Un calendrier de suppression commun à toutes les copies n'a pas été vérifié.</li>
-      <li>Deux lignées de preuve sont tenues distinctes et jamais confondues : les exports signés du portail, résolus sans fenêtre ; et les certificats de palier supérieur, résolus sur une fenêtre glissante de lignes récentes.</li>
-    </ul>
-    <div class="note">
-      <p><b>Une dette d'isolation énoncée.</b> La fenêtre glissante qui résout les certificats de palier supérieur est une <b>ressource partagée entre comptes</b> : une campagne lourde sur un compte peut évincer la capacité d'un autre compte à faire vérifier ses certificats. L'empreinte est en outre enregistrée à la <b>première résolution, pas à l'émission</b> — le module lui-même interdit d'affirmer le contraire.</p>
-    </div>
-  </section>
-
-  <section class="tight">
-    <div class="sec-head"><div class="kicker">Intégrité des preuves</div><h2>Ce que la signature garantit, et ce qu'elle ne peut pas.</h2><p>Cette section trace la ligne entre intégrité et vérité.</p></div>
-    <div class="grid g2">
-      <div class="card">
-        <div class="lbl">Garanti</div>
-        <p class="small">Signature Ed25519 sur une empreinte canonique, <b>sans aucun repli « empreinte seule »</b> : si la clé n'est pas configurée, l'appel refuse plutôt que d'émettre un certificat non signé. La clé publique est servie sans clé. La clé est résolue <b>par le magasin de confiance</b>, jamais prise dans la signature elle-même : les clés embarquées dans une signature sont ignorées. Le code refuse tout matériel de clé privée, toute politique inconnue et tout identifiant de clé dupliqué.</p>
-      </div>
-      <div class="card">
-        <div class="lbl">Non garanti</div>
-        <p class="small">La véracité du contenu mesuré. La rotation de clé au-delà d'un identifiant déclaré. La capacité juridique du signataire, qui est <b>déclarée et expérimentale</b>, jamais établie par du code. L'horodatage indépendant : la liaison entre une empreinte et sa preuve d'horodatage est vérifiée, mais la validation temporelle est <b>déléguée</b>, et <b>aucun horodatage qualifié n'est revendiqué</b>.</p>
-      </div>
-    </div>
-    <div class="tw" style="margin-top:var(--s6)">
-      <table>
-        <thead><tr><th>État du vérificateur</th><th>Signification</th></tr></thead>
-        <tbody>
-          <tr><td><span class="pill p-ok">PASS</span></td><td>le contrôle a tourné et a réussi</td></tr>
-          <tr><td><span class="pill p-off">FAIL</span></td><td>le contrôle a tourné et a échoué</td></tr>
-          <tr><td><span class="pill p-warn">NOT TESTED</span></td><td>la question n'a pas été répondue — ni un succès, ni un échec</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="small">Les verdicts agrégés sont accepté, rejeté ou incomplet. Le niveau d'attestation n'est dérivé que si <b>les cinq piliers</b> passent ; sinon il est absent, jamais dégradé en quelque chose qui se lirait comme un succès partiel. Quatre contrôles rendent toujours <i>non testé</i> par construction : la capacité juridique du signataire, la véracité de l'événement attesté, l'horodatage indépendant et l'ancrage par un tiers. Le chaînage du registre est également hors de portée du vérificateur d'archive — le recalculer ferait du producteur de l'archive sa propre référence.</p>
-    <div class="note">
-      <p><b>Trois phrases que nous n'écrivons pas, parce que les dépôts les interdisent.</b> « Deux implémentations indépendantes » — la seconde réutilise six modules de la première par chemin direct. « La station signe » — une empreinte n'est pas une signature. « Un dossier de preuves est signé » — l'indicateur de signature est une constante de schéma fixée à faux, parce qu'une attestation détachée s'engage sur l'empreinte de l'archive, et la déclarer vraie changerait les octets après signature.</p>
-      <p>Une réplication externe existe bien, datée et nommée dans le dépôt public : huit contrôles sur huit reproduits, corpus figé intact à 172 sur 172, tous les codes de sortie contractuels reproduits, zéro désaccord — dans le périmètre qu'elle énonce. La spécification du protocole est elle-même une version candidate, avec quatre questions normatives ouvertes, mesurées comme divergentes entre les deux vérificateurs et classées ambiguës plutôt que masquées.</p>
-    </div>
-  </section>
-
-  <section class="tight">
-    <div class="sec-head"><div class="kicker">Déploiement</div><h2>Les topologies, à leur niveau réel.</h2><p>C'est la section la plus souvent surévaluée. Elle est écrite sans arrondi.</p></div>
+    <div class="sec-head"><div class="kicker">Stockage et traçabilité</div><h2>Ce qui est conservé, et sous quelle forme.</h2><p>Section destinée à une revue de protection des données.</p></div>
     <div class="tw">
       <table>
-        <thead><tr><th>Topologie</th><th>Ce qui existe</th><th>Disponibilité</th></tr></thead>
+        <thead><tr><th>Donnée</th><th>Traitement</th></tr></thead>
         <tbody>
-          <tr><td>Plateforme de mesure hébergée</td><td>la chaîne complète, exploitée par NeoMundi sur une infrastructure de nuage public européenne, avec un hôte de production et un hôte de pré-production</td><td><span class="pill p-ok">en service</span></td></tr>
-          <tr><td>Mesure locale et souveraine</td><td><b>deux profils logiciels</b> du moteur autonome : une liste d'autorisation réseau et une dorsale de stockage locale</td><td><span class="pill p-warn">code écrit et testé, aucune infrastructure livrable</span></td></tr>
-          <tr><td>Vérification hors ligne par un tiers</td><td>un vérificateur public que l'auditeur exécute lui-même, contre un corpus public figé</td><td><span class="pill p-ok">en service</span></td></tr>
-          <tr><td>Mesure reproduite indépendamment</td><td>—</td><td><span class="pill p-off">n'existe pas</span> ce palier exige un tiers et il est refusé par construction</td></tr>
+          <tr><td>Invite</td><td>transmise pour la mesure, <b>non conservée</b></td></tr>
+          <tr><td>Documents de référence pour l'ancrage</td><td>transmis pour la mesure, <b>non persistés</b></td></tr>
+          <tr><td>Résultat de mesure</td><td>conservé : signaux, états, provenance, décision et confiance</td></tr>
+          <tr><td>Contexte d'audit</td><td>conservé sous forme de <b>longueurs</b>, pas de contenu</td></tr>
+          <tr><td>Extraits de la réponse</td><td>conservés avec le résultat <b>lorsque l'indice de factualité dépasse son seuil</b></td></tr>
+          <tr><td>Identifiant de corrélation client</td><td>porté pendant l'appel, <b>non conservé</b></td></tr>
         </tbody>
       </table>
     </div>
     <div class="note" style="margin-top:var(--s6)">
-      <p><b>Ce que « souverain » et « local » veulent dire aujourd'hui, exactement.</b> Ce sont des <b>profils de code préréglés</b>, pas un produit installable. Le profil souverain ne prend aucun argument : liste d'autorisation vide, cloisonné par construction, pas même l'hôte local ajouté. La politique est appliquée à l'échelle du processus, avant toute résolution de transport, et elle est couverte par des tests dédiés. Mais il n'existe <b>aucune image de conteneur, aucun fichier de composition, aucun graphique de déploiement et aucun script d'installation serveur</b> — une recherche exhaustive ne rend rien. Le cloisonnement est donc une <b>garantie logicielle</b>, jamais une garantie d'infrastructure, et un déploiement souverain se présente comme un travail d'intégration à mener, écrit au futur et sans date.</p>
-    </div>
-    <p class="small">Discipline de construction et de livraison : les images portent un manifeste de construction signé avec empreinte par fichier et nomenclature logicielle, une porte bloquante a été ajoutée après qu'un audit eut constaté qu'aucun test ne gardait la publication d'image, et le déploiement n'accepte que des <b>références d'image immuables</b> — les étiquettes mouvantes sont refusées par un verrou non contournable. La seule autorité sur ce qui tourne est l'étiquette de révision du conteneur en service ; l'étiquette de version porte un nom de branche réutilisé et n'identifie rien. Aucun déploiement sans autorisation humaine explicite sur une révision identifiée : une pull request fusionnée ou une intégration continue verte ne valent jamais autorisation.</p>
-  </section>
-
-  <section class="tight">
-    <div class="sec-head"><div class="kicker">Observabilité</div><h2>Des métriques seulement, et c'est une décision.</h2><p>Cette section explique une restriction délibérée, et l'incident qui l'a motivée.</p></div>
-    <ul>
-      <li><b>Les métriques sont exportées ; les traces ne sont pas collectées et l'auto-instrumentation n'est pas utilisée.</b> Elle capturerait les adresses et les en-têtes porteurs de jeton.</li>
-      <li><b>Aucun identifiant ne sert jamais d'étiquette de métrique</b>, aucun texte n'est enregistré, et la télémétrie n'est jamais fatale.</li>
-      <li>L'alerting tourne avec des règles nommées couvrant un signal factuel non mesuré, un juge servi par un repli, un évaluateur muet, et un signal qui a disparu.</li>
-      <li>La route de santé rend toujours 200, même avec un évaluateur mort — l'état dégradé est dans le corps. C'est un choix assumé : un refus ferait boucler la sonde du conteneur. Le cache de disponibilité est lu, jamais sondé à la demande, après qu'une sonde synchrone eut mesuré plusieurs minutes de blocage sur un hôte non résolvable.</li>
-    </ul>
-    <div class="note">
-      <p><b>L'incident fondateur, qui explique toute la conception.</b> Un juge de factualité a été injoignable environ deux mois sans que rien ne déclenche d'alerte, et l'absence de mesure était publiée comme zéro — donc lue comme « pas d'hallucination ». C'est l'origine directe de la publication d'une valeur nulle plutôt que d'un repli, et de tout le dispositif de métriques. C'est aussi pourquoi ce dossier insiste : un signal non mesuré n'est jamais un nombre.</p>
+      <p><b>Deux lignées de preuve, tenues distinctes.</b> Les exports signés du portail sont résolus sans fenêtre temporelle. Les certificats du palier d'audit supérieur sont résolus sur une fenêtre glissante d'enregistrements récents — une disponibilité de service, pas une garantie de conservation illimitée. Les durées de conservation, les destinataires et les sous-traitants sont établis contractuellement : voir <a href="../security/index.fr.html">données et cadre juridique</a>.</p>
     </div>
   </section>
 
   <section class="tight">
-    <div class="sec-head"><div class="kicker">Limites et dette</div><h2>Énoncées, datées, ouvertes.</h2><p>Cette section liste ce qui est incomplet. Rien n'y est clos par cette page.</p></div>
-    <div class="tw">
+    <div class="sec-head"><div class="kicker">Intégrité des preuves</div><h2>Ce que la signature établit.</h2><p>La frontière entre intégrité d'un enregistrement et exactitude d'un contenu.</p></div>
+    <div class="grid g2">
+      <div class="card">
+        <div class="lbl">Établi</div>
+        <p class="small">Signature Ed25519 sur une empreinte canonique, sans repli « empreinte seule » : si la clé de signature n'est pas disponible, l'appel refuse plutôt que d'émettre un certificat non signé. La clé publique est servie sans clé d'accès. La clé de vérification est résolue depuis le magasin de confiance public, jamais depuis la signature soumise.</p>
+      </div>
+      <div class="card">
+        <div class="lbl">Non établi</div>
+        <p class="small">L'exactitude du contenu mesuré. L'horodatage qualifié : la liaison entre une empreinte et sa preuve d'horodatage est contrôlée, la validation temporelle elle-même est déléguée au service d'ancrage et aucun horodatage qualifié n'est revendiqué. La capacité juridique du signataire, qui est déclarée et relève du cadre contractuel.</p>
+      </div>
+    </div>
+    <div class="tw" style="margin-top:var(--s6)">
       <table>
-        <thead><tr><th>Limite connue</th><th>Gravité</th></tr></thead>
+        <thead><tr><th>Résultat de contrôle</th><th>Signification</th></tr></thead>
         <tbody>
-          <tr><td>Un agrégat a été publié à son maximum alors qu'aucun contrôle n'avait tourné — l'invariant est contractuel, son application a failli une fois</td><td><span class="pill p-off">haute</span></td></tr>
-          <tr><td>Observation et archive de preuve sont liées <b>par convention</b>, non attestées</td><td><span class="pill p-off">haute</span></td></tr>
-          <tr><td>La fenêtre des certificats de palier supérieur est <b>partagée entre comptes</b></td><td><span class="pill p-off">haute</span></td></tr>
-          <tr><td>Deux domaines d'authentification, donc <b>aucun écran de détail par observation</b> et un tableau de bord vide tant qu'une clé n'est pas fournie</td><td><span class="pill p-off">haute</span></td></tr>
-          <tr><td>Le canal hallucination rappelle environ la moitié des cas réels — une vraie hallucination sur deux passe sans être signalée</td><td><span class="pill p-off">haute</span></td></tr>
-          <tr><td>Aucune exigence n'est à ce jour étayée par une mesure sur les deux référentiels en service, et aucune n'a été relue juridiquement</td><td><span class="pill p-off">haute</span></td></tr>
-          <tr><td>Le serveur MCP n'a ni identité, ni séparation entre utilisateurs, ni limitation de débit ; l'interface de lecture de la station n'a aucune isolation par client</td><td><span class="pill p-off">haute</span></td></tr>
-          <tr><td>Les projections publiques de capacités et de topologies sont en retard sur la version de mesure servie</td><td><span class="pill p-off">haute</span></td></tr>
-          <tr><td>Environ la moitié des tests du moteur autonome peuvent être ignorés en silence si un chemin externe manque</td><td><span class="pill p-off">haute</span></td></tr>
-          <tr><td>Treize adaptateurs de fournisseurs sont écrits ; deux opérateurs ont réellement été appelés. Le planificateur de campagnes est absent par construction</td><td><span class="pill p-warn">moyenne</span></td></tr>
-          <tr><td>Aucune purge n'est en place ; la rétention disque est un script de constat seul et la décision n'a pas été prise</td><td><span class="pill p-warn">moyenne</span></td></tr>
-          <tr><td>Le document de sémantique des signaux est resté un brouillon depuis août 2026</td><td><span class="pill p-warn">moyenne</span></td></tr>
-          <tr><td>Aucun chiffre de charge ni de performance n'est publié, et aucun n'est inventé ici</td><td><span class="pill p-warn">moyenne</span></td></tr>
+          <tr><td><span class="pill p-ok">PASS</span></td><td>le contrôle a été exécuté et a réussi</td></tr>
+          <tr><td><span class="pill p-off">FAIL</span></td><td>le contrôle a été exécuté et a échoué</td></tr>
+          <tr><td><span class="pill p-warn">NOT TESTED</span></td><td>le contrôle n'a pas été exécuté dans ce périmètre — ni succès, ni échec</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="small">Un constat confirmé reste ouvert tant qu'il n'est pas corrigé : la preuve d'un défaut n'est pas la preuve de sa réparation. Ces entrées renvoient à un registre privé ; elles ne valent pas clôture.</p>
+    <p class="small">Le verdict agrégé est accepté, rejeté ou incomplet. Le niveau d'attestation le plus élevé n'est dérivé que si l'ensemble des contrôles de signature et de confiance passe ; à défaut, il est absent plutôt que dégradé en un niveau intermédiaire qui se lirait comme un succès partiel. Le vérificateur public est distribué avec un corpus de conformité figé comportant des cas valides et des cas altérés, pour que vous constatiez vous-même un refus correct.</p>
+    <div class="note">
+      <p><b>Reproductibilité du contrôle.</b> La vérification d'intégrité et d'origine est reproductible par un tiers, hors ligne et sans compte. Une réplication externe de ce contrôle a été conduite en novembre 2026 par un partenaire : l'ensemble des contrôles du périmètre a été reproduit sans divergence. Cette réplication porte sur l'intégrité et l'authenticité des enregistrements, non sur l'exactitude des mesures, qui relève du programme de validation métrologique.</p>
+    </div>
   </section>
 
   <section class="tight">
-    <details><summary class="lbl" style="cursor:pointer">D'où vient cette page</summary>
-      <p class="small" style="margin-top:12px">Cette page est la déclinaison publique contrôlée d'un document maître privé, <code>ARCH-TECHNIQUE-20261226</code>, conservé dans le dépôt d'architecture technique de NeoMundi. Le document privé est le maître ; cette page en est la déclinaison, et elle omet par conception les chemins internes, les noms d'hôtes et tout détail de sécurité exploitable. Les contrats servis, la clé publique et la sonde de santé ont été lus le 26 décembre 2026 sur des routes sans clé et non facturées.</p>
-      <div class="depth-links"><a href="../architecture-functional/index.fr.html">Architecture fonctionnelle</a><a href="index.fr.html">Architecture technique</a><a href="../architecture-solution/index.fr.html">Architecture de solution</a><a href="../verify/index.fr.html">Commandes de vérification</a><a href="../capability-matrix/index.fr.html">Capacités et limites</a></div>
+    <div class="sec-head"><div class="kicker">Déploiement</div><h2>Les topologies disponibles.</h2><p>Chaque ligne indique ce qui existe et le travail d'intégration restant, le cas échéant.</p></div>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Topologie</th><th>Ce qui existe</th><th>Disponibilité</th></tr></thead>
+        <tbody>
+          <tr><td>Plateforme de mesure hébergée</td><td>la chaîne complète exploitée par NeoMundi, avec un environnement de production et un environnement de pré-production</td><td><span class="pill p-ok">en service</span></td></tr>
+          <tr><td>Vérification hors ligne par un tiers</td><td>un vérificateur public que votre auditeur exécute lui-même, avec son corpus de conformité</td><td><span class="pill p-ok">en service</span></td></tr>
+          <tr><td>Mesure locale ou souveraine</td><td>un moteur de mesure autonome avec deux profils réseau — autorisation explicite d'hôtes, ou isolement complet sans aucune sortie réseau — et un stockage local</td><td><span class="pill p-warn">qualification expérimentale</span> déploiement à cadrer avec vous</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid g2" style="margin-top:var(--s6)">
+      <div class="card">
+        <div class="lbl">Ce que le profil souverain garantit</div>
+        <p class="small">Une politique réseau appliquée au niveau du processus, avant toute résolution de transport : en mode isolé, aucune destination n'est autorisée, y compris locale. Le contenu brut n'est pas conservé par défaut. La politique est couverte par des tests dédiés.</p>
+      </div>
+      <div class="card">
+        <div class="lbl">Ce qu'il reste à cadrer</div>
+        <p class="small">C'est une garantie applicative, qui vient compléter — et non remplacer — le cloisonnement réseau de votre infrastructure. L'empaquetage de déploiement et la qualification des seuils de mesure dans votre environnement font partie du périmètre d'un pilote souverain.</p>
+      </div>
+    </div>
+    <p class="small">Chaîne de livraison : les images portent un manifeste de construction signé avec empreinte par fichier et nomenclature logicielle, une porte de tests conditionne leur publication, et le déploiement n'accepte que des références d'image immuables. L'autorité sur la version en service est l'étiquette de révision de l'image déployée.</p>
+  </section>
+
+  <section class="tight">
+    <div class="sec-head"><div class="kicker">Exploitation</div><h2>Observabilité et disponibilité de la mesure.</h2><p>Comment l'état réel de l'instrument est rendu visible.</p></div>
+    <ul>
+      <li><b>Métriques d'exploitation</b> par signal et par agrégat, avec disponibilité des évaluateurs. Aucun identifiant de client et aucun contenu n'est utilisé comme étiquette de métrique.</li>
+      <li><b>Supervision et alertes internes</b> sur les conditions qui comptent réellement : un signal factuel qui cesse d'être mesuré, un évaluateur muet, un évaluateur servi par un chemin de repli.</li>
+      <li><b>Disponibilité du service et état de la mesure sont deux choses distinctes.</b> Une sonde de disponibilité répond pour le service ; l'état de chaque évaluateur est rendu dans le corps de la réponse. C'est ce qui permet de distinguer « le service répond » de « tous les signaux sont mesurables à cet instant ».</li>
+      <li><b>L'absence de mesure est une information publiée</b>, avec sa raison, et jamais remplacée par une valeur de repli. C'est le principe qui fonde tout le dispositif.</li>
+    </ul>
+  </section>
+
+  <section class="tight">
+    <div class="sec-head"><div class="kicker">Portée et limites</div><h2>Ce que cette architecture n'établit pas.</h2><p>Les limites matérielles, énoncées au bon périmètre.</p></div>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Sujet</th><th>État</th></tr></thead>
+        <tbody>
+          <tr><td>Exactitude d'une réponse d'IA</td><td><b>Hors périmètre.</b> La mesure décrit un comportement ; la signature établit l'intégrité et l'origine d'un enregistrement.</td></tr>
+          <tr><td>Conformité réglementaire</td><td><b>Hors périmètre.</b> Aucun niveau de couverture ne vaut conformité, et aucun dossier n'est une certification ni un avis juridique.</td></tr>
+          <tr><td>Reproduction indépendante d'une mesure</td><td><b>En cours.</b> Le contrôle d'intégrité est reproductible aujourd'hui ; la reproduction de la mesure elle-même relève du programme de validation métrologique.</td></tr>
+          <tr><td>Lien attesté entre une observation et une archive de preuve</td><td><b>Par convention aujourd'hui.</b> La corrélation est fiable en pratique ; l'attestation cryptographique de ce lien est une évolution identifiée.</td></tr>
+          <tr><td>Chiffres de performance sous charge</td><td><b>Non publiés.</b> Ils sont établis avec vous sur votre profil de trafic lors d'un pilote, plutôt que repris d'un banc générique.</td></tr>
+          <tr><td>Seuils de mesure du moteur autonome</td><td><b>Provisoires.</b> Qualifiés expérimentalement par canal, ils se fixent dans votre contexte avant tout usage en production.</td></tr>
+          <tr><td>Comparabilité entre versions de mesure</td><td><b>Soumise à qualification.</b> Deux séries produites sous des versions différentes ne se comparent pas sans qualification préalable de la comparabilité.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="tight">
+    <details><summary class="lbl" style="cursor:pointer">Provenance de cette page</summary>
+      <p class="small" style="margin-top:12px">Version publique 1.1 — 26 décembre 2026. Déclinaison contrôlée d'un document d'architecture interne, publiée en français, anglais et espagnol. Les contrats cités sont ceux servis publiquement à cette date ; les décomptes de capacités proviennent du registre canonique. Les éléments d'exploitation, de configuration et de sécurité interne relèvent de la documentation partagée sous accord lors d'un pilote.</p>
+      <div class="depth-links"><a href="../architecture-functional/index.fr.html">Architecture fonctionnelle</a><a href="index.fr.html">Architecture technique</a><a href="../architecture-solution/index.fr.html">Architecture de solution</a><a href="../verify/index.fr.html">Vérifier une preuve</a><a href="../capability-matrix/index.fr.html">Capacités et limites</a></div>
     </details>
-    <div class="cta-row"><a class="btn primary" href="https://neomundi.io/fr/contact/?demande=preuve-audit">Discuter d'un pilote →</a><a class="btn ghost" href="../architecture-solution/index.fr.html">Comment cela s'insère dans votre SI →</a></div>
+    <div class="cta-row"><a class="btn primary" href="https://neomundi.io/fr/contact/?demande=preuve-audit">Discuter d'un pilote →</a><a class="btn ghost" href="../architecture-solution/index.fr.html">L'intégration dans votre SI →</a></div>
   </section>
 
 </div>

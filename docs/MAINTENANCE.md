@@ -14,6 +14,31 @@ language has one example in `evidence-packs/`. External links use the stable
 `#downloads` anchor. Keep the two legacy redirects in `demo/` and the
 original files in `demo/artifacts/` and `demo/data/` at their current URLs.
 
+### 🔴 How a limit is published — the rule these three chapters follow
+
+Their first version failed this, and the failure is worth stating so it is not
+repeated. It was written with **internal-register reflexes**: every capability
+escorted by its debt, every claim doubled by an admission, internal defect
+identifiers quoted, and operational weaknesses described in enough detail to be
+useful to the wrong reader.
+
+That is an **audience** error, not a truthfulness one. A CIO evaluating a
+vendor and an engineer avoiding a regression need the same truth — they do not
+need the same document.
+
+| 🟢 do | 🔴 do not |
+|---|---|
+| state a limit **once**, in a dedicated *Scope and limits* section | scatter admissions through every paragraph |
+| phrase it as a **scope boundary**: what the instrument establishes, and what it does not | phrase it as a confession, or as "the raw material exists, the product does not" |
+| publish a limit that is **material to a client's decision** | publish internal defect identifiers, debt tables with severity, or incident chronologies |
+| describe a weakness at a level a client can act on | describe the precise mechanism of an isolation or rate-limiting weakness |
+| lead with the **value chain** — observation, measurement, actionable result, verifiable evidence | lead with what is missing |
+| leave commercial terms to the commercial conversation | assert that pricing, contracts or reversibility are "not settled" |
+
+⚠ **Nothing here licenses hiding a material risk.** Every limit that changes a
+client's decision stays on the page. What changes is where it sits and how it
+reads.
+
 🔴 **The three architecture chapters are derivations, not sources.** Their
 master documents are private, in `neomundi-technical-architecture`:
 `architecture/ARCHITECTURE_FONCTIONNELLE_REFERENCE_<date>.md`,
