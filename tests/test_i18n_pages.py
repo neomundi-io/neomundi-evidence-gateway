@@ -30,6 +30,9 @@ TRIPLES = [
     ("evaluate/index.html", "evaluate/index.fr.html", "evaluate/index.es.html"),
     ("integrate/index.html", "integrate/index.fr.html", "integrate/index.es.html"),
     ("security/index.html", "security/index.fr.html", "security/index.es.html"),
+    ("architecture-functional/index.html", "architecture-functional/index.fr.html", "architecture-functional/index.es.html"),
+    ("architecture-technical/index.html", "architecture-technical/index.fr.html", "architecture-technical/index.es.html"),
+    ("architecture-solution/index.html", "architecture-solution/index.fr.html", "architecture-solution/index.es.html"),
 ]
 
 PAIRES = [(en, fr) for en, fr, _ in TRIPLES]

@@ -25,6 +25,8 @@ DOCS = RACINE / "docs"
 RUBRIQUES = (
     "overview", "topologies", "capability-matrix", "evidence-coverage",
     "evidence-packs", "verify", "measure-runtime", "connectors", "quickstart",
+    # Rubrique Architecture, ajoutee le 2026-12-26.
+    "architecture-functional", "architecture-technical", "architecture-solution",
 )
 
 BILAN: list[tuple[str, str, str]] = []
@@ -35,10 +37,12 @@ def _dire(etat: str, intitule: str, detail: str = "") -> None:
 
 
 def controle_les_neuf_rubriques_existent() -> None:
+    # Le compte est DERIVE de RUBRIQUES, jamais ecrit en dur : un libelle fige
+    # devient faux des la premiere rubrique ajoutee, sans qu'aucun test ne le voie.
     manquantes = [r for r in RUBRIQUES if not (DOCS / r / "index.html").is_file()]
     _dire("FAIL" if manquantes else "PASS",
-          "les neuf rubriques du plan editorial existent toutes",
-          f"{manquantes}" if manquantes else "9 / 9")
+          f"les {len(RUBRIQUES)} rubriques du plan editorial existent toutes",
+          f"{manquantes}" if manquantes else f"{len(RUBRIQUES)} / {len(RUBRIQUES)}")
 
 
 def controle_aucune_fuite_dans_le_hub() -> None:

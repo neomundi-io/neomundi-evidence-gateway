@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arquitectura de solución · Dossier de empresa — NeoMundi</title>
+<meta name="description" content="Cómo encaja NeoMundi en un sistema existente: cuatro arquitecturas de integración de referencia, requisitos previos, fronteras de confianza, reparto de responsabilidades y el camino del piloto a producción.">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32.png">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+
+<!-- dossier-nav -->
+<a class="skip" href="#content">Ir al contenido</a>
+<header>
+  <div class="frame bar">
+    <a class="brand" href="https://neomundi.io/es/"><img src="../assets/favicon.svg" width="40" height="40" alt="">NeoMundi</a>
+    <a class="dossier-title" href="../index.es.html">Dossier de empresa</a>
+    <a class="contact" href="https://neomundi.io/es/contacto/?demande=preuve-audit">Hablar de un piloto ↗</a>
+    <nav class="bar-lang" aria-label="Idioma"><a id="lang-fr-link" href="index.fr.html" lang="fr" hreflang="fr">FR</a> <a id="lang-en-link" href="index.html" lang="en" hreflang="en">EN</a> <a id="lang-es-link" href="index.es.html" lang="es" hreflang="es" aria-current="true">ES</a></nav>
+  </div>
+</header>
+<nav class="frame crumb" aria-label="Ruta de navegación"><a href="https://neomundi.io/es/">NeoMundi</a> <span aria-hidden="true">›</span> <a href="../index.es.html">Dossier de empresa</a> <span aria-hidden="true">›</span> <span aria-current="page">Arquitectura de solución</span></nav>
+<div class="frame layout">
+  <aside>
+    <button type="button" class="menu-toggle" hidden aria-controls="contents" aria-expanded="false">Índice</button>
+    <nav id="contents" aria-label="Índice">
+      <p class="nav-label">Índice</p>
+      <a href="../index.es.html">Presentación</a>
+      <details><summary>Evaluar NeoMundi</summary>
+        <a href="../evaluate/index.es.html">Criterios de evaluación</a>
+        <a href="../overview/index.es.html">Cómo funciona</a>
+        <a href="../capability-matrix/index.es.html">Capacidades y límites</a>
+        <a href="../topologies/index.es.html">Arquitecturas probadas</a>
+      </details>
+      <details open><summary>Arquitectura</summary>
+        <a href="../architecture-functional/index.es.html">Arquitectura funcional</a>
+        <a href="../architecture-technical/index.es.html">Arquitectura técnica</a>
+        <a href="../architecture-solution/index.es.html" aria-current="page">Arquitectura de solución</a>
+      </details>
+      <details><summary>Integrar NeoMundi</summary>
+        <a href="../integrate/index.es.html">Etapas de integración</a>
+        <a href="../quickstart/index.es.html">Primera medición</a>
+        <a href="../connectors/index.es.html">Conectores</a>
+        <a href="../measure-runtime/index.es.html">Medición en producción</a>
+      </details>
+      <details><summary>Seguridad y datos</summary>
+        <a href="../security/index.es.html">Datos y aspectos legales</a>
+        <a href="../evidence-coverage/index.es.html">Cobertura normativa</a>
+      </details>
+      <p class="nav-label">Pruebas y verificación</p>
+      <a href="../evidence-packs/index.es.html">Ejemplo del Reglamento de IA de la UE</a>
+      <a href="../verify/index.es.html">Verificar una prueba</a>
+    </nav>
+  </aside>
+<!-- /dossier-nav -->
+<main id="content" tabindex="-1">
+<div class="wrap">
+
+  <div class="hero compact">
+    <h1 class="sm">Cómo encaja en su sistema — <u>cuatro patrones, y su nivel real</u></h1>
+    <p class="lede">
+      NeoMundi se sitúa al lado de su cadena de inferencia, nunca dentro. Esta página da las arquitecturas de integración de referencia, lo que cada una exige realmente, dónde caen las fronteras de confianza, quién responde de qué, y cómo un piloto se convierte en producción.
+    </p>
+    <details class="reader"><summary>Guía de lectura</summary>
+      <!-- READER_GUIDE_START --><div class="reader-guide" aria-label="Lo que va a encontrar"><div><span>Lo que va a descubrir</span><p>Cuatro patrones de integración en su nivel de prueba real, los requisitos previos y el reparto de responsabilidades.</p></div><div><span>Por qué importa</span><p>Dice qué preparar antes de un piloto, y en torno a qué no conviene planificar.</p></div><div><span>Para quién</span><p>Dirección de sistemas, arquitectos, integradores, compras, socios.</p></div><div><span>Tiempo</span><p>30 minutos.</p></div></div><!-- READER_GUIDE_END -->
+    </details>
+  </div>
+
+  <section class="tight">
+    <div class="sec-head"><div class="kicker">Posicionamiento</div><h2>Al lado de la cadena, no dentro.</h2><p>Esta sección muestra dónde se engancha la medición, y lo que nunca toca.</p></div>
+    <pre class="mermaid" style="margin-bottom:var(--s7)">
+flowchart LR
+  subgraph SI["Su sistema de información"]
+    U["usuarios y negocio"]
+    APP["aplicaciones de IA<br/>agentes, asistentes, RAG"]
+    GW["pasarela o enrutador de modelos<br/>si lo tiene"]
+    LLM["proveedores de modelos<br/>internos o externos"]
+    OBS["observabilidad existente"]
+    POL["su motor de políticas y decisión"]
+  end
+  NEO["NeoMundi<br/>medición · procedencia · prueba"]
+  U --> APP --> GW --> LLM
+  LLM -->|"respuesta producida"| APP
+  APP -.->|"copia de una ejecución ya producida"| NEO
+  GW -.->|"registro de uso"| NEO
+  OBS -.->|"span o evento"| NEO
+  NEO -->|"señales + estados + procedencia"| POL
+  POL -->|"decide y actúa"| APP
+    </pre>
+    <div class="grid g3">
+      <div class="card"><div class="lbl">Fuera del camino crítico</div><p class="small">NeoMundi mide una respuesta <b>ya producida</b>. No se interpone, y nunca bloquea, redirige ni modifica un flujo.</p></div>
+      <div class="card"><div class="lbl">Sin cambiar de proveedor</div><p class="small">Sus modelos, rutas y herramientas siguen igual. Ningún conector exige enrutar el tráfico a través de NeoMundi.</p></div>
+      <div class="card"><div class="lbl">Sin autoridad de ejecución</div><p class="small">El contrato de interoperabilidad lleva un campo que siempre vale falso para cualquier cambio de permiso. Su autoridad queda intacta, por contrato.</p></div>
+    </div>
+  </section>
+
+  <section class="tight">
+    <div class="sec-head"><div class="kicker">Patrones de referencia</div><h2>Cuatro vías de entrada. La cuarta nunca envía nada.</h2><p>Esta sección da cada patrón en su nivel de prueba real, no en su mejor caso.</p></div>
+
+    <div class="steps" style="margin-top:0">
+      <div class="step"><div class="n">A</div><h3>Instrumentación de la aplicación <span class="pill p-ok">disponible</span></h3><p>Usted controla el código que llama al modelo. El SDK de Python publicado envía la ejecución y devuelve las señales. <b>Límite:</b> la vía REST está cualificada contra la versión de medición servida actualmente; la vía en flujo <b>no</b> lo está en vivo contra ella, pues su última cualificación real corresponde a una versión anterior.</p></div>
+      <div class="step"><div class="n">B</div><h3>Conector de ecosistema <span class="pill p-ok">disponible para 14</span></h3><p>Su aplicación ya pasa por un marco instrumentable. <b>Límite:</b> 14 conectores están en el nivel que significa una ejecución real contra producción, con prueba comprometida y releída; 6 solo están probados sin conexión; ninguno ha sido reproducido de forma independiente. Y un conector cualificado no es necesariamente un conector <b>distribuido</b> — 9 se entregan como paquetes, 11 se instalan desde el código.</p></div>
+      <div class="step"><div class="n">C</div><h3>Recolección desde una pasarela de modelos <span class="pill p-warn">acotado</span></h3><p>Las aplicaciones no son modificables, pero una pasarela centraliza las llamadas; un recolector con cursor convierte cada fila de uso en una observación. <b>Límite:</b> cualificado contra una <b>instancia de prueba autoalojada con peticiones sintéticas</b>, cada una releída individualmente. El contenido — prompt y respuesta — <b>nunca está disponible</b> por diseño del propio host, por lo que no cabe ninguna afirmación a nivel de contenido — y esto no dice nada sobre una instancia institucional.</p></div>
+      <div class="step"><div class="n">D</div><h3>Registro de red o CASB <span class="pill p-off">nunca envía</span></h3><p>Útil para cartografiar un uso de IA no declarado, <b>no</b> para medirlo. <b>Límite:</b> estos cinco conectores se quedan sin conexión y <b>nunca podrán alcanzar el nivel de ejecución real, por construcción</b> — sus esquemas de registro nunca llevan un recuento real de tokens, que la ruta de medición exige. Nunca se intenta ningún envío, en ningún nivel, y un test dedicado afirma que no abren ningún socket de red.</p></div>
+    </div>
+
+    <div class="note" style="margin-top:var(--s6)">
+      <p><b>Existen seis compatibilidades adicionales mediante el procesador de telemetría abierto</b> y están <b>todas sin conexión</b> — nunca ejercitadas contra un inquilino real. No deben presentarse como integraciones probadas.</p>
+    </div>
+  </section>
+
+  <section class="tight">
+    <div class="sec-head"><div class="kicker">Escenarios de despliegue</div><h2>Lo que puede tener ahora, y lo que es trabajo de integración.</h2><p>Esta sección está escrita sin redondeos, porque es la que más se sobrevalora.</p></div>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Escenario</th><th>Lo que existe realmente</th><th>Disponibilidad</th></tr></thead>
+        <tbody>
+          <tr><td>Medición alojada</td><td>la cadena completa, operada por NeoMundi sobre infraestructura de nube pública europea</td><td><span class="pill p-ok">inmediato</span></td></tr>
+          <tr><td>Medición local o soberana</td><td><b>dos perfiles de software</b>: una lista de permitidos de red y un backend de almacenamiento local</td><td><span class="pill p-warn">código probado, ninguna infraestructura entregable</span></td></tr>
+          <tr><td>Verificación sin conexión por su auditor</td><td>un verificador público que él mismo ejecuta, contra un corpus público congelado</td><td><span class="pill p-ok">inmediato</span></td></tr>
+          <tr><td>Medición reproducida por un tercero independiente</td><td>—</td><td><span class="pill p-off">no existe</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note" style="margin-top:var(--s6)">
+      <p><b>Si un despliegue soberano es un requisito, lea esto dos veces.</b> Existen dos perfiles de código preconfigurados y probados: el soberano no acepta ningún argumento — lista de permitidos vacía, aislado por construcción, ni siquiera el host local añadido. Pero no existe <b>ninguna imagen de contenedor, ningún fichero de composición, ningún gráfico de despliegue y ningún script de instalación de servidor</b>. El aislamiento es una <b>garantía de software</b>, nunca una garantía de infraestructura, y el propio repositorio del motor enuncia que no tiene ninguna vía de despliegue hacia la plataforma alojada. Un despliegue soberano es, por tanto, <b>trabajo de integración por dimensionar</b>, no un producto instalable hoy. Lo escribimos en futuro, y sin fecha.</p>
+    </div>
+  </section>
+
+  <section class="tight">
+    <div class="sec-head"><div class="kicker">Requisitos previos</div><h2>Lo que necesita, y lo que no.</h2><p>Esta sección permite a sus arquitectos dimensionar el trabajo antes de una reunión.</p></div>
+    <div class="grid g2">
+      <div class="card">
+        <div class="lbl">Necesario</div>
+        <ul class="tight">
+          <li>Un <b>recuento real de tokens</b>. La ruta de medición lo exige por contrato, y es lo que bloquea por completo el patrón D.</li>
+          <li>Alguna instrumentación: NeoMundi mide una respuesta ya producida, así que debe haber algo que medir.</li>
+          <li>Alcanzabilidad de salida hacia el servicio de medición, directamente o a través de su pasarela de salida.</li>
+          <li>Una clave de API para la medición. Las rutas de verificación siguen accesibles sin ninguna clave.</li>
+          <li>Conservar el identificador de petición leído en el <b>cuerpo de la respuesta</b> — la única clave de correlación fiable.</li>
+          <li>Aceptar que cerrar una traza está <b>facturado</b>: no existe ruta de solo traza.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="lbl">No necesario</div>
+        <ul class="tight">
+          <li>Cambiar de proveedor de modelo.</li>
+          <li>Enrutar el tráfico a través de NeoMundi.</li>
+          <li>Abrir ningún acceso entrante a su sistema.</li>
+          <li>Ceder la autoridad de ejecución, los umbrales o la decisión.</li>
+          <li>Adoptar un motor de políticas de NeoMundi — no existe.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="tight">
+    <div class="sec-head"><div class="kicker">Fronteras de confianza</div><h2>Adónde van sus datos, y dónde se detienen.</h2><p>Esta sección está destinada a sus revisiones de seguridad, protección de datos y compras.</p></div>
+    <pre class="mermaid" style="margin-bottom:var(--s7)">
+flowchart TB
+  subgraph Z1["Su zona — datos y autoridad"]
+    D1["prompt"]
+    D2["respuesta del modelo"]
+    D3["documentos de referencia"]
+    D4["su identificador de correlación"]
+  end
+  subgraph Z2["Zona NeoMundi — medición y conservación"]
+    E1["medición: señales + estados"]
+    E2["registro: respuesta y longitudes"]
+    E3["fragmentos por encima del umbral de factualidad"]
+  end
+  subgraph Z3["Zona pública — verificación sin clave"]
+    F1["contratos servidos"]
+    F2["clave pública de firma"]
+    F3["control de emisión e integridad"]
+  end
+  D1 -->|"enviado para la medición"| E1
+  D2 --> E1
+  D3 -->|"enviados"| E1
+  D4 -.->|"transportado, no conservado"| E1
+  E1 --> E2
+  E1 --> E3
+  E2 --> F3
+  F1 --- F3
+  F2 --- F3
+    </pre>
+    <div class="note">
+      <p><b>La frase exacta sobre la conservación.</b> El prompt nunca se conserva; fragmentos de la respuesta sí, por encima del umbral de factualidad. Los documentos de referencia nunca se persisten. Nunca escribimos que no se guarda ningún contenido del cliente — sería falso, y desvirtuaría su revisión. El detalle flujo por flujo, el cierre de cuenta y los subencargados están en la página <a href="../security/index.es.html">datos y aspectos legales</a>, y la lista de destinatarios y los plazos de conservación se fijan por contrato antes de que circule ningún dato.</p>
+    </div>
+    <div class="note">
+      <p><b>Tres deudas de aislamiento que conviene poner sobre la mesa en una revisión de seguridad.</b> La ventana que resuelve los certificados de nivel superior está <b>compartida entre cuentas</b>. El servidor MCP no tiene <b>ni identidad ni separación entre usuarios</b>. La interfaz de lectura de la estación de campañas no tiene <b>ningún aislamiento por cliente</b> — un token válido abre el registro configurado. Ninguna de las tres está escondida en una nota al pie: pertenecen al análisis de riesgos.</p>
+    </div>
+  </section>
+
+  <section class="tight">
+    <div class="sec-head"><div class="kicker">Responsabilidades</div><h2>Quién hace qué, por escrito.</h2><p>Esta sección impide que una responsabilidad se dé por supuesta.</p></div>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Asunto</th><th>NeoMundi</th><th>Usted</th><th>Integrador</th></tr></thead>
+        <tbody>
+          <tr><td>Producir la respuesta de IA</td><td>—</td><td><b>responsable</b></td><td>—</td></tr>
+          <tr><td>Aportar un recuento real de tokens</td><td>—</td><td><b>responsable</b></td><td>apoya</td></tr>
+          <tr><td>Colocar el conector, correlacionar</td><td>—</td><td>compartido</td><td><b>responsable</b></td></tr>
+          <tr><td>Medir, publicar los estados y la procedencia</td><td><b>responsable</b></td><td>—</td><td>—</td></tr>
+          <tr><td>Firmar y hacer comprobables los registros</td><td><b>responsable</b></td><td>—</td><td>—</td></tr>
+          <tr><td><b>Interpretar una señal</b></td><td>nunca</td><td><b>responsable</b></td><td>asesora</td></tr>
+          <tr><td><b>Fijar un umbral</b></td><td>nunca — el SDK no incorpora ninguno, por diseño</td><td><b>responsable</b></td><td>asesora</td></tr>
+          <tr><td><b>Decidir, bloquear, actuar</b></td><td>nunca</td><td><b>responsable</b></td><td>—</td></tr>
+          <tr><td>Revisión jurídica y conformidad</td><td>nunca — ni certificación, ni evaluación de conformidad, ni dictamen jurídico</td><td><b>responsable</b></td><td>—</td></tr>
+          <tr><td>Conservar la prueba en el tiempo</td><td>compartido — no hay purga establecida, copias de seguridad en ventana corta</td><td>compartido</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="tight">
+    <div class="sec-head"><div class="kicker">Del piloto a producción</div><h2>Seis pasos. Una puerta franqueada no franquea ninguna otra.</h2><p>Esta sección define lo que atestigua realmente cada paso, en lugar de lo que parece hecho.</p></div>
+    <pre class="mermaid" style="margin-bottom:var(--s7)">
+flowchart LR
+  P0["P0 · encuadrar<br/>lo que se quiere establecer"] --> P1["P1 · primera medición<br/>una observación releída"]
+  P1 --> P2["P2 · conectar<br/>el conector real"]
+  P2 --> P3["P3 · hacer comprobar<br/>por un tercero, sin clave"]
+  P3 --> P4["P4 · acotar<br/>límites y lagunas nombradas"]
+  P4 --> P5["P5 · decidir<br/>seguir · ajustar · parar"]
+    </pre>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Paso</th><th>Lo que lo atestigua realmente</th></tr></thead>
+        <tbody>
+          <tr><td>P0 · encuadrar</td><td>una pregunta medible por escrito, junto con lo que <b>no</b> establecerá</td></tr>
+          <tr><td>P1 · primera medición</td><td>un identificador de petición releído desde la ruta de observación, y el indicador de registro</td></tr>
+          <tr><td>P2 · conectar</td><td>una ejecución real a través del conector, con su prueba fechada — esa es la definición del nivel de ejecución real</td></tr>
+          <tr><td>P3 · hacer comprobar</td><td>una verificación que tiene éxito <b>sin cuenta y sin clave</b></td></tr>
+          <tr><td>P4 · acotar</td><td>las lagunas <b>nombradas</b>, no rellenadas — incluidas las señales no medidas y su motivo</td></tr>
+          <tr><td>P5 · decidir</td><td>una decisión humana, fechada</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">Cinco hitos son distintos y nunca deben confundirse: un correo, una pull request fusionada, un test local, un despliegue y un resultado independiente. Confundirlos es lo que una vez hizo que una corrección fusionada pareciera desplegada.</p>
+    <div class="note">
+      <p><b>Lo que no está decidido, y que esta página no inventa.</b> La oferta piloto de entrada, el modelo de precios, la duración y los entregables contractuales, un marco formal de decisión, el acuerdo de tratamiento de datos, la reversibilidad al final del contrato y la propiedad de los entregables del piloto. Son casillas vacías asumidas en nuestra propia rejilla de madurez empresarial, no olvidos, y se fijan con usted — nunca aquí.</p>
+    </div>
+  </section>
+
+  <section class="tight">
+    <div class="sec-head"><div class="kicker">Restricciones</div><h2>Lo que debe constar en una propuesta, y nunca ocultarse.</h2><p>Esta sección enumera las lagunas que deben sobrevivir en cualquier documento comercial.</p></div>
+    <ul>
+      <li>El vínculo entre una observación y su archivo de prueba es <b>convencional</b>, no atestiguado.</li>
+      <li>La ventana de certificados de nivel superior está <b>compartida entre cuentas</b>.</li>
+      <li>El canal de alucinación recupera alrededor de la mitad de los casos reales — una de cada dos pasa sin señalarse.</li>
+      <li>El nivel «verificable por un tercero» está <b>vacío en las 34 topologías</b>.</li>
+      <li>Las proyecciones públicas de capacidades y topologías van <b>por detrás</b> de la versión de medición servida.</li>
+      <li><b>Ningún requisito está hoy respaldado por una medición</b> en los dos referenciales en servicio, y ninguno ha tenido revisión jurídica.</li>
+      <li>Hay trece adaptadores de proveedores escritos; <b>dos operadores han sido realmente llamados</b>, y el planificador de campañas está ausente por construcción.</li>
+      <li><b>No se publica ninguna cifra de carga ni de rendimiento</b>, y no inventamos ninguna.</li>
+      <li>El sellado de tiempo es <b>parcial</b>: el vínculo huella-prueba se comprueba, la validación temporal está delegada, y no se reivindica ningún sellado cualificado.</li>
+    </ul>
+    <div class="note">
+      <p><b>Y la distinción que decide una venta técnica.</b> <i>Verificable por un tercero</i> no es <i>verificado por un tercero</i>. El verificador es público y su auditor puede ejecutarlo él mismo — esa parte es real, y lleva la única réplica externa de toda la cadena: ocho controles de ocho, cero discrepancias, fechada y nombrada en el repositorio público. Pero un informe producido por la pasarela lo produce el mismo operador que el motor que invoca, y lo decimos. Decirlo aumenta la credibilidad; omitirlo es la forma más rápida de perder a un comprador técnico.</p>
+    </div>
+  </section>
+
+  <section class="tight">
+    <details><summary class="lbl" style="cursor:pointer">De dónde viene esta página</summary>
+      <p class="small" style="margin-top:12px">Esta página es la versión pública controlada de un documento maestro privado, <code>ARCH-SOLUTION-20261226</code>, conservado en el repositorio de arquitectura técnica de NeoMundi. El documento privado es el maestro; esta página es su derivación. Nada de lo aquí expuesto crea un compromiso contractual, de precios o de nivel de servicio: son decisiones humanas, tomadas con usted. Las cifras se leyeron el 26 de diciembre de 2026.</p>
+      <div class="depth-links"><a href="../architecture-functional/index.es.html">Arquitectura funcional</a><a href="../architecture-technical/index.es.html">Arquitectura técnica</a><a href="index.es.html">Arquitectura de solución</a><a href="../integrate/index.es.html">Etapas de integración</a><a href="../topologies/index.es.html">Arquitecturas probadas</a></div>
+    </details>
+    <div class="cta-row"><a class="btn primary" href="https://neomundi.io/es/contacto/?demande=preuve-audit">Hablar de un piloto →</a><a class="btn ghost" href="../quickstart/index.es.html">Lanzar una primera medición →</a></div>
+  </section>
+
+</div>
+</main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="hr"></div>
+    <p><a href="../architecture-technical/index.es.html">← Arquitectura técnica</a> · <a href="../integrate/index.es.html">Etapas de integración →</a></p>
+    <p class="small"><a href="https://neomundi.io/es/">neomundi.io</a></p>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: "neutral" });</script>
+<script>window.NEOMUNDI_LANG = "es";</script>
+<script src="../assets/site.js"></script>
+<script src="../assets/i18n.js"></script>
+<script>
+initLanguageBanner({en: "index.html", fr: "index.fr.html", es: "index.es.html"});
+document.getElementById("lang-en-link").onclick=function(){try{localStorage.setItem("neomundi-lang","en");}catch(e){}};
+document.getElementById("lang-fr-link").onclick=function(){try{localStorage.setItem("neomundi-lang","fr");}catch(e){}};
+</script>
+</body>
+</html>
