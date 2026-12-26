@@ -3,14 +3,26 @@
 **Live:** <https://dossier.neomundi.io/>
 **Source:** `docs/` on `main`. GitHub Pages serves `/docs` from `main`.
 
-The home page, three introductions (`evaluate/`, `integrate/`, `security/`)
-and nine reference chapters
+The home page, three introductions (`evaluate/`, `integrate/`, `security/`),
+nine reference chapters
 (`overview/`, `topologies/`, `capability-matrix/`, `evidence-coverage/`,
 `evidence-packs/`, `verify/`, `measure-runtime/`, `connectors/`,
-`quickstart/`) are available in English, French and Spanish. Each language
-has one example in `evidence-packs/`. External links use the stable
+`quickstart/`) and three architecture chapters
+(`architecture-functional/`, `architecture-technical/`,
+`architecture-solution/`) are available in English, French and Spanish. Each
+language has one example in `evidence-packs/`. External links use the stable
 `#downloads` anchor. Keep the two legacy redirects in `demo/` and the
 original files in `demo/artifacts/` and `demo/data/` at their current URLs.
+
+🔴 **The three architecture chapters are derivations, not sources.** Their
+master documents are private, in `neomundi-technical-architecture`:
+`architecture/ARCHITECTURE_FONCTIONNELLE_REFERENCE_<date>.md`,
+`…_TECHNIQUE_…`, `…_SOLUTION_…`, carrying the identifiers
+`ARCH-FONCTIONNELLE-`, `ARCH-TECHNIQUE-` and `ARCH-SOLUTION-`. On a
+significant architecture change, **update the master first**, then the three
+languages of the matching chapter — never the reverse, and never only one
+language. Each page names its master in its own *Where this page comes from*
+section, so the correspondence stays readable from the page itself.
 
 ---
 

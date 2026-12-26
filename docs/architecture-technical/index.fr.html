@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Architecture technique · Dossier entreprise — NeoMundi</title>
+<meta name="description" content="Comment NeoMundi fonctionne réellement : composants, contrats d'interface servis, flux de données, stockage et traçabilité, intégrité des preuves, observabilité, et les limites techniques que nous énonçons plutôt que de les masquer.">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32.png">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+
+<!-- dossier-nav -->
+<a class="skip" href="#content">Accéder au contenu</a>
+<header>
+  <div class="frame bar">
+    <a class="brand" href="https://neomundi.io/fr/"><img src="../assets/favicon.svg" width="40" height="40" alt="">NeoMundi</a>
+    <a class="dossier-title" href="../index.fr.html">Dossier entreprise</a>
+    <a class="contact" href="https://neomundi.io/fr/contact/?demande=preuve-audit">Discuter d’un pilote ↗</a>
+    <nav class="bar-lang" aria-label="Langue"><a id="lang-fr-link" href="index.fr.html" lang="fr" hreflang="fr" aria-current="true">FR</a> <a id="lang-en-link" href="index.html" lang="en" hreflang="en">EN</a> <a id="lang-es-link" href="index.es.html" lang="es" hreflang="es">ES</a></nav>
+  </div>
+</header>
+<nav class="frame crumb" aria-label="Fil d’Ariane"><a href="https://neomundi.io/fr/">NeoMundi</a> <span aria-hidden="true">›</span> <a href="../index.fr.html">Dossier entreprise</a> <span aria-hidden="true">›</span> <span aria-current="page">Architecture technique</span></nav>
+<div class="frame layout">
+  <aside>
+    <button type="button" class="menu-toggle" hidden aria-controls="contents" aria-expanded="false">Sommaire</button>
+    <nav id="contents" aria-label="Sommaire">
+      <p class="nav-label">Sommaire</p>
+      <a href="../index.fr.html">Présentation</a>
+      <details><summary>Évaluer NeoMundi</summary>
+        <a href="../evaluate/index.fr.html">Critères d’évaluation</a>
+        <a href="../overview/index.fr.html">Fonctionnement</a>
+        <a href="../capability-matrix/index.fr.html">Capacités et limites</a>
+        <a href="../topologies/index.fr.html">Architectures testées</a>
+      </details>
+      <details open><summary>Architecture</summary>
+        <a href="../architecture-functional/index.fr.html">Architecture fonctionnelle</a>
+        <a href="../architecture-technical/index.fr.html" aria-current="page">Architecture technique</a>
+        <a href="../architecture-solution/index.fr.html">Architecture de solution</a>
+      </details>
+      <details><summary>Intégrer NeoMundi</summary>
+        <a href="../integrate/index.fr.html">Étapes d’intégration</a>
+        <a href="../quickstart/index.fr.html">Première mesure</a>
+        <a href="../connectors/index.fr.html">Connecteurs</a>
+        <a href="../measure-runtime/index.fr.html">Mesure en production</a>
+      </details>
+      <details><summary>Sécurité et données</summary>
+        <a href="../security/index.fr.html">Données et cadre juridique</a>
+        <a href="../evidence-coverage/index.fr.html">Couverture réglementaire</a>
+      </details>
+      <p class="nav-label">Pièces et vérification</p>
+      <a href="../evidence-packs/index.fr.html">Exemple EU AI Act</a>
+      <a href="../verify/index.fr.html">Vérifier une preuve</a>
+    </nav>
+  </aside>
+<!-- /dossier-nav -->
+<main id="content" tabindex="-1">
+<div class="wrap">
+
+  <div class="hero compact">
+    <h1 class="sm">Comment cela fonctionne réellement — <u>composants, contrats, limites</u></h1>
+    <p class="lede">
+      La chaîne de mesure telle qu'elle est construite aujourd'hui : quels composants existent, quels contrats d'interface sont réellement servis, comment les données circulent et sont conservées, ce que les signatures garantissent, et où se situe la dette connue. Les chiffres de cette page ont été lus le 26 décembre 2026.
+    </p>
+    <details class="reader"><summary>Guide de lecture</summary>
+      <!-- READER_GUIDE_START --><div class="reader-guide" aria-label="Ce que vous allez trouver"><div><span>Ce que vous allez découvrir</span><p>Les composants et leurs responsabilités, les contrats servis, le modèle de stockage, et la dette technique énoncée.</p></div><div><span>Pourquoi c'est important</span><p>Une revue d'architecture a besoin de la forme réelle, y compris de ce qui est incomplet.</p></div><div><span>Pour qui</span><p>CTO, architectes SI et sécurité, intégrateurs, auditeurs techniques.</p></div><div><span>Durée</span><p>45 minutes.</p></div></div><!-- READER_GUIDE_END -->
+    </details>
+  </div>
+
+  <div class="note">
+    <p><b>Trois règles de lecture que cette page s'applique à elle-même.</b> Aucune révision déployée n'est affirmée nulle part — la seule autorité sur ce qui tourne est l'étiquette de l'image du conteneur en service, et une chaîne de version dans une sonde de santé n'est pas un commit. Un nom de test établit qu'une propriété est surveillée, pas qu'elle est verte. Et <i>servi</i> n'est pas <i>publié</i>.</p>
+  </div>
+
+  <section class="tight">
+    <div class="sec-head"><div class="kicker">Forme générale</div><h2>La mesure est à côté du chemin d'inférence, jamais dedans.</h2><p>Cette section situe chaque composant avant tout détail.</p></div>
+    <pre class="mermaid" style="margin-bottom:var(--s7)">
+flowchart TB
+  subgraph CLI["Votre côté — l'autorité d'exécution y reste"]
+    INS["SDK · 20 connecteurs · outil MCP · REST direct"]
+  end
+  subgraph PLT["Plateforme de mesure hébergée"]
+    GOV["service de mesure<br/>signaux, exports, signature"]
+    POR["service portail<br/>comptes, clés, quotas, facturation"]
+    DB["stockage relationnel<br/>journal + schéma métier"]
+    CA["cache et limitation de débit"]
+    EV["évaluateurs colocalisés<br/>juge, embeddings, modération"]
+  end
+  subgraph SURF["Surfaces de lecture"]
+    CT["console opérateur"]
+    PUB["routes sans clé<br/>contrats · clé publique · vérification"]
+  end
+  subgraph OUT["Programmes distincts, dépôts distincts"]
+    STA["station de campagnes<br/>registre append-only chaîné"]
+    EVG["passerelle Evidence<br/>+ vérificateur public hors ligne"]
+    ENG["moteur autonome<br/>profils Local / Sovereign"]
+  end
+  INS -->|"soumet une exécution déjà produite"| GOV
+  GOV --> EV
+  GOV --> DB
+  GOV <--> CA
+  POR --> DB
+  CT --> POR
+  CT --> GOV
+  GOV --> PUB
+  STA --> GOV
+  STA --> EVG
+    </pre>
+    <div class="grid g3">
+      <div class="card">
+        <div class="lbl">Fait 1</div>
+        <h3 class="hd">Aucun index d'API lisible par machine n'est publié</h3>
+        <p class="small">Une requête vers l'index de schéma habituel rend 404 en production, vérifié le 26 décembre 2026. Les deux documents servis par la route des contrats sont toute la description publiée du fil.</p>
+      </div>
+      <div class="card">
+        <div class="lbl">Fait 2</div>
+        <h3 class="hd">La branche par défaut n'est pas la lignée de production</h3>
+        <p class="small">Les correctifs partent en branches candidates bâties sur la révision de production. C'est la conséquence délibérée d'un incident réel, pas un accident de procédé.</p>
+      </div>
+      <div class="card">
+        <div class="lbl">Fait 3</div>
+        <h3 class="hd">Le moteur autonome n'a aucun chemin de déploiement vers la plateforme hébergée</h3>
+        <p class="small">Son propre dépôt l'énonce, et c'est intentionnel : ce moteur n'a, à ce stade, aucun effet sur la production.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="tight">
+    <div class="sec-head"><div class="kicker">Composants</div><h2>Ce dont chaque partie répond.</h2><p>Cette section liste les composants et le contrat auquel chacun répond.</p></div>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Composant</th><th>Responsabilité</th><th>État</th></tr></thead>
+        <tbody>
+          <tr><td>Service de mesure</td><td>mesurer, persister, exporter, signer</td><td><span class="pill p-ok">en service</span> deux contrats de fil servis, tous deux vérifiés en 200</td></tr>
+          <tr><td>Service portail</td><td>comptes, clés, quotas, facturation, usages, rapports</td><td><span class="pill p-ok">en service</span> contrat interne</td></tr>
+          <tr><td>Console opérateur</td><td>interface opérateur et client</td><td><span class="pill p-warn">en service, avec une rupture</span> voir plus bas</td></tr>
+          <tr><td>SDK Python</td><td>transport et exposition des mesures — jamais l'interprétation</td><td><span class="pill p-ok">publié</span> REST qualifié contre la version de mesure servie</td></tr>
+          <tr><td>Connecteurs d'écosystème</td><td>capter, structurer, transmettre</td><td><span class="pill p-warn">20 connecteurs</span> 9 distribués en paquets, 11 depuis la source</td></tr>
+          <tr><td>Outil MCP</td><td>accès agent avec validation du contrat de réponse</td><td><span class="pill p-warn">transport validé</span> conformité de contrat non établie</td></tr>
+          <tr><td>Passerelle Evidence</td><td>nomme les deux états que le moteur ne peut pas nommer</td><td><span class="pill p-ok">publique</span></td></tr>
+          <tr><td>Vérificateur public</td><td>intégrité hors ligne, sans clé</td><td><span class="pill p-ok">publié</span></td></tr>
+          <tr><td>Station de campagnes</td><td>campagnes gelées, registre append-only chaîné</td><td><span class="pill p-ok">registre opérationnel</span> couverture fournisseurs expérimentale</td></tr>
+          <tr><td>Moteur autonome</td><td>mesure hors de la plateforme hébergée</td><td><span class="pill p-warn">seuils provisoires</span> aucun artefact de déploiement</td></tr>
+          <tr><td>Registre des capacités</td><td>l'autorité transversale sur ce que l'instrument sait faire</td><td><span class="pill p-ok">en service</span> 41 déclarées, 37 comptées</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">Un connecteur capte, structure et transmet ; le moteur mesure. Un enregistrement local n'est pas une mesure NeoMundi, et aucun paquet distribué n'embarque de moteur de mesure.</p>
+  </section>
+
+  <section class="tight">
+    <div class="sec-head"><div class="kicker">Contrats d'interface</div><h2>Ce qui est servi, et ce qui n'est que publié.</h2><p>Cette section sépare les contrats que le service applique de ceux qui existent seulement.</p></div>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Contrat</th><th>Portée</th><th>Réalité</th></tr></thead>
+        <tbody>
+          <tr><td>Fil REST de mesure</td><td>la charge de mesure après appel</td><td><span class="pill p-ok">servi</span> lisible sans clé</td></tr>
+          <tr><td>Fil en flux</td><td>la charge terminale d'un flux</td><td><span class="pill p-ok">servi</span> lisible sans clé</td></tr>
+          <tr><td>Contrat de preuve v0.1</td><td>l'enregistrement signé</td><td><span class="pill p-ok">en production réelle</span> 18 449 contrats émis, tous signés</td></tr>
+          <tr><td>Contrat de preuve v0.2</td><td>—</td><td><span class="pill p-off">publié, jamais produit</span> zéro sur ces 18 449. Ce n'est pas un format en service</td></tr>
+          <tr><td>Contrat de preuve v0.3</td><td>—</td><td><span class="pill p-warn">annoncé</span> non vérifiable depuis son dépôt</td></tr>
+          <tr><td>Requête et réponse de passerelle</td><td>la frontière de soumission</td><td><span class="pill p-ok">publics</span></td></tr>
+          <tr><td>Contrats du moteur autonome</td><td>mesure locale et jury multi-moteurs</td><td><span class="pill p-warn">distincts</span> délibérément différents du contrat de production</td></tr>
+          <tr><td>Document de sémantique des signaux</td><td>ce qu'un signal a le droit de signifier</td><td><span class="pill p-off">brouillon v0.0</span> son propre texte dit qu'il n'est pas un schéma normatif</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note" style="margin-top:var(--s6)">
+      <p><b>Le contrat de flux expose une limite réelle au lieu de la masquer.</b> Trois énumérations fermées disent que l'unité comptée peut être un fragment de contenu plutôt qu'un jeton, que la portée peut être un compte de fragments plutôt qu'un total fournisseur normalisé, et que la source peut être un repli plutôt que le bloc d'usage du fournisseur. Comparer des volumétries entre ces deux régimes n'est pas comparer la même chose.</p>
+    </div>
+  </section>
+
+  <section class="tight">
+    <div class="sec-head"><div class="kicker">Flux de données</div><h2>Une observation, de bout en bout.</h2><p>Cette section suit la charge à travers mesure, stockage, signature et vérification publique.</p></div>
+    <pre class="mermaid" style="margin-bottom:var(--s7)">
+sequenceDiagram
+  participant App as Votre application
+  participant Gov as Service de mesure
+  participant Ev as Évaluateurs colocalisés
+  participant DB as Journal d'observations
+  participant Pub as Routes sans clé
+  participant Vrf as Vérificateur hors ligne
+  App->>Gov: soumet (comptage réel, latence, textes)
+  Gov->>Ev: contrôles par signal
+  Ev-->>Gov: valeurs + états mesuré / non mesuré
+  Gov->>DB: écriture idempotente (réponse et longueurs seulement)
+  Gov-->>App: identifiant, signaux, indicateurs acquitté et enregistré
+  App->>Gov: relit l'observation
+  Gov-->>App: même observation, indicateur nul en relecture
+  App->>Gov: demande un contrat signé
+  Gov-->>App: empreinte canonique + signature Ed25519 détachée
+  Pub-->>App: vérification publique, sans clé, non facturée
+  App->>Vrf: vérification d'archive hors ligne
+  Vrf-->>Vrf: code de sortie, vérification réellement effectuée
+    </pre>
+    <div class="grid g2">
+      <div class="card">
+        <div class="lbl">Identifiants</div>
+        <p class="small">L'identifiant de requête porté <b>dans le corps de la réponse</b> est la colonne vertébrale de la corrélation. L'identifiant d'audit est déterministe, de sorte qu'un certificat vérifie toujours vers son observation. Votre propre identifiant de corrélation vit uniquement de votre côté. L'en-tête HTTP identifie la requête, pas l'observation — et un champ de trace dérivé n'est pas unique et ne doit jamais servir de clé de corrélation.</p>
+      </div>
+      <div class="card">
+        <div class="lbl">Écriture idempotente</div>
+        <p class="small">Le journal distingue explicitement trois issues : insérée, déjà présente, et <b>déjà présente mais divergente</b>. Distinguer la troisième est ce qui empêche une divergence silencieuse de passer pour un succès.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="tight">
+    <div class="sec-head"><div class="kicker">Stockage</div><h2>Ce qui est conservé, dit précisément.</h2><p>Cette section est écrite pour une revue de protection des données.</p></div>
+    <ul>
+      <li><b>L'invite n'est jamais conservée ; des extraits de la réponse le sont, au-dessus du seuil de factualité.</b> Nous n'écrivons jamais qu'aucun contenu client n'est conservé.</li>
+      <li>Les documents de référence fournis pour l'ancrage ne sont <b>jamais persistés</b>.</li>
+      <li>Le journal conserve la réponse de mesure et un contexte d'audit réduit aux longueurs.</li>
+      <li><b>Aucune purge n'est en place</b>, et les sauvegardes tournent sur une fenêtre courte. Un calendrier de suppression commun à toutes les copies n'a pas été vérifié.</li>
+      <li>Deux lignées de preuve sont tenues distinctes et jamais confondues : les exports signés du portail, résolus sans fenêtre ; et les certificats de palier supérieur, résolus sur une fenêtre glissante de lignes récentes.</li>
+    </ul>
+    <div class="note">
+      <p><b>Une dette d'isolation énoncée.</b> La fenêtre glissante qui résout les certificats de palier supérieur est une <b>ressource partagée entre comptes</b> : une campagne lourde sur un compte peut évincer la capacité d'un autre compte à faire vérifier ses certificats. L'empreinte est en outre enregistrée à la <b>première résolution, pas à l'émission</b> — le module lui-même interdit d'affirmer le contraire.</p>
+    </div>
+  </section>
+
+  <section class="tight">
+    <div class="sec-head"><div class="kicker">Intégrité des preuves</div><h2>Ce que la signature garantit, et ce qu'elle ne peut pas.</h2><p>Cette section trace la ligne entre intégrité et vérité.</p></div>
+    <div class="grid g2">
+      <div class="card">
+        <div class="lbl">Garanti</div>
+        <p class="small">Signature Ed25519 sur une empreinte canonique, <b>sans aucun repli « empreinte seule »</b> : si la clé n'est pas configurée, l'appel refuse plutôt que d'émettre un certificat non signé. La clé publique est servie sans clé. La clé est résolue <b>par le magasin de confiance</b>, jamais prise dans la signature elle-même : les clés embarquées dans une signature sont ignorées. Le code refuse tout matériel de clé privée, toute politique inconnue et tout identifiant de clé dupliqué.</p>
+      </div>
+      <div class="card">
+        <div class="lbl">Non garanti</div>
+        <p class="small">La véracité du contenu mesuré. La rotation de clé au-delà d'un identifiant déclaré. La capacité juridique du signataire, qui est <b>déclarée et expérimentale</b>, jamais établie par du code. L'horodatage indépendant : la liaison entre une empreinte et sa preuve d'horodatage est vérifiée, mais la validation temporelle est <b>déléguée</b>, et <b>aucun horodatage qualifié n'est revendiqué</b>.</p>
+      </div>
+    </div>
+    <div class="tw" style="margin-top:var(--s6)">
+      <table>
+        <thead><tr><th>État du vérificateur</th><th>Signification</th></tr></thead>
+        <tbody>
+          <tr><td><span class="pill p-ok">PASS</span></td><td>le contrôle a tourné et a réussi</td></tr>
+          <tr><td><span class="pill p-off">FAIL</span></td><td>le contrôle a tourné et a échoué</td></tr>
+          <tr><td><span class="pill p-warn">NOT TESTED</span></td><td>la question n'a pas été répondue — ni un succès, ni un échec</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">Les verdicts agrégés sont accepté, rejeté ou incomplet. Le niveau d'attestation n'est dérivé que si <b>les cinq piliers</b> passent ; sinon il est absent, jamais dégradé en quelque chose qui se lirait comme un succès partiel. Quatre contrôles rendent toujours <i>non testé</i> par construction : la capacité juridique du signataire, la véracité de l'événement attesté, l'horodatage indépendant et l'ancrage par un tiers. Le chaînage du registre est également hors de portée du vérificateur d'archive — le recalculer ferait du producteur de l'archive sa propre référence.</p>
+    <div class="note">
+      <p><b>Trois phrases que nous n'écrivons pas, parce que les dépôts les interdisent.</b> « Deux implémentations indépendantes » — la seconde réutilise six modules de la première par chemin direct. « La station signe » — une empreinte n'est pas une signature. « Un dossier de preuves est signé » — l'indicateur de signature est une constante de schéma fixée à faux, parce qu'une attestation détachée s'engage sur l'empreinte de l'archive, et la déclarer vraie changerait les octets après signature.</p>
+      <p>Une réplication externe existe bien, datée et nommée dans le dépôt public : huit contrôles sur huit reproduits, corpus figé intact à 172 sur 172, tous les codes de sortie contractuels reproduits, zéro désaccord — dans le périmètre qu'elle énonce. La spécification du protocole est elle-même une version candidate, avec quatre questions normatives ouvertes, mesurées comme divergentes entre les deux vérificateurs et classées ambiguës plutôt que masquées.</p>
+    </div>
+  </section>
+
+  <section class="tight">
+    <div class="sec-head"><div class="kicker">Déploiement</div><h2>Les topologies, à leur niveau réel.</h2><p>C'est la section la plus souvent surévaluée. Elle est écrite sans arrondi.</p></div>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Topologie</th><th>Ce qui existe</th><th>Disponibilité</th></tr></thead>
+        <tbody>
+          <tr><td>Plateforme de mesure hébergée</td><td>la chaîne complète, exploitée par NeoMundi sur une infrastructure de nuage public européenne, avec un hôte de production et un hôte de pré-production</td><td><span class="pill p-ok">en service</span></td></tr>
+          <tr><td>Mesure locale et souveraine</td><td><b>deux profils logiciels</b> du moteur autonome : une liste d'autorisation réseau et une dorsale de stockage locale</td><td><span class="pill p-warn">code écrit et testé, aucune infrastructure livrable</span></td></tr>
+          <tr><td>Vérification hors ligne par un tiers</td><td>un vérificateur public que l'auditeur exécute lui-même, contre un corpus public figé</td><td><span class="pill p-ok">en service</span></td></tr>
+          <tr><td>Mesure reproduite indépendamment</td><td>—</td><td><span class="pill p-off">n'existe pas</span> ce palier exige un tiers et il est refusé par construction</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note" style="margin-top:var(--s6)">
+      <p><b>Ce que « souverain » et « local » veulent dire aujourd'hui, exactement.</b> Ce sont des <b>profils de code préréglés</b>, pas un produit installable. Le profil souverain ne prend aucun argument : liste d'autorisation vide, cloisonné par construction, pas même l'hôte local ajouté. La politique est appliquée à l'échelle du processus, avant toute résolution de transport, et elle est couverte par des tests dédiés. Mais il n'existe <b>aucune image de conteneur, aucun fichier de composition, aucun graphique de déploiement et aucun script d'installation serveur</b> — une recherche exhaustive ne rend rien. Le cloisonnement est donc une <b>garantie logicielle</b>, jamais une garantie d'infrastructure, et un déploiement souverain se présente comme un travail d'intégration à mener, écrit au futur et sans date.</p>
+    </div>
+    <p class="small">Discipline de construction et de livraison : les images portent un manifeste de construction signé avec empreinte par fichier et nomenclature logicielle, une porte bloquante a été ajoutée après qu'un audit eut constaté qu'aucun test ne gardait la publication d'image, et le déploiement n'accepte que des <b>références d'image immuables</b> — les étiquettes mouvantes sont refusées par un verrou non contournable. La seule autorité sur ce qui tourne est l'étiquette de révision du conteneur en service ; l'étiquette de version porte un nom de branche réutilisé et n'identifie rien. Aucun déploiement sans autorisation humaine explicite sur une révision identifiée : une pull request fusionnée ou une intégration continue verte ne valent jamais autorisation.</p>
+  </section>
+
+  <section class="tight">
+    <div class="sec-head"><div class="kicker">Observabilité</div><h2>Des métriques seulement, et c'est une décision.</h2><p>Cette section explique une restriction délibérée, et l'incident qui l'a motivée.</p></div>
+    <ul>
+      <li><b>Les métriques sont exportées ; les traces ne sont pas collectées et l'auto-instrumentation n'est pas utilisée.</b> Elle capturerait les adresses et les en-têtes porteurs de jeton.</li>
+      <li><b>Aucun identifiant ne sert jamais d'étiquette de métrique</b>, aucun texte n'est enregistré, et la télémétrie n'est jamais fatale.</li>
+      <li>L'alerting tourne avec des règles nommées couvrant un signal factuel non mesuré, un juge servi par un repli, un évaluateur muet, et un signal qui a disparu.</li>
+      <li>La route de santé rend toujours 200, même avec un évaluateur mort — l'état dégradé est dans le corps. C'est un choix assumé : un refus ferait boucler la sonde du conteneur. Le cache de disponibilité est lu, jamais sondé à la demande, après qu'une sonde synchrone eut mesuré plusieurs minutes de blocage sur un hôte non résolvable.</li>
+    </ul>
+    <div class="note">
+      <p><b>L'incident fondateur, qui explique toute la conception.</b> Un juge de factualité a été injoignable environ deux mois sans que rien ne déclenche d'alerte, et l'absence de mesure était publiée comme zéro — donc lue comme « pas d'hallucination ». C'est l'origine directe de la publication d'une valeur nulle plutôt que d'un repli, et de tout le dispositif de métriques. C'est aussi pourquoi ce dossier insiste : un signal non mesuré n'est jamais un nombre.</p>
+    </div>
+  </section>
+
+  <section class="tight">
+    <div class="sec-head"><div class="kicker">Limites et dette</div><h2>Énoncées, datées, ouvertes.</h2><p>Cette section liste ce qui est incomplet. Rien n'y est clos par cette page.</p></div>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Limite connue</th><th>Gravité</th></tr></thead>
+        <tbody>
+          <tr><td>Un agrégat a été publié à son maximum alors qu'aucun contrôle n'avait tourné — l'invariant est contractuel, son application a failli une fois</td><td><span class="pill p-off">haute</span></td></tr>
+          <tr><td>Observation et archive de preuve sont liées <b>par convention</b>, non attestées</td><td><span class="pill p-off">haute</span></td></tr>
+          <tr><td>La fenêtre des certificats de palier supérieur est <b>partagée entre comptes</b></td><td><span class="pill p-off">haute</span></td></tr>
+          <tr><td>Deux domaines d'authentification, donc <b>aucun écran de détail par observation</b> et un tableau de bord vide tant qu'une clé n'est pas fournie</td><td><span class="pill p-off">haute</span></td></tr>
+          <tr><td>Le canal hallucination rappelle environ la moitié des cas réels — une vraie hallucination sur deux passe sans être signalée</td><td><span class="pill p-off">haute</span></td></tr>
+          <tr><td>Aucune exigence n'est à ce jour étayée par une mesure sur les deux référentiels en service, et aucune n'a été relue juridiquement</td><td><span class="pill p-off">haute</span></td></tr>
+          <tr><td>Le serveur MCP n'a ni identité, ni séparation entre utilisateurs, ni limitation de débit ; l'interface de lecture de la station n'a aucune isolation par client</td><td><span class="pill p-off">haute</span></td></tr>
+          <tr><td>Les projections publiques de capacités et de topologies sont en retard sur la version de mesure servie</td><td><span class="pill p-off">haute</span></td></tr>
+          <tr><td>Environ la moitié des tests du moteur autonome peuvent être ignorés en silence si un chemin externe manque</td><td><span class="pill p-off">haute</span></td></tr>
+          <tr><td>Treize adaptateurs de fournisseurs sont écrits ; deux opérateurs ont réellement été appelés. Le planificateur de campagnes est absent par construction</td><td><span class="pill p-warn">moyenne</span></td></tr>
+          <tr><td>Aucune purge n'est en place ; la rétention disque est un script de constat seul et la décision n'a pas été prise</td><td><span class="pill p-warn">moyenne</span></td></tr>
+          <tr><td>Le document de sémantique des signaux est resté un brouillon depuis août 2026</td><td><span class="pill p-warn">moyenne</span></td></tr>
+          <tr><td>Aucun chiffre de charge ni de performance n'est publié, et aucun n'est inventé ici</td><td><span class="pill p-warn">moyenne</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">Un constat confirmé reste ouvert tant qu'il n'est pas corrigé : la preuve d'un défaut n'est pas la preuve de sa réparation. Ces entrées renvoient à un registre privé ; elles ne valent pas clôture.</p>
+  </section>
+
+  <section class="tight">
+    <details><summary class="lbl" style="cursor:pointer">D'où vient cette page</summary>
+      <p class="small" style="margin-top:12px">Cette page est la déclinaison publique contrôlée d'un document maître privé, <code>ARCH-TECHNIQUE-20261226</code>, conservé dans le dépôt d'architecture technique de NeoMundi. Le document privé est le maître ; cette page en est la déclinaison, et elle omet par conception les chemins internes, les noms d'hôtes et tout détail de sécurité exploitable. Les contrats servis, la clé publique et la sonde de santé ont été lus le 26 décembre 2026 sur des routes sans clé et non facturées.</p>
+      <div class="depth-links"><a href="../architecture-functional/index.fr.html">Architecture fonctionnelle</a><a href="index.fr.html">Architecture technique</a><a href="../architecture-solution/index.fr.html">Architecture de solution</a><a href="../verify/index.fr.html">Commandes de vérification</a><a href="../capability-matrix/index.fr.html">Capacités et limites</a></div>
+    </details>
+    <div class="cta-row"><a class="btn primary" href="https://neomundi.io/fr/contact/?demande=preuve-audit">Discuter d'un pilote →</a><a class="btn ghost" href="../architecture-solution/index.fr.html">Comment cela s'insère dans votre SI →</a></div>
+  </section>
+
+</div>
+</main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="hr"></div>
+    <p><a href="../architecture-functional/index.fr.html">← Architecture fonctionnelle</a> · <a href="../architecture-solution/index.fr.html">Architecture de solution →</a></p>
+    <p class="small"><a href="https://neomundi.io/fr/">neomundi.io</a></p>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: "neutral" });</script>
+<script>window.NEOMUNDI_LANG = "fr";</script>
+<script src="../assets/site.js"></script>
+<script src="../assets/i18n.js"></script>
+<script>
+initLanguageBanner({en: "index.html", fr: "index.fr.html", es: "index.es.html"});
+document.getElementById("lang-en-link").onclick=function(){try{localStorage.setItem("neomundi-lang","en");}catch(e){}};
+document.getElementById("lang-es-link").onclick=function(){try{localStorage.setItem("neomundi-lang","es");}catch(e){}};
+</script>
+</body>
+</html>

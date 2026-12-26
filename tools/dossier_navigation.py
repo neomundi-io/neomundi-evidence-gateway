@@ -15,6 +15,7 @@ HOME = {"fr": "https://neomundi.io/fr/", "en": "https://neomundi.io/", "es": "ht
 CONTACT = {"fr": "contact/", "en": "contact-us/", "es": "contacto/"}
 SECTIONS = (
     ("evaluate", "overview", "capability-matrix", "topologies"),
+    ("architecture-functional", "architecture-technical", "architecture-solution"),
     ("integrate", "quickstart", "connectors", "measure-runtime"),
     ("security", "evidence-coverage"),
 )
@@ -34,6 +35,10 @@ LABELS = {
     "overview": ("Fonctionnement", "How it works", "Cómo funciona"),
     "capability-matrix": ("Capacités et limites", "Capabilities and limits", "Capacidades y límites"),
     "topologies": ("Architectures testées", "Tested architectures", "Arquitecturas probadas"),
+    "group-architecture-functional": ("Architecture", "Architecture", "Arquitectura"),
+    "architecture-functional": ("Architecture fonctionnelle", "Functional architecture", "Arquitectura funcional"),
+    "architecture-technical": ("Architecture technique", "Technical architecture", "Arquitectura técnica"),
+    "architecture-solution": ("Architecture de solution", "Solution architecture", "Arquitectura de solución"),
     "group-integrate": ("Intégrer NeoMundi", "Integrate NeoMundi", "Integrar NeoMundi"),
     "integrate": ("Étapes d’intégration", "Integration steps", "Etapas de integración"),
     "quickstart": ("Première mesure", "First measurement", "Primera medición"),

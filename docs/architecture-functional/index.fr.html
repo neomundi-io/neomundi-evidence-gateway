@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Architecture fonctionnelle · Dossier entreprise — NeoMundi</title>
+<meta name="description" content="Ce que fait NeoMundi, fonction par fonction : acteurs et responsabilités, entrées et sorties, chaînes de bout en bout, et la limite que porte chaque fonction.">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32.png">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+
+<!-- dossier-nav -->
+<a class="skip" href="#content">Accéder au contenu</a>
+<header>
+  <div class="frame bar">
+    <a class="brand" href="https://neomundi.io/fr/"><img src="../assets/favicon.svg" width="40" height="40" alt="">NeoMundi</a>
+    <a class="dossier-title" href="../index.fr.html">Dossier entreprise</a>
+    <a class="contact" href="https://neomundi.io/fr/contact/?demande=preuve-audit">Discuter d’un pilote ↗</a>
+    <nav class="bar-lang" aria-label="Langue"><a id="lang-fr-link" href="index.fr.html" lang="fr" hreflang="fr" aria-current="true">FR</a> <a id="lang-en-link" href="index.html" lang="en" hreflang="en">EN</a> <a id="lang-es-link" href="index.es.html" lang="es" hreflang="es">ES</a></nav>
+  </div>
+</header>
+<nav class="frame crumb" aria-label="Fil d’Ariane"><a href="https://neomundi.io/fr/">NeoMundi</a> <span aria-hidden="true">›</span> <a href="../index.fr.html">Dossier entreprise</a> <span aria-hidden="true">›</span> <span aria-current="page">Architecture fonctionnelle</span></nav>
+<div class="frame layout">
+  <aside>
+    <button type="button" class="menu-toggle" hidden aria-controls="contents" aria-expanded="false">Sommaire</button>
+    <nav id="contents" aria-label="Sommaire">
+      <p class="nav-label">Sommaire</p>
+      <a href="../index.fr.html">Présentation</a>
+      <details><summary>Évaluer NeoMundi</summary>
+        <a href="../evaluate/index.fr.html">Critères d’évaluation</a>
+        <a href="../overview/index.fr.html">Fonctionnement</a>
+        <a href="../capability-matrix/index.fr.html">Capacités et limites</a>
+        <a href="../topologies/index.fr.html">Architectures testées</a>
+      </details>
+      <details open><summary>Architecture</summary>
+        <a href="../architecture-functional/index.fr.html" aria-current="page">Architecture fonctionnelle</a>
+        <a href="../architecture-technical/index.fr.html">Architecture technique</a>
+        <a href="../architecture-solution/index.fr.html">Architecture de solution</a>
+      </details>
+      <details><summary>Intégrer NeoMundi</summary>
+        <a href="../integrate/index.fr.html">Étapes d’intégration</a>
+        <a href="../quickstart/index.fr.html">Première mesure</a>
+        <a href="../connectors/index.fr.html">Connecteurs</a>
+        <a href="../measure-runtime/index.fr.html">Mesure en production</a>
+      </details>
+      <details><summary>Sécurité et données</summary>
+        <a href="../security/index.fr.html">Données et cadre juridique</a>
+        <a href="../evidence-coverage/index.fr.html">Couverture réglementaire</a>
+      </details>
+      <p class="nav-label">Pièces et vérification</p>
+      <a href="../evidence-packs/index.fr.html">Exemple EU AI Act</a>
+      <a href="../verify/index.fr.html">Vérifier une preuve</a>
+    </nav>
+  </aside>
+<!-- /dossier-nav -->
+<main id="content" tabindex="-1">
+<div class="wrap">
+
+  <div class="hero compact">
+    <h1 class="sm">Ce que fait NeoMundi — <u>fonction par fonction</u></h1>
+    <p class="lede">
+      NeoMundi observe des exécutions d'IA déjà produites et en restitue des mesures datées et traçables, qu'un tiers peut contrôler sans compte et sans clé. Cette page décrit ce que fait l'instrument, indépendamment de la façon dont il est construit.
+    </p>
+    <details class="reader"><summary>Guide de lecture</summary>
+      <!-- READER_GUIDE_START --><div class="reader-guide" aria-label="Ce que vous allez trouver"><div><span>Ce que vous allez découvrir</span><p>Les cinq familles de fonctions, qui porte quoi, et la limite que chaque fonction porte avec elle.</p></div><div><span>Pourquoi c'est important</span><p>Cela fixe le périmètre avant toute discussion technique ou contractuelle.</p></div><div><span>Pour qui</span><p>DSI, CTO, architectes SI, responsables métiers, auditeurs.</p></div><div><span>Durée</span><p>20 minutes.</p></div></div><!-- READER_GUIDE_END -->
+    </details>
+  </div>
+
+  <div class="note">
+    <p><b>Les marques de statut se lisent au pied de la lettre.</b> <span class="pill p-ok">disponible</span> peut se dire au présent. <span class="pill p-warn">borné</span> n'apparaît jamais dans une phrase au présent sans sa borne. <span class="pill p-off">non disponible</span> est refusé ou non établi, et ne se vend pas. Ces marques viennent du registre des capacités, pas de cette page.</p>
+  </div>
+
+  <section class="tight">
+    <div class="sec-head"><div class="kicker">Périmètre</div><h2>Quatre verbes, et la borne de chacun.</h2><p>Cette section énonce la promesse et, dans le même mouvement, ce qu'elle n'autorise pas à dire.</p></div>
+    <div class="grid g2">
+      <div class="card">
+        <div class="lbl">Ce que fait NeoMundi</div>
+        <h3 class="hd">Connecter · tracer · mesurer · vérifier</h3>
+        <p class="small">Il observe une exécution que votre système a déjà produite, publie chaque signal avec son état et sa provenance, et rend l'enregistrement contrôlable par quelqu'un qui ne fait confiance à personne.</p>
+      </div>
+      <div class="card">
+        <div class="lbl">Ce qu'il ne fait pas</div>
+        <h3 class="hd">Il ne décide jamais à votre place</h3>
+        <p class="small">Aucune autorisation d'exécution n'est accordée ni révoquée. Aucun flux n'est bloqué, réacheminé ni modifié. Le moteur de politique, les seuils et la décision restent chez vous.</p>
+      </div>
+    </div>
+    <div class="tw" style="margin-top:var(--s6)">
+      <table>
+        <thead><tr><th>NeoMundi ne…</th><th>Pourquoi ce refus est structurel</th></tr></thead>
+        <tbody>
+          <tr><td>…ne dit jamais qu'une réponse d'IA était vraie</td><td>Une mesure vérifiée est une mesure dont on sait qu'elle n'a pas été altérée. La vérité est une autre question, et aucune signature n'y répond.</td></tr>
+          <tr><td>…n'autorise ni ne révoque une exécution</td><td>Le contrat d'interopérabilité porte un champ qui vaut toujours <code>false</code> pour cela. La frontière est contractuelle, pas rédactionnelle.</td></tr>
+          <tr><td>…ne remplace pas votre moteur de politique</td><td>NeoMundi mesure. Votre infrastructure vérifie, interprète et décide.</td></tr>
+          <tr><td>…ne prononce aucune conformité réglementaire</td><td>Il n'existe aucun niveau <code>compliant</code> dans toute la chaîne. Une correspondance documente une contribution, jamais un verdict.</td></tr>
+          <tr><td>…n'offre aucune route de trace seule</td><td>Clore une trace est une mesure facturée. Il n'existe pas de chemin d'observation gratuit.</td></tr>
+          <tr><td>…ne fournit ni seuil, ni alerting, ni moteur de SLA, ni détection de dérive</td><td>La matière première existe ; le produit, non. C'est écrit comme indisponible, pas comme à venir.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="tight">
+    <div class="sec-head"><div class="kicker">Acteurs</div><h2>Qui porte quoi.</h2><p>Cette section situe chaque acteur, pour qu'aucune responsabilité ne soit supposée par défaut.</p></div>
+    <pre class="mermaid" style="margin-bottom:var(--s7)">
+flowchart TB
+  subgraph CLIENT["Votre organisation — garde l'autorité d'exécution"]
+    C1["application d'IA<br/>produit la réponse"]
+    C2["équipe d'intégration<br/>instrumente l'appel"]
+    C3["équipe de décision<br/>interprète, décide, agit"]
+  end
+  subgraph NEO["NeoMundi — mesure et atteste, jamais ne décide"]
+    N1["mesure<br/>signaux + provenance"]
+    N2["assemblage de dossier<br/>chaque lacune nommée"]
+    N3["surface sans clé<br/>vérification publique"]
+  end
+  T1["auditeur, partenaire, régulateur<br/>contrôle sans compte ni clé"]
+  C1 --> C2 -->|"soumet une exécution déjà produite"| N1
+  N1 -->|"signaux + mesuré / non mesuré"| C3
+  N1 --> N2 --> N3 --> T1
+    </pre>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Acteur</th><th>Porte</th><th>Ne porte pas</th></tr></thead>
+        <tbody>
+          <tr><td>Votre application d'IA</td><td>produire la réponse, instrumenter l'appel, fournir un comptage de jetons réel</td><td>la mesure elle-même</td></tr>
+          <tr><td>Votre équipe d'intégration</td><td>poser le connecteur, corréler par l'identifiant de requête</td><td>garantir qu'un signal sera mesuré</td></tr>
+          <tr><td>Votre équipe de décision</td><td>interpréter les signaux, fixer vos propres seuils, décider et agir</td><td>— cela vous revient à vous seul, par conception</td></tr>
+          <tr><td>Mesure NeoMundi</td><td>produire les signaux, publier leur état et leur provenance</td><td>interpréter, juger, bloquer</td></tr>
+          <tr><td>Assemblage de dossier NeoMundi</td><td>relier les mesures à un référentiel versionné, nommer chaque lacune</td><td>prononcer une conformité</td></tr>
+          <tr><td>Surface de vérification</td><td>recalculer une empreinte, vérifier une signature</td><td>établir qu'une réponse était vraie</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="tight">
+    <div class="sec-head"><div class="kicker">Cartographie</div><h2>Cinq familles. Chacune porte son maillon le plus faible.</h2><p>Cette section liste ce que fait l'instrument. Une famille n'est jamais cotée au-dessus de ce qu'elle a de moins établi.</p></div>
+    <div class="steps" style="margin-top:0">
+      <div class="step"><div class="n">01</div><h3>Connecter <span class="pill p-ok">disponible</span></h3><p>Soumettre une exécution déjà produite, sans changer de fournisseur de modèle. SDK Python, 20 connecteurs d'écosystème, un outil MCP, ou REST direct contre un contrat lisible sans clé.</p></div>
+      <div class="step"><div class="n">02</div><h3>Tracer <span class="pill p-warn">borné</span></h3><p>Encadrer votre propre appel au modèle pour relever la latence observable et porter votre clé de corrélation. Clore une trace est une mesure facturée ; votre identifiant de corrélation n'est pas conservé côté serveur.</p></div>
+      <div class="step"><div class="n">03</div><h3>Mesurer <span class="pill p-ok">disponible</span></h3><p>Des signaux comportementaux sur une réponse observée, chacun publié avec son état et sa provenance. Un signal non mesuré n'est jamais publié comme un nombre.</p></div>
+      <div class="step"><div class="n">04</div><h3>Attester <span class="pill p-ok">disponible pour l'émission</span></h3><p>Empreinte canonique et signature Ed25519 détachée, contrôlables par des routes sans clé. Cela établit l'émission et l'intégrité — jamais la véracité de la réponse.</p></div>
+      <div class="step"><div class="n">05</div><h3>Restituer <span class="pill p-warn">borné</span></h3><p>Exports par observation, identifiants d'audit déterministes, contrats signés, campagnes gelées, assemblage de dossier. Ni seuils, ni alerting, ni moteur de SLA, ni mesure de dérive.</p></div>
+    </div>
+  </section>
+
+  <section class="tight">
+    <div class="sec-head"><div class="kicker">Mesure</div><h2>L'invariant qui rend les nombres utilisables.</h2><p>Cette section énonce la règle qui décide de ce qu'un nombre a le droit de signifier.</p></div>
+    <ul>
+      <li><b>Un signal non mesuré n'est jamais publié comme un nombre.</b> Il porte son propre état et sa raison ; un agrégat retenu vaut null, jamais un zéro silencieux.</li>
+      <li><b>Chaque signal porte des empreintes d'évaluateur.</b> C'est la seule façon de savoir si deux observations ont tourné sous la même configuration.</li>
+      <li><b>Deux observations de versions de mesure différentes ne sont pas comparables.</b> C'est une limite déclarée du registre, pas une précaution.</li>
+      <li><b>Le champ de comparaison n'est pas une mesure de dérive.</b> Il compare avec la requête précédente du même compte, quelle que soit la question posée.</li>
+      <li><b>Disponibilité n'est pas justesse.</b> Qu'un évaluateur ait répondu dit qu'il répond, pas qu'il mesure bien. Le second énoncé exige une qualification métrologique.</li>
+    </ul>
+    <div class="note">
+      <p><b>Un défaut connu, énoncé plutôt que masqué.</b> Le contrat exige qu'une absence soit publiée comme une absence. Un cas documenté montre un agrégat publié à son maximum alors qu'aucun contrôle n'avait tourné. L'invariant est contractuel ; son application a déjà failli une fois, et ce constat est ouvert.</p>
+    </div>
+  </section>
+
+  <section class="tight">
+    <div class="sec-head"><div class="kicker">Entrées et sorties</div><h2>Ce qui entre, ce qui revient, ce qui est conservé.</h2><p>C'est la section que vos équipes sécurité et données personnelles liront en premier.</p></div>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Entrée</th><th>Obligatoire</th><th>Ce qui est refusé</th></tr></thead>
+        <tbody>
+          <tr><td>Texte de la réponse observée</td><td>oui</td><td>—</td></tr>
+          <tr><td>Un comptage de jetons réel</td><td>oui</td><td>jamais inventé : un comptage absent reste absent, et la soumission est refusée</td></tr>
+          <tr><td>Latence observable</td><td>depuis votre instrumentation</td><td>—</td></tr>
+          <tr><td>Votre propre identifiant de corrélation</td><td>facultatif</td><td>non conservé côté serveur</td></tr>
+          <tr><td>Documents de référence</td><td>facultatif</td><td>jamais persistés</td></tr>
+          <tr><td>L'invite</td><td>transmise pour la mesure</td><td>jamais conservée</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note" style="margin-top:var(--s6)">
+      <p><b>La phrase exacte sur la conservation, et la seule que nous employons.</b> L'invite n'est jamais conservée ; des extraits de la réponse le sont, au-dessus du seuil de factualité. Nous n'écrivons jamais qu'aucun contenu client n'est conservé — ce serait faux, et cela fausserait une revue de sécurité. Le détail des flux est sur la page <a href="../security/index.fr.html">données et cadre juridique</a>.</p>
+    </div>
+    <div class="grid g2" style="margin-top:var(--s6)">
+      <div class="card">
+        <div class="lbl">Sorties que vous consommez</div>
+        <p class="small">L'identifiant de requête, qui est la colonne vertébrale de la corrélation. Les signaux avec leurs listes mesurés et non mesurés. Les empreintes d'évaluateur. Deux champs distincts séparant acquitté et enregistré. Un identifiant d'audit déterministe. Un contrat signé. Des exports.</p>
+      </div>
+      <div class="card">
+        <div class="lbl">Sorties qu'un tiers consomme</div>
+        <p class="small">Les contrats de fil servis et le schéma de preuve, lisibles sans clé. La clé publique de signature. Une réponse de vérification portant des booléens séparés pour la concordance d'empreinte et la validité de signature — jamais un verdict composite.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="tight">
+    <div class="sec-head"><div class="kicker">De bout en bout</div><h2>Observer, puis faire vérifier.</h2><p>Cette section suit une interaction, de votre application jusqu'à un auditeur externe.</p></div>
+    <pre class="mermaid" style="margin-bottom:var(--s7)">
+sequenceDiagram
+  participant App as Votre application
+  participant Mes as Mesure
+  participant Reg as Journal d'observations
+  participant Pub as Surface sans clé
+  participant Aud as Auditeur externe
+  App->>Mes: soumet une réponse déjà produite
+  Mes->>Mes: signaux, états, provenance
+  Mes->>Reg: enregistre la mesure
+  Mes-->>App: identifiant, signaux, indicateurs d'enregistrement
+  App->>Mes: demande un contrat signé
+  Mes-->>App: empreinte canonique + signature détachée
+  Aud->>Pub: vérifie, sans compte et sans clé
+  Pub-->>Aud: concordance d'empreinte, signature valide, identifiant de clé
+    </pre>
+    <div class="grid g2">
+      <div class="card">
+        <div class="lbl">Campagnes reproductibles</div>
+        <h3 class="hd">Un contrat gelé, un registre append-only</h3>
+        <p class="small">Une campagne est gelée par empreinte et un gel divergent est refusé. Le registre est append-only et chaîné par empreinte : toute retouche à l'intérieur du fichier casse un maillon, et la rupture se propage. Le régime d'exécution vit dans l'identifiant du fournisseur, de sorte qu'observations réelles et rejouées ne peuvent jamais être agrégées en silence.</p>
+        <p class="small"><b>Ce que le chaînage ne prouve pas seul :</b> que le fichier entier n'ait pas été réécrit, ni que sa queue n'ait pas été tronquée. Les deux laissent une chaîne valide, plus courte. Il n'atteste ni l'identité de l'auteur, ni l'heure absolue, et une empreinte n'est pas une signature.</p>
+      </div>
+      <div class="card">
+        <div class="lbl">Dossiers de preuves</div>
+        <h3 class="hd">Le mécanisme fonctionne ; le contenu réglementaire n'est pas établi</h3>
+        <p class="small">L'assemblage est déterministe à l'octet, l'équation de complétude du registre est refusée si elle ne s'équilibre pas, et aucune valeur de signal ne sort sans son état de mesure. Aucun contenu client et aucun texte de raison de juge ne peut entrer dans l'archive — contrôlé sur les octets.</p>
+        <p class="small"><b>Et la part qu'il ne faut pas arrondir :</b> sur les deux référentiels en service, aucune exigence n'est à ce jour étayée par une mesure, et aucune n'a été relue juridiquement. La page <a href="../evidence-coverage/index.fr.html">couverture réglementaire</a> porte les chiffres.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="tight">
+    <div class="sec-head"><div class="kicker">Statut réel</div><h2>Compté seulement quand un témoin résout.</h2><p>Cette section donne les chiffres et la date à laquelle ils ont été lus, parce qu'un chiffre sans date n'est pas un fait.</p></div>
+    <div class="grid g4">
+      <div class="card"><div class="kicker" style="font-size:2rem;letter-spacing:0">41</div><p>capacités déclarées</p></div>
+      <div class="card"><div class="kicker" style="font-size:2rem;letter-spacing:0">37</div><p>comptées, chacune avec un témoin résolvable</p></div>
+      <div class="card"><div class="kicker" style="font-size:2rem;letter-spacing:0">34</div><p>topologies, à leur statut réel</p></div>
+      <div class="card"><div class="kicker" style="font-size:2rem;letter-spacing:0">20</div><p>connecteurs, à leur niveau de preuve réel</p></div>
+    </div>
+    <ul style="margin-top:var(--s6)">
+      <li><b>Trois sortes de témoin, et pas de quatrième.</b> Un contrat servi, un cas de conformité figé, ou un test nommé. Il n'existe pas de sorte <i>document</i> : un document qui affirme une capacité n'en est pas le témoin.</li>
+      <li><b>Un nom de test établit qu'une propriété est surveillée, pas qu'elle est verte.</b> Et <i>servi</i> n'est pas <i>publié</i>.</li>
+      <li><b>Quatre capacités restent déclarées et visibles mais sont exclues du total compté.</b> Aplatir cette distinction serait une régression.</li>
+      <li><b>Aucune intégration n'atteint la reproduction indépendante.</b> Ce palier exige un tiers, et le chargeur le refuse par construction.</li>
+    </ul>
+    <div class="depth-links" style="margin-top:var(--s6)"><a href="../capability-matrix/index.fr.html">Chaque capacité, avec son témoin</a><a href="../topologies/index.fr.html">Architectures testées</a><a href="../connectors/index.fr.html">Connecteurs</a></div>
+  </section>
+
+  <section class="tight">
+    <div class="sec-head"><div class="kicker">Limites</div><h2>Des fonctions qui n'existent pas, écrites au futur.</h2><p>Cette section nomme ce qui est absent, pour que personne ne planifie autour d'une capacité qui n'est pas là.</p></div>
+    <ul>
+      <li>Seuils applicatifs, alerting client, moteur de SLA, mesure de dérive.</li>
+      <li>Reproduction indépendante d'une mesure par un tiers. L'intégrité peut être contestée aujourd'hui ; la mesure elle-même ne peut pas encore être reproduite indépendamment, le moteur de mesure n'étant pas public.</li>
+      <li>Un lien attesté entre une observation et son archive de preuve. Les deux sont corrélés par convention aujourd'hui, et une convention n'est pas une attestation.</li>
+      <li>Un planificateur de campagnes. Un fichier de tâche planifiée versionné ne prouve pas qu'il soit installé sur un hôte.</li>
+      <li>La relecture juridique des correspondances réglementaires, et l'horodatage qualifié. La liaison entre une empreinte et sa preuve est vérifiée ; la validation temporelle est déléguée, et aucun horodatage qualifié n'est revendiqué.</li>
+    </ul>
+    <div class="note">
+      <p><b>Vérifiable par un tiers n'est pas vérifié par un tiers.</b> Le vérificateur est public et un auditeur peut l'exécuter lui-même — c'est cela qui est acquis. Mais un rapport produit par la passerelle l'est par le même opérateur que le moteur qu'elle invoque, et le dépôt l'écrit. Une réplication externe existe, datée et nommée dans le dépôt public : huit contrôles sur huit reproduits, corpus intact, zéro désaccord — dans le périmètre qu'elle énonce, et pas au-delà.</p>
+    </div>
+  </section>
+
+  <section class="tight">
+    <details><summary class="lbl" style="cursor:pointer">D'où vient cette page</summary>
+      <p class="small" style="margin-top:12px">Cette page est la déclinaison publique contrôlée d'un document maître privé, <code>ARCH-FONCTIONNELLE-20261226</code>, conservé dans le dépôt d'architecture technique de NeoMundi. Le document privé est le maître ; cette page en est la déclinaison. Lors d'une évolution significative de l'architecture, le maître est mis à jour d'abord, et les trois langues suivent. Les chiffres ci-dessus ont été lus le 26 décembre 2026 contre le registre et les contrats servis.</p>
+      <div class="depth-links"><a href="index.fr.html">Architecture fonctionnelle</a><a href="../architecture-technical/index.fr.html">Architecture technique</a><a href="../architecture-solution/index.fr.html">Architecture de solution</a></div>
+    </details>
+    <div class="cta-row"><a class="btn primary" href="https://neomundi.io/fr/contact/?demande=preuve-audit">Discuter d'un pilote →</a><a class="btn ghost" href="../architecture-technical/index.fr.html">Le fonctionnement, en détail →</a></div>
+  </section>
+
+</div>
+</main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="hr"></div>
+    <p><a href="../index.fr.html">← Dossier entreprise</a> · <a href="../architecture-technical/index.fr.html">Architecture technique →</a></p>
+    <p class="small"><a href="https://neomundi.io/fr/">neomundi.io</a></p>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: "neutral" });</script>
+<script>window.NEOMUNDI_LANG = "fr";</script>
+<script src="../assets/site.js"></script>
+<script src="../assets/i18n.js"></script>
+<script>
+initLanguageBanner({en: "index.html", fr: "index.fr.html", es: "index.es.html"});
+document.getElementById("lang-en-link").onclick=function(){try{localStorage.setItem("neomundi-lang","en");}catch(e){}};
+document.getElementById("lang-es-link").onclick=function(){try{localStorage.setItem("neomundi-lang","es");}catch(e){}};
+</script>
+</body>
+</html>
