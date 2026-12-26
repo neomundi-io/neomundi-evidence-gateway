@@ -2,11 +2,11 @@
   "library": "neomundi-integrations",
   "generated_by": "tools/build_registry.py",
   "counts": {
-    "active": 10,
+    "active": 20,
     "archived": 0,
-    "evidence_e2_or_better": 9,
-    "published": 8,
-    "quickstart_without_key": 8
+    "evidence_e2_or_better": 14,
+    "published": 9,
+    "quickstart_without_key": 19
   },
   "evidence_levels": {
     "e0": "nothing probative yet",
@@ -24,6 +24,121 @@
   ],
   "integrations": [
     {
+      "slug": "cloudflare-one",
+      "name": "Cloudflare One",
+      "technology": {
+        "name": "Cloudflare One",
+        "homepage": "https://www.cloudflare.com/zero-trust/",
+        "what_it_is": "Cloudflare's Zero Trust network security suite (Gateway, DLP, Access). This connector targets two of Cloudflare's own documented Logpush datasets -- gateway_http and gateway_network -- read directly from Cloudflare's field-reference pages (read 2026-12-25). Not Cloudflare's separate \"AI Gateway\" product (a universal LLM proxy); that product is not named by the backlog this connector comes from and is not audited or built here."
+      },
+      "package": {
+        "name": "cloudflare-one-neomundi",
+        "import_name": "cloudflare_one_neomundi",
+        "version": "0.1.0",
+        "published_on": "none",
+        "pypi_url": "https://pypi.org/project/cloudflare-one-neomundi/"
+      },
+      "maturity": "experimental",
+      "evidence": {
+        "level": "e1",
+        "offline_tests": 55
+      },
+      "compatibility": {
+        "python": [
+          "3.12",
+          "3.13"
+        ],
+        "platforms": [
+          "linux",
+          "macos",
+          "windows"
+        ],
+        "target": {
+          "name": "Cloudflare One (Logpush gateway_http / gateway_network)",
+          "min": "unverified",
+          "max": "unverified",
+          "verified": "field schema per developers.cloudflare.com/logs/reference/log-fields/account/{gateway_http,gateway_network}/, read 2026-12-25 -- not exercised against a real Logpush export this session (see LIMITATIONS.md)"
+        }
+      },
+      "value": {
+        "host_keeps": "Cloudflare One keeps its own detection, policy enforcement, DLP matching, Zero Trust identity enrollment and Logpush delivery pipeline. This connector changes nothing about Cloudflare's own configuration -- it is an external, read-only reader of batch files Cloudflare's own Logpush job already produced.",
+        "neomundi_adds": "A structured, versioned classification of destination domains against a known-AI-service reference list (the same list this catalogue's squid connector uses), qualified against a configurable access policy, with real per-record user attribution (Email/UserID/DeviceID) carried through to the report -- a capability squid's access-log source structurally cannot offer. Explicitly a network discovery/risk signal, never a measurement of an AI interaction (no token count, no model name, no content, no byte volume -- see LIMITATIONS.md #1-#2).",
+        "complements_not_replaces": [
+          "Cloudflare's own Shadow IT dashboard and CASB integrations",
+          "A dedicated CASB/SSE product's own detection and policy enforcement (Microsoft Defender for Cloud Apps, Netskope, Palo Alto AI Access Security -- named alongside Cloudflare One in the backlog this connector comes from, each audited or 'a etudier', none built here)"
+        ],
+        "typical_use": [
+          "A Shadow AI answer with real identity attached -- 'which specific person or device reached which AI service', not just an IP address.",
+          "A policy baseline attributable to a person or device, not just a domain count.",
+          "One documented input to a Shadow AI governance program -- not the program itself, see LIMITATIONS.md for what it does not establish."
+        ]
+      },
+      "entrypoint": {
+        "kind": "external_poller",
+        "symbol": "cloudflare_one_neomundi.scan_file",
+        "snippet": "from cloudflare_one_neomundi import AIdomainClassifier, AccessPolicy, scan_file\nfrom cloudflare_one_neomundi.dedup_store import FileDedupStore\n\nclassifier = AIdomainClassifier.from_default_list()\npolicy = AccessPolicy(allowed_domains=frozenset({\"api.openai.com\"}))\n\nresult = scan_file(\n    \"gateway_http_20261225T0900Z.log.gz\",  # a downloaded Logpush batch\n    dataset=\"http\",\n    classifier=classifier,\n    policy=policy,\n    dedup_store=FileDedupStore(\"cloudflare_one_neomundi_dedup.json\"),\n)\nfor row in result.report.unauthorized:\n    print(row.vendor, row.domain, row.event_count, row.distinct_users)\n"
+      },
+      "refusals": [
+        "A line is not valid JSON, or is missing Datetime/Action/HTTPMethod: collected in ScanResult.unparseable and skipped, never misread as something it is not, never crashes the caller.",
+        "A batch file does not exist at the given path: FileNotFoundError is raised immediately, never a silent empty result.",
+        "A destination domain matches no entry in the reference list: not an event, not an error -- the reference list is declared best-effort, never claimed exhaustive.",
+        "The same RequestID/SessionID is seen twice (a redelivered batch): skipped and counted in duplicates_skipped, never double-counted in the risk report.",
+        "A row cannot be submitted to the NeoMundi measurement API: govern() requires a real token_count this connector never has, and there is no trace-only route -- so no submission is ever attempted, at any evidence level."
+      ],
+      "billing": {
+        "metered": false,
+        "note": "This connector never calls the NeoMundi API and never opens a network socket (asserted by a dedicated test) -- there is no billed call to meter, at any evidence level. Obtaining the Logpush batch files it reads may itself require a paid Cloudflare Zero Trust plan -- see docs/ARCHITECTURE_DECISION.md §2 and LIMITATIONS.md."
+      },
+      "developer_journey": {
+        "qualified_on": "2026-12-25",
+        "connect": {
+          "text": "Cloudflare Gateway's own `gateway_http`/`gateway_network` Logpush datasets, read locally from an exported batch file -- never fetched from R2/S3 by this connector itself.",
+          "text_fr": "Les jeux de données Logpush `gateway_http`/`gateway_network` de Cloudflare Gateway, lus en local depuis un fichier de lot exporté -- jamais récupérés depuis R2/S3 par ce connecteur lui-même.",
+          "qualification": "declared"
+        },
+        "without_key": {
+          "text": "The whole pipeline with no key and no network socket -- 55 offline tests, including a dedicated test that asserts no socket is ever opened.",
+          "text_fr": "Le pipeline entier sans clé et sans ouvrir de connexion réseau -- 55 épreuves hors ligne, dont une qui vérifie directement qu'aucun socket n'est jamais ouvert.",
+          "qualification": "declared"
+        },
+        "you_will_see": {
+          "text": "A `RiskReport` grouping observed AI-domain access by vendor and domain, with real per-record user and device identity (`Email`/`UserID`/`DeviceID`) and authorization status.",
+          "text_fr": "Un `RiskReport` qui regroupe les accès à des domaines IA observés par fournisseur et domaine, avec une véritable identité utilisateur et appareil par enregistrement (`Email`/`UserID`/ `DeviceID`) et un statut d'autorisation.",
+          "qualification": "declared"
+        },
+        "you_will_get": {
+          "text": "A policy baseline with real user attribution -- which AI vendors are reached, by whom, and whether each is authorized -- a genuine advantage over Squid, whose access log carries no identity field at all.",
+          "text_fr": "Une base de politique avec une véritable attribution utilisateur -- quels fournisseurs IA sont atteints, par qui, et si chacun est autorisé -- un avantage réel sur Squid, dont l'access log ne porte aucun champ d'identité.",
+          "qualification": "declared"
+        },
+        "api_unlocks": {
+          "text": "Nothing. Same structural ceiling as Squid: `govern()` requires a real token count, and neither Logpush dataset reports one anywhere in its documented schema.",
+          "text_fr": "Rien. Même plafond structurel que Squid : `govern()` exige un véritable nombre de jetons, qu'aucun des deux jeux de données Logpush ne rapporte dans son schéma documenté.",
+          "qualification": "declared"
+        },
+        "quickstart": {
+          "path": "examples/01_scan_sample_logs.py",
+          "runs_without_key": true,
+          "qualification": "declared"
+        }
+      },
+      "links": {
+        "readme": "README.md",
+        "readme_fr": "README_FR.md",
+        "limitations": "LIMITATIONS.md",
+        "value": "VALUE.md",
+        "architecture_decision": "docs/ARCHITECTURE_DECISION.md",
+        "changelog": "CHANGELOG.md",
+        "notebook": "notebooks/quickstart.ipynb",
+        "examples": "examples/"
+      },
+      "delivered": "2026-12-25",
+      "last_verified": "2026-12-25",
+      "directory": "integrations/cloudflare-one",
+      "archived": false,
+      "install": "pip install 'git+https://github.com/neomundi-io/neomundi-integrations.git#subdirectory=integrations/cloudflare-one'"
+    },
+    {
       "slug": "crewai",
       "name": "CrewAI",
       "technology": {
@@ -40,13 +155,13 @@
       },
       "maturity": "experimental",
       "evidence": {
-        "level": "e1",
+        "level": "e2",
         "offline_tests": 32,
-        "real_observations": 0,
-        "observations_verified_persisted": 0,
-        "cost_chf": 0.0,
-        "proof": null,
-        "reason": "Twenty-four deterministic offline tests, no credential and no socket: crewai itself is NOT imported by the suite -- the event bus and the two event classes are injected -- so the layer is provable without the host. The tests guard what matters most: the span never asserts the served model, because CrewAI does not publish it; the submitted count comes from the provider's usage payload and never from a span; the one-slot mailbox refuses rather than overwrites and counts refusals; and wiring is REFUSED when CrewAI already writes spans into the target provider, which would give not_submitted_ambiguous_spans. The chain was additionally run end to end against crewai 1.15.45 with a local stub provider over real HTTP: the chain DECIDED -- not_submitted_local_only rather than not_submitted_no_genai_span -- with a token count of 40, exactly what the provider declared. Eight further tests cover the per-provider usage aliases found by reading crewAIInc/crewAI#8197: Gemini publishes no total_tokens at all, Bedrock's aliases are missing from the host normaliser so its usage reads all-zero, and a partial payload makes the normaliser RECONSTITUTE a total the provider never published. In the last three cases the connector declares None, never a zero and never a reconstituted total. No real provider call has been made."
+        "real_observations": 3,
+        "observations_verified_persisted": 3,
+        "cost_chf": 0.09,
+        "proof": "evidence/e2_qualification_20261211T172149Z.json",
+        "reason": "Twenty-four deterministic offline tests, no credential and no socket: crewai itself is NOT imported by the suite -- the event bus and the two event classes are injected -- so the layer is provable without the host. The tests guard what matters most: the span never asserts the served model, because CrewAI does not publish it; the submitted count comes from the provider's usage payload and never from a span; the one-slot mailbox refuses rather than overwrites and counts refusals; and wiring is REFUSED when CrewAI already writes spans into the target provider, which would give not_submitted_ambiguous_spans. The chain was additionally run end to end against crewai 1.15.45 with a local stub provider over real HTTP: the chain DECIDED -- not_submitted_local_only rather than not_submitted_no_genai_span -- with a token count of 40, exactly what the provider declared. Eight further tests cover the per-provider usage aliases found by reading crewAIInc/crewAI#8197: Gemini publishes no total_tokens at all, Bedrock's aliases are missing from the host normaliser so its usage reads all-zero, and a partial payload makes the normaliser RECONSTITUTE a total the provider never published. In the last three cases the connector declares None, never a zero and never a reconstituted total. On 2026-12-11 the chain then ran against a REAL model (crewai 1.15.51, crewai.LLM on a local Ollama server): three crew tasks submitted on the service verification account and re-read as persisted at measurement 3.8.0, for 0.09 CHF. That run also found that OTEL_SDK_DISABLED, which the example used to silence CrewAI's product telemetry, turns the application's TracerProvider into a no-op too, so every call was refused as not_submitted_no_genai_span; the example, the notebook and the wiring error now name CREWAI_DISABLE_TELEMETRY instead."
       },
       "compatibility": {
         "python": [
@@ -72,7 +187,7 @@
         "requires": [
           "otel-neomundi>=0.2.0,<0.3 -- the Outcome, the closed refusal set and the decision live there and are never copied here"
         ],
-        "measurement_version_verified": "none (E1)"
+        "measurement_version_verified": "3.8.0 (E2, 2026-12-11)"
       },
       "value": {
         "host_keeps": "CrewAI keeps the crew, the agents, the tasks, the event bus and its own product telemetry. Nothing is replaced and no model call is rewritten, blocked or read.",
@@ -119,8 +234,8 @@
           "qualification": "declared"
         },
         "without_key": {
-          "text": "Nothing is testable from PyPI: the package is not published there. 32 offline tests exist in the repository, at evidence level E1, with no real execution.",
-          "text_fr": "Rien n'est éprouvable depuis PyPI : le paquet n'y est pas publié. 32 épreuves hors ligne existent dans le dépôt, au niveau de preuve E1, sans aucune exécution réelle.",
+          "text": "Nothing is testable from PyPI: the package is not published there. 32 offline tests exist in the repository, at evidence level E2 (three real model calls measured on 2026-12-11).",
+          "text_fr": "Rien n'est éprouvable depuis PyPI : le paquet n'y est pas publié. 32 épreuves hors ligne existent dans le dépôt, au niveau de preuve E2 (trois vrais appels de modèle mesurés le 2026-12-11).",
           "qualification": "to_qualify"
         },
         "you_will_see": {
@@ -134,9 +249,9 @@
           "qualification": "to_qualify"
         },
         "api_unlocks": {
-          "text": "The measurement of every crew task, to be qualified against a real execution.",
-          "text_fr": "La mesure de chaque tâche d'équipage, à qualifier contre une exécution réelle.",
-          "qualification": "to_qualify"
+          "text": "The measurement of every model call a crew task makes, submitted and re-read as persisted against a real model on 2026-12-11.",
+          "text_fr": "La mesure de chaque appel de modèle d'une tâche d'équipage, soumise et relue comme enregistrée contre un vrai modèle le 2026-12-11.",
+          "qualification": "declared"
         },
         "quickstart": {
           "path": "README.md",
@@ -158,6 +273,136 @@
       "directory": "integrations/crewai",
       "archived": false,
       "install": "pip install 'git+https://github.com/neomundi-io/neomundi-integrations.git#subdirectory=integrations/crewai'"
+    },
+    {
+      "slug": "dify",
+      "name": "Dify",
+      "technology": {
+        "name": "Dify",
+        "homepage": "https://dify.ai/",
+        "what_it_is": "An open-source platform for building LLM apps, workflows and agents in a visual editor, extended through the Dify Marketplace of plugins."
+      },
+      "package": {
+        "name": "dify-neomundi",
+        "import_name": "dify_neomundi",
+        "version": "0.1.0",
+        "published_on": "none",
+        "pypi_url": null
+      },
+      "maturity": "experimental",
+      "evidence": {
+        "level": "e2",
+        "offline_tests": 33,
+        "real_observations": 3,
+        "observations_verified_persisted": 3,
+        "cost_chf": 0.09,
+        "proof": "evidence/e2_qualification_20261211T123917Z.json",
+        "reason": "The first real run (evidence/e2_qualification_20261211T123726Z.json, 0.09 CHF) submitted three observations and could not re-read them: the probe imported dify_plugin, whose gevent monkey-patch broke the SDK client used for the re-read. The probe now runs the tool in a child process, as Dify runs plugins, and the run was repeated rather than patched. The first run's observations were later re-read for free (evidence/readback_first_run_20261211.json): persisted, 3.8.0."
+      },
+      "compatibility": {
+        "python": [
+          "3.12"
+        ],
+        "platforms": [
+          "linux"
+        ],
+        "target": {
+          "name": "dify_plugin",
+          "min": "0.11.1",
+          "max": "<0.12",
+          "verified": "0.11.1"
+        },
+        "neomundi_sdk": {
+          "min": "none -- standard-library HTTP, by the Marketplace's dependency rule",
+          "verified": "wire contract of neomundi-python-sdk-v2 (POST /v1/govern)"
+        },
+        "measurement_version_verified": "3.8.0 (E2, 2026-12-11)"
+      },
+      "value": {
+        "host_keeps": "Dify keeps the apps, workflows, LLM nodes, model providers, logs and its own tracing integrations. No model call is rewritten, blocked or delayed.",
+        "neomundi_adds": "Signed, independently verifiable behavioural measurement of each LLM call a workflow makes, returned as workflow variables (request_id, decision, stability score) that the workflow can branch on with no code.",
+        "complements_not_replaces": [
+          "Langfuse",
+          "LangSmith",
+          "Arize Phoenix"
+        ],
+        "typical_use": [
+          "Detect a behavioural drift of a production workflow that latency, cost and error rate do not show.",
+          "Branch a workflow on its own measurement, with no code.",
+          "Answer an audit with signed records instead of log lines you assert yourself."
+        ]
+      },
+      "entrypoint": {
+        "kind": "tool",
+        "symbol": "neomundi/measure_llm_call",
+        "snippet": "# In the Dify workflow editor:\n#   Start -> LLM -> NeoMundi: Measure an LLM call -> End\n# Map: Model answer <- LLM.text, Total tokens <- LLM.usage.total_tokens,\n#      Latency (seconds) <- LLM.usage.latency, Run id <- sys.workflow_run_id\n# No key configured: nothing is sent, nothing is billed.\n"
+      },
+      "signals_surfaced": [
+        "decision",
+        "decision_basis",
+        "measurement_status",
+        "stability_score",
+        "measurement_context_id"
+      ],
+      "refusals": [
+        "No token count was mapped, so nothing is submitted and nothing is estimated.",
+        "The token count is not a positive integer, so it is refused rather than corrected.",
+        "No latency was mapped, so nothing is submitted; a latency is never invented.",
+        "The answer is empty, so there is no model call to measure.",
+        "Sampling excluded the run, so no socket opens and nothing is billed.",
+        "The measurement API refused or could not be reached, so the failure is named and the key never shown."
+      ],
+      "billing": {
+        "metered": true,
+        "note": "Every submitted observation is a billed measurement; there is no trace-only route. Without a key, with Submit off, or outside the sample, nothing is sent and nothing is billed."
+      },
+      "developer_journey": {
+        "qualified_on": "2026-12-11",
+        "connect": {
+          "text": "Any LLM node of a Dify workflow, through the NeoMundi tool placed after it: map the node's text and usage, no code.",
+          "text_fr": "Tout nœud LLM d'un workflow Dify, par l'outil NeoMundi placé après lui : brancher le texte et le bloc usage du nœud, sans code.",
+          "qualification": "declared"
+        },
+        "without_key": {
+          "text": "With no key the tool runs in free local mode: it names what cannot be measured and returns the payload that WOULD be sent, opening no socket.",
+          "text_fr": "Sans clé, l'outil tourne en mode local gratuit : il nomme ce qui ne peut pas être mesuré et rend la charge qui SERAIT envoyée, sans ouvrir de socket.",
+          "qualification": "declared"
+        },
+        "you_will_see": {
+          "text": "Workflow variables -- status, submitted, request_id, decision, measurement_status, stability_score -- plus the result as JSON and a one-line summary.",
+          "text_fr": "Des variables de workflow -- status, submitted, request_id, decision, measurement_status, stability_score -- plus le résultat en JSON et un résumé d'une ligne.",
+          "qualification": "declared"
+        },
+        "you_will_get": {
+          "text": "A workflow that can branch on its own measurement, with no code, and an explicit refusal whenever a call cannot be measured honestly.",
+          "text_fr": "Un workflow qui peut brancher sur sa propre mesure, sans code, et un refus explicite chaque fois qu'un appel ne peut pas être mesuré honnêtement.",
+          "qualification": "declared"
+        },
+        "api_unlocks": {
+          "text": "The measurement itself: the signals, their signed audit, and the `request_id` that makes the result re-readable.",
+          "text_fr": "La mesure elle-même : les signaux, leur audit signé, et le `request_id` qui rend le résultat relisable.",
+          "qualification": "declared"
+        },
+        "quickstart": {
+          "path": "examples/00_five_minutes_no_key.py",
+          "runs_without_key": true,
+          "qualification": "declared"
+        }
+      },
+      "links": {
+        "readme": "README.md",
+        "readme_fr": "README_FR.md",
+        "limitations": "LIMITATIONS.md",
+        "value": "VALUE.md",
+        "changelog": "CHANGELOG.md",
+        "notebook": "notebooks/quickstart.ipynb",
+        "examples": "examples/"
+      },
+      "delivered": null,
+      "last_verified": "2026-12-11",
+      "directory": "integrations/dify",
+      "archived": false,
+      "install": "pip install 'git+https://github.com/neomundi-io/neomundi-integrations.git#subdirectory=integrations/dify'"
     },
     {
       "slug": "adk",
@@ -243,9 +488,9 @@
       "developer_journey": {
         "qualified_on": "2026-12-03",
         "connect": {
-          "text": "Google ADK, through its `before_agent` / `after_agent` callbacks, which hand the model a result it can read.",
-          "text_fr": "Google ADK, par ses callbacks `before_agent` / `after_agent`, qui rendent au modèle un résultat qu'il peut lire.",
-          "qualification": "proven"
+          "text": "Google ADK, through its `before_model_callback` / `after_model_callback`: two callbacks that return `None`, so the model call runs unchanged, and that hand the interaction to `otel-neomundi`.",
+          "text_fr": "Google ADK, par ses `before_model_callback` / `after_model_callback` : deux callbacks qui rendent `None`, donc l'appel de modèle s'exécute inchangé, et qui confient l'interaction à `otel-neomundi`.",
+          "qualification": "declared"
         },
         "without_key": {
           "text": "The key-free path is `otel-neomundi`'s, which this package depends on: the Quick Start builds a `NeoMundiSpanProcessor(submit=False)`. The adk suite, 23 green against the 0.1.1 artefact, covers the callbacks and NOT the key-free mode: it holds no local-record assertion at all.",
@@ -253,19 +498,19 @@
           "qualification": "declared"
         },
         "you_will_see": {
-          "text": "The measurement result handed back to the agent in its own context, readable by the model.",
-          "text_fr": "Le résultat de mesure remis à l'agent dans son propre contexte, lisible par le modèle.",
-          "qualification": "proven"
+          "text": "One `Outcome` per measured model turn in `processor.outcomes`, on the application side, and `mailbox.refused` counting the turns that ran unmeasured. Nothing is handed back to the model.",
+          "text_fr": "Un `Outcome` par tour de modèle mesuré dans `processor.outcomes`, côté application, et `mailbox.refused` qui compte les tours exécutés sans mesure. Rien n'est rendu au modèle.",
+          "qualification": "declared"
         },
         "you_will_get": {
-          "text": "An ADK agent that can react to its own measurement, and not merely be observed.",
-          "text_fr": "Un agent ADK qui peut réagir à sa propre mesure, et pas seulement être observé.",
+          "text": "An ADK agent whose model turns are measured without being altered, with the token count taken from the provider's response and never estimated.",
+          "text_fr": "Un agent ADK dont les tours de modèle sont mesurés sans être modifiés, avec le décompte de jetons pris dans la réponse du fournisseur et jamais estimé.",
           "qualification": "declared"
         },
         "api_unlocks": {
-          "text": "The measurement the agent consumes: without it, the callbacks have nothing to hand it.",
-          "text_fr": "La mesure que l'agent consomme : sans elle, les callbacks n'ont rien à lui rendre.",
-          "qualification": "proven"
+          "text": "Submission with `submit=True`: each turn becomes an observation on the NeoMundi API. Without a key, `submit=False` keeps the result local and opens no socket.",
+          "text_fr": "La soumission avec `submit=True` : chaque tour devient une observation sur l'API NeoMundi. Sans clé, `submit=False` garde le résultat en local et n'ouvre aucune socket.",
+          "qualification": "declared"
         },
         "quickstart": {
           "path": "README.md#use",
@@ -415,6 +660,135 @@
       "install": "pip install langchain-neomundi"
     },
     {
+      "slug": "langflow",
+      "name": "LangFlow",
+      "technology": {
+        "name": "LangFlow",
+        "homepage": "https://www.langflow.org/",
+        "what_it_is": "An open-source visual builder for AI agents and flows, whose components are Python classes from its `lfx` library."
+      },
+      "package": {
+        "name": "langflow-neomundi",
+        "import_name": "langflow_neomundi",
+        "version": "0.1.0",
+        "published_on": "none",
+        "pypi_url": null
+      },
+      "maturity": "experimental",
+      "evidence": {
+        "level": "e2",
+        "offline_tests": 51,
+        "real_observations": 3,
+        "observations_verified_persisted": 3,
+        "cost_chf": 0.09,
+        "proof": "evidence/e2_qualification_20261211T135744Z.json"
+      },
+      "compatibility": {
+        "python": [
+          "3.12",
+          "3.13"
+        ],
+        "platforms": [
+          "linux"
+        ],
+        "target": {
+          "name": "lfx",
+          "min": "1.14",
+          "max": "<2",
+          "verified": "1.14.0"
+        },
+        "neomundi_sdk": {
+          "min": "none -- standard-library HTTP, same core as the Dify plugin",
+          "verified": "wire contract of neomundi-python-sdk-v2 (POST /v1/govern)"
+        },
+        "measurement_version_verified": "3.8.0 (E2, 2026-12-11)"
+      },
+      "value": {
+        "host_keeps": "LangFlow keeps the flows, model components, providers, playground and its own tracing integrations. The component calls the connected model once and passes its answer on unchanged.",
+        "neomundi_adds": "Signed, independently verifiable behavioural measurement of a model call in a flow, returned beside the answer (request_id, decision, stability score) so the flow can branch on it.",
+        "complements_not_replaces": [
+          "Langfuse",
+          "LangSmith",
+          "Arize Phoenix"
+        ],
+        "typical_use": [
+          "Detect a behavioural drift of a production flow that latency, cost and error rate do not show.",
+          "Route a FLAG decision to a review branch of the flow.",
+          "Answer an audit with signed records instead of log lines you assert yourself."
+        ]
+      },
+      "entrypoint": {
+        "kind": "component",
+        "symbol": "langflow_neomundi.component.NeoMundiMeasuredModelComponent",
+        "snippet": "# LANGFLOW_COMPONENTS_PATH=.../integrations/langflow/langflow_components\n# In a flow:\n#   Chat Input -> NeoMundi Measured Model Call <- Language Model\n#   Model Response -> Chat Output ; Measurement -> branch on decision\n# No key configured: nothing is sent, nothing is billed.\n"
+      },
+      "signals_surfaced": [
+        "decision",
+        "decision_basis",
+        "measurement_status",
+        "stability_score",
+        "measurement_context_id"
+      ],
+      "refusals": [
+        "The provider reported no token usage, so nothing is submitted and nothing is estimated.",
+        "The token count is not a positive integer, so it is refused rather than corrected.",
+        "The model returned an empty answer, so there is no model call to measure.",
+        "Sampling excluded the run, so no socket opens and nothing is billed.",
+        "The measurement API refused or could not be reached, so the failure is named, the flow goes on and the key is never shown."
+      ],
+      "billing": {
+        "metered": true,
+        "note": "Every submitted observation is a billed measurement; there is no trace-only route. Without a key, with Send Measurement off, or outside the sample, nothing is sent and nothing is billed."
+      },
+      "developer_journey": {
+        "qualified_on": "2026-12-11",
+        "connect": {
+          "text": "Any LangFlow model component, connected to the NeoMundi component, which calls it in place of a plain model call.",
+          "text_fr": "Tout composant modèle de LangFlow, branché au composant NeoMundi, qui l'appelle à la place d'un appel de modèle simple.",
+          "qualification": "declared"
+        },
+        "without_key": {
+          "text": "With no key the component runs in free local mode: it calls the model, names what cannot be measured and returns the payload that WOULD be sent, opening no socket to NeoMundi.",
+          "text_fr": "Sans clé, le composant tourne en mode local gratuit : il appelle le modèle, nomme ce qui ne peut pas être mesuré et rend la charge qui SERAIT envoyée, sans ouvrir de socket vers NeoMundi.",
+          "qualification": "declared"
+        },
+        "you_will_see": {
+          "text": "Two outputs: the model's answer, and a measurement record -- status, request_id, decision, stability_score, token_count, latency_ms and a one-line summary.",
+          "text_fr": "Deux sorties : la réponse du modèle, et un enregistrement de mesure -- status, request_id, decision, stability_score, token_count, latency_ms et un résumé d'une ligne.",
+          "qualification": "declared"
+        },
+        "you_will_get": {
+          "text": "A flow that can branch on its own measurement, and an explicit refusal whenever a call cannot be measured honestly.",
+          "text_fr": "Un flux qui peut brancher sur sa propre mesure, et un refus explicite chaque fois qu'un appel ne peut pas être mesuré honnêtement.",
+          "qualification": "declared"
+        },
+        "api_unlocks": {
+          "text": "The measurement itself: the signals, their signed audit, and the `request_id` that makes the result re-readable.",
+          "text_fr": "La mesure elle-même : les signaux, leur audit signé, et le `request_id` qui rend le résultat relisable.",
+          "qualification": "declared"
+        },
+        "quickstart": {
+          "path": "examples/00_five_minutes_no_key.py",
+          "runs_without_key": true,
+          "qualification": "declared"
+        }
+      },
+      "links": {
+        "readme": "README.md",
+        "readme_fr": "README_FR.md",
+        "limitations": "LIMITATIONS.md",
+        "value": "VALUE.md",
+        "changelog": "CHANGELOG.md",
+        "notebook": "notebooks/quickstart.ipynb",
+        "examples": "examples/"
+      },
+      "delivered": null,
+      "last_verified": "2026-12-11",
+      "directory": "integrations/langflow",
+      "archived": false,
+      "install": "pip install 'git+https://github.com/neomundi-io/neomundi-integrations.git#subdirectory=integrations/langflow'"
+    },
+    {
       "slug": "langfuse",
       "name": "Langfuse",
       "technology": {
@@ -488,7 +862,7 @@
       ],
       "billing": {
         "metered": false,
-        "note": "The bridge never contacts NeoMundi and bills nothing by itself. The measurement it transports was billed when it was submitted, at 0.030 CHF per observation, by whatever produced it."
+        "note": "The bridge never contacts NeoMundi. Only the original submission counts toward NeoMundi usage. Forwarding it adds no NeoMundi charge."
       },
       "developer_journey": {
         "qualified_on": "2026-12-03",
@@ -595,6 +969,21 @@
           "Langfuse",
           "langchain-neomundi"
         ],
+        "compatibilities": [
+          {
+            "slug": "ovhcloud",
+            "name": "OVHcloud AI Endpoints",
+            "category": "Sovereign / EU cloud LLM hosting",
+            "benefit": "Measure every chat completion routed to OVHcloud's hosted models -- LiteLLM's native route or its OpenAI-compatible endpoint -- from the same single attachment point used for every other provider behind the gateway. No separate package, no separate instrumentation.",
+            "benefit_fr": "Mesurer chaque complétion de chat routée vers les modèles hébergés par OVHcloud -- route native de LiteLLM ou point de terminaison compatible OpenAI -- depuis le même point d'attache unique utilisé pour tout autre fournisseur derrière la passerelle. Aucun paquet séparé, aucune instrumentation séparée.",
+            "integration_type": "Reuse via LiteLLM's native `ovhcloud/` provider (no dedicated package)",
+            "evidence_level": "e1",
+            "status": "qualified",
+            "doc": "README.md#ovhcloud-ai-endpoints",
+            "limits": "E1 offline only: the response shape, not OVHcloud itself -- no call to OVHcloud was made. LiteLLM's native route refuses sync streams even when the provider sends a usage chunk; use the openai/ route with include_usage instead.",
+            "limits_fr": "E1 hors ligne uniquement : la forme de la réponse, pas OVHcloud lui-même -- aucun appel à OVHcloud n'a été effectué. La route native de LiteLLM refuse les flux synchrones même quand le fournisseur envoie un segment usage ; utiliser la route openai/ avec include_usage à la place."
+          }
+        ],
         "typical_use": [
           "Measure every provider behind a LiteLLM Proxy without instrumenting each application.",
           "Detect a behavioural regression after a routing or model change that latency and cost do not show.",
@@ -666,6 +1055,131 @@
       "install": "pip install litellm-neomundi"
     },
     {
+      "slug": "llamaindex",
+      "name": "LlamaIndex",
+      "technology": {
+        "name": "LlamaIndex",
+        "homepage": "https://www.llamaindex.ai/",
+        "what_it_is": "The data framework for LLM applications: ingestion, indexes, retrievers, query and chat engines, and agents over your own documents."
+      },
+      "package": {
+        "name": "llamaindex-neomundi",
+        "import_name": "llamaindex_neomundi",
+        "version": "0.1.0",
+        "published_on": "none",
+        "pypi_url": "https://pypi.org/project/llamaindex-neomundi/"
+      },
+      "maturity": "experimental",
+      "evidence": {
+        "level": "e2",
+        "offline_tests": 55,
+        "real_observations": 3,
+        "observations_verified_persisted": 3,
+        "cost_chf": 0.09,
+        "proof": "evidence/e2_qualification_20261211T170128Z.json"
+      },
+      "compatibility": {
+        "python": [
+          "3.11",
+          "3.12",
+          "3.13"
+        ],
+        "platforms": [
+          "linux",
+          "macos",
+          "windows"
+        ],
+        "target": {
+          "name": "llama-index-core",
+          "min": "0.12",
+          "max": "<0.15",
+          "verified": "0.14.26"
+        },
+        "neomundi_sdk": {
+          "min": "2.2.0",
+          "verified": "2.2.0"
+        },
+        "measurement_version_verified": "3.8.0 (E2, 2026-12-11)"
+      },
+      "value": {
+        "host_keeps": "LlamaIndex keeps ingestion, indexing, retrieval, synthesis and whatever observability handler you already attach to its dispatcher.",
+        "neomundi_adds": "Signed, independently verifiable behavioural measurement of each LLM call, with the retrieved nodes attached as RAG context -- from one instrumentation on LlamaIndex's dispatcher, without a measurement call per call site.",
+        "complements_not_replaces": [
+          "Arize Phoenix",
+          "Langfuse",
+          "OpenTelemetry"
+        ],
+        "typical_use": [
+          "Detect a behavioural regression of a RAG pipeline that latency, cost and error rate do not show.",
+          "Answer an audit with signed records instead of log lines you assert yourself.",
+          "Produce runtime inputs to an EU AI Act dossier, which cannot be retrofitted."
+        ]
+      },
+      "entrypoint": {
+        "kind": "dispatcher_instrumentation",
+        "symbol": "llamaindex_neomundi.NeoMundiInstrumentation",
+        "snippet": "neomundi = NeoMundiInstrumentation(api_key=..., base_url=\"https://api.neomundi.io\").instrument()\nanswer = index.as_query_engine().query(question)\nprint(neomundi.last_outcome.request_id)  # your correlation key\n"
+      },
+      "refusals": [
+        "The response reports no token count, so nothing is submitted and nothing is estimated.",
+        "Your own LLM call failed, so there is no complete interaction to measure.",
+        "The measurement API is unreachable, so the failure is reported and your query is untouched.",
+        "Sampling excluded the run, so no socket opens and nothing is billed.",
+        "A chat that LlamaIndex runs through the same LLM's completion is one interaction, so it is billed once."
+      ],
+      "billing": {
+        "metered": true,
+        "note": "Every submitted observation is a billed measurement; there is no trace-only route. sample_rate defaults to 1.0, so read the cost section before pointing this at a busy application."
+      },
+      "developer_journey": {
+        "qualified_on": "2026-12-11",
+        "connect": {
+          "text": "Any LlamaIndex LLM call -- direct, or inside a query engine, chat engine or agent -- through one instrumentation attached to LlamaIndex's root dispatcher with `.instrument()`.",
+          "text_fr": "Tout appel LLM de LlamaIndex -- direct, ou dans un moteur de requête, de conversation ou un agent -- par une instrumentation attachée au répartiteur racine de LlamaIndex avec `.instrument()`.",
+          "qualification": "declared"
+        },
+        "without_key": {
+          "text": "`NeoMundiInstrumentation()` with no client captures and PREPARES, opens no socket, and `summary()` prints what it saw in a few lines.",
+          "text_fr": "`NeoMundiInstrumentation()` sans client capture et PRÉPARE, n'ouvre aucune socket, et `summary()` rend ce qu'il a vu en quelques lignes.",
+          "qualification": "declared"
+        },
+        "you_will_see": {
+          "text": "Per call: the model, the token count the provider reported, the latency observed, and `prepared` -- the payload that WOULD be submitted, in lengths and never in text, with the number of retrieved nodes.",
+          "text_fr": "Par appel : le modèle, le décompte rendu par le fournisseur, la latence observée, et `prepared` -- la charge qui SERAIT soumise, en longueurs et jamais en textes, avec le nombre de nœuds récupérés.",
+          "qualification": "declared"
+        },
+        "you_will_get": {
+          "text": "Enough to know what you would hand over BEFORE handing it over, and an explicit refusal when no token count was reported. Nothing is estimated.",
+          "text_fr": "De quoi savoir ce que vous confieriez AVANT de le confier, et un refus explicite quand aucun décompte n'a été rendu. Rien n'est estimé.",
+          "qualification": "declared"
+        },
+        "api_unlocks": {
+          "text": "The measurement itself: the signals, their signed audit, and the `request_id` that makes the result re-readable.",
+          "text_fr": "La mesure elle-même : les signaux, leur audit signé, et le `request_id` qui rend le résultat relisable.",
+          "qualification": "declared"
+        },
+        "quickstart": {
+          "path": "examples/00_five_minutes_no_key.py",
+          "runs_without_key": true,
+          "qualification": "declared"
+        }
+      },
+      "links": {
+        "readme": "README.md",
+        "readme_fr": "README_FR.md",
+        "limitations": "LIMITATIONS.md",
+        "value": "VALUE.md",
+        "changelog": "CHANGELOG.md",
+        "notebook": "notebooks/quickstart.ipynb",
+        "examples": "examples/"
+      },
+      "delivered": "2026-12-11",
+      "last_verified": "2026-12-11",
+      "directory": "integrations/llamaindex",
+      "archived": false,
+      "install": "pip install 'git+https://github.com/neomundi-io/neomundi-integrations.git#subdirectory=integrations/llamaindex'"
+    },
+    {
       "slug": "agent-framework",
       "name": "Microsoft Agent Framework",
       "technology": {
@@ -723,7 +1237,7 @@
       },
       "value": {
         "host_keeps": "Agent Framework keeps the agent runtime, the connectors, the OpenTelemetry emission, the typed usage_details and the model metadata it already carries. The middleware is added to the client and replaces nothing. And it keeps a property worth naming: when a provider publishes no token count, the framework leaves usage_details absent rather than filling it.",
-        "neomundi_adds": "Signed, independently verifiable behavioural measurement of each model call the framework makes -- five signals with explicit provenance and an explicit measured / not-measured state -- attached at the framework's own middleware layer, with the latency measured around the call rather than read off a span. It never invents a token count: a provider that publishes none produces a named refusal and no bill.",
+        "neomundi_adds": "Signed, independently verifiable behavioural measurement of each model call the framework makes -- five signals with explicit provenance and an explicit measured / not-measured state -- attached at the framework's own middleware layer, with the latency measured around the call rather than read off a span. Every token count it submits is one the provider published; when a provider publishes none, the outcome states why and nothing is billed.",
         "complements_not_replaces": [
           "Agent Framework's native OpenTelemetry emission",
           "otel-neomundi, which can read the same spans but must have the count declared by hand",
@@ -802,6 +1316,120 @@
       "directory": "integrations/agent-framework",
       "archived": false,
       "install": "pip install agent-framework-neomundi"
+    },
+    {
+      "slug": "defender-cloud-apps",
+      "name": "Microsoft Defender for Cloud Apps",
+      "technology": {
+        "name": "Microsoft Defender for Cloud Apps (Cloud App Discovery)",
+        "homepage": "https://learn.microsoft.com/en-us/defender-cloud-apps/",
+        "what_it_is": "Microsoft's CASB, including a Cloud App Discovery feature fed from firewall/proxy traffic logs the tenant uploads, exposed via Graph (beta) as one aggregated row per discovered app over a reporting period (P7D/P30D/P90D). This connector reads that response's field reference directly (read 2026-12-25), metadata fields only -- see docs/ARCHITECTURE_DECISION.md §1 for why this connector's pipeline shape differs from the rest of this catalogue's Shadow AI backlog."
+      },
+      "package": {
+        "name": "defender-cloud-apps-neomundi",
+        "import_name": "defender_cloud_apps_neomundi",
+        "version": "0.1.0",
+        "published_on": "none",
+        "pypi_url": "https://pypi.org/project/defender-cloud-apps-neomundi/"
+      },
+      "maturity": "experimental",
+      "evidence": {
+        "level": "e1",
+        "offline_tests": 54
+      },
+      "compatibility": {
+        "python": [
+          "3.12",
+          "3.13"
+        ],
+        "platforms": [
+          "linux",
+          "macos",
+          "windows"
+        ],
+        "target": {
+          "name": "Microsoft Graph (beta) -- security.cloudAppDiscoveryReport.aggregatedAppsDetails",
+          "min": "unverified",
+          "max": "unverified",
+          "verified": "field schema per learn.microsoft.com/en-us/graph/api/security-cloudappdiscoveryreport-aggregatedappsdetails?view=graph-rest-beta, read 2026-12-25 -- not exercised against a real Microsoft Graph response this session (see LIMITATIONS.md)"
+        }
+      },
+      "value": {
+        "host_keeps": "Microsoft keeps its own Cloud App Discovery pipeline, risk scoring, tagging workflow and Graph API. This connector changes nothing about Microsoft's own configuration -- it is an external reader of a report Microsoft's own platform already produced.",
+        "neomundi_adds": "An independently configured access policy, cross-checked against Microsoft's own \"Sanctioned\" tag (one-directionally, see LIMITATIONS.md #3) -- plus real byte-volume per vendor (upload_bytes_total/download_bytes_total), a genuine capability neither squid, cloudflare-one nor palo-alto-ai-access can offer, since none of their real schemas carry a byte-count field.",
+        "complements_not_replaces": [
+          "Microsoft's own Cloud App Discovery dashboard and governance workflow",
+          "A dedicated CASB/SSE product's own detection and policy enforcement (Netskope -- named alongside this candidate in the backlog this connector comes from, audited, not yet built)"
+        ],
+        "typical_use": [
+          "Catching a policy drift between two independently maintained governance decisions -- this connector's own allow-list and Microsoft's own Sanctioned tag.",
+          "A byte-volume signal per AI vendor, derived entirely from Microsoft's own aggregation, never invented here.",
+          "One documented input to a Shadow AI governance program -- not the program itself, see LIMITATIONS.md."
+        ]
+      },
+      "entrypoint": {
+        "kind": "external_poller",
+        "symbol": "defender_cloud_apps_neomundi.scan_file",
+        "snippet": "from defender_cloud_apps_neomundi import AIdomainClassifier, AccessPolicy, scan_file\n\nclassifier = AIdomainClassifier.from_default_list()\npolicy = AccessPolicy(allowed_domains=frozenset({\"api.openai.com\"}))\n\nresult = scan_file(\n    \"aggregated_apps_details_p30d.json\",  # a saved Graph aggregatedAppsDetails response\n    classifier=classifier,\n    policy=policy,\n)\nfor row in result.report.unauthorized:\n    print(row.vendor, row.app_count, row.transaction_count, row.disagrees_with_defender)\n"
+      },
+      "refusals": [
+        "A row is missing id/displayName/riskScore/transactionCount/ ipAddressCount/userCount/lastSeenDateTime: collected in ScanResult.unparseable and skipped, never crashes the caller.",
+        "No domain of a discovered app matches the reference list: not an app, not an error.",
+        "uploadNetworkTrafficInBytes/downloadNetworkTrafficInBytes is absent: None, never 0 -- never invented.",
+        "A vendor cannot be submitted to the NeoMundi measurement API: govern() requires a real token_count this schema has no concept of at all -- so no submission is ever attempted, at any evidence level."
+      ],
+      "billing": {
+        "metered": false,
+        "note": "This connector never calls the NeoMundi API and never opens a network socket (asserted by a dedicated test). Obtaining the aggregatedAppsDetails export it reads requires a Microsoft Defender for Cloud Apps license plus CloudApp-Discovery.Read.All Graph permission -- see docs/ARCHITECTURE_DECISION.md and LIMITATIONS.md."
+      },
+      "developer_journey": {
+        "qualified_on": "2026-12-25",
+        "connect": {
+          "text": "Microsoft Defender for Cloud Apps' own `aggregatedAppsDetails` report, one row per discovered app over a 7/30/90-day reporting window -- read from a saved response, never fetched from Microsoft Graph by this connector itself.",
+          "text_fr": "Le propre rapport `aggregatedAppsDetails` de Microsoft Defender for Cloud Apps, une ligne par application découverte sur une fenêtre de 7/30/90 jours -- lu depuis une réponse sauvegardée, jamais récupéré depuis Microsoft Graph par ce connecteur lui-même.",
+          "qualification": "declared"
+        },
+        "without_key": {
+          "text": "The whole pipeline with no key and no network socket -- 54 offline tests, including a dedicated test that asserts no socket is ever opened.",
+          "text_fr": "Le pipeline entier sans clé et sans ouvrir de connexion réseau -- 54 épreuves hors ligne, dont une qui vérifie directement qu'aucun socket n'est jamais ouvert.",
+          "qualification": "declared"
+        },
+        "you_will_see": {
+          "text": "A `RiskReport` grouped by vendor, with real byte-volume totals (`uploadNetworkTrafficInBytes`/`downloadNetworkTrafficInBytes`) and a one-directional cross-check against Microsoft's own `\"Sanctioned\"` tag -- the first connector in this backlog with a byte-volume signal.",
+          "text_fr": "Un `RiskReport` regroupé par fournisseur, avec de vrais totaux de volume en octets (`uploadNetworkTrafficInBytes`/ `downloadNetworkTrafficInBytes`) et un rapprochement à sens unique contre le propre marqueur `\"Sanctioned\"` de Microsoft -- le premier connecteur de ce backlog à porter un signal de volume.",
+          "qualification": "declared"
+        },
+        "you_will_get": {
+          "text": "A whole-period aggregate view of Shadow AI vendor exposure, with real traffic volume -- trading per-event granularity (this source has none) for a signal none of the other four connectors can offer.",
+          "text_fr": "Une vue agrégée sur toute une période de l'exposition aux fournisseurs Shadow AI, avec un volume de trafic réel -- contre la granularité par événement (cette source n'en a aucune), un signal qu'aucun des quatre autres connecteurs ne peut offrir.",
+          "qualification": "declared"
+        },
+        "api_unlocks": {
+          "text": "Nothing. `govern()` requires a real token count, and this schema has no concept of a single prompt/response turn to begin with -- so there is nothing a token count could even describe.",
+          "text_fr": "Rien. `govern()` exige un véritable nombre de jetons, et ce schéma n'a aucun concept d'un seul échange prompt/réponse à la base -- il n'y a donc rien qu'un nombre de jetons pourrait même décrire.",
+          "qualification": "declared"
+        },
+        "quickstart": {
+          "path": "examples/01_scan_sample_report.py",
+          "runs_without_key": true,
+          "qualification": "declared"
+        }
+      },
+      "links": {
+        "readme": "README.md",
+        "readme_fr": "README_FR.md",
+        "limitations": "LIMITATIONS.md",
+        "value": "VALUE.md",
+        "architecture_decision": "docs/ARCHITECTURE_DECISION.md",
+        "changelog": "CHANGELOG.md",
+        "notebook": "notebooks/quickstart.ipynb",
+        "examples": "examples/"
+      },
+      "delivered": "2026-12-25",
+      "last_verified": "2026-12-25",
+      "directory": "integrations/defender-cloud-apps",
+      "archived": false,
+      "install": "pip install 'git+https://github.com/neomundi-io/neomundi-integrations.git#subdirectory=integrations/defender-cloud-apps'"
     },
     {
       "slug": "mlflow",
@@ -951,36 +1579,28 @@
         "name": "n8n-nodes-neomundi",
         "import_name": "n8n-nodes-neomundi",
         "version": "0.1.0",
-        "published_on": "none",
+        "published_on": "npm",
+        "npm_url": "https://www.npmjs.com/package/n8n-nodes-neomundi/v/0.1.0",
         "pypi_url": null
       },
       "publication": {
-        "statut": "differee",
+        "statut": "publiee",
         "autorisee_le": "2026-12-01",
+        "publiee_le": "2026-12-23",
         "outillee_par": ".github/workflows/release-npm.yml",
-        "nom_libre_sur_npm": true,
-        "bloquants_humains": [
-          "aucun compte npm : `npm whoami` rend ENEEDAUTH, et creer un compte demande une adresse verifiee et une 2FA",
-          "aucun editeur de confiance enregistre sur npm (et une configuration neuve doit publier DANS LES 2 JOURS)",
-          "l'environnement GitHub `npm` N'EXISTE PAS -- mesure le 2026-12-01, HTTP 404",
-          "🔴 et il doit nommer un relecteur HUMAIN : l'environnement `pypi` n'avait pour unique relecteur que `Neomundi-Labs`, le compte de l'automate"
-        ],
-        "ce_qui_est_acquis": [
-          "le paquet passe le scanner officiel n8n (@n8n/scan-community-package)",
-          "le tarball a ete installe et execute dans un n8n VIERGE, de bout en bout",
-          "E2 : 4 observations soumises, 4 relues comme persistees, measurement_version 3.5.0"
-        ]
+        "verification_communautaire": "non_confirmee",
+        "n8n_cloud": "non_confirme"
       },
       "licence_note": "MIT for this directory only; the repository is Apache-2.0",
       "maturity": "experimental",
       "evidence": {
         "level": "e2",
-        "offline_tests": 42,
+        "offline_tests": 137,
         "real_observations": 4,
         "observations_verified_persisted": 4,
         "cost_chf": 0.12,
         "proof": "evidence/e2_qualification_20261201T203138Z.json",
-        "reason": "Forty-two deterministic offline tests, no credential and no socket: n8n is NOT imported by the suite -- the shapes its tracer writes are injected as plain objects -- so the policy is provable without the host. The tests guard what matters most: n8n's `tokenUsageEstimate` is refused under the name litellm-neomundi already uses for the same situation, a refused estimate never leaks its number into the outcome, a refusal omits the token count entirely rather than reporting zero, the usage search is shallow so a `totalTokens` buried elsewhere in the item is never harvested, and the key travels in a header and never reaches a URL or an error message. Beyond the suite, three separate measurements were taken. (1) A probe read the SHIPPED source of n8n 2.50.5 and confirmed eleven claims, including the discriminator `isUsageReported = tokenUsage.completionTokens > 0` and the fact that a second tracer, N8nNonEstimatingTracing, writes a HARDCODED zero-filled estimate that any count-reader would turn into a measurement of zero. (2) The node was installed into a clean n8n 2.50.5 and a real workflow was executed end to end against a local Ollama model: the provider published total_tokens 37, the node read it as provider_published, and refused to submit because submit was off -- billing nothing. (3) Four observations were submitted to production through the connector's OWN compiled transport and all four were re-read as persisted at measurement version 3.5.0, for 0.12 CHF. Four further phases, driven in the same run on n8n's real shapes, were refused by name and billed nothing. 🔴 n8n's own credential plumbing is NOT exercised by any of this: the key was read from the environment in-process and never written to a credential store. That path is exercised the first time a human enters the credential in the n8n UI. 🔴 This proof was RE-TAKEN in full on the corrected transport: to pass n8n's own community-node scanner, `submit.ts` stopped using `globalThis` and the setTimeout/clearTimeout pair and moved to `AbortSignal.timeout`. The earlier run attested a transport that no longer ships, so it was repeated rather than carried over; it is kept under `evidence/` because evidence outlives the code it attests."
+        "reason": "The 137 offline tests use synthetic items and no live credentials. A separate package check installs the tarball and exercises the exported node with simulated credentials and HTTP responses. The tests guard what matters most: n8n's `tokenUsageEstimate` is refused under the name litellm-neomundi already uses for the same situation, a refused estimate never leaks its number into the outcome, a refusal omits the token count entirely rather than reporting zero, the usage search is shallow so a `totalTokens` buried elsewhere in the item is never harvested, and the key travels in a header and never reaches a URL or an error message. Beyond the suite, three separate measurements were taken. (1) A probe read the SHIPPED source of n8n 2.50.5 and confirmed eleven claims, including the discriminator `isUsageReported = tokenUsage.completionTokens > 0` and the fact that a second tracer, N8nNonEstimatingTracing, writes a HARDCODED zero-filled estimate that any count-reader would turn into a measurement of zero. (2) The node was installed into a clean n8n 2.50.5 and a real workflow was executed end to end against a local Ollama model: the provider published total_tokens 37, the node read it as provider_published, and refused to submit because submit was off -- billing nothing. (3) Four observations were submitted to production through the connector's OWN compiled transport and all four were re-read as persisted at measurement version 3.5.0, for 0.12 CHF. Four further phases, driven in the same run on n8n's real shapes, were refused by name and billed nothing. 🔴 n8n's own credential plumbing is NOT exercised by any of this: the key was read from the environment in-process and never written to a credential store. That path is exercised the first time a human enters the credential in the n8n UI. 🔴 This proof was RE-TAKEN in full on the corrected transport: to pass n8n's own community-node scanner, `submit.ts` stopped using `globalThis` and the setTimeout/clearTimeout pair and moved to `AbortSignal.timeout`. The earlier run attested a transport that no longer ships, so it was repeated rather than carried over; it is kept under `evidence/` because evidence outlives the code it attests."
       },
       "compatibility": {
         "node": [
@@ -1008,7 +1628,8 @@
       },
       "value": {
         "host_keeps": "n8n keeps the workflow, the nodes, the AI Agent, its LangChain sub-nodes, its executions and its own OpenTelemetry tracing. Nothing is replaced and no model call is rewritten, blocked or read. And it keeps a property worth naming: n8n already distinguishes a provider-published count from its own estimate, and it deliberately keeps the estimate out of its own GenAI metadata.",
-        "neomundi_adds": "Signed behavioural measurement of a model call an n8n workflow already made -- five signals with explicit provenance and an explicit measured / not-measured state -- submitted from a node the author drops into the flow, with the count taken only from a provider-published usage block. It never turns n8n's estimate into a measurement: the refusal is a field name, not a judgement. And, with Runtime switched on, continuous measurement DURING the generation: governance signals arrive before the end, carry a versioned contract and a monotonic sequence, and the workflow can stop reading on a condition it declared itself. What was actually applied always comes back -- refusals included -- so an absence of signals is never ambiguous, and the record of the workflow's own decision states plainly that NeoMundi applied nothing and that no intervention efficacy was measured. A workflow can also go further than stopping: it can reroute to a fallback treatment and record that action, which is kept as executed only when an attesting NeoMundi observation id is supplied -- a declared action is not an executed one, and an executed one is still not a demonstrated improvement.",
+        "neomundi_adds": "Check provider token counts without a key, then choose which calls to send for measurement. Tested on self-hosted n8n 2.50.5. Availability on n8n Cloud is unconfirmed.",
+        "neomundi_adds_fr": "Vérifiez sans clé les jetons déclarés par le fournisseur, puis choisissez les appels à transmettre pour mesure. Testé sur n8n 2.50.5 auto-hébergé. La disponibilité sur n8n Cloud reste à confirmer.",
         "complements_not_replaces": [
           "n8n's own OpenTelemetry tracing (workflow, node and agent spans), which carries no provider token count by default",
           "Langfuse and the community observability nodes, which trace an interaction rather than measure it",
@@ -1029,7 +1650,7 @@
       "entrypoint": {
         "kind": "node",
         "symbol": "n8n-nodes-neomundi.neoMundi",
-        "snippet": "// In the n8n editor: add the \"NeoMundi\" node after the node that made\n// the model call. Nothing is sent until Submit is turned on.\n//\n//   Start Timer (Code)  ->  Call the model  ->  NeoMundi\n//\n// Latency is wired from the workflow, because n8n does not publish a\n// node's duration on the item:\n//   Latency (Ms): {{ Date.now() - $('Start Timer').first().json.startedAt }}\n//\n// Submit: false   <- needs no key, opens no socket, bills nothing\n// Submit: true    <- 0.030 CHF per submitted observation\n"
+        "snippet": "// In the n8n editor: add the \"NeoMundi\" node after the node that made\n// the model call. Nothing is sent until Submit is turned on.\n//\n//   Start Timer (Code)  ->  Call the model  ->  NeoMundi\n//\n// Latency is wired from the workflow, because n8n does not publish a\n// node's duration on the item:\n//   Latency (Ms): {{ Date.now() - $('Start Timer').first().json.startedAt }}\n//\n// Submit: false   <- needs no key, opens no socket, bills nothing\n// Submit: true    <- each submitted observation counts toward account usage\n"
       },
       "signals_surfaced": [
         "decision",
@@ -1062,36 +1683,37 @@
         "note": "Every submitted observation is a billed measurement; there is no trace-only route. A refusal opens no socket and costs nothing. Submit is OFF by default, and with it off the node needs no credential at all -- which makes \"how much of my workflow is even measurable?\" a free question to answer."
       },
       "developer_journey": {
-        "qualified_on": "2026-12-03",
+        "qualified_on": "2026-12-23",
         "connect": {
-          "text": "An n8n workflow, through a dedicated NeoMundi node: continuous measurement with no code to write.",
-          "text_fr": "Un workflow n8n, par un nœud NeoMundi dédié : la mesure continue sans écrire de code.",
+          "text": "Install `n8n-nodes-neomundi` from npm on self-hosted n8n. Tested with n8n 2.50.5. Availability on n8n Cloud is unconfirmed.",
+          "text_fr": "Installez `n8n-nodes-neomundi` depuis npm sur n8n auto-hébergé. Testé avec n8n 2.50.5. La disponibilité sur n8n Cloud reste à confirmer.",
           "qualification": "proven"
         },
         "without_key": {
-          "text": "Nothing is testable from PyPI or npm: the node is published on neither, it is built and packed from source. 42 offline tests, evidence level E2, chain exercised through a real socket.",
-          "text_fr": "Rien n'est éprouvable depuis PyPI ni npm : le nœud n'est publié sur aucun des deux, il se construit et s'empaquette depuis les sources. 42 épreuves hors ligne, niveau de preuve E2, chaîne éprouvée par une vraie socket.",
-          "qualification": "declared"
+          "text": "Keep Submit off and try the manual example with 17 simulated tokens. The node makes no network requests in this example.",
+          "text_fr": "Laissez Submit désactivé et testez l’exemple manuel de 17 jetons fictifs. Le nœud ne fait aucun appel réseau dans cet exemple.",
+          "qualification": "proven"
         },
         "you_will_see": {
-          "text": "The measurement result in the node's output, consumable by the rest of the workflow.",
-          "text_fr": "Le résultat de mesure dans la sortie du nœud, consommable par le reste du workflow.",
+          "text": "The output shows 17 tokens and `not_submitted_local_only`. Missing or estimated token counts give distinct refusal reasons.",
+          "text_fr": "La sortie indique 17 jetons et `not_submitted_local_only`. Les décomptes absents ou estimés ont chacun leur motif de refus.",
           "qualification": "proven"
         },
         "you_will_get": {
-          "text": "A workflow that can branch on its own measurement, with no code.",
-          "text_fr": "Un workflow qui peut brancher sur sa propre mesure, sans écrire de code.",
-          "qualification": "proven"
+          "text": "Route the workflow by status. If AI Agent returns only text, use an HTTP Request node that preserves the provider’s usage block.",
+          "text_fr": "Orientez le workflow selon le statut. Si AI Agent renvoie seulement du texte, utilisez un nœud HTTP Request qui conserve le bloc d’usage du fournisseur.",
+          "qualification": "declared"
         },
         "api_unlocks": {
-          "text": "The measurement the node carries: it is its content, not an extra.",
-          "text_fr": "La mesure que le nœud fait circuler : c'est son contenu, pas son supplément.",
-          "qualification": "proven"
+          "text": "With a NeoMundi API key, enable Submit to measure eligible calls.",
+          "text_fr": "Avec une clé API NeoMundi, activez Submit pour mesurer les appels éligibles.",
+          "qualification": "declared"
         },
         "quickstart": {
           "path": "README.md",
-          "runs_without_key": false,
-          "qualification": "declared"
+          "path_fr": "README_FR.md",
+          "runs_without_key": true,
+          "qualification": "proven"
         }
       },
       "links": {
@@ -1103,11 +1725,124 @@
         "examples": "examples/",
         "evidence": "evidence/"
       },
-      "delivered": null,
-      "last_verified": "2026-12-01",
+      "delivered": "2026-12-23",
+      "last_verified": "2026-12-23",
       "directory": "integrations/n8n",
       "archived": false,
-      "install": "git clone https://github.com/neomundi-io/neomundi-integrations && cd neomundi-integrations/integrations/n8n && npm install && npm run build && npm pack"
+      "install": "npm install n8n-nodes-neomundi"
+    },
+    {
+      "slug": "netskope",
+      "name": "Netskope",
+      "technology": {
+        "name": "Netskope (general REST API v2 events)",
+        "homepage": "https://docs.netskope.com/en/rest-api-events-and-alerts-response-descriptions",
+        "what_it_is": "Netskope's SSE/CASB platform, exposing cloud-app visibility events (page/application) via its general REST API v2. This connector reads that response reference directly (read 2026-12-25), metadata fields only -- see docs/ARCHITECTURE_DECISION.md §1 for why this connector targets the general event schema rather than Netskope's own unconfirmed AI-specific classification surface."
+      },
+      "package": {
+        "name": "netskope-neomundi",
+        "import_name": "netskope_neomundi",
+        "version": "0.1.0",
+        "published_on": "none",
+        "pypi_url": "https://pypi.org/project/netskope-neomundi/"
+      },
+      "maturity": "experimental",
+      "evidence": {
+        "level": "e1",
+        "offline_tests": 39
+      },
+      "compatibility": {
+        "python": [
+          "3.12",
+          "3.13"
+        ],
+        "platforms": [
+          "linux",
+          "macos",
+          "windows"
+        ],
+        "target": {
+          "name": "Netskope REST API v2 -- general events (page/application)",
+          "min": "unverified",
+          "max": "unverified",
+          "verified": "field schema per docs.netskope.com/en/rest-api-events-and-alerts-response-descriptions, read 2026-12-25 -- not exercised against a real Netskope tenant this session (see LIMITATIONS.md)"
+        }
+      },
+      "value": {
+        "host_keeps": "Netskope keeps its own cloud-app visibility pipeline, traffic inspection and classification. This connector changes nothing about Netskope's own configuration -- it is an external reader of an events export the caller's own tooling already flattened.",
+        "neomundi_adds": "An independently configured access policy, applied to Netskope's own general events -- plus real per-event byte volume (numbytes/client_bytes/server_bytes), tied to a specific user, device and moment. defender-cloud-apps has byte volume too, but only as a whole-reporting-period aggregate; this connector offers the same signal at per-event granularity.",
+        "complements_not_replaces": [
+          "Netskope's own dashboard and policy enforcement"
+        ],
+        "typical_use": [
+          "A per-event byte-volume signal tied to a specific user and device, something no aggregate report in this backlog can give.",
+          "Two independent device/user counts (distinct_users, distinct_devices) per vendor.",
+          "One documented input to a Shadow AI governance program -- not the program itself, see LIMITATIONS.md."
+        ]
+      },
+      "entrypoint": {
+        "kind": "external_poller",
+        "symbol": "netskope_neomundi.scan_file",
+        "snippet": "from netskope_neomundi import AIdomainClassifier, AccessPolicy, scan_file\n\nclassifier = AIdomainClassifier.from_default_list()\npolicy = AccessPolicy(allowed_domains=frozenset({\"api.openai.com\"}))\n\nresult = scan_file(\n    \"netskope_events_20261225.ndjson.gz\",  # a flattened export of Netskope's events API\n    classifier=classifier,\n    policy=policy,\n)\nfor row in result.report.unauthorized:\n    print(row.vendor, row.domain, row.event_count, row.total_bytes)\n"
+      },
+      "refusals": [
+        "A line is not valid JSON, or is missing timestamp: collected in ScanResult.unparseable and skipped, never crashes the caller.",
+        "A destination domain matches no entry in the reference list: not an event, not an error.",
+        "numbytes/client_bytes/server_bytes is absent: None, never 0 -- never invented.",
+        "A vendor cannot be submitted to the NeoMundi measurement API: govern() requires a real token_count this schema never reports -- so no submission is ever attempted, at any evidence level."
+      ],
+      "billing": {
+        "metered": false,
+        "note": "This connector never calls the NeoMundi API and never opens a network socket (asserted by a dedicated test). Obtaining the events export it reads requires a Netskope tenant with the Events/Alerts REST API v2 enabled -- see docs/ARCHITECTURE_DECISION.md and LIMITATIONS.md."
+      },
+      "developer_journey": {
+        "qualified_on": "2026-12-25",
+        "connect": {
+          "text": "Netskope's own general REST API v2 cloud-app visibility events (`page`/`application`), read from an already-flattened export -- never Netskope's own AI-API Security feature, whose export shape was not independently confirmed this session.",
+          "text_fr": "Les propres événements généraux de visibilité applicative de l'API REST v2 de Netskope (`page`/`application`), lus depuis un export déjà aplati -- jamais la fonctionnalité AI-API Security propre de Netskope, dont la forme d'export n'a pas été confirmée indépendamment dans cette session.",
+          "qualification": "declared"
+        },
+        "without_key": {
+          "text": "The whole pipeline with no key and no network socket -- 39 offline tests, including a dedicated test that asserts no socket is ever opened.",
+          "text_fr": "Le pipeline entier sans clé et sans ouvrir de connexion réseau -- 39 épreuves hors ligne, dont une qui vérifie directement qu'aucun socket n'est jamais ouvert.",
+          "qualification": "declared"
+        },
+        "you_will_see": {
+          "text": "A `RiskReport` grouped by vendor and domain, with real per-event byte volume (`numbytes`/`client_bytes`/`server_bytes`) and distinct user/device counts.",
+          "text_fr": "Un `RiskReport` regroupé par fournisseur et domaine, avec un véritable volume en octets par événement (`numbytes`/ `client_bytes`/`server_bytes`) et des comptes distincts d'utilisateurs et d'appareils.",
+          "qualification": "declared"
+        },
+        "you_will_get": {
+          "text": "Per-event byte volume tied to a specific user and device -- the same genuine signal Microsoft Defender for Cloud Apps has, but at event granularity instead of a whole-period aggregate.",
+          "text_fr": "Un volume en octets par événement, lié à un utilisateur et un appareil précis -- le même signal réel que Microsoft Defender for Cloud Apps, mais au niveau de l'événement plutôt qu'en agrégat sur toute une période.",
+          "qualification": "declared"
+        },
+        "api_unlocks": {
+          "text": "Nothing. Same structural ceiling as the rest of this backlog: `govern()` requires a real token count this schema does not report anywhere.",
+          "text_fr": "Rien. Même plafond structurel que le reste de ce backlog : `govern()` exige un véritable nombre de jetons que ce schéma ne rapporte nulle part.",
+          "qualification": "declared"
+        },
+        "quickstart": {
+          "path": "examples/01_scan_sample_log.py",
+          "runs_without_key": true,
+          "qualification": "declared"
+        }
+      },
+      "links": {
+        "readme": "README.md",
+        "readme_fr": "README_FR.md",
+        "limitations": "LIMITATIONS.md",
+        "value": "VALUE.md",
+        "architecture_decision": "docs/ARCHITECTURE_DECISION.md",
+        "changelog": "CHANGELOG.md",
+        "notebook": "notebooks/quickstart.ipynb",
+        "examples": "examples/"
+      },
+      "delivered": "2026-12-25",
+      "last_verified": "2026-12-25",
+      "directory": "integrations/netskope",
+      "archived": false,
+      "install": "pip install 'git+https://github.com/neomundi-io/neomundi-integrations.git#subdirectory=integrations/netskope'"
     },
     {
       "slug": "openai-agents",
@@ -1243,6 +1978,135 @@
       "install": "pip install openai-agents-neomundi"
     },
     {
+      "slug": "opengatellm",
+      "name": "OpenGateLLM",
+      "technology": {
+        "name": "OpenGateLLM",
+        "homepage": "https://github.com/etalab-ia/OpenGateLLM",
+        "what_it_is": "Open-source LLM gateway built by DINUM (French government digital agency), FastAPI-based, routing chat/embedding calls to multiple upstream providers (Albert, OpenAI, Mistral, TEI, vLLM, EdenAI). It is the engine behind Albert API. MIT licensed."
+      },
+      "package": {
+        "name": "opengatellm-neomundi",
+        "import_name": "opengatellm_neomundi",
+        "version": "0.1.0",
+        "published_on": "none",
+        "pypi_url": "https://pypi.org/project/opengatellm-neomundi/"
+      },
+      "maturity": "experimental",
+      "evidence": {
+        "level": "e2",
+        "offline_tests": 19,
+        "real_observations": 5,
+        "observations_verified_persisted": 5,
+        "proof": "evidence/e2_qualification_20261224T140600Z.json",
+        "cost_chf": 0.0
+      },
+      "compatibility": {
+        "python": [
+          "3.12",
+          "3.13"
+        ],
+        "platforms": [
+          "linux",
+          "macos",
+          "windows"
+        ],
+        "target": {
+          "name": "OpenGateLLM",
+          "min": "unverified",
+          "max": "unverified",
+          "verified": "ghcr.io/etalab-ia/opengatellm/api@sha256:963c281a0d883ca32b0819f4f5c86227acc291e950f648395ddbae5e20ed45b9 (revision 237a9dfc04a8a85a0c00cb28f9a9f33ed51be27b)"
+        },
+        "neomundi_sdk": {
+          "min": "unverified",
+          "verified": "2.3.0"
+        },
+        "measurement_version_verified": "3.8.0"
+      },
+      "value": {
+        "host_keeps": "OpenGateLLM keeps routing, provider failover, cost/kWh/CO2 accounting, authorization (OpenFGA) and its own optional Langfuse tracing.",
+        "neomundi_adds": "An external, non-intrusive, signed and independently verifiable behavioural measurement of every completion the gateway routed, reconstructed entirely from the gateway's own durable `usage` table -- with zero code change inside OpenGateLLM and zero participation in the request path. Content (prompt/completion text) is never available in this stack by the host's own design, so this connector measures routing, token accounting, latency and cost behaviour, not content. A separate content test harness documents four administrative use cases (RSA, France Travail, income tax and health reimbursement). In one France Travail case, an explicit source document made ten unsupported claims reviewable. The institutional Albert API was outside the scope.",
+        "complements_not_replaces": [
+          "OpenGateLLM's own GET /v1/usage aggregate endpoint",
+          "OpenGateLLM's own /metrics (Prometheus) endpoint",
+          "OpenGateLLM's optional Langfuse integration"
+        ],
+        "typical_use": [
+          "Give a public-sector operator a signed, third-party-verifiable record of gateway behaviour alongside the gateway's own self-reported usage.",
+          "Produce the kind of evidence an EU AI Act / public-procurement technical dossier can cite without re-deriving it from raw logs.",
+          "Detect a routing or cost-accounting regression across a provider failover that neither /metrics nor /v1/usage shows at per-request granularity (both are aggregate or label-only)."
+        ]
+      },
+      "entrypoint": {
+        "kind": "external_poller",
+        "symbol": "opengatellm_neomundi.UsageTablePoller",
+        "snippet": "# \"postgres\" is OpenGateLLM's own default database name (confirmed\n# 2026-12-24 against compose.example.yml) -- not a placeholder.\npoller = UsageTablePoller(\n    dsn=\"postgresql://ro_user:***@host:5432/postgres\",   # read-only role\n    sink=MeasurementSink(base_url=\"https://api.neomundi.io\", api_key=...),\n    cursor_store=FileCursorStore(\"poller_cursor.json\"),  # survives a restart\n)\npoller.run_once()   # call again on a schedule for continuous polling\n"
+      },
+      "refusals": [
+        "A usage row has no prompt_tokens/completion_tokens recorded (provider did not report usage), so nothing is submitted and nothing is estimated.",
+        "OpenGateLLM's usage table records successful requests only -- a failed or errored call has no row to read, so it is absent from what this connector can measure, not silently zeroed.",
+        "The read-only database connection is unreachable, so the failure is reported and no partial/estimated batch is submitted.",
+        "The measurement backend (NeoMundi API or, later, a local autonomous engine) is unreachable, so the poll cursor does not advance and the same rows are retried on the next cycle -- never marked submitted without a confirmed write."
+      ],
+      "billing": {
+        "metered": true,
+        "note": "Every submitted observation is a billed measurement against whichever measurement backend is configured; there is no trace-only route. Exercised once, 2026-12-24, against the real NeoMundi API via the service-verification account (see docs/ARCHITECTURE_DECISION.md §8): 5 observations, tagged role=qualification, excluded_from=pilot_billing_and_analysis -- see evidence/."
+      },
+      "developer_journey": {
+        "qualified_on": "2026-12-25",
+        "connect": {
+          "text": "Read-only access to the PostgreSQL usage table of a self-hosted OpenGateLLM gateway.",
+          "text_fr": "Accès en lecture seule à la table PostgreSQL usage d’une passerelle OpenGateLLM auto-hébergée.",
+          "qualification": "declared"
+        },
+        "without_key": {
+          "text": "Run the offline example with in-memory rows and no NeoMundi credential.",
+          "text_fr": "Lancez l’exemple hors ligne avec des lignes simulées, sans identifiant NeoMundi.",
+          "qualification": "proven"
+        },
+        "you_will_see": {
+          "text": "The sample prints the model, token count and latency for one row, and a refusal for the row without token counts.",
+          "text_fr": "L’exemple affiche le modèle, les jetons et la latence pour une ligne, puis le refus de la ligne sans décompte.",
+          "qualification": "proven"
+        },
+        "you_will_get": {
+          "text": "A simulated submission and a refusal you can inspect before connecting a database.",
+          "text_fr": "Une soumission simulée et un refus que vous pouvez examiner avant de connecter une base réelle.",
+          "qualification": "proven"
+        },
+        "api_unlocks": {
+          "text": "Submit actual gateway observations and read them back by request ID. The E2 qualification retrieved five out of five.",
+          "text_fr": "Soumettez les observations réelles et relisez-les par identifiant de requête. La qualification E2 en a retrouvé cinq sur cinq.",
+          "qualification": "declared"
+        },
+        "quickstart": {
+          "path": "examples/01_dry_run.py",
+          "runs_without_key": true,
+          "qualification": "proven"
+        }
+      },
+      "links": {
+        "readme": "README.md",
+        "readme_fr": "README_FR.md",
+        "limitations": "LIMITATIONS.md",
+        "value": "VALUE.md",
+        "architecture_decision": "docs/ARCHITECTURE_DECISION.md",
+        "experimentation_matrix": "docs/EXPERIMENTATION_MATRIX.md",
+        "qualification_plan": "docs/QUALIFICATION_PLAN.md",
+        "changelog": "CHANGELOG.md",
+        "notebook": "notebooks/quickstart.ipynb",
+        "examples": "examples/",
+        "evidence": "evidence/",
+        "mission_report": "docs/EXPERIMENTATION_MATRIX.md",
+        "experiments": "experiments/"
+      },
+      "delivered": "2026-12-24",
+      "last_verified": "2026-12-24",
+      "directory": "integrations/opengatellm",
+      "archived": false,
+      "install": "pip install 'git+https://github.com/neomundi-io/neomundi-integrations.git#subdirectory=integrations/opengatellm'"
+    },
+    {
       "slug": "otel",
       "name": "OpenTelemetry",
       "technology": {
@@ -1260,7 +2124,7 @@
       "maturity": "beta",
       "evidence": {
         "level": "e2",
-        "offline_tests": 104,
+        "offline_tests": 109,
         "real_observations": 4,
         "observations_verified_persisted": 4,
         "cost_chf": 0.12,
@@ -1301,15 +2165,86 @@
           "OpenTelemetry GenAI instrumentations (contrib openai-v2, OpenLLMetry)",
           "your tracing backend (Jaeger, Tempo, Honeycomb, Datadog...)",
           "litellm-neomundi",
-          "langchain-neomundi",
-          "Fiddler via its OTLP ingestion (E1 offline recipe)",
-          "ValidMind via its official SDK (E1 offline recipe)"
+          "langchain-neomundi"
+        ],
+        "compatibilities": [
+          {
+            "slug": "fiddler",
+            "name": "Fiddler",
+            "category": "AI observability / model monitoring",
+            "benefit": "Carry NeoMundi's signed measurement (request_id, trace_id) into Fiddler's existing OTLP-based observability surface, with no new package to install and no second instrumentation.",
+            "benefit_fr": "Porter la mesure signée de NeoMundi (request_id, trace_id) jusqu'à la surface d'observabilité OTLP de Fiddler, sans paquet supplémentaire ni seconde instrumentation.",
+            "integration_type": "Reuse via OpenTelemetry OTLP ingestion (no dedicated package)",
+            "evidence_level": "e1",
+            "status": "qualified",
+            "doc": "README.md#fiddler-through-its-otlp-ingestion",
+            "demo": "examples/03_fiddler_recipe.py",
+            "limits": "E1 offline only: both stub configurations run against a local OTLP/HTTP receiver, never against a real Fiddler tenant. Fiddler's required fiddler.span.type attribute is not set by the instrumentation itself -- the recipe shows the gap, then closes it with a ten-line application-side SpanProcessor.",
+            "limits_fr": "E1 hors ligne uniquement : les deux configurations tournent contre un récepteur OTLP/HTTP local, jamais contre un tenant Fiddler réel. L'attribut fiddler.span.type exigé par Fiddler n'est pas posé par l'instrumentation elle-même -- la recette montre l'écart, puis le referme avec un SpanProcessor applicatif de dix lignes."
+          },
+          {
+            "slug": "validmind",
+            "name": "ValidMind",
+            "category": "AI model risk management / model validation",
+            "benefit": "Attach a NeoMundi measurement's three references (request_id, trace_id, measurement_version) to the right model's validation record, through ValidMind's own test framework.",
+            "benefit_fr": "Rattacher les trois références d'une mesure NeoMundi (request_id, trace_id, measurement_version) au dossier de validation du bon modèle, via le cadre de tests propre à ValidMind.",
+            "integration_type": "Reuse via the official validmind SDK (no dedicated package)",
+            "evidence_level": "e1",
+            "status": "qualified",
+            "doc": "README.md#validmind-through-its-official-sdk",
+            "demo": "examples/04_validmind_recipe.py",
+            "limits": "E1 offline only: the ValidMind server is a local HTTP stub, not a real account -- this establishes what the SDK emits, never what a ValidMind tenant accepts, displays or indexes. The SDK also sends the interpreter's full pip package list with every result.",
+            "limits_fr": "E1 hors ligne uniquement : le serveur ValidMind est un bouchon HTTP local, pas un compte réel -- ceci établit ce que le SDK émet, jamais ce qu'un tenant ValidMind accepte, affiche ou indexe. Le SDK envoie aussi la liste complète des paquets pip de l'interpréteur avec chaque résultat."
+          },
+          {
+            "slug": "credoai",
+            "name": "Credo AI",
+            "category": "AI governance / GRC (risk, evidence and controls)",
+            "benefit": "Attach a NeoMundi measurement as evidence on an existing Credo AI use-case control requirement -- and, separately, on a model record -- through Credo AI's own official SDK, with request_id, trace_id, measurement_version and a sha256 of the full record all re-readable from Credo AI.",
+            "benefit_fr": "Rattacher une mesure NeoMundi comme preuve sur une exigence de contrôle de cas d'usage Credo AI existante -- et, séparément, sur un modèle -- via le SDK officiel de Credo AI, avec request_id, trace_id, measurement_version et un sha256 du dossier complet tous relisibles depuis Credo AI.",
+            "integration_type": "Reuse via the official pycredoai SDK (no dedicated package)",
+            "evidence_level": "e1",
+            "status": "qualified",
+            "doc": "README.md#credo-ai-through-its-official-sdk",
+            "demo": "examples/05_credoai_recipe.py",
+            "limits": "E1 offline only: the Credo AI backend is a local HTTP stub, not a real tenant. The evidence type (control requirement vs. question) is decided server-side and not verified here, and the SDK silently drops a free metadata= field rather than rejecting it.",
+            "limits_fr": "E1 hors ligne uniquement : le backend Credo AI est un bouchon HTTP local, pas un tenant réel. Le type de preuve (exigence de contrôle ou question) est décidé côté serveur et n'est pas vérifié ici, et le SDK jette silencieusement un champ metadata= libre plutôt que de le refuser."
+          },
+          {
+            "slug": "pydantic-ai",
+            "name": "Pydantic AI",
+            "category": "AI agent framework (Python)",
+            "benefit": "Measure a Pydantic AI agent's model calls with zero adapter code -- its own instrumentation already follows the OpenTelemetry GenAI conventions this package reads, so NeoMundiSpanProcessor attaches to the same tracer provider and reads the agent's chat span directly.",
+            "benefit_fr": "Mesurer les appels de modèle d'un agent Pydantic AI sans aucun code d'adaptation -- son instrumentation suit déjà les conventions OTel GenAI que ce paquet lit, donc NeoMundiSpanProcessor se branche sur le même fournisseur de trace et lit directement le span de chat de l'agent.",
+            "integration_type": "Reuse via Pydantic AI's own OpenTelemetry instrumentation (no dedicated package)",
+            "evidence_level": "e1",
+            "status": "qualified",
+            "doc": "README.md#pydantic-ai-through-its-own-instrumentation--no-adapter-at-all",
+            "demo": "examples/06_pydantic_ai_recipe.py",
+            "limits": "E1 offline only: both configurations run against Pydantic AI's own offline stand-ins (TestModel-shaped), never a real provider account. Required a real fix in this package first: an agent run's own invoke_agent wrapper span was making the one real model call inside it look ambiguous (processor.py's _decide(), fixed before this recipe could pass).",
+            "limits_fr": "E1 hors ligne uniquement : les deux configurations tournent contre les substituts hors ligne propres à Pydantic AI (de forme TestModel), jamais contre un compte fournisseur réel. A exigé un vrai correctif dans ce paquet au préalable : le span d'habillage invoke_agent d'un run d'agent rendait ambigu l'unique vrai appel de modèle qu'il entourait (_decide() dans processor.py, corrigé avant que cette recette ne puisse passer)."
+          },
+          {
+            "slug": "semantic-kernel",
+            "name": "Microsoft Semantic Kernel",
+            "category": "AI agent / orchestration framework",
+            "benefit": "Measure a Semantic Kernel chat completion with zero adapter code -- its own model-diagnostics instrumentation already follows the OpenTelemetry GenAI conventions this package reads, once SEMANTICKERNEL_EXPERIMENTAL_GENAI_ENABLE_OTEL_DIAGNOSTICS is set.",
+            "benefit_fr": "Mesurer une completion de chat Semantic Kernel sans aucun code d'adaptation -- son instrumentation de diagnostic de modèle suit déjà les conventions OTel GenAI que ce paquet lit, dès que SEMANTICKERNEL_EXPERIMENTAL_GENAI_ENABLE_OTEL_DIAGNOSTICS est activé.",
+            "integration_type": "Reuse via Semantic Kernel's own model-diagnostics instrumentation (no dedicated package)",
+            "evidence_level": "e1",
+            "status": "qualified",
+            "doc": "README.md#microsoft-semantic-kernel-through-its-own-instrumentation--no-adapter",
+            "demo": "examples/07_semantic_kernel_recipe.py",
+            "limits": "E1 offline only: both configurations run against a minimal ChatCompletionClientBase stand-in, never a real provider account. One wiring detail is specific to this host: its tracer binds to the global OpenTelemetry provider at import time, so trace.set_tracer_provider(...) must run before semantic_kernel's diagnostics module is first imported -- set afterwards, every span silently goes nowhere. Measured directly before the recipe was fixed.",
+            "limits_fr": "E1 hors ligne uniquement : les deux configurations tournent contre un substitut minimal ChatCompletionClientBase, jamais contre un compte fournisseur réel. Un détail de câblage est propre à cet hôte : son traceur se lie au fournisseur OpenTelemetry global au moment de l'import, donc trace.set_tracer_provider(...) doit s'exécuter avant le premier import du module de diagnostic de semantic_kernel -- posé après, chaque span part silencieusement dans le vide. Mesuré directement avant que la recette ne soit corrigée."
+          }
         ],
         "typical_use": [
           "Measure the model calls of an application that is already traced, without a second timer or a second instrumentation.",
           "Jump from a trace in your backend to its NeoMundi observation, and back, with neomundi.request_id.",
           "Find out, for free, which of your traced calls could be measured, with submit=False.",
-          "Carry the measurement's request_id into Fiddler, or into a ValidMind model record -- two recipes, E1 offline only (local stubs, no account), README \"Recipes\"."
+          "Carry the measurement's request_id into Fiddler, a ValidMind model record, or a Credo AI use-case control -- three recipes, E1 offline only (local stubs, no account), README \"Recipes\".",
+          "Measure a Pydantic AI agent's or a Semantic Kernel chat completion's model calls with zero adapter code -- their own instrumentation already speaks the conventions this package reads, two more recipes, E1 offline only, README \"Recipes\"."
         ]
       },
       "entrypoint": {
@@ -1375,6 +2310,365 @@
       "directory": "integrations/otel",
       "archived": false,
       "install": "pip install otel-neomundi"
+    },
+    {
+      "slug": "palo-alto-ai-access",
+      "name": "Palo Alto AI Access Security",
+      "technology": {
+        "name": "Palo Alto Networks AI Access Security",
+        "homepage": "https://www.paloaltonetworks.com/sase/ai-access-security",
+        "what_it_is": "Part of Palo Alto's Prisma SASE: inline discovery, classification and DLP for generative-AI application traffic, logged to Strata Logging Service as a dedicated \"AI Conversation Log\" (one row per prompt/ response turn). This connector reads that log's field reference directly (read 2026-12-25), metadata fields only -- see docs/ARCHITECTURE_DECISION.md §1 for why the two content-bearing fields the real schema carries are deliberately never read."
+      },
+      "package": {
+        "name": "palo-alto-ai-access-neomundi",
+        "import_name": "palo_alto_ai_access_neomundi",
+        "version": "0.1.0",
+        "published_on": "none",
+        "pypi_url": "https://pypi.org/project/palo-alto-ai-access-neomundi/"
+      },
+      "maturity": "experimental",
+      "evidence": {
+        "level": "e1",
+        "offline_tests": 42
+      },
+      "compatibility": {
+        "python": [
+          "3.12",
+          "3.13"
+        ],
+        "platforms": [
+          "linux",
+          "macos",
+          "windows"
+        ],
+        "target": {
+          "name": "Palo Alto Strata Logging Service (AI Conversation Log)",
+          "min": "unverified",
+          "max": "unverified",
+          "verified": "field schema per docs.paloaltonetworks.com/strata-logging-service/log-reference/ai-access-logs/ai-access-ai-conversation-log-log, read 2026-12-25 -- not exercised against a real export this session (see LIMITATIONS.md)"
+        }
+      },
+      "value": {
+        "host_keeps": "Palo Alto keeps its own detection, DLP scanning, app classification and Strata Logging Service pipeline. This connector changes nothing about Palo Alto's own configuration -- it is an external reader of a batch file Palo Alto's own platform already produced.",
+        "neomundi_adds": "An independently configured access policy, cross-checked against Palo Alto's own Sanctioned/Unsanctioned/Tolerated verdict and DLP match count -- surfacing exactly the rows where the two disagree. A genuine capability this catalogue's other Shadow AI connectors (squid, cloudflare-one) cannot offer, since neither of their sources carries any governance verdict of its own. Explicitly never a measurement of an AI interaction's content -- see LIMITATIONS.md #1-2.",
+        "complements_not_replaces": [
+          "Palo Alto's own AI Access Security dashboard and DLP enforcement",
+          "A dedicated CASB/SSE product's own detection and policy enforcement (Microsoft Defender for Cloud Apps, Netskope -- named alongside Palo Alto in the backlog this connector comes from, both audited, neither built here)"
+        ],
+        "typical_use": [
+          "Catching a policy drift between two independently maintained governance decisions -- this connector's own allow-list and Palo Alto's own sanctioning verdict.",
+          "A DLP-match count per vendor, derived entirely from Palo Alto's own verdict field, never from reading what matched.",
+          "One documented input to a Shadow AI governance program -- not the program itself, see LIMITATIONS.md."
+        ]
+      },
+      "entrypoint": {
+        "kind": "external_poller",
+        "symbol": "palo_alto_ai_access_neomundi.scan_file",
+        "snippet": "from palo_alto_ai_access_neomundi import AIdomainClassifier, AccessPolicy, scan_file\n\nclassifier = AIdomainClassifier.from_default_list()\npolicy = AccessPolicy(allowed_domains=frozenset({\"api.openai.com\"}))\n\nresult = scan_file(\n    \"ai_conversation_log_20261225.ndjson.gz\",  # a downloaded Strata Logging Service export\n    classifier=classifier,\n    policy=policy,\n)\nfor row in result.report.unauthorized:\n    print(row.vendor, row.domain, row.event_count, row.disagrees_with_palo_alto)\n"
+      },
+      "refusals": [
+        "A line carries content/content_extracted: never read, never surfaced anywhere -- not a filter applied to output, a field this module never parses at all, even when present in the input.",
+        "A line is not valid JSON, or is missing time_generated/action.value: collected in ScanResult.unparseable and skipped, never crashes the caller.",
+        "A destination domain matches no entry in the reference list: not an event, not an error.",
+        "A row cannot be submitted to the NeoMundi measurement API: govern() requires a real token_count this schema never reports, and the content fields that might otherwise inform one are refused on principle -- so no submission is ever attempted, at any evidence level."
+      ],
+      "billing": {
+        "metered": false,
+        "note": "This connector never calls the NeoMundi API and never opens a network socket (asserted by a dedicated test). Obtaining the AI Conversation Log export it reads requires a Strata Logging Service subscription plus an AI Access Security license or equivalent bundle -- see docs/ARCHITECTURE_DECISION.md and LIMITATIONS.md."
+      },
+      "developer_journey": {
+        "qualified_on": "2026-12-25",
+        "connect": {
+          "text": "Palo Alto's own Strata Logging Service \"AI Conversation Log\" export, metadata fields only -- read from a batch file, never fetched from Cortex Data Lake by this connector itself.",
+          "text_fr": "L'export « AI Conversation Log » du Strata Logging Service de Palo Alto, métadonnées uniquement -- lu depuis un fichier de lot, jamais récupéré depuis Cortex Data Lake par ce connecteur lui-même.",
+          "qualification": "declared"
+        },
+        "without_key": {
+          "text": "The whole pipeline with no key and no network socket -- 42 offline tests, including one that proves `content`/`content_extracted` are never read even when present in the raw input.",
+          "text_fr": "Le pipeline entier sans clé et sans ouvrir de connexion réseau -- 42 épreuves hors ligne, dont une qui prouve que `content`/ `content_extracted` ne sont jamais lus, même présents dans l'entrée brute.",
+          "qualification": "declared"
+        },
+        "you_will_see": {
+          "text": "A `RiskReport` cross-checked against Palo Alto's own Sanctioned/ Unsanctioned/Tolerated verdict and DLP match flag -- a capability neither Squid nor Cloudflare One can offer.",
+          "text_fr": "Un `RiskReport` confronté au propre verdict Sanctioned/Unsanctioned/ Tolerated de Palo Alto et à son drapeau de correspondance DLP -- une capacité qu'aucun des deux connecteurs précédents n'offre.",
+          "qualification": "declared"
+        },
+        "you_will_get": {
+          "text": "The richest per-conversation attribution and timestamp precision of this backlog's five connectors, with the one field that could carry real content deliberately never read, by design.",
+          "text_fr": "L'attribution par conversation et la précision d'horodatage les plus riches des cinq connecteurs de ce backlog, avec le seul champ qui pourrait porter du contenu réel délibérément jamais lu, par conception.",
+          "qualification": "declared"
+        },
+        "api_unlocks": {
+          "text": "Nothing. Two independent reasons: content is refused on principle, and `govern()` still requires a real token count this schema never reports anywhere, regardless.",
+          "text_fr": "Rien. Deux raisons indépendantes : le contenu est refusé par principe, et `govern()` exige toujours un véritable nombre de jetons que ce schéma ne rapporte nulle part, de toute façon.",
+          "qualification": "declared"
+        },
+        "quickstart": {
+          "path": "examples/01_scan_sample_log.py",
+          "runs_without_key": true,
+          "qualification": "declared"
+        }
+      },
+      "links": {
+        "readme": "README.md",
+        "readme_fr": "README_FR.md",
+        "limitations": "LIMITATIONS.md",
+        "value": "VALUE.md",
+        "architecture_decision": "docs/ARCHITECTURE_DECISION.md",
+        "changelog": "CHANGELOG.md",
+        "notebook": "notebooks/quickstart.ipynb",
+        "examples": "examples/"
+      },
+      "delivered": "2026-12-25",
+      "last_verified": "2026-12-25",
+      "directory": "integrations/palo-alto-ai-access",
+      "archived": false,
+      "install": "pip install 'git+https://github.com/neomundi-io/neomundi-integrations.git#subdirectory=integrations/palo-alto-ai-access'"
+    },
+    {
+      "slug": "squid",
+      "name": "Squid",
+      "technology": {
+        "name": "Squid",
+        "homepage": "https://www.squid-cache.org/",
+        "what_it_is": "Widely deployed open-source caching/forward proxy. This connector targets its own documented access_log native logformat (https://www.squid-cache.org/Doc/config/access_log/), read 2026-12-25 -- not a Squid fork or a vendor distribution."
+      },
+      "package": {
+        "name": "squid-neomundi",
+        "import_name": "squid_neomundi",
+        "version": "0.1.0",
+        "published_on": "none",
+        "pypi_url": "https://pypi.org/project/squid-neomundi/"
+      },
+      "maturity": "experimental",
+      "evidence": {
+        "level": "e1",
+        "offline_tests": 54
+      },
+      "compatibility": {
+        "python": [
+          "3.12",
+          "3.13"
+        ],
+        "platforms": [
+          "linux",
+          "macos",
+          "windows"
+        ],
+        "target": {
+          "name": "Squid",
+          "min": "5.0",
+          "max": "unverified",
+          "verified": "native access_log logformat per squid-cache.org/Doc/config/access_log/, read 2026-12-25 -- not exercised against a running Squid process this session (see LIMITATIONS.md §4)"
+        }
+      },
+      "value": {
+        "host_keeps": "Squid keeps being the proxy: routing, caching, access control, and its own access.log. This connector changes nothing about Squid's own configuration or behaviour -- it is an external, read-only reader of one file Squid already produces.",
+        "neomundi_adds": "A structured, versioned classification of destination domains against a known-AI-service reference list, and a risk qualification against a configurable access policy -- turning an undifferentiated stream of proxy log lines into a vendor-by-vendor, client-by-client view of observed network access to AI services. Explicitly a network discovery/risk signal, never a measurement of an AI interaction (no token count, no model name, no content) -- see LIMITATIONS.md #1.",
+        "complements_not_replaces": [
+          "Squid's own access.log, unmodified",
+          "A dedicated CASB/SSE product's own detection and policy enforcement (Microsoft Defender for Cloud Apps, Cloudflare One, Netskope, Palo Alto AI Access Security -- named alongside Squid in the backlog this connector comes from, each 'à étudier', none audited or built here)"
+        ],
+        "typical_use": [
+          "A first, zero-cost answer to 'which AI services does traffic on this network actually reach', before configuring or buying a dedicated product for it.",
+          "A policy baseline -- compare observed AI-domain access against an explicit, reviewable allow-list instead of institutional knowledge.",
+          "One documented input to a Shadow AI governance program -- not the program itself, see LIMITATIONS.md #1 and #7 for what it does not establish."
+        ]
+      },
+      "entrypoint": {
+        "kind": "external_poller",
+        "symbol": "squid_neomundi.scan_once",
+        "snippet": "from squid_neomundi import AIdomainClassifier, AccessPolicy, scan_once\nfrom squid_neomundi.cursor_store import FileCursorStore\n\nclassifier = AIdomainClassifier.from_default_list()\npolicy = AccessPolicy(allowed_domains=frozenset({\"api.openai.com\"}))\n\nresult = scan_once(\n    \"/var/log/squid/access.log\",\n    classifier=classifier,\n    policy=policy,\n    cursor_store=FileCursorStore(\"squid_neomundi_cursor.json\"),\n)\nfor row in result.report.unauthorized:\n    print(row.vendor, row.domain, row.event_count)\n"
+      },
+      "refusals": [
+        "A log line does not match Squid's native access_log format: collected in TailResult.unparseable and skipped, never misread as something it is not, never crashes the caller.",
+        "access.log does not exist at the given path: FileNotFoundError is raised immediately, never a silent empty result.",
+        "A destination domain matches no entry in the reference list: not an event, not an error -- the reference list is declared best-effort, never claimed exhaustive.",
+        "Classifying by anything beyond the destination domain (e.g. a path, to distinguish a chat endpoint from a billing page) would require decrypting TLS content: never attempted, by design, not a gap being worked around.",
+        "A row cannot be submitted to the NeoMundi measurement API: govern() requires a real token_count this connector never has, and there is no trace-only route -- so no submission is ever attempted, at any evidence level."
+      ],
+      "billing": {
+        "metered": false,
+        "note": "This connector never calls the NeoMundi API and never opens a network socket (asserted by a dedicated test) -- there is no billed call to meter, at any evidence level. See docs/ARCHITECTURE_DECISION.md §3."
+      },
+      "developer_journey": {
+        "qualified_on": "2026-12-25",
+        "connect": {
+          "text": "Squid's own `access.log`, read locally via its native logformat -- no Squid fork, no vendor distribution, no agent installed.",
+          "text_fr": "Le propre `access.log` de Squid, lu en local via son format natif -- aucun fork, aucune distribution propriétaire, aucun agent installé.",
+          "qualification": "declared"
+        },
+        "without_key": {
+          "text": "The whole pipeline (tail, classify, qualify) with no key and no network socket -- 54 offline tests, including a dedicated test that asserts no socket is ever opened.",
+          "text_fr": "Le pipeline entier (lecture, classification, qualification) sans clé et sans ouvrir de connexion réseau -- 54 épreuves hors ligne, dont une qui vérifie directement qu'aucun socket n'est jamais ouvert.",
+          "qualification": "declared"
+        },
+        "you_will_see": {
+          "text": "A `RiskReport` grouping observed AI-domain access by vendor and domain, with per-vendor event counts and authorization status against your configured policy.",
+          "text_fr": "Un `RiskReport` qui regroupe les accès à des domaines IA observés par fournisseur et domaine, avec un compte d'événements et un statut d'autorisation selon votre politique configurée.",
+          "qualification": "declared"
+        },
+        "you_will_get": {
+          "text": "A policy baseline: which AI vendors are reached from this network, and whether each is on your configured allow-list -- never a measurement of what was said.",
+          "text_fr": "Une base de politique : quels fournisseurs IA sont atteints depuis ce réseau, et si chacun figure sur votre liste d'autorisation -- jamais une mesure de ce qui a été dit.",
+          "qualification": "declared"
+        },
+        "api_unlocks": {
+          "text": "Nothing. This connector never calls the NeoMundi API, at any evidence level -- `govern()` requires a real token count Squid's access log structurally never carries, asserted directly by a dedicated test, not merely stated.",
+          "text_fr": "Rien. Ce connecteur n'appelle jamais l'API NeoMundi, à aucun niveau de preuve -- `govern()` exige un véritable nombre de jetons que l'access log de Squid ne porte structurellement jamais, vérifié directement par une épreuve dédiée, pas seulement affirmé.",
+          "qualification": "declared"
+        },
+        "quickstart": {
+          "path": "examples/01_scan_sample_log.py",
+          "runs_without_key": true,
+          "qualification": "declared"
+        }
+      },
+      "links": {
+        "readme": "README.md",
+        "readme_fr": "README_FR.md",
+        "limitations": "LIMITATIONS.md",
+        "value": "VALUE.md",
+        "architecture_decision": "docs/ARCHITECTURE_DECISION.md",
+        "changelog": "CHANGELOG.md",
+        "notebook": "notebooks/quickstart.ipynb",
+        "examples": "examples/"
+      },
+      "delivered": "2026-12-25",
+      "last_verified": "2026-12-25",
+      "directory": "integrations/squid",
+      "archived": false,
+      "install": "pip install 'git+https://github.com/neomundi-io/neomundi-integrations.git#subdirectory=integrations/squid'"
+    },
+    {
+      "slug": "otel-node",
+      "name": "Vercel AI SDK",
+      "runtime": "node",
+      "technology": {
+        "name": "Vercel AI SDK (through its own OpenTelemetry instrumentation)",
+        "homepage": "https://ai-sdk.dev/",
+        "what_it_is": "The TypeScript toolkit for building AI applications on Node.js (`generateText`, `streamText`, agents, tools). Its telemetry lives in the stable `@ai-sdk/otel` package, registered with `registerTelemetry()` from `ai`, and emits OpenTelemetry GenAI spans: `gen_ai.operation.name`, `gen_ai.provider.name` and `gen_ai.usage.input_tokens` / `output_tokens` -- read from a real span by a probe, not from the documentation. `generateText()` wraps each model call in an `invoke_agent` span around the `chat` span."
+      },
+      "package": {
+        "name": "otel-node-neomundi",
+        "import_name": "otel-node-neomundi",
+        "version": "0.1.0",
+        "published_on": "none",
+        "pypi_url": null
+      },
+      "maturity": "experimental",
+      "evidence": {
+        "level": "e1",
+        "offline_tests": 8,
+        "real_observations": 0,
+        "observations_verified_persisted": 0,
+        "cost_chf": 0.0,
+        "proof": null,
+        "reason": "Eight offline tests, no key and no socket, each driving a REAL Vercel AI SDK `generateText()` call through `@ai-sdk/otel`'s own instrumentation, with `ai/test`'s MockLanguageModelV4 as the provider: a measured call (14 tokens, operation chat, provider read from the span); a provider that publishes no usage, refused by name; a full submitted round trip against a stubbed /v1/govern with the request body asserted; four distinct API failures (network, HTTP 500, HTTP 401, non-JSON 2xx) that never reach the host and never leak the key; and sampleRate 0 opening no socket. The runnable example runs as part of `npm test`. No observation has been submitted to production yet: that is E2."
+      },
+      "compatibility": {
+        "node": [
+          "22",
+          "24"
+        ],
+        "platforms": [
+          "linux",
+          "macos",
+          "windows"
+        ],
+        "target": {
+          "name": "ai",
+          "min": "7.1.18",
+          "max": "<8.0",
+          "verified": "7.1.18"
+        },
+        "neomundi_sdk": {
+          "min": "none -- the /v1/govern wire contract, taken field for field from n8n-nodes-neomundi",
+          "verified": "wire contract of neomundi-python-sdk-v2 (POST /v1/govern)"
+        },
+        "requires": [
+          "@opentelemetry/api >=1.9.0",
+          "@opentelemetry/sdk-trace-base >=1.26.0"
+        ],
+        "measurement_version_verified": "none yet (E1)"
+      },
+      "value": {
+        "host_keeps": "Vercel AI SDK keeps the model call, the providers, streaming, tools and its own OpenTelemetry telemetry; your tracer provider and exporters keep every span. Nothing is replaced, wrapped or rewritten: the processor is one more entry in `spanProcessors`.",
+        "neomundi_adds": "Signed, independently verifiable behavioural measurement of a model call the application already traces -- five signals with explicit provenance and an explicit measured / not-measured state -- taken only from the count the provider published, with a named reason for every call that was not measured.",
+        "complements_not_replaces": [
+          "Vercel AI SDK's @ai-sdk/otel telemetry",
+          "your OpenTelemetry backend (Langfuse, Honeycomb, Datadog, Jaeger...)",
+          "otel-neomundi, the Python processor this one ports"
+        ],
+        "typical_use": [
+          "Measure the model calls of a Node application built on Vercel AI SDK, without touching the call sites.",
+          "Find out for free, with submit false, which calls are measurable at all.",
+          "Get a named, auditable reason for every call that was not measured, instead of a silent zero."
+        ]
+      },
+      "entrypoint": {
+        "kind": "span_processor",
+        "symbol": "otel-node-neomundi.NeoMundiSpanProcessor",
+        "snippet": "const neomundi = new NeoMundiSpanProcessor({ submit: false }); // no key, no socket\nconst provider = new NodeTracerProvider({ spanProcessors: [neomundi] });\nneomundi.tracerProvider = provider;\nregisterTelemetry(new OpenTelemetry({ tracer: provider.getTracer('ai') }));\nawait neomundi.interaction(async (i) => {\n  const r = await generateText({ model, prompt });\n  i.declare({ tokenCount: r.usage.totalTokens });\n});\n"
+      },
+      "refusals": [
+        "The provider published no usage, so nothing is submitted and nothing is estimated -- a span's count is never a substitute for a declared one.",
+        "Several measurable GenAI spans ended inside one interaction, so the call is ambiguous and refused rather than guessed.",
+        "The model call failed (span status ERROR), so there is no complete interaction to measure.",
+        "The measurement API is unreachable or refuses the submission, so the failure is reported and the application is untouched.",
+        "Sampling excluded the trace, so no socket opens and nothing is billed."
+      ],
+      "billing": {
+        "metered": true,
+        "note": "Every submitted observation is a billed measurement; there is no trace-only route. `submit: false` needs no key and opens no socket; `sampleRate` (default 1.0) is deterministic in the trace id."
+      },
+      "developer_journey": {
+        "qualified_on": "2026-12-25",
+        "connect": {
+          "text": "Vercel AI SDK's own OpenTelemetry instrumentation (`@ai-sdk/otel`), through one more `SpanProcessor` on your `NodeTracerProvider` -- your call sites, providers, streaming and tools stay untouched.",
+          "text_fr": "La propre instrumentation OpenTelemetry de Vercel AI SDK (`@ai-sdk/otel`), par un `SpanProcessor` de plus sur votre `NodeTracerProvider` -- vos sites d'appel, fournisseurs, streaming et outils restent intacts.",
+          "qualification": "declared"
+        },
+        "without_key": {
+          "text": "The whole capture path with `submit: false` -- no key, no socket. 8 offline tests, each driving a REAL Vercel AI SDK `generateText()` call through `@ai-sdk/otel`'s own instrumentation, with `MockLanguageModelV4` as the provider.",
+          "text_fr": "Tout le chemin de capture avec `submit: false` -- aucune clé, aucun socket. 8 épreuves hors ligne, chacune pilotant un véritable appel `generateText()` de Vercel AI SDK par l'instrumentation propre de `@ai-sdk/otel`, avec `MockLanguageModelV4` comme fournisseur.",
+          "qualification": "declared"
+        },
+        "you_will_see": {
+          "text": "One measured interaction per model call, with the token count taken only from what the provider published, and a named reason for every call that was not measured (no usage published, ambiguous spans, model error).",
+          "text_fr": "Une interaction mesurée par appel de modèle, avec le nombre de jetons pris uniquement depuis ce que le fournisseur a publié, et une raison nommée pour chaque appel non mesuré (aucun usage publié, spans ambigus, erreur du modèle).",
+          "qualification": "declared"
+        },
+        "you_will_get": {
+          "text": "Independent confirmation of which of your Vercel AI SDK calls are actually measurable, and why the rest are not, before ever calling the NeoMundi API.",
+          "text_fr": "Une confirmation indépendante des appels Vercel AI SDK réellement mesurables, et pourquoi les autres ne le sont pas, avant même d'appeler l'API NeoMundi.",
+          "qualification": "declared"
+        },
+        "api_unlocks": {
+          "text": "The measurement itself: a signed, independently verifiable behavioural record of each model call, submitted via `POST /v1/govern` -- demonstrated here against a stubbed endpoint with the request body asserted. No real observation has reached production yet; that is E2.",
+          "text_fr": "La mesure elle-même : un relevé comportemental signé et vérifiable indépendamment de chaque appel de modèle, soumis par `POST /v1/govern` -- démontré ici contre un point de terminaison simulé, corps de requête vérifié. Aucune observation réelle n'a encore atteint la production ; c'est le niveau E2.",
+          "qualification": "declared"
+        },
+        "quickstart": {
+          "path": "examples/01_vercel_ai_sdk_no_key.mjs",
+          "runs_without_key": true,
+          "qualification": "declared"
+        }
+      },
+      "links": {
+        "readme": "README.md",
+        "readme_fr": "README_FR.md",
+        "limitations": "LIMITATIONS.md",
+        "value": "VALUE.md",
+        "changelog": "CHANGELOG.md",
+        "examples": "examples/",
+        "evidence": "evidence/"
+      },
+      "delivered": null,
+      "last_verified": "2026-12-25",
+      "directory": "integrations/otel-node",
+      "archived": false,
+      "install": "git clone https://github.com/neomundi-io/neomundi-integrations && cd neomundi-integrations/integrations/otel-node && npm install && npm run build && npm pack"
     }
   ],
   "archived": []

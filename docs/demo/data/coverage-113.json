@@ -2,7 +2,7 @@
  "document": "neomundi.coverage-113.public-1",
  "schema_version": 1,
  "generated_on": "2026-12-06",
- "source": "neomundi-evidence-dossiers@main:mappings/eu-ai-act/2026-07-27/v1/mapping.yaml (PR #34), projection consolidee par neomundi-evidence-coverage PR #46 et neomundi-technical-architecture PR #346",
+ "source": "referentiel de correspondances EU AI Act, version 2026-07-27 v1 ; projection consolidee le 2026-12-06 a partir des sources canoniques internes",
  "ce_que_ce_fichier_est": "Balayage exhaustif des 113 articles de l acte de base du reglement (UE) 2024/1689, confrontes aux 41 capacites du registre canonique NeoMundi. Il distingue 10 contributions techniques de 10 limites structurelles ou resultats negatifs documentes; aucun travail experimental ni aucune capacite nouvelle ne sont implicitement promis par ces limites.",
  "ce_que_ce_fichier_N_EST_PAS": [
   "Une conformite juridique : statut 'candidate', aucune relecture juridique a ce jour.",
@@ -136,8 +136,8 @@
    "obligation_en": "Technical documentation (Annex IV, points 2G/3/4/6/9) drawn up before the system is placed on the market.",
    "contribution_fr": "Assemblage automatique d'un dossier de preuves signe, avec couverture par exigence declaree et corrigee sur preuve.",
    "contribution_en": "Automatic assembly of a signed evidence dossier, with per-requirement coverage declared and corrected on evidence.",
-   "donnees_fr": "248 observations reelles (24-28 nov. 2026). Correction V1->V3 (28->29 nov., correctif EVPACK-046) : evidence_missing 5->0, partially_documented 5->10, memes 248 items, meme referentiel, aucune remesure.",
-   "donnees_en": "248 real observations (24-28 Nov 2026). V1->V3 correction (28->29 Nov, fix EVPACK-046): evidence_missing 5->0, partially_documented 5->10, same 248 items, same referential, no re-measurement.",
+   "donnees_fr": "248 observations reelles (24-28 nov. 2026). Correction V1->V3 (28->29 nov., correctif de moteur date du 2026-11-29) : evidence_missing 5->0, partially_documented 5->10, memes 248 items, meme referentiel, aucune remesure.",
+   "donnees_en": "248 real observations (24-28 Nov 2026). V1->V3 correction (28->29 Nov, engine fix dated 2026-11-29): evidence_missing 5->0, partially_documented 5->10, same 248 items, same referential, no re-measurement.",
    "exemple_fr": "Item request_id 17a0007a-067e-4b48-ab12-037a96548156, 2026-11-24T22:30:14Z : coherence_score=0.8141, stability_score=0.90705, factual_hallucination_score=0.0, measurement_coverage=1.0.",
    "exemple_en": "Item request_id 17a0007a-067e-4b48-ab12-037a96548156, 2026-11-24T22:30:14Z: coherence_score=0.8141, stability_score=0.90705, factual_hallucination_score=0.0, measurement_coverage=1.0.",
    "capacites": [
@@ -193,8 +193,8 @@
    "preuve_experimentale": "plafonnee_structurellement",
    "obligation_fr": "Conception et notice d'utilisation permettant aux déployeurs d'interpréter la sortie du système et de l'utiliser de façon appropriée.",
    "obligation_en": null,
-   "raison_fr": "CORRIGE le 2026-12-06 : un appel reel a ete execute (POST /v1/govern, request_id e037c3a8..., mode post-hoc, cout mesure ~0,0075 CHF) -- ce n'est donc plus un manque d'execution. Le referentiel faisant autorite (neomundi-evidence-dossiers/mappings/eu-ai-act/2026-07-27/v1/mapping.yaml, AIA-ART13) classe cette correspondance 'not_assessable' : la transparence et la notice d'utilisation sont des objets documentaires produits par le fournisseur ; le dossier peut etre cite PAR une notice, il ne la remplace pas et n'en mesure pas la qualite. Aucune experimentation future ne peut faire bouger ce statut : c'est une limite structurelle, pas une preuve manquante.",
-   "raison_en": "CORRECTED on 2026-12-06: a real call was executed (POST /v1/govern, request_id e037c3a8..., post-hoc mode, measured cost ~0.0075 CHF) -- this is no longer an execution gap. The authoritative referential (neomundi-evidence-dossiers/mappings/eu-ai-act/2026-07-27/v1/mapping.yaml, AIA-ART13) classifies this correspondence as 'not_assessable': transparency and the instructions for use are documentary objects produced by the provider; the dossier can be cited BY a notice, it does not replace it nor measure its quality. No future experiment can move this status: it is a structural limit, not missing evidence.",
+   "raison_fr": "CORRIGE le 2026-12-06 : un appel reel a ete execute (POST /v1/govern, request_id e037c3a8..., mode post-hoc, cout mesure ~0,0075 CHF) -- ce n'est donc plus un manque d'execution. Le referentiel faisant autorite (referentiel de correspondances EU AI Act, version 2026-07-27 v1, AIA-ART13) classe cette correspondance 'not_assessable' : la transparence et la notice d'utilisation sont des objets documentaires produits par le fournisseur ; le dossier peut etre cite PAR une notice, il ne la remplace pas et n'en mesure pas la qualite. Aucune experimentation future ne peut faire bouger ce statut : c'est une limite structurelle, pas une preuve manquante.",
+   "raison_en": "CORRECTED on 2026-12-06: a real call was executed (POST /v1/govern, request_id e037c3a8..., post-hoc mode, measured cost ~0.0075 CHF) -- this is no longer an execution gap. The authoritative referential (referentiel de correspondances EU AI Act, version 2026-07-27 v1, AIA-ART13) classifies this correspondence as 'not_assessable': transparency and the instructions for use are documentary objects produced by the provider; the dossier can be cited BY a notice, it does not replace it nor measure its quality. No future experiment can move this status: it is a structural limit, not missing evidence.",
    "capacites": [
     "CAP-MCP-SURFACE-SANS-ASSESSMENT",
     "CAP-MES-ABSENCE-PAR-SIGNAL",
@@ -1312,11 +1312,11 @@
  "derniere_correction": {
   "date": "2026-12-06",
   "portee": "articles 13, 16, 21 et 55 ; decomptes globaux",
-  "raison": "Synchronisation sur le referentiel autoritaire neomundi-evidence-dossiers@main:mappings/eu-ai-act/2026-07-27/v1/mapping.yaml : 16(k) et 21(1) passent de demonstration_a_faire a contribution technique partielle avec temoin, sans nouvelle capacite (41 restent declarees), et reutilisent la preuve experimentale reelle du meme mecanisme execute pour l'article 13. Les limites structurelles, la preuve partielle et l'absence de validation juridique restent explicites."
+  "raison": "Synchronisation sur le referentiel autoritaire referentiel de correspondances EU AI Act, version 2026-07-27 v1 : 16(k) et 21(1) passent de demonstration_a_faire a contribution technique partielle avec temoin, sans nouvelle capacite (41 restent declarees), et reutilisent la preuve experimentale reelle du meme mecanisme execute pour l'article 13. Les limites structurelles, la preuve partielle et l'absence de validation juridique restent explicites."
  },
  "correction": {
   "date": "2026-12-06",
-  "raison": "Alignement final sur les PR canoniques Dossiers #34, Coverage #46 et Architecture #346: les dix articles sans contribution sont des limites structurelles ou des resultats negatifs documentes, pas six demonstrations et quatre capacites restant a creer. Les 10 contributions, 8 preuves experimentales et 41 capacites restent inchangées.",
+  "raison": "Alignement final sur les sources canoniques, consolide le 2026-12-06 : les dix articles sans contribution sont des limites structurelles ou des resultats negatifs documentes, pas six demonstrations et quatre capacites restant a creer. Les 10 contributions, 8 preuves experimentales et 41 capacites restent inchangées.",
   "legal_review": "not_reviewed"
  }
 }
