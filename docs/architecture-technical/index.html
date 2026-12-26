@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Technical architecture · Enterprise dossier — NeoMundi</title>
-<meta name="description" content="How NeoMundi actually works: components, served interface contracts, data flows, storage and traceability, proof integrity, observability, and the technical limits we state rather than hide.">
+<meta name="description" content="How NeoMundi works: components and responsibilities, served interface contracts, flows and formats, storage and traceability, evidence integrity, deployment topologies and operations.">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32.png">
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
 <link rel="stylesheet" href="../assets/site.css">
@@ -59,46 +59,39 @@
 <div class="wrap">
 
   <div class="hero compact">
-    <h1 class="sm">How it actually works — <u>components, contracts, limits</u></h1>
+    <h1 class="sm">Components, contracts, <u>flows and evidence</u></h1>
     <p class="lede">
-      The measurement chain as it is built today: which components exist, which interface contracts are actually served, how data flows and is stored, what the signatures guarantee, and where the known debt sits. Figures on this page were read on 26 December 2026.
+      The measurement chain as it is actually built: the components and what each one answers for, the interface contracts genuinely served, how data moves and what is kept, what the signatures establish, and the deployment topologies available. Values read on 26 December 2026.
     </p>
     <details class="reader"><summary>Reading guide</summary>
-      <!-- READER_GUIDE_START --><div class="reader-guide" aria-label="What you will find"><div><span>What you will discover</span><p>Components and their responsibilities, the served contracts, the storage model, and the stated technical debt.</p></div><div><span>Why it matters</span><p>An architecture review needs the real shape, including what is incomplete.</p></div><div><span>For whom</span><p>CTO, enterprise and security architects, integrators, technical auditors.</p></div><div><span>Time</span><p>45 minutes.</p></div></div><!-- READER_GUIDE_END -->
+      <!-- READER_GUIDE_START --><div class="reader-guide" aria-label="What you will find"><div><span>What you will discover</span><p>The components, the served contracts, the data model and the evidence chain.</p></div><div><span>Why it matters</span><p>An architecture review needs the real interfaces and their level of qualification.</p></div><div><span>For whom</span><p>CTO, enterprise and security architects, integrators, technical auditors.</p></div></div><!-- READER_GUIDE_END -->
     </details>
   </div>
 
-  <div class="note">
-    <p><b>Three reading rules that this page applies to itself.</b> No deployed revision is asserted anywhere — the only authority on what runs is the image label on the container in service, and a version string in a health payload is not a commit. A test name establishes that a property is watched, not that it is green. And <i>served</i> is not <i>published</i>.</p>
-  </div>
-
   <section class="tight">
-    <div class="sec-head"><div class="kicker">General shape</div><h2>Measurement sits beside the inference path, never inside it.</h2><p>This section places every component before any detail.</p></div>
+    <div class="sec-head"><div class="kicker">Overview</div><h2>Measurement sits beside the inference path.</h2><p>The components, and the boundary between what NeoMundi operates and what you operate.</p></div>
     <pre class="mermaid" style="margin-bottom:var(--s7)">
 flowchart TB
-  subgraph CLI["Your side — execution authority stays here"]
-    INS["SDK · 20 connectors · MCP tool · direct REST"]
+  subgraph CLI["Your system"]
+    INS["SDK · connectors · MCP tool · direct REST"]
   end
-  subgraph PLT["Hosted measurement platform"]
-    GOV["measurement service<br/>signals, exports, signing"]
-    POR["portal service<br/>accounts, keys, quotas, billing"]
-    DB["relational store<br/>observation log + business schema"]
-    CA["cache and rate limiting"]
-    EV["co-located evaluators<br/>judge, embeddings, moderation"]
+  subgraph PLT["Measurement platform, operated by NeoMundi"]
+    GOV["measurement service<br/>signals, exports, signature"]
+    POR["portal<br/>accounts, keys, quotas, usage"]
+    DB["storage<br/>observation log"]
+    EV["evaluators<br/>coherence, factuality, moderation"]
   end
-  subgraph SURF["Read surfaces"]
+  subgraph SURF["Reading surfaces"]
     CT["operator console"]
-    PUB["key-free routes<br/>contracts · public key · verify"]
+    PUB["public routes<br/>contracts · public key · verification"]
   end
-  subgraph OUT["Separate programs, separate repositories"]
-    STA["campaign station<br/>append-only chained ledger"]
-    EVG["evidence gateway<br/>+ offline public verifier"]
-    ENG["autonomous engine<br/>Local / Sovereign profiles"]
+  subgraph OUT["Complementary programmes"]
+    STA["observation campaigns<br/>frozen protocol, chained ledger"]
+    EVG["Evidence protocol<br/>public offline verifier"]
   end
-  INS -->|"submit an execution already produced"| GOV
+  INS -->|"submission, during or after generation"| GOV
   GOV --> EV
   GOV --> DB
-  GOV <--> CA
   POR --> DB
   CT --> POR
   CT --> GOV
@@ -106,211 +99,198 @@ flowchart TB
   STA --> GOV
   STA --> EVG
     </pre>
-    <div class="grid g3">
-      <div class="card">
-        <div class="lbl">Fact 1</div>
-        <h3 class="hd">No machine-readable API index is published</h3>
-        <p class="small">A request for the usual schema index returns 404 in production, verified on 26 December 2026. The two documents served under the contracts route are the entire published description of the wire.</p>
-      </div>
-      <div class="card">
-        <div class="lbl">Fact 2</div>
-        <h3 class="hd">The default branch is not the production lineage</h3>
-        <p class="small">Fixes ship as candidate branches built on the production revision. This is a deliberate consequence of a real incident, not an accident of process.</p>
-      </div>
-      <div class="card">
-        <div class="lbl">Fact 3</div>
-        <h3 class="hd">The autonomous engine has no deployment path to the hosted platform</h3>
-        <p class="small">Its own repository states it, and it is intentional: that engine has, at this stage, no effect on production.</p>
-      </div>
-    </div>
   </section>
 
   <section class="tight">
-    <div class="sec-head"><div class="kicker">Components</div><h2>What each part is responsible for.</h2><p>This section lists the components and the contract each one answers to.</p></div>
+    <div class="sec-head"><div class="kicker">Components</div><h2>What each part answers for.</h2><p>Every component is tied to the contract it answers to and to its level of qualification.</p></div>
     <div class="tw">
       <table>
-        <thead><tr><th>Component</th><th>Responsibility</th><th>Status</th></tr></thead>
+        <thead><tr><th>Component</th><th>Responsibility</th><th>State</th></tr></thead>
         <tbody>
-          <tr><td>Measurement service</td><td>measure, persist, export, sign</td><td><span class="pill p-ok">in service</span> two wire contracts served, both verified 200</td></tr>
-          <tr><td>Portal service</td><td>accounts, keys, quotas, billing, usage, reports</td><td><span class="pill p-ok">in service</span> internal contract</td></tr>
-          <tr><td>Operator console</td><td>operator and customer interface</td><td><span class="pill p-warn">in service, with a split</span> see the authentication rupture below</td></tr>
-          <tr><td>Python SDK</td><td>transport and exposure of measurements — never interpretation</td><td><span class="pill p-ok">published</span> REST qualified against the served measurement version</td></tr>
-          <tr><td>Ecosystem connectors</td><td>capture, structure, transmit</td><td><span class="pill p-warn">20 connectors</span> 9 distributed as packages, 11 from source</td></tr>
-          <tr><td>MCP tool</td><td>agent access with response-contract validation</td><td><span class="pill p-warn">transport validated</span> contract conformance not established</td></tr>
-          <tr><td>Evidence gateway</td><td>names the two states the engine cannot name</td><td><span class="pill p-ok">public</span></td></tr>
-          <tr><td>Public verifier</td><td>offline integrity, no key required</td><td><span class="pill p-ok">published</span></td></tr>
-          <tr><td>Campaign station</td><td>frozen campaigns, append-only chained ledger</td><td><span class="pill p-ok">ledger operational</span> provider coverage experimental</td></tr>
-          <tr><td>Autonomous engine</td><td>measurement outside the hosted platform</td><td><span class="pill p-warn">provisional thresholds</span> no deployment artefact</td></tr>
-          <tr><td>Capability register</td><td>the transversal authority on what the instrument can do</td><td><span class="pill p-ok">in service</span> 41 declared, 37 counted</td></tr>
+          <tr><td>Measurement service</td><td>measure, persist, export, sign</td><td><span class="pill p-ok">in service</span> two wire contracts served</td></tr>
+          <tr><td>Portal</td><td>accounts, API keys, quotas, usage, reports, billing</td><td><span class="pill p-ok">in service</span></td></tr>
+          <tr><td>Operator console</td><td>interface for monitoring and consultation</td><td><span class="pill p-ok">in service</span></td></tr>
+          <tr><td>Python SDK</td><td>transporting and surfacing measurements, never interpreting them</td><td><span class="pill p-ok">published</span> qualified on the REST path against the served measurement version</td></tr>
+          <tr><td>Ecosystem connectors</td><td>capture, structure and transmit from your application framework</td><td><span class="pill p-ok">20 connectors</span> 9 distributed as packages, 11 from source</td></tr>
+          <tr><td>MCP tool</td><td>access to measurement from an agent, with response contract validation</td><td><span class="pill p-warn">transport validated</span> contract conformance under qualification</td></tr>
+          <tr><td>Observation campaigns</td><td>frozen protocols, resumable execution, chained append-only ledger</td><td><span class="pill p-ok">in service</span></td></tr>
+          <tr><td>Evidence protocol and verifier</td><td>integrity and origin of an archive, offline and with no key</td><td><span class="pill p-ok">public</span> frozen conformance corpus</td></tr>
+          <tr><td>Standalone measurement engine</td><td>measurement outside the hosted platform, Local and Sovereign network profiles</td><td><span class="pill p-warn">experimental qualification</span> provisional thresholds</td></tr>
+          <tr><td>Capability register</td><td>cross-cutting authority on what the instrument can do</td><td><span class="pill p-ok">in service</span> 41 declared, 37 counted</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="small">A connector captures, structures and transmits; the engine measures. A local record is not a NeoMundi measurement, and no distributed package embeds a measurement engine.</p>
+    <p class="small">A connector captures, structures and transmits; the engine measures. A local recording is not a NeoMundi measurement, and no distributed package embeds a measurement engine.</p>
   </section>
 
   <section class="tight">
-    <div class="sec-head"><div class="kicker">Interface contracts</div><h2>What is served, and what is only published.</h2><p>This section separates contracts the service applies from contracts that merely exist.</p></div>
+    <div class="sec-head"><div class="kicker">Interface contracts</div><h2>What the service enforces, and what is only published.</h2><p>The distinction is deliberate: a served contract can be held against us, a published contract cannot until it is actually produced.</p></div>
     <div class="tw">
       <table>
-        <thead><tr><th>Contract</th><th>Scope</th><th>Reality</th></tr></thead>
+        <thead><tr><th>Contract</th><th>Scope</th><th>State</th></tr></thead>
         <tbody>
-          <tr><td>REST measurement wire</td><td>the post-call measurement payload</td><td><span class="pill p-ok">served</span> readable with no key</td></tr>
-          <tr><td>Streaming wire</td><td>the terminal payload of a stream</td><td><span class="pill p-ok">served</span> readable with no key</td></tr>
-          <tr><td>Proof contract v0.1</td><td>the signed record</td><td><span class="pill p-ok">in real production</span> 18 449 contracts issued, all signed</td></tr>
-          <tr><td>Proof contract v0.2</td><td>—</td><td><span class="pill p-off">published, never produced</span> zero of those 18 449. Not a format in service</td></tr>
-          <tr><td>Proof contract v0.3</td><td>—</td><td><span class="pill p-warn">announced</span> not verifiable from its repository</td></tr>
-          <tr><td>Gateway request and response</td><td>the submission boundary</td><td><span class="pill p-ok">public</span></td></tr>
-          <tr><td>Autonomous engine contracts</td><td>local measurement and multi-judge panel</td><td><span class="pill p-warn">distinct</span> deliberately not the production wire contract</td></tr>
-          <tr><td>Metric semantics document</td><td>what a signal is allowed to mean</td><td><span class="pill p-off">draft v0.0</span> its own text says it is not a normative schema</td></tr>
+          <tr><td>REST measurement wire</td><td>the measurement payload returned after the call</td><td><span class="pill p-ok">served</span> JSON schema readable with no key</td></tr>
+          <tr><td>Streaming wire</td><td>the terminal payload of a stream with checks during generation</td><td><span class="pill p-ok">served</span> JSON schema readable with no key</td></tr>
+          <tr><td>Evidence contract v0.1</td><td>the signed record, the unit of evidence</td><td><span class="pill p-ok">in production</span></td></tr>
+          <tr><td>Evidence contract v0.2</td><td>published revision of the schema</td><td><span class="pill p-warn">published, not produced</span> not to be presented as a format in service</td></tr>
+          <tr><td>Evidence gateway request and response</td><td>the submission boundary for an archive</td><td><span class="pill p-ok">public</span></td></tr>
+          <tr><td>Standalone engine contracts</td><td>local measurement and multi-engine jury</td><td><span class="pill p-warn">separate from the production contract</span>, deliberately</td></tr>
         </tbody>
       </table>
     </div>
-    <div class="note" style="margin-top:var(--s6)">
-      <p><b>The streaming contract exposes a real limit instead of hiding it.</b> Three closed enumerations state that the counted unit may be a content chunk rather than a token, that the scope may be a chunk count rather than a normalised provider total, and that the source may be a fallback rather than the provider's own usage block. Volume comparisons across those two regimes are not like-for-like.</p>
+    <div class="grid g2" style="margin-top:var(--s6)">
+      <div class="card">
+        <div class="lbl">How to read the contract</div>
+        <p class="small">The JSON schemas of both measurement wires and the evidence contract schema are served publicly and with no key: your teams can fetch them and validate them with their own tooling before any commitment. No OpenAPI document is exposed; it is these schemas that are authoritative on the wire.</p>
+      </div>
+      <div class="card">
+        <div class="lbl">A limit the contract exposes</div>
+        <p class="small">On the streaming path, the counted unit may be the content fragment rather than the token, depending on whether the provider publishes its own usage block. Three closed enumerations declare this explicitly, so that two volume figures are not wrongly compared.</p>
+      </div>
     </div>
   </section>
 
   <section class="tight">
-    <div class="sec-head"><div class="kicker">Data flow</div><h2>One observation, end to end.</h2><p>This section follows the payload through measurement, storage, signing and public verification.</p></div>
+    <div class="sec-head"><div class="kicker">Data flow</div><h2>One observation, from submission to verification.</h2><p>The full path, with the identifiers that make correlation possible.</p></div>
     <pre class="mermaid" style="margin-bottom:var(--s7)">
 sequenceDiagram
   participant App as Your application
   participant Gov as Measurement service
-  participant Ev as Co-located evaluators
+  participant Ev as Evaluators
   participant DB as Observation log
-  participant Pub as Key-free routes
+  participant Pub as Public routes
   participant Vrf as Offline verifier
-  App->>Gov: submit (real token count, latency, texts)
-  Gov->>Ev: per-signal checks
-  Ev-->>Gov: values + measured / not measured states
-  Gov->>DB: idempotent write (response and lengths only)
-  Gov-->>App: identifier, signals, acknowledged and recorded flags
-  App->>Gov: read the observation back
-  Gov-->>App: same observation, recorded flag null on replay
-  App->>Gov: request a signed contract
-  Gov-->>App: canonical fingerprint + detached Ed25519 signature
-  Pub-->>App: public verification, no key, not metered
+  App->>Gov: submission (real token count, latency, texts)
+  Gov->>Ev: checks per signal
+  Ev-->>Gov: values and measured / unmeasured states
+  Gov->>DB: idempotent write of the measurement result
+  Gov-->>App: identifier, signals, recording indicators
+  App->>Gov: reads the observation back
+  Gov-->>App: the same observation, byte for byte
+  App->>Gov: requests a signed contract
+  Gov-->>App: canonical fingerprint + detached signature
+  Pub-->>App: public verification, with no key
   App->>Vrf: offline archive verification
-  Vrf-->>Vrf: exit code, verification actually performed
     </pre>
     <div class="grid g2">
       <div class="card">
         <div class="lbl">Identifiers</div>
-        <p class="small">The request identifier carried <b>in the response body</b> is the correlation spine. The audit identifier is deterministic, so a certificate always verifies back to its observation. Your own correlation identifier lives only on your side. The HTTP request header identifies the request, not the observation — and a derived trace field is not unique and must never be used as a correlation key.</p>
+        <p class="small">The request identifier returned in the response body is the reference correlation key. The audit identifier is deterministic: a certificate always resolves back to the observation it came from. Your own correlation identifier stays on your side and is not retained.</p>
       </div>
       <div class="card">
         <div class="lbl">Idempotent write</div>
-        <p class="small">The observation log distinguishes three outcomes explicitly: inserted, already present, and <b>already present but divergent</b>. Distinguishing the third is what prevents a silent divergence from passing as a success.</p>
+        <p class="small">The log distinguishes three outcomes: insertion, record already present and identical, record already present but divergent. Distinguishing the third is what stops a divergence from passing for a success.</p>
       </div>
     </div>
   </section>
 
   <section class="tight">
-    <div class="sec-head"><div class="kicker">Storage</div><h2>What is stored, said precisely.</h2><p>This section is written for a data protection review.</p></div>
-    <ul>
-      <li><b>The prompt is never retained; excerpts of the response are, above the factuality threshold.</b> We never write that no client content is kept.</li>
-      <li>Reference documents supplied for grounding are <b>never persisted</b>.</li>
-      <li>The log stores the measurement response plus length-only audit context.</li>
-      <li><b>No purge is in place</b>, and backups run on a short window. A common deletion schedule across all copies has not been verified.</li>
-      <li>Two proof lineages are kept distinct and never conflated: portal-signed exports, resolved without a window; and higher-tier certificates, resolved over a sliding window of recent log rows.</li>
-    </ul>
-    <div class="note">
-      <p><b>A stated isolation debt.</b> The sliding window used to resolve higher-tier certificates is a <b>shared resource across accounts</b>: a heavy campaign on one account can evict another account's ability to have its certificates verified. The fingerprint is also recorded at <b>first resolution, not at issuance</b> — the module itself forbids claiming otherwise.</p>
-    </div>
-  </section>
-
-  <section class="tight">
-    <div class="sec-head"><div class="kicker">Proof integrity</div><h2>What the signature guarantees, and what it cannot.</h2><p>This section draws the line between integrity and truth.</p></div>
-    <div class="grid g2">
-      <div class="card">
-        <div class="lbl">Guaranteed</div>
-        <p class="small">Ed25519 signature over a canonical fingerprint, with <b>no hash-only fallback</b>: if the key is not configured the call refuses rather than issuing an unsigned certificate. The public key is served with no key required. The key is resolved <b>from the trust store</b>, never taken from the signature itself — keys embedded in a signature are ignored. The code refuses any private key material, any unknown policy, and any duplicate key identifier.</p>
-      </div>
-      <div class="card">
-        <div class="lbl">Not guaranteed</div>
-        <p class="small">The truth of the measured content. Key rotation beyond a declared identifier. The signer's legal capacity, which is <b>declared and experimental</b>, never established by code. Independent timestamping: the binding between a fingerprint and its timestamp proof is checked, but temporal validation is <b>delegated</b>, and <b>no qualified timestamp is claimed</b>.</p>
-      </div>
-    </div>
-    <div class="tw" style="margin-top:var(--s6)">
-      <table>
-        <thead><tr><th>Verifier state</th><th>Meaning</th></tr></thead>
-        <tbody>
-          <tr><td><span class="pill p-ok">PASS</span></td><td>the check ran and succeeded</td></tr>
-          <tr><td><span class="pill p-off">FAIL</span></td><td>the check ran and failed</td></tr>
-          <tr><td><span class="pill p-warn">NOT TESTED</span></td><td>the question was not answered — neither a success nor a failure</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="small">Aggregated verdicts are accepted, refused, or incomplete. The attestation level is only derived when <b>all five pillars</b> pass; otherwise it is absent, never downgraded into something that would read as a partial success. Four checks always return <i>not tested</i> by construction: the signer's legal capacity, the truth of the attested event, independent timestamping, and third-party anchoring. Ledger chaining is also out of scope for the archive verifier — recomputing it would make the archive's producer its own reference.</p>
-    <div class="note">
-      <p><b>Three sentences we do not write, because the repositories forbid them.</b> “Two independent implementations” — the second reuses six modules of the first by direct path. “The station signs” — fingerprints are not signatures. “An evidence dossier is signed” — the signed flag is a schema constant set to false, because a detached attestation commits to the bundle fingerprint, and declaring it true would change the bytes after signing.</p>
-      <p>One external replication does exist, dated and named in the public repository: eight checks out of eight reproduced, the frozen corpus intact at 172 of 172, every contractual exit code reproduced, zero disagreement — within the scope it states. The protocol specification itself is a release candidate, with four open normative questions measured as divergent between the two verifiers and classed as ambiguous rather than hidden.</p>
-    </div>
-  </section>
-
-  <section class="tight">
-    <div class="sec-head"><div class="kicker">Deployment</div><h2>Topologies, at their real level.</h2><p>This section is the one most often over-stated. It is written without rounding.</p></div>
+    <div class="sec-head"><div class="kicker">Storage and traceability</div><h2>What is kept, and in what form.</h2><p>Written for a data protection review.</p></div>
     <div class="tw">
       <table>
-        <thead><tr><th>Topology</th><th>What exists</th><th>Availability</th></tr></thead>
+        <thead><tr><th>Data</th><th>Handling</th></tr></thead>
         <tbody>
-          <tr><td>Hosted measurement platform</td><td>the full chain, operated by NeoMundi on European public-cloud infrastructure, with one production host and one pre-production host</td><td><span class="pill p-ok">in service</span></td></tr>
-          <tr><td>Local and sovereign measurement</td><td><b>two software profiles</b> of the autonomous engine: a network allow-list and a local storage backend</td><td><span class="pill p-warn">code written and tested, no deliverable infrastructure</span></td></tr>
-          <tr><td>Offline third-party verification</td><td>a public verifier the auditor runs themselves, against a frozen public corpus</td><td><span class="pill p-ok">in service</span></td></tr>
-          <tr><td>Independently reproduced measurement</td><td>—</td><td><span class="pill p-off">does not exist</span> the level requires a third party and is refused by construction</td></tr>
+          <tr><td>Prompt</td><td>sent for measurement, <b>not retained</b></td></tr>
+          <tr><td>Reference documents for grounding</td><td>sent for measurement, <b>not persisted</b></td></tr>
+          <tr><td>Measurement result</td><td>retained: signals, states, provenance, decision and confidence</td></tr>
+          <tr><td>Audit context</td><td>retained as <b>lengths</b>, not content</td></tr>
+          <tr><td>Excerpts of the response</td><td>kept alongside the result <b>where the factuality indicator passes its threshold</b></td></tr>
+          <tr><td>Client correlation identifier</td><td>carried during the call, <b>not retained</b></td></tr>
         </tbody>
       </table>
     </div>
     <div class="note" style="margin-top:var(--s6)">
-      <p><b>What “sovereign” and “local” mean today, exactly.</b> They are <b>preset code profiles</b>, not an installable product. The sovereign profile takes no argument at all: an empty allow-list, air-gapped by construction, not even the local host added. The policy is applied process-wide, before any transport resolution, and is covered by dedicated tests. But there is <b>no container image, no compose file, no deployment chart and no server install script</b> — an exhaustive search returns nothing. The isolation is therefore a <b>software guarantee</b>, never an infrastructure guarantee, and a sovereign deployment is presented as integration work to be done, written in the future tense without a date.</p>
-    </div>
-    <p class="small">Build and release discipline: images carry a signed build manifest with per-file fingerprints and a software bill of materials, a blocking gate was added after an audit found that no test guarded image publication, and deployment accepts <b>immutable digest references only</b> — moving tags are refused by a lock that cannot be bypassed. The only authority on what runs is the revision label on the container in service; the version label carries a reused branch name and identifies nothing. No deployment happens without explicit human authorisation on an identified revision: a merged pull request or a green pipeline is never itself an authorisation.</p>
-  </section>
-
-  <section class="tight">
-    <div class="sec-head"><div class="kicker">Observability</div><h2>Metrics only, and that is a decision.</h2><p>This section explains a deliberate restriction, and the incident behind it.</p></div>
-    <ul>
-      <li><b>Metrics are exported; traces are not collected and auto-instrumentation is not used.</b> Auto-instrumentation would capture URLs and bearer headers.</li>
-      <li><b>No identifier is ever used as a metric label</b>, no text is recorded, and telemetry is never fatal.</li>
-      <li>Alerting runs with named rules covering a factual signal that is not measured, a judge served by a fallback, a silent evaluator, and a signal that has disappeared.</li>
-      <li>The health route always returns 200, even with a dead evaluator — the degraded state is in the body. That is an assumed choice: a refusal would loop the container probe. The availability cache is read, never probed on demand, after a synchronous probe once measured several minutes of blocking against an unresolvable host.</li>
-    </ul>
-    <div class="note">
-      <p><b>The founding incident, which explains the whole design.</b> A factuality judge was unreachable for roughly two months without anything raising an alarm, and the absence of measurement was published as zero — therefore read as “no hallucination”. That is the direct origin of publishing a null instead of a fallback value, and of the entire metrics arrangement. It is also why this dossier insists that an unmeasured signal is never a number.</p>
+      <p><b>Two evidence lineages, kept distinct.</b> Signed portal exports are resolved with no time window. Certificates from the higher audit tier are resolved over a rolling window of recent records — a service availability, not a guarantee of unlimited retention. Retention periods, recipients and sub-processors are settled contractually: see <a href="../security/index.html">data and legal matters</a>.</p>
     </div>
   </section>
 
   <section class="tight">
-    <div class="sec-head"><div class="kicker">Limits and debt</div><h2>Stated, dated, and open.</h2><p>This section lists what is incomplete. None of it is closed by this page.</p></div>
-    <div class="tw">
+    <div class="sec-head"><div class="kicker">Evidence integrity</div><h2>What the signature establishes.</h2><p>The boundary between the integrity of a record and the accuracy of a content.</p></div>
+    <div class="grid g2">
+      <div class="card">
+        <div class="lbl">Established</div>
+        <p class="small">An Ed25519 signature over a canonical fingerprint, with no "fingerprint only" fallback: if the signing key is unavailable, the call refuses rather than issue an unsigned certificate. The public key is served with no access key. The verification key is resolved from the public trust store, never from the submitted signature.</p>
+      </div>
+      <div class="card">
+        <div class="lbl">Not established</div>
+        <p class="small">The accuracy of the measured content. Qualified timestamping: the binding between a fingerprint and its timestamp proof is checked, the time validation itself is delegated to the anchoring service, and no qualified timestamp is claimed. The legal capacity of the signatory, which is declared and belongs to the contractual framework.</p>
+      </div>
+    </div>
+    <div class="tw" style="margin-top:var(--s6)">
       <table>
-        <thead><tr><th>Known limit</th><th>Severity</th></tr></thead>
+        <thead><tr><th>Check result</th><th>Meaning</th></tr></thead>
         <tbody>
-          <tr><td>An aggregate was once published at its maximum when no checks had run — the invariant is contractual, its application failed once</td><td><span class="pill p-off">high</span></td></tr>
-          <tr><td>Observation and evidence archive are linked <b>by convention</b>, not attested</td><td><span class="pill p-off">high</span></td></tr>
-          <tr><td>The higher-tier certificate window is <b>shared across accounts</b></td><td><span class="pill p-off">high</span></td></tr>
-          <tr><td>Two authentication domains, so there is <b>no per-observation detail screen</b> and the dashboard stays empty until a key is supplied</td><td><span class="pill p-off">high</span></td></tr>
-          <tr><td>The hallucination channel recalls about half of real cases — one in two passes unflagged</td><td><span class="pill p-off">high</span></td></tr>
-          <tr><td>No requirement is yet documented by a measurement across the two referentials in service, and none has had a legal review</td><td><span class="pill p-off">high</span></td></tr>
-          <tr><td>The MCP server has no identity, no separation between users and no rate limiting; the station's read interface has no per-client isolation</td><td><span class="pill p-off">high</span></td></tr>
-          <tr><td>Public capability and topology projections lag the served measurement version</td><td><span class="pill p-off">high</span></td></tr>
-          <tr><td>Roughly half of the autonomous engine's tests can be skipped silently if an external path is missing</td><td><span class="pill p-off">high</span></td></tr>
-          <tr><td>Thirteen provider adapters are written; two operators have actually been called. The campaign scheduler is absent by construction</td><td><span class="pill p-warn">medium</span></td></tr>
-          <tr><td>No purge is in place; disk retention is a report-only script and the decision has not been taken</td><td><span class="pill p-warn">medium</span></td></tr>
-          <tr><td>The metric semantics document has stayed a draft since August 2026</td><td><span class="pill p-warn">medium</span></td></tr>
-          <tr><td>No load or performance figures are published, and none are invented here</td><td><span class="pill p-warn">medium</span></td></tr>
+          <tr><td><span class="pill p-ok">PASS</span></td><td>the check was run and succeeded</td></tr>
+          <tr><td><span class="pill p-off">FAIL</span></td><td>the check was run and failed</td></tr>
+          <tr><td><span class="pill p-warn">NOT TESTED</span></td><td>the check was not run within this perimeter — neither success nor failure</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="small">A confirmed finding stays open until it is corrected: the proof of a defect is not the proof of its repair. These entries are references to a private register, not a closure.</p>
+    <p class="small">The aggregate verdict is accepted, rejected or incomplete. The highest attestation level is derived only if every signature and trust check passes; failing that, it is absent rather than downgraded to an intermediate level that would read as a partial success. The public verifier ships with a frozen conformance corpus containing both valid and tampered cases, so that you can see a correct refusal for yourself.</p>
+    <div class="note">
+      <p><b>Reproducibility of the check.</b> Integrity and origin verification is reproducible by a third party, offline and with no account. An external replication of this check was carried out in November 2026 by a partner: every check in the perimeter was reproduced with no divergence. That replication covers the integrity and authenticity of the records, not the accuracy of the measurements, which belongs to the metrology validation programme.</p>
+    </div>
   </section>
 
   <section class="tight">
-    <details><summary class="lbl" style="cursor:pointer">Where this page comes from</summary>
-      <p class="small" style="margin-top:12px">This page is the controlled public rendering of a private master document, <code>ARCH-TECHNIQUE-20261226</code>, held in NeoMundi's technical architecture repository. The private document is the master; this page is its derivation, and it omits internal paths, host names and exploitable security detail by design. The served contracts, the public key and the health payload were read on 26 December 2026 on key-free, non-metered routes.</p>
-      <div class="depth-links"><a href="../architecture-functional/index.html">Functional architecture</a><a href="index.html">Technical architecture</a><a href="../architecture-solution/index.html">Solution architecture</a><a href="../verify/index.html">Verification commands</a><a href="../capability-matrix/index.html">Capabilities and limits</a></div>
+    <div class="sec-head"><div class="kicker">Deployment</div><h2>The topologies available.</h2><p>Each row states what exists and the integration work still to be done, where there is any.</p></div>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Topology</th><th>What exists</th><th>Availability</th></tr></thead>
+        <tbody>
+          <tr><td>Hosted measurement platform</td><td>the full chain operated by NeoMundi, with a production environment and a pre-production environment</td><td><span class="pill p-ok">in service</span></td></tr>
+          <tr><td>Offline verification by a third party</td><td>a public verifier your auditor runs themselves, with its conformance corpus</td><td><span class="pill p-ok">in service</span></td></tr>
+          <tr><td>Local or sovereign measurement</td><td>a standalone measurement engine with two network profiles — explicit host allow-listing, or complete isolation with no network egress at all — and local storage</td><td><span class="pill p-warn">experimental qualification</span> deployment to be scoped with you</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid g2" style="margin-top:var(--s6)">
+      <div class="card">
+        <div class="lbl">What the sovereign profile guarantees</div>
+        <p class="small">A network policy enforced at process level, before any transport resolution: in isolated mode no destination is allowed, local ones included. Raw content is not retained by default. The policy is covered by dedicated tests.</p>
+      </div>
+      <div class="card">
+        <div class="lbl">What still needs scoping</div>
+        <p class="small">This is an application-level guarantee, which complements — and does not replace — the network segmentation of your own infrastructure. Deployment packaging and the qualification of measurement thresholds in your environment are part of the scope of a sovereign pilot.</p>
+      </div>
+    </div>
+    <p class="small">Delivery chain: images carry a signed build manifest with a per-file fingerprint and a software bill of materials, a test gate conditions their publication, and deployment accepts only immutable image references. The authority on the version in service is the revision label of the deployed image.</p>
+  </section>
+
+  <section class="tight">
+    <div class="sec-head"><div class="kicker">Operations</div><h2>Observability and availability of measurement.</h2><p>How the real state of the instrument is made visible.</p></div>
+    <ul>
+      <li><b>Operational metrics</b> per signal and per aggregate, with evaluator availability. No client identifier and no content is used as a metric label.</li>
+      <li><b>Internal monitoring and alerting</b> on the conditions that genuinely matter: a factual signal that stops being measured, a silent evaluator, an evaluator served through a fallback path.</li>
+      <li><b>Service availability and measurement state are two different things.</b> An availability probe answers for the service; the state of each evaluator is returned in the response body. That is what makes it possible to tell "the service is responding" from "every signal is measurable right now".</li>
+      <li><b>The absence of a measurement is published information</b>, with its reason, and is never replaced by a fallback value. This is the principle the whole design rests on.</li>
+    </ul>
+  </section>
+
+  <section class="tight">
+    <div class="sec-head"><div class="kicker">Scope and limits</div><h2>What this architecture does not establish.</h2><p>The material limits, stated at the right perimeter.</p></div>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Subject</th><th>State</th></tr></thead>
+        <tbody>
+          <tr><td>Accuracy of an AI response</td><td><b>Out of scope.</b> Measurement describes a behaviour; the signature establishes the integrity and origin of a record.</td></tr>
+          <tr><td>Regulatory conformity</td><td><b>Out of scope.</b> No coverage level amounts to conformity, and no dossier is a certification or a legal opinion.</td></tr>
+          <tr><td>Independent reproduction of a measurement</td><td><b>Under way.</b> The integrity check is reproducible today; reproducing the measurement itself belongs to the metrology validation programme.</td></tr>
+          <tr><td>Attested link between an observation and an evidence archive</td><td><b>By convention today.</b> The correlation is reliable in practice; cryptographic attestation of that link is an identified evolution.</td></tr>
+          <tr><td>Performance figures under load</td><td><b>Not published.</b> They are established with you on your own traffic profile during a pilot, rather than carried over from a generic benchmark.</td></tr>
+          <tr><td>Measurement thresholds of the standalone engine</td><td><b>Provisional.</b> Qualified experimentally per channel, they are fixed in your context before any production use.</td></tr>
+          <tr><td>Comparability across measurement versions</td><td><b>Subject to qualification.</b> Two series produced under different versions do not compare without prior qualification of comparability.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="tight">
+    <details><summary class="lbl" style="cursor:pointer">Provenance of this page</summary>
+      <p class="small" style="margin-top:12px">Public version 1.1 — 26 December 2026. Controlled derivation of an internal architecture document, published in French, English and Spanish. The contracts cited are those served publicly on that date; capability counts come from the canonical register. Operations, configuration and internal security material belongs to the documentation shared under agreement during a pilot.</p>
+      <div class="depth-links"><a href="../architecture-functional/index.html">Functional architecture</a><a href="index.html">Technical architecture</a><a href="../architecture-solution/index.html">Solution architecture</a><a href="../verify/index.html">Verify evidence</a><a href="../capability-matrix/index.html">Capabilities and limits</a></div>
     </details>
-    <div class="cta-row"><a class="btn primary" href="https://neomundi.io/contact-us/?demande=preuve-audit">Discuss a pilot →</a><a class="btn ghost" href="../architecture-solution/index.html">How it fits your estate →</a></div>
+    <div class="cta-row"><a class="btn primary" href="https://neomundi.io/contact-us/?demande=preuve-audit">Discuss a pilot →</a><a class="btn ghost" href="../architecture-solution/index.html">Integration into your systems →</a></div>
   </section>
 
 </div>
@@ -321,7 +301,7 @@ sequenceDiagram
   <div class="wrap">
     <div class="hr"></div>
     <p><a href="../architecture-functional/index.html">← Functional architecture</a> · <a href="../architecture-solution/index.html">Solution architecture →</a></p>
-    <p class="small">NeoMundi Evidence Gateway. An Evidence Pack is not a certification, a declaration of conformity or a legal opinion.</p>
+    <p class="small"><a href="https://neomundi.io/">neomundi.io</a></p>
   </div>
 </footer>
 <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>

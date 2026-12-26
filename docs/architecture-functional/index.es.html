@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Arquitectura funcional · Dossier de empresa — NeoMundi</title>
-<meta name="description" content="Lo que hace NeoMundi, función por función: actores y responsabilidades, entradas y salidas, cadenas de extremo a extremo, y el límite que lleva cada función.">
+<meta name="description" content="Qué hace NeoMundi: la cadena que va de la ejecución observada a la prueba verificable, las familias de señales, el reparto de responsabilidades y la madurez real de cada capacidad.">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32.png">
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
 <link rel="stylesheet" href="../assets/site.css">
@@ -59,208 +59,202 @@
 <div class="wrap">
 
   <div class="hero compact">
-    <h1 class="sm">Lo que hace NeoMundi — <u>función por función</u></h1>
+    <h1 class="sm">De la ejecución observada a la <u>prueba verificable</u></h1>
     <p class="lede">
-      NeoMundi observa ejecuciones de IA ya producidas y devuelve mediciones fechadas y trazables que un tercero puede comprobar sin cuenta y sin clave. Esta página describe lo que hace el instrumento, con independencia de cómo está construido.
+      NeoMundi observa el comportamiento de sus sistemas de IA en explotación, lo convierte en mediciones fechadas y trazadas, y las devuelve en una forma que sus equipos pueden gobernar y que un tercero puede comprobar. Esta página describe lo que hace el instrumento, con independencia de cómo está construido.
     </p>
     <details class="reader"><summary>Guía de lectura</summary>
-      <!-- READER_GUIDE_START --><div class="reader-guide" aria-label="Lo que va a encontrar"><div><span>Lo que va a descubrir</span><p>Las cinco familias de funciones, quién responde de qué, y el límite que lleva cada función.</p></div><div><span>Por qué importa</span><p>Fija el perímetro antes de cualquier conversación técnica o contractual.</p></div><div><span>Para quién</span><p>Dirección de sistemas, CTO, arquitectos, responsables de negocio, auditores.</p></div><div><span>Tiempo</span><p>20 minutos.</p></div></div><!-- READER_GUIDE_END -->
+      <!-- READER_GUIDE_START --><div class="reader-guide" aria-label="Lo que va a encontrar"><div><span>Lo que va a descubrir</span><p>La cadena de valor completa, las familias de señales y el reparto de responsabilidades.</p></div><div><span>Por qué es importante</span><p>Fija el perímetro funcional antes de cualquier conversación técnica o contractual.</p></div><div><span>Para quién</span><p>Dirección de sistemas, CTO, arquitectos de SI, responsables de negocio, auditores.</p></div></div><!-- READER_GUIDE_END -->
     </details>
   </div>
 
-  <div class="note">
-    <p><b>Las marcas de estado se leen al pie de la letra.</b> <span class="pill p-ok">disponible</span> puede decirse en presente. <span class="pill p-warn">acotado</span> nunca aparece en una frase en presente sin su límite. <span class="pill p-off">no disponible</span> está rechazado o no establecido, y no se vende. Estas marcas vienen del registro de capacidades, no de esta página.</p>
-  </div>
-
   <section class="tight">
-    <div class="sec-head"><div class="kicker">Perímetro</div><h2>Cuatro verbos, cada uno con su límite.</h2><p>Esta sección enuncia la promesa y, en el mismo gesto, lo que no autoriza a decir.</p></div>
-    <div class="grid g2">
-      <div class="card">
-        <div class="lbl">Lo que hace NeoMundi</div>
-        <h3 class="hd">Conectar · trazar · medir · verificar</h3>
-        <p class="small">Observa una ejecución que su sistema ya ha producido, publica cada señal con su estado y su procedencia, y hace que el registro sea comprobable por alguien que no confía en nadie.</p>
-      </div>
-      <div class="card">
-        <div class="lbl">Lo que no hace</div>
-        <h3 class="hd">Nunca decide en su lugar</h3>
-        <p class="small">No concede ni revoca ninguna autorización de ejecución. No bloquea, no redirige y no modifica ningún flujo. El motor de políticas, los umbrales y la decisión se quedan en su sistema.</p>
-      </div>
-    </div>
-    <div class="tw" style="margin-top:var(--s6)">
-      <table>
-        <thead><tr><th>NeoMundi no…</th><th>Por qué este rechazo es estructural</th></tr></thead>
-        <tbody>
-          <tr><td>…nunca dice que una respuesta de IA fuera verdadera</td><td>Una medición verificada es aquella de la que se sabe que no fue alterada. La verdad es otra pregunta, y ninguna firma la responde.</td></tr>
-          <tr><td>…no autoriza ni revoca una ejecución</td><td>El contrato de interoperabilidad lleva un campo que siempre vale <code>false</code> para eso. El límite es contractual, no editorial.</td></tr>
-          <tr><td>…no sustituye su motor de políticas</td><td>NeoMundi mide. Su infraestructura verifica, interpreta y decide.</td></tr>
-          <tr><td>…no pronuncia ninguna conformidad normativa</td><td>No existe ningún nivel <code>compliant</code> en toda la cadena. Una correspondencia documenta una contribución, nunca un veredicto.</td></tr>
-          <tr><td>…no ofrece ninguna ruta de solo traza</td><td>Cerrar una traza es una medición facturada. No hay camino de observación gratuito.</td></tr>
-          <tr><td>…no aporta umbrales, alertas, motor de SLA ni detección de deriva</td><td>La materia prima existe; el producto no. Se escribe como no disponible, no como próximo.</td></tr>
-        </tbody>
-      </table>
+    <div class="sec-head"><div class="kicker">La cadena de valor</div><h2>Cuatro etapas, de la explotación a la prueba.</h2><p>Cada etapa produce un resultado utilizable por sí mismo. Puede detenerse en cualquiera de ellas.</p></div>
+    <div class="steps" style="margin-top:0">
+      <div class="step"><div class="n">01</div><h3>Observación contextualizada</h3><p>Una interacción de IA de su explotación se somete a medición, con su contexto: modelo, proveedor, parámetros y documentos de referencia cuando los haya. Sus modelos y sus rutas siguen tal como están.</p></div>
+      <div class="step"><div class="n">02</div><h3>Medición del comportamiento</h3><p>Se producen señales sobre la respuesta observada, cada una con su método, su procedencia y su estado. Una señal que no ha podido medirse se declara como tal, nunca se sustituye por un valor.</p></div>
+      <div class="step"><div class="n">03</div><h3>Resultado accionable</h3><p>Observaciones releíbles por identificador, series de uso, exportaciones en PDF, JSON y CSV, campañas reproducibles. Sus equipos interpretan y deciden; sus umbrales siguen siendo suyos.</p></div>
+      <div class="step"><div class="n">04</div><h3>Prueba verificable</h3><p>Huella canónica y firma Ed25519 separada. Un auditor comprueba la integridad y el origen del registro sin cuenta de NeoMundi y sin clave, con un verificador público que ejecuta él mismo.</p></div>
     </div>
   </section>
 
   <section class="tight">
-    <div class="sec-head"><div class="kicker">Actores</div><h2>Quién responde de qué.</h2><p>Esta sección sitúa a cada actor, para que ninguna responsabilidad se dé por supuesta.</p></div>
+    <div class="sec-head"><div class="kicker">Perímetro</div><h2>Medir durante o después de la ejecución, sin interponerse jamás.</h2><p>Dos modos de observación, un solo principio: la autoridad de ejecución permanece en su organización.</p></div>
+    <div class="grid g2">
+      <div class="card">
+        <div class="lbl">Durante la generación</div>
+        <h3 class="hd">Flujo continuo, con controles emitidos sobre la marcha</h3>
+        <p class="small">El texto se difunde a medida que se produce y se emiten eventos de control durante la generación. La carga final lleva el número de controles emitidos, los puntos de trayectoria, la huella de la respuesta y si el flujo se interrumpió.</p>
+      </div>
+      <div class="card">
+        <div class="lbl">Después de la respuesta</div>
+        <h3 class="hd">Medición sobre una interacción ya producida</h3>
+        <p class="small">Usted envía una respuesta que su sistema ya ha devuelto. Es el modo más sencillo de conectar: no añade ninguna latencia a la ruta servida al usuario.</p>
+      </div>
+    </div>
+    <div class="note" style="margin-top:var(--s6)">
+      <p><b>En ambos modos, NeoMundi no decide por usted.</b> No se concede ni se revoca ninguna autorización de ejecución: el contrato de interoperabilidad lleva un campo dedicado que permanece en <code>false</code>. Ningún flujo se bloquea, se redirige ni se modifica. El motor de políticas, los umbrales y la decisión permanecen en su sistema. NeoMundi mide; su infraestructura interpreta y decide.</p>
+    </div>
+  </section>
+
+  <section class="tight">
+    <div class="sec-head"><div class="kicker">Lo que se mide</div><h2>Las familias de señales, y lo que establece cada una.</h2><p>Cada señal se publica con su estado y su procedencia. Los campos que siguen son los del contrato de medición servido.</p></div>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Familia</th><th>Lo que describe</th><th>Madurez</th></tr></thead>
+        <tbody>
+          <tr><td><b>Estabilidad</b></td><td>la regularidad del comportamiento observado en una respuesta dada</td><td><span class="pill p-ok">cualificada sobre contrato servido</span></td></tr>
+          <tr><td><b>Coherencia</b></td><td>la consistencia interna de la respuesta respecto a la petición</td><td><span class="pill p-ok">cualificada sobre contrato servido</span></td></tr>
+          <tr><td><b>Riesgo semántico</b></td><td>la presencia de contenidos que requieren revisión</td><td><span class="pill p-ok">cualificada sobre contrato servido</span></td></tr>
+          <tr><td><b>Alucinación factual</b></td><td>un indicador de afirmaciones no respaldadas, con extractos sospechosos cuando procede</td><td><span class="pill p-ok">cualificada sobre contrato servido</span></td></tr>
+          <tr><td><b>Inestabilidad semántica</b></td><td>la variación de sentido observada a lo largo de la respuesta</td><td><span class="pill p-ok">cualificada sobre contrato servido</span></td></tr>
+          <tr><td><b>Densidad de información</b></td><td>la riqueza informativa en relación con el volumen producido</td><td><span class="pill p-ok">cualificada sobre contrato servido</span></td></tr>
+          <tr><td><b>Anclaje documental</b></td><td>la vinculación de una respuesta con los documentos aportados, con el documento mejor emparejado y los pasajes sin anclaje</td><td><span class="pill p-ok">cualificada sobre contrato servido</span></td></tr>
+          <tr><td><b>Cobertura de medición</b></td><td>cuántos controles se intentaron, cuántos culminaron y sobre qué base se establece la confianza</td><td><span class="pill p-ok">cualificada sobre contrato servido</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid g3" style="margin-top:var(--s6)">
+      <div class="card">
+        <div class="lbl">El principio que hace utilizables las cifras</div>
+        <p class="small">Una señal que no se ha medido no se publica como una cifra. Lleva su propio estado y el motivo de su ausencia; un agregado retenido vale <code>null</code>, no cero. Es una regla del contrato, controlada de forma continua.</p>
+      </div>
+      <div class="card">
+        <div class="lbl">Lo que hace comparables dos mediciones</div>
+        <p class="small">Cada señal lleva las huellas de su configuración de evaluación. Dos observaciones solo se comparan una vez cualificada la comparabilidad, en particular entre versiones de medición distintas.</p>
+      </div>
+      <div class="card">
+        <div class="lbl">Lo que una señal no es</div>
+        <p class="small">Una señal describe un comportamiento observado en explotación. No establece ni la exactitud de una respuesta, ni un veredicto de seguridad, ni una cualificación normativa. La interpretación le corresponde a usted.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="tight">
+    <div class="sec-head"><div class="kicker">Actores</div><h2>Quién asume qué.</h2><p>Un reparto explícito, para que ninguna responsabilidad se dé por supuesta.</p></div>
     <pre class="mermaid" style="margin-bottom:var(--s7)">
 flowchart TB
   subgraph CLIENT["Su organización — conserva la autoridad de ejecución"]
-    C1["aplicación de IA<br/>produce la respuesta"]
-    C2["equipo de integración<br/>instrumenta la llamada"]
-    C3["equipo de decisión<br/>interpreta, decide, actúa"]
+    C1["aplicaciones de IA<br/>producen las respuestas"]
+    C2["equipo de integración<br/>conecta la medición"]
+    C3["equipos de explotación<br/>interpretan, deciden, actúan"]
   end
-  subgraph NEO["NeoMundi — mide y atestigua, nunca decide"]
-    N1["medición<br/>señales + procedencia"]
-    N2["ensamblaje del expediente<br/>cada laguna nombrada"]
-    N3["superficie sin clave<br/>verificación pública"]
+  subgraph NEO["NeoMundi — mide y atestigua"]
+    N1["medición<br/>señales, estado, procedencia"]
+    N2["restitución<br/>observaciones, series, exportaciones"]
+    N3["prueba<br/>huella y firma"]
   end
   T1["auditor, socio, regulador<br/>comprueba sin cuenta ni clave"]
-  C1 --> C2 -->|"envía una ejecución ya producida"| N1
-  N1 -->|"señales + medido / no medido"| C3
-  N1 --> N2 --> N3 --> T1
+  C1 --> C2 -->|"envía la interacción, durante o después"| N1
+  N1 --> N2 --> C3
+  N1 --> N3 --> T1
     </pre>
     <div class="tw">
       <table>
-        <thead><tr><th>Actor</th><th>Responde de</th><th>No responde de</th></tr></thead>
+        <thead><tr><th>Actor</th><th>Asume</th><th>No asume</th></tr></thead>
         <tbody>
-          <tr><td>Su aplicación de IA</td><td>producir la respuesta, instrumentar la llamada, aportar un recuento real de tokens</td><td>la medición en sí</td></tr>
-          <tr><td>Su equipo de integración</td><td>colocar el conector, correlacionar por el identificador de petición</td><td>garantizar que una señal será medida</td></tr>
-          <tr><td>Su equipo de decisión</td><td>interpretar las señales, fijar sus propios umbrales, decidir y actuar</td><td>— eso le corresponde solo a usted, por diseño</td></tr>
+          <tr><td>Sus aplicaciones de IA</td><td>producir la respuesta y conectar la medición</td><td>la medición en sí</td></tr>
+          <tr><td>Su equipo de integración</td><td>instalar el conector, aportar el recuento de tokens, correlacionar por identificador</td><td>garantizar que una señal dada será medible en cada llamada</td></tr>
+          <tr><td>Sus equipos de explotación</td><td>interpretar, fijar los umbrales, decidir y actuar</td><td>— eso le corresponde a usted, por diseño</td></tr>
           <tr><td>Medición NeoMundi</td><td>producir las señales, publicar su estado y su procedencia</td><td>interpretar, juzgar, bloquear</td></tr>
-          <tr><td>Ensamblaje de expedientes</td><td>relacionar mediciones con un referencial versionado, nombrar cada laguna</td><td>pronunciar una conformidad</td></tr>
-          <tr><td>Superficie de verificación</td><td>recalcular una huella, comprobar una firma</td><td>establecer que una respuesta fuera verdadera</td></tr>
+          <tr><td>Ensamblado del dossier</td><td>vincular las mediciones a un referencial versionado nombrando cada desviación</td><td>pronunciar una conformidad</td></tr>
+          <tr><td>Superficie de verificación</td><td>recalcular una huella, comprobar una firma</td><td>establecer que una respuesta era exacta</td></tr>
         </tbody>
       </table>
     </div>
   </section>
 
   <section class="tight">
-    <div class="sec-head"><div class="kicker">Mapa de funciones</div><h2>Cinco familias. Cada una lleva su eslabón más débil.</h2><p>Esta sección enumera lo que hace el instrumento. Una familia nunca se valora por encima de lo menos establecido de lo que depende.</p></div>
-    <div class="steps" style="margin-top:0">
-      <div class="step"><div class="n">01</div><h3>Conectar <span class="pill p-ok">disponible</span></h3><p>Enviar una ejecución ya producida, sin cambiar de proveedor de modelo. SDK de Python, 20 conectores de ecosistema, una herramienta MCP, o REST directo contra un contrato legible sin clave.</p></div>
-      <div class="step"><div class="n">02</div><h3>Trazar <span class="pill p-warn">acotado</span></h3><p>Envolver su propia llamada al modelo para registrar la latencia observable y llevar su clave de correlación. Cerrar una traza es una medición facturada; su identificador de correlación no se conserva en el servidor.</p></div>
-      <div class="step"><div class="n">03</div><h3>Medir <span class="pill p-ok">disponible</span></h3><p>Señales de comportamiento sobre una respuesta observada, cada una publicada con su estado y su procedencia. Una señal no medida nunca se publica como un número.</p></div>
-      <div class="step"><div class="n">04</div><h3>Atestiguar <span class="pill p-ok">disponible para la emisión</span></h3><p>Huella canónica y firma Ed25519 desacoplada, comprobables por rutas sin clave. Establece la emisión y la integridad — nunca la veracidad de la respuesta.</p></div>
-      <div class="step"><div class="n">05</div><h3>Restituir <span class="pill p-warn">acotado</span></h3><p>Exportaciones por observación, identificadores de auditoría deterministas, contratos firmados, campañas congeladas, ensamblaje de expedientes. Sin umbrales, sin alertas, sin motor de SLA, sin medición de deriva.</p></div>
-    </div>
-  </section>
-
-  <section class="tight">
-    <div class="sec-head"><div class="kicker">Medición</div><h2>El invariante que hace útiles los números.</h2><p>Esta sección enuncia la regla que decide lo que un número tiene derecho a significar.</p></div>
-    <ul>
-      <li><b>Una señal no medida nunca se publica como un número.</b> Lleva su propio estado y su motivo; un agregado retenido vale nulo, nunca un cero silencioso.</li>
-      <li><b>Cada señal lleva huellas del evaluador.</b> Es la única forma de saber si dos observaciones se ejecutaron bajo la misma configuración.</li>
-      <li><b>Dos observaciones con versiones de medición distintas no son comparables.</b> Es un límite declarado del registro, no una precaución.</li>
-      <li><b>El campo de comparación no es una medición de deriva.</b> Compara con la petición anterior de la misma cuenta, sea cual fuere la pregunta.</li>
-      <li><b>Disponibilidad no es exactitud.</b> Que un evaluador haya respondido dice que responde, no que mida bien. Lo segundo exige una cualificación metrológica.</li>
-    </ul>
-    <div class="note">
-      <p><b>Un defecto conocido, enunciado en lugar de ocultado.</b> El contrato exige que una ausencia se publique como ausencia. Un caso documentado muestra un agregado publicado en su máximo cuando ningún control se había ejecutado. El invariante es contractual; su aplicación ya falló una vez, y ese hallazgo está abierto.</p>
-    </div>
-  </section>
-
-  <section class="tight">
-    <div class="sec-head"><div class="kicker">Entradas y salidas</div><h2>Lo que entra, lo que vuelve, lo que se conserva.</h2><p>Es la sección que sus equipos de seguridad y protección de datos leerán primero.</p></div>
-    <div class="tw">
-      <table>
-        <thead><tr><th>Entrada</th><th>Obligatoria</th><th>Lo que se rechaza</th></tr></thead>
-        <tbody>
-          <tr><td>Texto de la respuesta observada</td><td>sí</td><td>—</td></tr>
-          <tr><td>Un recuento real de tokens</td><td>sí</td><td>nunca inventado: un recuento ausente sigue ausente, y el envío se rechaza</td></tr>
-          <tr><td>Latencia observable</td><td>desde su instrumentación</td><td>—</td></tr>
-          <tr><td>Su propio identificador de correlación</td><td>opcional</td><td>no se conserva en el servidor</td></tr>
-          <tr><td>Documentos de referencia</td><td>opcional</td><td>nunca se persisten</td></tr>
-          <tr><td>El prompt</td><td>enviado para la medición</td><td>nunca se conserva</td></tr>
-        </tbody>
-      </table>
+    <div class="sec-head"><div class="kicker">Entradas y salidas</div><h2>Lo que circula, y lo que se conserva.</h2><p>Sección dirigida a sus equipos de seguridad y de protección de datos.</p></div>
+    <div class="grid g2">
+      <div class="card">
+        <div class="lbl">Lo que usted envía</div>
+        <p class="small">El texto de la respuesta observada, un recuento real de tokens y la latencia registrada por su instrumentación. De forma opcional: los documentos de referencia para la medición de anclaje y su propio identificador de correlación, que permanece de su lado.</p>
+        <p class="small">El recuento de tokens es exigido por contrato y nunca se estima: un envío sin recuento real se rechaza en lugar de completarse.</p>
+      </div>
+      <div class="card">
+        <div class="lbl">Lo que usted recibe</div>
+        <p class="small">Un identificador de petición —la clave de correlación—, las señales con sus listas de medidas y no medidas, las huellas de la configuración de evaluación, dos indicadores distintos que separan la recepción del registro efectivo, un identificador de auditoría determinista y el contrato firmado bajo petición.</p>
+      </div>
     </div>
     <div class="note" style="margin-top:var(--s6)">
-      <p><b>La frase exacta sobre la conservación, y la única que usamos.</b> El prompt nunca se conserva; fragmentos de la respuesta sí, por encima del umbral de factualidad. Nunca escribimos que no se guarda ningún contenido del cliente — sería falso, y desvirtuaría una revisión de seguridad. El detalle de los flujos está en la página <a href="../security/index.es.html">datos y aspectos legales</a>.</p>
-    </div>
-    <div class="grid g2" style="margin-top:var(--s6)">
-      <div class="card">
-        <div class="lbl">Salidas que usted consume</div>
-        <p class="small">El identificador de petición, que es la columna vertebral de la correlación. Las señales con sus listas de medidas y no medidas. Las huellas del evaluador. Dos campos distintos que separan acusado de registrado. Un identificador de auditoría determinista. Un contrato firmado. Exportaciones.</p>
-      </div>
-      <div class="card">
-        <div class="lbl">Salidas que consume un tercero</div>
-        <p class="small">Los contratos de interfaz servidos y el esquema de prueba, legibles sin clave. La clave pública de firma. Una respuesta de verificación con booleanos separados para la coincidencia de huella y la validez de la firma — nunca un veredicto compuesto.</p>
-      </div>
+      <p><b>La conservación, dicha con precisión.</b> El prompt no se conserva. Los documentos de referencia enviados para la medición de anclaje no se almacenan. El registro conserva el <b>resultado de medición</b> y un contexto de auditoría reducido a longitudes; cuando el indicador de factualidad supera su umbral, se conservan <b>extractos de la respuesta</b> junto al resultado. El detalle flujo por flujo, los destinatarios y los plazos se tratan en la página <a href="../security/index.es.html">datos y marco jurídico</a>, y se fijan con usted antes de cualquier conexión.</p>
     </div>
   </section>
 
   <section class="tight">
-    <div class="sec-head"><div class="kicker">De extremo a extremo</div><h2>Observar, y luego hacer comprobar.</h2><p>Esta sección sigue una interacción desde su aplicación hasta un auditor externo.</p></div>
+    <div class="sec-head"><div class="kicker">De extremo a extremo</div><h2>Observar, restituir, hacer comprobar.</h2><p>El recorrido de una interacción, desde su aplicación hasta un auditor externo.</p></div>
     <pre class="mermaid" style="margin-bottom:var(--s7)">
 sequenceDiagram
   participant App as Su aplicación
-  participant Mes as Medición
+  participant Mes as Medición NeoMundi
   participant Reg as Registro de observaciones
-  participant Pub as Superficie sin clave
+  participant Pub as Superficie pública
   participant Aud as Auditor externo
-  App->>Mes: envía una respuesta ya producida
+  App->>Mes: envía la interacción (durante o después de la generación)
   Mes->>Mes: señales, estados, procedencia
-  Mes->>Reg: registra la medición
+  Mes->>Reg: registra el resultado de medición
   Mes-->>App: identificador, señales, indicadores de registro
   App->>Mes: solicita un contrato firmado
-  Mes-->>App: huella canónica + firma desacoplada
-  Aud->>Pub: comprueba, sin cuenta y sin clave
-  Pub-->>Aud: coincidencia de huella, firma válida, identificador de clave
+  Mes-->>App: huella canónica + firma separada
+  Aud->>Pub: comprueba sin cuenta y sin clave
+  Pub-->>Aud: concordancia de huella, validez de firma, identificador de clave
     </pre>
     <div class="grid g2">
       <div class="card">
         <div class="lbl">Campañas reproducibles</div>
-        <h3 class="hd">Un contrato congelado, un registro de solo adición</h3>
-        <p class="small">Una campaña se congela por huella y un congelado divergente se rechaza. El registro es de solo adición y encadenado por huella: cualquier retoque dentro del fichero rompe un eslabón, y la rotura se propaga. El régimen de ejecución vive en el identificador del proveedor, de modo que observaciones reales y reproducidas nunca pueden agregarse en silencio.</p>
-        <p class="small"><b>Lo que el encadenado no prueba por sí solo:</b> que el fichero entero no haya sido reescrito, ni que su cola no haya sido truncada. Ambos dejan una cadena válida, más corta. No atestigua ni la identidad del autor ni la hora absoluta, y una huella no es una firma.</p>
+        <h3 class="hd">Un protocolo congelado, un registro encadenado</h3>
+        <p class="small">Una campaña de observación se congela por huella antes de ejecutarse, y un congelado divergente se rechaza. El registro es de solo anexado y está encadenado por huella: una modificación dentro del fichero rompe un eslabón, y la rotura se propaga hasta el control.</p>
+        <p class="small">El régimen de ejecución —real o reproducido— lo lleva el propio registro, lo que impide agregar ambos sin declararlo.</p>
       </div>
       <div class="card">
-        <div class="lbl">Expedientes de prueba</div>
-        <h3 class="hd">El mecanismo funciona; el contenido normativo no está establecido</h3>
-        <p class="small">El ensamblaje es determinista hasta el byte, la ecuación de completitud del registro se rechaza si no cuadra, y ningún valor de señal sale sin su estado de medición. Ningún contenido de cliente ni texto de motivo de juez puede entrar en el archivo — comprobado sobre los bytes.</p>
-        <p class="small"><b>Y la parte que no hay que redondear:</b> en los dos referenciales en servicio, ningún requisito está hoy respaldado por una medición, y ninguno ha tenido revisión jurídica. La página <a href="../evidence-coverage/index.es.html">cobertura normativa</a> lleva las cifras.</p>
+        <div class="lbl">Dossieres de pruebas</div>
+        <h3 class="hd">Mediciones vinculadas a un referencial versionado</h3>
+        <p class="small">El ensamblado es determinista byte a byte y rechaza producir un dossier cuya ecuación de completitud no cuadre. Ningún contenido de cliente ni texto de motivo de evaluador entra en el archivo, y esto se comprueba sobre los bytes entregados.</p>
+        <p class="small">Cada requisito del referencial recibe un nivel explícito, y toda desviación se nombra en lugar de suavizarse.</p>
       </div>
     </div>
   </section>
 
   <section class="tight">
-    <div class="sec-head"><div class="kicker">Estado real</div><h2>Contado solo cuando un testigo resuelve.</h2><p>Esta sección da las cifras y la fecha en que se leyeron, porque una cifra sin fecha no es un hecho.</p></div>
+    <div class="sec-head"><div class="kicker">Madurez</div><h2>Contabilizado solo cuando un testigo resuelve.</h2><p>El registro de capacidades es la fuente única de este recuento. Valores leídos el 26 de diciembre de 2026.</p></div>
     <div class="grid g4">
       <div class="card"><div class="kicker" style="font-size:2rem;letter-spacing:0">41</div><p>capacidades declaradas</p></div>
-      <div class="card"><div class="kicker" style="font-size:2rem;letter-spacing:0">37</div><p>contadas, cada una con un testigo resoluble</p></div>
-      <div class="card"><div class="kicker" style="font-size:2rem;letter-spacing:0">34</div><p>topologías, en su estado real</p></div>
-      <div class="card"><div class="kicker" style="font-size:2rem;letter-spacing:0">20</div><p>conectores, en su nivel de prueba real</p></div>
+      <div class="card"><div class="kicker" style="font-size:2rem;letter-spacing:0">37</div><p>contabilizadas, cada una con un testigo resoluble</p></div>
+      <div class="card"><div class="kicker" style="font-size:2rem;letter-spacing:0">34</div><p>topologías cualificadas, en su nivel real</p></div>
+      <div class="card"><div class="kicker" style="font-size:2rem;letter-spacing:0">20</div><p>conectores de ecosistema</p></div>
     </div>
     <ul style="margin-top:var(--s6)">
-      <li><b>Tres clases de testigo, y no hay una cuarta.</b> Un contrato servido, un caso de conformidad congelado, o un test con nombre. No existe la clase <i>documento</i>: un documento que afirma una capacidad no es su testigo.</li>
-      <li><b>El nombre de un test establece que una propiedad está vigilada, no que esté en verde.</b> Y <i>servido</i> no es <i>publicado</i>.</li>
-      <li><b>Cuatro capacidades siguen declaradas y visibles pero quedan excluidas del total contado.</b> Aplanar esa distinción sería una regresión.</li>
-      <li><b>Ninguna integración alcanza la reproducción independiente.</b> Ese nivel exige un tercero, y el cargador lo rechaza por construcción.</li>
+      <li><b>Un testigo es un contrato servido, un caso de conformidad congelado o una prueba nombrada</b>: tres formas, y un documento que afirma una capacidad no es ninguna de ellas.</li>
+      <li><b>Cuatro capacidades siguen declaradas y visibles sin ser contabilizadas</b>, a falta de un testigo resoluble a día de hoy. No se retiran del inventario: se distinguen dentro de él.</li>
+      <li><b>El detalle es público, capacidad por capacidad</b>, con el testigo que la sostiene.</li>
     </ul>
     <div class="depth-links" style="margin-top:var(--s6)"><a href="../capability-matrix/index.es.html">Cada capacidad, con su testigo</a><a href="../topologies/index.es.html">Arquitecturas probadas</a><a href="../connectors/index.es.html">Conectores</a></div>
   </section>
 
   <section class="tight">
-    <div class="sec-head"><div class="kicker">Límites</div><h2>Funciones que no existen, escritas en futuro.</h2><p>Esta sección nombra lo ausente, para que nadie planifique en torno a una capacidad que no está.</p></div>
-    <ul>
-      <li>Umbrales de aplicación, alertas para el cliente, motor de SLA, medición de deriva.</li>
-      <li>Reproducción independiente de una medición por un tercero. Hoy se puede impugnar la integridad; la medición en sí aún no puede reproducirse de forma independiente, porque el motor de medición no es público.</li>
-      <li>Un vínculo atestiguado entre una observación y su archivo de prueba. Hoy se correlacionan por convención, y una convención no es una atestación.</li>
-      <li>Un planificador de campañas. Un fichero de tarea programada versionado no prueba que esté instalado en un host.</li>
-      <li>La revisión jurídica de las correspondencias normativas, y el sellado de tiempo cualificado. El vínculo entre una huella y su prueba se comprueba; la validación temporal está delegada, y no se reivindica ningún sellado cualificado.</li>
-    </ul>
-    <div class="note">
-      <p><b>Verificable por un tercero no es verificado por un tercero.</b> El verificador es público y un auditor puede ejecutarlo él mismo — eso es lo adquirido. Pero un informe producido por la pasarela lo produce el mismo operador que el motor que invoca, y el repositorio lo dice. Existe una réplica externa, fechada y nombrada en el repositorio público: ocho controles de ocho reproducidos, corpus intacto, cero discrepancias — dentro del alcance que ella misma enuncia, y no más allá.</p>
+    <div class="sec-head"><div class="kicker">Alcance y límites</div><h2>Lo que el instrumento establece, y lo que no.</h2><p>Estos límites son estructurales. Definen el producto tanto como sus capacidades.</p></div>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Pregunta</th><th>Respuesta</th></tr></thead>
+        <tbody>
+          <tr><td>¿Una medición afirma que una respuesta era exacta?</td><td><b>No.</b> Describe un comportamiento observado. Una medición verificada es aquella cuya integridad y origen están establecidos.</td></tr>
+          <tr><td>¿Una correspondencia normativa equivale a conformidad?</td><td><b>No.</b> El dominio de los niveles de cobertura no contiene ningún valor «conforme». Un dossier documenta una contribución técnica; no es ni una certificación, ni una evaluación de conformidad, ni un dictamen jurídico.</td></tr>
+          <tr><td>¿Puede NeoMundi bloquear o redirigir una llamada?</td><td><b>No, por diseño.</b> No se modifica ninguna autorización de ejecución, y el contrato lo expresa mediante un campo dedicado.</td></tr>
+          <tr><td>¿Hay detección de deriva, umbrales o un motor de SLA integrados?</td><td><b>No.</b> NeoMundi aporta señales fechadas, series y exportaciones; la detección de deriva, los umbrales y las alertas se construyen en sus propias herramientas. El campo de comparación entre dos peticiones sucesivas no es un detector de deriva cualificado.</td></tr>
+          <tr><td>¿Puede un tercero reproducir la medición en sí?</td><td><b>Hoy no.</b> Puede comprobar de forma autónoma la integridad y el origen de un registro. La reproducción independiente de una medición corresponde al programa de validación metrológica, en curso.</td></tr>
+          <tr><td>¿Se puede observar sin que se facture?</td><td><b>No.</b> Cerrar una observación es una medición, y se contabiliza. No existe ninguna ruta de solo traza.</td></tr>
+        </tbody>
+      </table>
     </div>
   </section>
 
   <section class="tight">
-    <details><summary class="lbl" style="cursor:pointer">De dónde viene esta página</summary>
-      <p class="small" style="margin-top:12px">Esta página es la versión pública controlada de un documento maestro privado, <code>ARCH-FONCTIONNELLE-20261226</code>, conservado en el repositorio de arquitectura técnica de NeoMundi. El documento privado es el maestro; esta página es su derivación. Ante un cambio significativo de la arquitectura, el maestro se actualiza primero y los tres idiomas siguen después. Las cifras anteriores se leyeron el 26 de diciembre de 2026 contra el registro y los contratos servidos.</p>
+    <details><summary class="lbl" style="cursor:pointer">Procedencia de esta página</summary>
+      <p class="small" style="margin-top:12px">Versión pública 1.1 — 26 de diciembre de 2026. Derivación controlada de un documento de arquitectura interno, publicada en francés, inglés y español. Ante un cambio significativo de la arquitectura, el documento interno se actualiza primero y los tres idiomas lo siguen juntos. Los recuentos de capacidades y de topologías proceden del registro canónico; los campos de señales proceden del contrato de medición servido.</p>
       <div class="depth-links"><a href="index.es.html">Arquitectura funcional</a><a href="../architecture-technical/index.es.html">Arquitectura técnica</a><a href="../architecture-solution/index.es.html">Arquitectura de solución</a></div>
     </details>
-    <div class="cta-row"><a class="btn primary" href="https://neomundi.io/es/contacto/?demande=preuve-audit">Hablar de un piloto →</a><a class="btn ghost" href="../architecture-technical/index.es.html">El funcionamiento, en detalle →</a></div>
+    <div class="cta-row"><a class="btn primary" href="https://neomundi.io/es/contacto/?demande=preuve-audit">Hablemos de un piloto →</a><a class="btn ghost" href="../architecture-technical/index.es.html">El funcionamiento en detalle →</a></div>
   </section>
 
 </div>
