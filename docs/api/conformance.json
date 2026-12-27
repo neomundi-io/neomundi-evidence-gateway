@@ -1,0 +1,115 @@
+{
+  "name": "NeoMundi - declared conformance profile",
+  "description": "The specifications and standards the NeoMundi Runtime Measurement API and its evidence format conform to, each with the evidence that establishes the claim. A standard this file does not name is not claimed.",
+  "classification": "PUBLIC",
+  "x-provenance": {
+    "verified_on": "2026-12-27",
+    "authority": "read from the service that serves it and from NeoMundi's own canonical configuration; re-checked against live responses of https://api.neomundi.io",
+    "contact": "https://neomundi.io/contact-us/",
+    "read_from": "the served artifacts themselves and the published reference verifier; each entry names the URL a third party can check it against"
+  },
+  "conforms": [
+    {
+      "standard": "OpenAPI Specification 3.1.0",
+      "conforms": true,
+      "scope": "the public API contract",
+      "evidence": "https://dossier.neomundi.io/api/openapi.json",
+      "verification": "validated with openapi-spec-validator 0.7.2 on 2026-12-27"
+    },
+    {
+      "standard": "JSON Schema (2020-12)",
+      "conforms": true,
+      "scope": "the Runtime Governance Contract and the two measurement wire contracts",
+      "evidence": "https://api.neomundi.io/v1/rgc/schema"
+    },
+    {
+      "standard": "RFC 7517 - JSON Web Key (JWK) Set",
+      "conforms": true,
+      "scope": "the public signing keys for evidence contracts",
+      "evidence": "https://api.neomundi.io/v1/rgc/jwks"
+    },
+    {
+      "standard": "RFC 8037 - EdDSA (Ed25519) for JOSE",
+      "conforms": true,
+      "scope": "the signature over an evidence contract",
+      "evidence": "https://github.com/neomundi-io/neomundi-runtime-measurement/tree/main/schema/examples"
+    },
+    {
+      "standard": "RFC 7515 - JSON Web Signature, compact serialization",
+      "conforms": true,
+      "scope": "integrity.signature of an evidence contract",
+      "evidence": "https://github.com/neomundi-io/neomundi-runtime-measurement/blob/main/API_INTEGRATION_GUIDE.md"
+    },
+    {
+      "standard": "RFC 9116 - security.txt",
+      "conforms": true,
+      "scope": "the published vulnerability-disclosure channel",
+      "evidence": "https://dossier.neomundi.io/.well-known/security.txt"
+    },
+    {
+      "standard": "RFC 9727 - api-catalog well-known URI",
+      "conforms": true,
+      "scope": "the machine-readable catalogue of this provider's API descriptions",
+      "evidence": "https://dossier.neomundi.io/.well-known/api-catalog",
+      "limitation": "GitHub Pages serves this document without the application/linkset+json media type. The body conforms; the Content-Type does not. Stated rather than left to be discovered."
+    },
+    {
+      "standard": "APIs.json 0.20",
+      "conforms": true,
+      "scope": "the provider index",
+      "evidence": "https://dossier.neomundi.io/apis.json"
+    },
+    {
+      "standard": "Model Context Protocol",
+      "conforms": true,
+      "scope": "the NeoMundi Measurement MCP connector",
+      "evidence": "https://github.com/neomundi-io/neomundi-measurement-mcp",
+      "registry": "https://registry.modelcontextprotocol.io - active entry io.github.neomundi-io/measurement"
+    },
+    {
+      "standard": "A2A Agent Card 1.0",
+      "conforms": true,
+      "scope": "the served agent discovery manifest",
+      "evidence": "https://dossier.neomundi.io/.well-known/agent-card.json"
+    },
+    {
+      "standard": "llms.txt",
+      "conforms": true,
+      "scope": "the provider's own statement of what a language model should read",
+      "evidence": "https://dossier.neomundi.io/llms.txt"
+    },
+    {
+      "standard": "Server-Sent Events (WHATWG HTML, EventSource)",
+      "conforms": true,
+      "scope": "POST /v1/govern/stream",
+      "evidence": "https://api.neomundi.io/v1/contracts/govern-sse-1.0.json"
+    }
+  ],
+  "does_not_conform": [
+    {
+      "standard": "RFC 9728 - OAuth 2.0 Protected Resource Metadata",
+      "conforms": false,
+      "reason": "This API authenticates with an API key bound to the integration. There is no OAuth authorization server, so there is no protected-resource metadata document to serve."
+    },
+    {
+      "standard": "RFC 8414 / OpenID Connect Discovery",
+      "conforms": false,
+      "reason": "No OAuth or OIDC authorization server is operated for this API."
+    },
+    {
+      "standard": "RFC 7591 - Dynamic Client Registration",
+      "conforms": false,
+      "reason": "Credentials are issued through self-service console signup, not through a registration endpoint. Signup requires a human and a verified e-mail address."
+    },
+    {
+      "standard": "IETF RateLimit header fields",
+      "conforms": false,
+      "reason": "Only the vendor X-RateLimit-* names are emitted. See https://dossier.neomundi.io/api/rate-limits.json."
+    },
+    {
+      "standard": "AsyncAPI",
+      "conforms": false,
+      "reason": "The streaming path is an HTTP Server-Sent Events response described in the OpenAPI contract and in a published wire contract, not a broker-mediated event surface. No AsyncAPI document is published, and none would describe this surface honestly."
+    }
+  ]
+}

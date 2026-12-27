@@ -1,0 +1,106 @@
+{
+  "name": "NeoMundi Runtime Measurement API - access plans and pricing",
+  "description": "What it costs to measure an AI execution with NeoMundi, what each plan includes, and how a developer gets in.",
+  "classification": "PUBLIC",
+  "currency": "CHF",
+  "billing_model": "prepaid balance, metered per observation",
+  "unit": "observation (one measured AI execution)",
+  "signup": {
+    "self_service": true,
+    "url": "https://controltower.neomundi.io/welcome",
+    "requires": [
+      "e-mail",
+      "password",
+      "acceptance of the terms of service"
+    ],
+    "company_or_vat_required_at_trial": false,
+    "credential_delivery": "the API key is shown once, in the console, after e-mail verification"
+  },
+  "x-provenance": {
+    "verified_on": "2026-12-27",
+    "authority": "read from the service that serves it and from NeoMundi's own canonical configuration; re-checked against live responses of https://api.neomundi.io",
+    "contact": "https://neomundi.io/contact-us/",
+    "read_from": "the tariff grid of NeoMundi's internal specification (CDC v4, section 8), mirrored in the service's own portal configuration and production environment template; the trial offer from the decisions of 2026-12-11 and 2026-12-12; the per-plan feature scope from the shipped console copy and the tier-gate module"
+  },
+  "x-status": "The prices below are the published tariff grid. NeoMundi is a research association in its qualification phase; a paid plan is activated from the console, and the commercial terms that apply are those published at https://neomundi.io/legal/.",
+  "plans": [
+    {
+      "id": "trial",
+      "name": "Trial",
+      "price_per_request_chf": 0.0,
+      "included_requests": 500,
+      "recurring": false,
+      "self_service": true,
+      "features": [
+        "every Tier 03 feature EXCEPT the Cohere RAG grounding judge",
+        "measurement with the full signal set, its status and its coverage",
+        "signed Runtime Governance Contract (Ed25519/JWS)",
+        "public, keyless verification of issued evidence"
+      ],
+      "excludes": [
+        "Cohere RAG grounding judge, capped at 0 calls"
+      ],
+      "note": "Decision of 2026-12-12. The 500-observation quota and the grounding-judge exclusion are independent of each other."
+    },
+    {
+      "id": "tier_01",
+      "name": "Tier 01",
+      "price_per_request_chf": 0.0075,
+      "minimum_topup_chf": 5.0,
+      "minimum_topup_requests": 1000,
+      "recurring": false,
+      "self_service": true,
+      "features": [
+        "governance decision and a minimal quality block",
+        "full request quota",
+        "usage logs",
+        "multi-provider support"
+      ]
+    },
+    {
+      "id": "tier_02",
+      "name": "Tier 02",
+      "price_per_request_chf": 0.015,
+      "minimum_topup_chf": 15.0,
+      "minimum_topup_requests": 1000,
+      "recurring": false,
+      "self_service": true,
+      "features": [
+        "everything in Tier 01",
+        "information density",
+        "ESI beta-weight configuration",
+        "tunable checks",
+        "JSON and CSV export of a recorded observation"
+      ]
+    },
+    {
+      "id": "tier_03",
+      "name": "Tier 03",
+      "price_per_request_chf": 0.03,
+      "minimum_topup_chf": 30.0,
+      "minimum_topup_requests": 1000,
+      "recurring": false,
+      "self_service": true,
+      "features": [
+        "everything in Tier 02",
+        "Cohere RAG grounding judge",
+        "suspect-phrase detection",
+        "signed PDF audit certificate and its public verification route",
+        "Runtime Governance Contract emission and retrieval",
+        "priority support inbox"
+      ]
+    }
+  ],
+  "purchase_limits": {
+    "minimum_topup": "1000 requests at the plan price",
+    "maximum_per_checkout_requests": 1000000
+  },
+  "plan_change": {
+    "self_service": true,
+    "cost": 0.0,
+    "effect": "takes effect immediately; the balance is kept and the remaining request count is recalculated at the new price"
+  },
+  "terms_of_service": "https://neomundi.io/legal/",
+  "privacy_policy": "https://neomundi.io/privacy-policy/",
+  "data_processing": "https://github.com/neomundi-io/neomundi-io-data-protection"
+}

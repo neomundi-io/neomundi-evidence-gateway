@@ -1,0 +1,103 @@
+{
+  "name": "NeoMundi Runtime Measurement API - error catalogue",
+  "description": "The complete, closed set of machine-readable error codes this API emits, and the single envelope every error response uses. A code absent from this list is not emitted.",
+  "classification": "PUBLIC",
+  "api": "https://dossier.neomundi.io/api/openapi.json",
+  "x-provenance": {
+    "verified_on": "2026-12-27",
+    "authority": "read from the service that serves it and from NeoMundi's own canonical configuration; re-checked against live responses of https://api.neomundi.io",
+    "contact": "https://neomundi.io/contact-us/",
+    "read_from": "the status-to-code mapping and the exception handlers of the service, plus live 404 and 422 responses captured on 2026-12-27"
+  },
+  "envelope": {
+    "media_type": "application/json",
+    "stable": true,
+    "fields": {
+      "error": "the stable machine-readable code, from the closed set below",
+      "detail": "a string, an array of field-level problems (validation_error), or an object naming what is preserved and how to retrieve it (conflict)",
+      "request_id": "the identifier this service assigned to the HTTP request; also returned in the X-Request-Id response header",
+      "timestamp": "when the error was produced, ISO 8601"
+    },
+    "example": {
+      "error": "not_found",
+      "detail": "No RGC contract on record for this request_id.",
+      "request_id": "4766304b-cd48-4b62-a447-c995e758fc26",
+      "timestamp": "2026-12-27T18:22:35.161465"
+    }
+  },
+  "codes": [
+    {
+      "code": "bad_request",
+      "http_status": 400,
+      "retryable": false,
+      "meaning": "The request is malformed.",
+      "caller_action": "Fix the request. Retrying unchanged will not help."
+    },
+    {
+      "code": "unauthorized",
+      "http_status": 401,
+      "retryable": false,
+      "meaning": "The API key is missing or not valid.",
+      "caller_action": "Supply a valid X-API-Key. Retrying unchanged will not help."
+    },
+    {
+      "code": "forbidden",
+      "http_status": 403,
+      "retryable": false,
+      "meaning": "The key is valid but the plan does not include the operation, or the quota is exhausted.",
+      "caller_action": "Change the plan or the key. Retrying unchanged will not help."
+    },
+    {
+      "code": "not_found",
+      "http_status": 404,
+      "retryable": false,
+      "meaning": "No record under this identifier is visible to the calling account. An identifier belonging to another account is reported here rather than as forbidden.",
+      "caller_action": "Check the identifier. The identifier returned by POST /v1/govern/stream is NOT the one the evidence operations take."
+    },
+    {
+      "code": "conflict",
+      "http_status": 409,
+      "retryable": false,
+      "meaning": "The request is well formed but the state of the record opposes it. Emitted when a signed contract already exists for an observation with a different payload; the recorded contract is preserved untouched.",
+      "caller_action": "Read detail.retrieve_the_recorded_one and fetch the preserved contract. Do not retry the emission."
+    },
+    {
+      "code": "validation_error",
+      "http_status": 422,
+      "retryable": false,
+      "meaning": "A field is missing or invalid. detail lists each offending field, its location and why.",
+      "caller_action": "Correct the named fields. Field names are exact: an unknown field is ignored without error."
+    },
+    {
+      "code": "rate_limit_exceeded",
+      "http_status": 429,
+      "retryable": true,
+      "meaning": "The admission budget for this route is exhausted.",
+      "caller_action": "Honour Retry-After. Wait substantially longer than for a 5xx - 60 s is the cadence used in NeoMundi's own production tooling.",
+      "response_headers": [
+        "Retry-After",
+        "X-RateLimit-Limit",
+        "X-RateLimit-Remaining",
+        "X-RateLimit-Reset"
+      ]
+    },
+    {
+      "code": "internal_server_error",
+      "http_status": 500,
+      "retryable": true,
+      "meaning": "An unexpected server-side error.",
+      "caller_action": "Retry with linear backoff, around 10 s per attempt, up to about 5 attempts."
+    },
+    {
+      "code": "service_unavailable",
+      "http_status": 503,
+      "retryable": true,
+      "meaning": "A dependency the operation needs is unavailable - for example signing is not configured on the instance.",
+      "caller_action": "Retry with backoff and read GET /v1/health to see which component is degraded."
+    }
+  ],
+  "notes": [
+    "A failure of POST /v1/rgc/contracts/{request_id} should not fail the whole observation: the measurement remains valid without a signed proof for that observation.",
+    "Quote request_id when reporting a problem. It is the same value in the error body and in the X-Request-Id response header."
+  ]
+}

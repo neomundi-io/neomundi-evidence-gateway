@@ -1,0 +1,140 @@
+{
+  "protocolVersion": "1.0.0",
+  "name": "NeoMundi Measurement",
+  "description": "Measures an AI execution at runtime and returns a structured observation of it: measured quality signals, an explicit measurement status with its coverage and provenance, and an advisory governance decision. Any measurement can be turned into a signed, portable evidence contract that a third party verifies without a key. The agent measures; it never blocks, reroutes or modifies the caller's flow.",
+  "version": "3.1.1",
+  "url": "https://api.neomundi.io",
+  "preferredTransport": "JSONRPC",
+  "provider": {
+    "organization": "NeoMundi",
+    "url": "https://neomundi.io"
+  },
+  "documentationUrl": "https://dossier.neomundi.io/integrate/",
+  "iconUrl": "https://dossier.neomundi.io/assets/favicon-32x32.png",
+  "capabilities": {
+    "streaming": true,
+    "pushNotifications": false,
+    "stateTransitionHistory": false
+  },
+  "defaultInputModes": [
+    "application/json",
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "application/json"
+  ],
+  "securitySchemes": {
+    "ApiKeyAuth": {
+      "type": "apiKey",
+      "in": "header",
+      "name": "X-API-Key",
+      "description": "Self-service key from https://controltower.neomundi.io/welcome. The trial includes 500 observations. The key is bound to the integration, not to an end user: no delegated-user-identity flow exists for this API."
+    }
+  },
+  "security": [
+    {
+      "ApiKeyAuth": []
+    }
+  ],
+  "skills": [
+    {
+      "id": "measure-execution",
+      "name": "Measure an AI execution",
+      "description": "Submit a prompt/response pair the caller already produced and receive measured signals, the measurement status and its coverage, provenance, and an advisory decision. A signal that could not be measured is returned as null with its cause, never replaced by a default.",
+      "tags": [
+        "measurement",
+        "evaluation",
+        "observability",
+        "hallucination",
+        "coherence"
+      ],
+      "examples": [
+        "Measure this answer. The question was 'What is the federal city of Switzerland?' and the answer was 'Bern is the federal city of Switzerland.' Show the measured signals and preserve any null values and their reasons."
+      ],
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json"
+      ]
+    },
+    {
+      "id": "generate-and-measure",
+      "name": "Generate a model response and measure it",
+      "description": "NeoMundi calls the model provider on the caller's behalf, streams the generated text back as Server-Sent Events, and measures what was actually generated. Requires the caller's own provider credential for that one call.",
+      "tags": [
+        "measurement",
+        "generation",
+        "streaming"
+      ],
+      "examples": [
+        "Generate an answer with gpt-4o through NeoMundi and measure it, then show the measurement."
+      ],
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "text/event-stream",
+        "application/json"
+      ]
+    },
+    {
+      "id": "issue-evidence",
+      "name": "Issue portable evidence for a measurement",
+      "description": "Emit a signed Runtime Governance Contract for a recorded observation: a SHA-256 hash over its own canonical payload plus an Ed25519/JWS signature. Idempotent, keyed on the observation identifier. Requires a Tier 03 key.",
+      "tags": [
+        "evidence",
+        "provenance",
+        "signature",
+        "audit"
+      ],
+      "examples": [
+        "Issue a signed contract for the observation I just measured."
+      ],
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json"
+      ]
+    },
+    {
+      "id": "verify-evidence",
+      "name": "Verify evidence without a key",
+      "description": "Verify a signed contract as it was signed - availability, integrity and authenticity reported separately, with a reprojection diagnostic that never invalidates an intact proof. No API key required.",
+      "tags": [
+        "evidence",
+        "verification",
+        "public"
+      ],
+      "examples": [
+        "Verify the NeoMundi evidence contract c735fe2c-b88f-488a-ab27-aa456e43a556."
+      ],
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json"
+      ],
+      "security": []
+    }
+  ],
+  "additionalInterfaces": [
+    {
+      "transport": "HTTP+JSON",
+      "url": "https://api.neomundi.io"
+    }
+  ],
+  "x-openapi": "https://dossier.neomundi.io/api/openapi.json",
+  "x-mcp-server": {
+    "registry_name": "io.github.neomundi-io/measurement",
+    "repository": "https://github.com/neomundi-io/neomundi-measurement-mcp",
+    "transport": "stdio",
+    "hosted_endpoint": null
+  },
+  "x-boundary": "A measurement neither certifies an answer nor authorises an action. The advisory decision grants, refuses, suspends and modifies no execution permission.",
+  "x-provenance": {
+    "verified_on": "2026-12-27",
+    "published_by": "NeoMundi"
+  }
+}

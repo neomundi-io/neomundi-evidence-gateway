@@ -1,0 +1,357 @@
+{
+  "aid": "neomundi-io",
+  "name": "NeoMundi",
+  "type": "Index",
+  "description": "NeoMundi measures AI executions at runtime. Its Runtime Measurement API takes a prompt/response pair an application already produced and returns a versioned, structured JSON observation: measured quality signals (stability, coherence, semantic risk, factual hallucination), an explicit measurement status with its coverage and provenance, and an advisory governance decision. A measurement can be turned into a signed, portable interoperability contract (Ed25519/JWS) that anyone can verify through a public endpoint without a key. Also offered: a Server-Sent Events generation path, a Python SDK, a Model Context Protocol connector listed in the official MCP registry, and 27 ecosystem connectors - 24 of them published as packages on PyPI or npm, 20 qualified at evidence level E2 or better - covering LangChain, LlamaIndex, LiteLLM, MLflow, OpenTelemetry, Langfuse, CrewAI, Dify, n8n, Google ADK, OpenAI Agents SDK, Microsoft Agent Framework and others.",
+  "image": "https://dossier.neomundi.io/assets/favicon-32x32.png",
+  "url": "https://dossier.neomundi.io/apis.json",
+  "specificationVersion": "0.20",
+  "created": "2026-12-27",
+  "modified": "2026-12-27",
+  "tags": [
+    "Artificial Intelligence",
+    "AI Observability",
+    "AI Governance",
+    "LLM Evaluation",
+    "Measurements",
+    "Provenance",
+    "Runtime Measurement",
+    "Verifiable Evidence",
+    "Model Context Protocol",
+    "EU AI Act"
+  ],
+  "maintainers": [
+    {
+      "FN": "NeoMundi",
+      "url": "https://neomundi.io",
+      "X-twitter": null,
+      "email": null,
+      "organization": "NeoMundi"
+    }
+  ],
+  "x-self-hosted": true,
+  "x-provenance": {
+    "verified_on": "2026-12-27",
+    "note": "Published by NeoMundi itself, on a host NeoMundi controls. Every pointer below was checked to resolve on the date above."
+  },
+  "common": [
+    {
+      "type": "Website",
+      "url": "https://neomundi.io"
+    },
+    {
+      "type": "DeveloperPortal",
+      "url": "https://dossier.neomundi.io/"
+    },
+    {
+      "type": "Documentation",
+      "url": "https://dossier.neomundi.io/integrate/"
+    },
+    {
+      "type": "APIReference",
+      "url": "https://dossier.neomundi.io/api/openapi.json"
+    },
+    {
+      "type": "GettingStarted",
+      "url": "https://dossier.neomundi.io/quickstart/"
+    },
+    {
+      "type": "Authentication",
+      "url": "https://github.com/neomundi-io/neomundi-runtime-measurement/blob/main/API_INTEGRATION_GUIDE.md#2-prerequisites"
+    },
+    {
+      "type": "SignUp",
+      "url": "https://controltower.neomundi.io/welcome"
+    },
+    {
+      "type": "Login",
+      "url": "https://controltower.neomundi.io/"
+    },
+    {
+      "type": "Plans",
+      "url": "https://dossier.neomundi.io/api/plans.json"
+    },
+    {
+      "type": "Pricing",
+      "url": "https://dossier.neomundi.io/api/plans.json"
+    },
+    {
+      "type": "RateLimits",
+      "url": "https://dossier.neomundi.io/api/rate-limits.json"
+    },
+    {
+      "type": "Errors",
+      "url": "https://dossier.neomundi.io/api/errors.json"
+    },
+    {
+      "type": "Conformance",
+      "url": "https://dossier.neomundi.io/api/conformance.json"
+    },
+    {
+      "type": "Vocabulary",
+      "url": "https://dossier.neomundi.io/api/vocabulary.json"
+    },
+    {
+      "type": "Rules",
+      "url": "https://dossier.neomundi.io/api/spectral.yaml"
+    },
+    {
+      "type": "Overlay",
+      "url": "https://dossier.neomundi.io/api/overlay.yaml"
+    },
+    {
+      "type": "AgenticAccess",
+      "url": "https://dossier.neomundi.io/api/openapi.json"
+    },
+    {
+      "type": "AgentCard",
+      "url": "https://dossier.neomundi.io/.well-known/agent-card.json"
+    },
+    {
+      "type": "APICatalog",
+      "url": "https://dossier.neomundi.io/.well-known/api-catalog"
+    },
+    {
+      "type": "LLMsTxt",
+      "url": "https://dossier.neomundi.io/llms.txt"
+    },
+    {
+      "type": "AgentsMd",
+      "url": "https://dossier.neomundi.io/AGENTS.md"
+    },
+    {
+      "type": "SecurityTxt",
+      "url": "https://dossier.neomundi.io/.well-known/security.txt"
+    },
+    {
+      "type": "Security",
+      "url": "https://dossier.neomundi.io/security/"
+    },
+    {
+      "type": "VulnerabilityDisclosure",
+      "url": "https://dossier.neomundi.io/.well-known/security.txt"
+    },
+    {
+      "type": "DomainSecurity",
+      "url": "https://dossier.neomundi.io/security/"
+    },
+    {
+      "type": "DataProcessing",
+      "url": "https://github.com/neomundi-io/neomundi-io-data-protection"
+    },
+    {
+      "type": "PrivacyPolicy",
+      "url": "https://neomundi.io/privacy-policy/"
+    },
+    {
+      "type": "TermsOfService",
+      "url": "https://neomundi.io/legal/"
+    },
+    {
+      "type": "UsageTerms",
+      "url": "https://neomundi.io/legal/"
+    },
+    {
+      "type": "Deprecation",
+      "url": "https://github.com/neomundi-io/neomundi-runtime-measurement/blob/main/VERSIONING.md"
+    },
+    {
+      "type": "ChangeLog",
+      "url": "https://github.com/neomundi-io/neomundi-runtime-measurement/blob/main/CHANGELOG.md"
+    },
+    {
+      "type": "StatusPage",
+      "url": "https://api.neomundi.io/v1/health"
+    },
+    {
+      "type": "SDK",
+      "url": "https://github.com/neomundi-io/neomundi-python-sdk"
+    },
+    {
+      "type": "SDK",
+      "url": "https://pypi.org/project/langchain-neomundi/"
+    },
+    {
+      "type": "SDK",
+      "url": "https://pypi.org/project/llamaindex-neomundi/"
+    },
+    {
+      "type": "SDK",
+      "url": "https://pypi.org/project/litellm-neomundi/"
+    },
+    {
+      "type": "SDK",
+      "url": "https://pypi.org/project/otel-neomundi/"
+    },
+    {
+      "type": "SDK",
+      "url": "https://www.npmjs.com/package/n8n-nodes-neomundi"
+    },
+    {
+      "type": "CLI",
+      "url": "https://pypi.org/project/neomundi-evidence-verify/"
+    },
+    {
+      "type": "Packages",
+      "url": "https://pypi.org/project/neomundi/"
+    },
+    {
+      "type": "Packages",
+      "url": "https://github.com/neomundi-io/neomundi-integrations"
+    },
+    {
+      "type": "Examples",
+      "url": "https://github.com/neomundi-io/neomundi-runtime-measurement/tree/main/examples"
+    },
+    {
+      "type": "SourceCode",
+      "url": "https://github.com/neomundi-io/neomundi-runtime-measurement"
+    },
+    {
+      "type": "GitHubOrganization",
+      "url": "https://github.com/neomundi-io"
+    },
+    {
+      "type": "Support",
+      "url": "https://neomundi.io/contact-us/"
+    },
+    {
+      "type": "Blog",
+      "url": "https://neomundi.io/blog/"
+    },
+    {
+      "type": "Standard",
+      "url": "https://dossier.neomundi.io/api/conformance.json"
+    },
+    {
+      "type": "CapabilityRegistry",
+      "url": "https://github.com/neomundi-io/neomundi-capability-registry"
+    }
+  ],
+  "apis": [
+    {
+      "aid": "neomundi-io:runtime-measurement-api",
+      "name": "NeoMundi Runtime Measurement API",
+      "description": "Measures AI executions submitted as prompt/response pairs and returns structured JSON observations carrying measured signals, measurement status, coverage and provenance. Can issue a signed, portable interoperability contract for a measurement. The hosted measurement endpoints need an X-API-Key; a public, keyless surface verifies the signature and payload hash of issued evidence, and serves the contract schema and the signing JWKS.",
+      "humanURL": "https://dossier.neomundi.io/measure-runtime/",
+      "baseURL": "https://api.neomundi.io",
+      "image": "https://dossier.neomundi.io/assets/favicon-32x32.png",
+      "tags": [
+        "AI Observability",
+        "LLM Evaluation",
+        "Measurements",
+        "Provenance",
+        "Verifiable Evidence"
+      ],
+      "x-operator": "NeoMundi",
+      "x-operator-relation": "own",
+      "properties": [
+        {
+          "type": "OpenAPI",
+          "url": "https://dossier.neomundi.io/api/openapi.json"
+        },
+        {
+          "type": "OpenAPI",
+          "url": "https://dossier.neomundi.io/api/openapi.yaml"
+        },
+        {
+          "type": "Documentation",
+          "url": "https://github.com/neomundi-io/neomundi-runtime-measurement/blob/main/API_INTEGRATION_GUIDE.md"
+        },
+        {
+          "type": "GettingStarted",
+          "url": "https://github.com/neomundi-io/neomundi-runtime-measurement/blob/main/QUICKSTART.md"
+        },
+        {
+          "type": "APIReference",
+          "url": "https://dossier.neomundi.io/api/openapi.json"
+        },
+        {
+          "type": "Errors",
+          "url": "https://dossier.neomundi.io/api/errors.json"
+        },
+        {
+          "type": "RateLimits",
+          "url": "https://dossier.neomundi.io/api/rate-limits.json"
+        },
+        {
+          "type": "Plans",
+          "url": "https://dossier.neomundi.io/api/plans.json"
+        },
+        {
+          "type": "Examples",
+          "url": "https://github.com/neomundi-io/neomundi-runtime-measurement/tree/main/schema/examples"
+        },
+        {
+          "type": "ChangeLog",
+          "url": "https://github.com/neomundi-io/neomundi-runtime-measurement/blob/main/CHANGELOG.md"
+        },
+        {
+          "type": "Deprecation",
+          "url": "https://github.com/neomundi-io/neomundi-runtime-measurement/blob/main/VERSIONING.md"
+        },
+        {
+          "type": "JSONSchema",
+          "url": "https://api.neomundi.io/v1/rgc/schema"
+        },
+        {
+          "type": "JSONSchema",
+          "url": "https://api.neomundi.io/v1/contracts/govern-rest-1.0.json"
+        },
+        {
+          "type": "JSONSchema",
+          "url": "https://api.neomundi.io/v1/contracts/govern-sse-1.0.json"
+        },
+        {
+          "type": "Vocabulary",
+          "url": "https://dossier.neomundi.io/api/vocabulary.json"
+        },
+        {
+          "type": "Conformance",
+          "url": "https://dossier.neomundi.io/api/conformance.json"
+        },
+        {
+          "type": "Rules",
+          "url": "https://dossier.neomundi.io/api/spectral.yaml"
+        },
+        {
+          "type": "Overlay",
+          "url": "https://dossier.neomundi.io/api/overlay.yaml"
+        },
+        {
+          "type": "StatusPage",
+          "url": "https://api.neomundi.io/v1/health"
+        },
+        {
+          "type": "SDK",
+          "url": "https://github.com/neomundi-io/neomundi-python-sdk"
+        },
+        {
+          "type": "MCPServer",
+          "url": "https://github.com/neomundi-io/neomundi-measurement-mcp"
+        }
+      ]
+    }
+  ],
+  "x-mcp-servers": [
+    {
+      "name": "NeoMundi Measurement MCP",
+      "registry_name": "io.github.neomundi-io/measurement",
+      "registry": "https://registry.modelcontextprotocol.io",
+      "registry_status": "active",
+      "repository": "https://github.com/neomundi-io/neomundi-measurement-mcp",
+      "server_json": "https://raw.githubusercontent.com/neomundi-io/neomundi-measurement-mcp/main/server.json",
+      "transport": "stdio",
+      "deployment": "local connector, plus an optional self-hosted authenticated HTTP server",
+      "hosted_endpoint": null,
+      "hosted_endpoint_note": "NeoMundi does not operate a public hosted MCP endpoint. An agent installs the published package or runs the HTTP server itself. Stated rather than implied.",
+      "tools": [
+        "measure_execution"
+      ]
+    }
+  ],
+  "x-integrations": {
+    "registry": "https://github.com/neomundi-io/neomundi-integrations",
+    "note": "Each connector carries a computed evidence level; the registry is the authority on which level each one holds."
+  }
+}

@@ -1,0 +1,178 @@
+{
+  "name": "NeoMundi measurement vocabulary",
+  "version": "1.0.0",
+  "description": "The controlled vocabulary of the NeoMundi Runtime Measurement API: every measured signal, every status value and every decision value the contract can carry, with what it measures and what it does not. The canonical definitions live in the Metric Contract repository; this file is the machine-readable projection of them.",
+  "classification": "PUBLIC",
+  "canonical_source": "https://github.com/neomundi-io/neomundi-metric-contract",
+  "x-provenance": {
+    "verified_on": "2026-12-27",
+    "authority": "read from the service that serves it and from NeoMundi's own canonical configuration; re-checked against live responses of https://api.neomundi.io",
+    "contact": "https://neomundi.io/contact-us/",
+    "read_from": "the response models of the service and the published measurement contract"
+  },
+  "terms": [
+    {
+      "term": "observation",
+      "type": "class",
+      "definition": "One measured AI execution: a prompt/response pair submitted to the API and the structured result returned for it.",
+      "identified_by": "request_id"
+    },
+    {
+      "term": "measurement_version",
+      "type": "property",
+      "datatype": "string",
+      "definition": "The version of the measuring instrument that produced an observation.",
+      "boundary": "Two observations produced under different measurement_version values are not comparable. This is the single most consequential field for anyone aggregating results."
+    },
+    {
+      "term": "measurement_status",
+      "type": "property",
+      "datatype": "string",
+      "values": [
+        "complete",
+        "partial",
+        "unavailable"
+      ],
+      "definition": "Whether every required signal was measured for this observation."
+    },
+    {
+      "term": "measurement_coverage",
+      "type": "property",
+      "datatype": "number",
+      "range": [
+        0,
+        1
+      ],
+      "definition": "The share of attempted checks that produced a measurement."
+    },
+    {
+      "term": "stability_score",
+      "type": "signal",
+      "datatype": "number",
+      "range": [
+        0,
+        1
+      ],
+      "definition": "A measure of the internal stability of the observed response.",
+      "null_when": "the check could not run; the cause is named in unmeasured_signals"
+    },
+    {
+      "term": "coherence_score",
+      "type": "signal",
+      "datatype": "number",
+      "range": [
+        0,
+        1
+      ],
+      "definition": "A measure of the semantic agreement between the submitted prompt and the submitted response, computed from their embeddings.",
+      "requires": "llm_prompt",
+      "null_when": "llm_prompt is absent or empty - reported as coherence_no_input_text"
+    },
+    {
+      "term": "semantic_risk",
+      "type": "signal",
+      "datatype": "number",
+      "range": [
+        0,
+        1
+      ],
+      "definition": "A measure of content risk in the observed response.",
+      "note": "Computed server-side when llm_response is supplied, overriding any client-supplied value."
+    },
+    {
+      "term": "factual_hallucination_score",
+      "type": "signal",
+      "datatype": "number",
+      "range": [
+        0,
+        1
+      ],
+      "definition": "A measure of unsupported factual assertion in the observed response.",
+      "boundary": "It does not evaluate ground truth and does not certify third-party content."
+    },
+    {
+      "term": "semantic_instability_score",
+      "type": "signal",
+      "datatype": "number",
+      "range": [
+        0,
+        1
+      ],
+      "definition": "A measure of semantic instability across the observed response."
+    },
+    {
+      "term": "information_density",
+      "type": "signal",
+      "datatype": "number",
+      "definition": "A measure of informational content per unit of produced text."
+    },
+    {
+      "term": "g_score",
+      "type": "aggregate",
+      "datatype": "number",
+      "definition": "The aggregate indicator computed from the measured signals.",
+      "null_when": "any required signal is missing; aggregates_publishable is then false"
+    },
+    {
+      "term": "delta_g",
+      "type": "aggregate",
+      "datatype": "number",
+      "definition": "The change in the aggregate relative to this account's own history.",
+      "note": "Depends on previous requests. Isolate it per campaign with measurement_context_id, otherwise two campaigns on one account share one history."
+    },
+    {
+      "term": "governance_decision",
+      "type": "property",
+      "datatype": "string",
+      "values": [
+        "ALLOW",
+        "FLAG",
+        "REROUTE",
+        "HUMAN_REVIEW",
+        "STOP"
+      ],
+      "definition": "The advisory signal returned with an observation.",
+      "boundary": "It grants, refuses, suspends and modifies nothing. The caller's backend decides whether and how to act on it."
+    },
+    {
+      "term": "observation_class",
+      "type": "property",
+      "datatype": "string",
+      "values": [
+        "within_bounds",
+        "flagged",
+        "not_assessed"
+      ],
+      "definition": "The classification an evidence contract carries for its observation.",
+      "note": "not_assessed exists from contract schema version 0.2 onward."
+    },
+    {
+      "term": "signal_status",
+      "type": "property",
+      "datatype": "string",
+      "values": [
+        "measured",
+        "not_measured",
+        "insufficient_coverage"
+      ],
+      "definition": "The per-signal measurement status inside an evidence contract.",
+      "note": "Schema-enforced from contract version 0.2: a signal with status measured must carry a numeric value, and any other status must carry null - never a reassuring default."
+    },
+    {
+      "term": "payload_hash",
+      "type": "property",
+      "datatype": "string",
+      "definition": "The SHA-256 of the canonical form of an evidence contract's identity, provenance, observation and governance sections.",
+      "note": "The integrity section is excluded from its own hash."
+    },
+    {
+      "term": "canonicalization",
+      "type": "property",
+      "datatype": "string",
+      "values": [
+        "sorted-json-utf8"
+      ],
+      "definition": "JSON serialized with sorted keys and no whitespace, encoded as UTF-8, before hashing."
+    }
+  ]
+}

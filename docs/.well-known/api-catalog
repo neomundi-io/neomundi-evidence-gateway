@@ -1,0 +1,93 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://dossier.neomundi.io/.well-known/api-catalog",
+      "service-desc": [
+        {
+          "href": "https://dossier.neomundi.io/api/openapi.json",
+          "type": "application/openapi+json",
+          "title": "NeoMundi Runtime Measurement API - OpenAPI 3.1 (JSON)"
+        },
+        {
+          "href": "https://dossier.neomundi.io/api/openapi.yaml",
+          "type": "application/openapi+yaml",
+          "title": "NeoMundi Runtime Measurement API - OpenAPI 3.1 (YAML)"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://dossier.neomundi.io/integrate/",
+          "type": "text/html",
+          "title": "Integrate NeoMundi - developer dossier"
+        },
+        {
+          "href": "https://github.com/neomundi-io/neomundi-runtime-measurement/blob/main/API_INTEGRATION_GUIDE.md",
+          "type": "text/markdown",
+          "title": "API Integration Guide"
+        }
+      ],
+      "service-meta": [
+        {
+          "href": "https://dossier.neomundi.io/apis.json",
+          "type": "application/json",
+          "title": "APIs.json provider index"
+        },
+        {
+          "href": "https://dossier.neomundi.io/api/plans.json",
+          "type": "application/json",
+          "title": "Access plans and pricing"
+        },
+        {
+          "href": "https://dossier.neomundi.io/api/rate-limits.json",
+          "type": "application/json",
+          "title": "Rate limits and quotas"
+        },
+        {
+          "href": "https://dossier.neomundi.io/api/errors.json",
+          "type": "application/json",
+          "title": "Error catalogue"
+        },
+        {
+          "href": "https://dossier.neomundi.io/api/conformance.json",
+          "type": "application/json",
+          "title": "Declared conformance profile"
+        },
+        {
+          "href": "https://dossier.neomundi.io/api/vocabulary.json",
+          "type": "application/json",
+          "title": "Measurement vocabulary"
+        },
+        {
+          "href": "https://dossier.neomundi.io/.well-known/agent-card.json",
+          "type": "application/json",
+          "title": "A2A agent card"
+        },
+        {
+          "href": "https://dossier.neomundi.io/llms.txt",
+          "type": "text/plain",
+          "title": "llms.txt"
+        },
+        {
+          "href": "https://dossier.neomundi.io/.well-known/security.txt",
+          "type": "text/plain",
+          "title": "security.txt"
+        },
+        {
+          "href": "https://api.neomundi.io/v1/rgc/schema",
+          "type": "application/json",
+          "title": "Runtime Governance Contract - JSON Schema"
+        },
+        {
+          "href": "https://api.neomundi.io/v1/rgc/jwks",
+          "type": "application/json",
+          "title": "Evidence signing keys - JWKS"
+        },
+        {
+          "href": "https://api.neomundi.io/v1/health",
+          "type": "application/json",
+          "title": "Service health and component status"
+        }
+      ]
+    }
+  ]
+}

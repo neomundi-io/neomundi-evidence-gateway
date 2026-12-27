@@ -33,3 +33,16 @@ exclude:
 # `demo/artifacts/` et `demo/data/` portent les pieces que le dossier publie
 # et que son manifeste engage par empreinte. Les exclure casserait la
 # verification publique.
+
+# 🔴 POURQUOI CE BLOC EXISTE. Jekyll ignore par defaut tout fichier ou dossier
+# dont le nom commence par un point. `.well-known/` est precisement cela, et
+# c'est le chemin que les RFC 9116 (security.txt) et 9727 (api-catalog)
+# imposent : sans cette ligne, les trois documents sont dans le depot, passent
+# les controles, et ne sont JAMAIS servis. Le defaut est silencieux.
+#
+# ⚠ Verifier apres chaque fusion que les trois rendent bien 200 :
+#   curl -sI https://dossier.neomundi.io/.well-known/security.txt
+#   curl -sI https://dossier.neomundi.io/.well-known/api-catalog
+#   curl -sI https://dossier.neomundi.io/.well-known/agent-card.json
+include:
+  - .well-known
