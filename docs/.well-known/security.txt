@@ -1,0 +1,22 @@
+# NeoMundi - security contact (RFC 9116).
+#
+# This file is served from a host NeoMundi controls and covers the NeoMundi
+# Runtime Measurement API and the surfaces listed under Policy.
+
+Contact: https://neomundi.io/contact-us/
+Expires: 2027-12-27T00:00:00.000Z
+Preferred-Languages: en, fr, es
+Canonical: https://dossier.neomundi.io/.well-known/security.txt
+Policy: https://dossier.neomundi.io/security/
+Policy: https://github.com/neomundi-io/neomundi-io-data-protection
+
+# Scope: api.neomundi.io, controltower.neomundi.io, dossier.neomundi.io,
+# neomundi.io, and the public repositories of github.com/neomundi-io.
+#
+# Please include a request identifier when one is available: every API response
+# carries X-Request-Id, and every error body repeats it as request_id. It is the
+# fastest way for us to find what you saw.
+#
+# Out of scope: reports generated solely by an automated scanner with no
+# demonstrated impact, and findings about third-party model providers the API
+# calls on a caller's behalf - those belong to the provider concerned.

@@ -1,0 +1,142 @@
+{
+  "name": "NeoMundi Runtime Measurement API - rate limits and quotas",
+  "description": "The admission budgets and quotas in force on the public API, as machine-readable data.",
+  "classification": "PUBLIC",
+  "x-provenance": {
+    "verified_on": "2026-12-27",
+    "authority": "read from the service that serves it and from NeoMundi's own canonical configuration; re-checked against live responses of https://api.neomundi.io",
+    "contact": "https://neomundi.io/contact-us/",
+    "read_from": "the admission-budget module of the public certificate routes, the portal limiter configuration, and the trial quota decisions of 2026-12-11 and 2026-12-12"
+  },
+  "signalling": {
+    "headers_emitted": [
+      "X-RateLimit-Limit",
+      "X-RateLimit-Remaining",
+      "X-RateLimit-Reset"
+    ],
+    "refusal_headers": [
+      "Retry-After",
+      "Cache-Control"
+    ],
+    "ietf_ratelimit_fields": false,
+    "ietf_note": "The IETF RateLimit and RateLimit-Policy response fields are NOT emitted. Only the vendor X-RateLimit-* names above are, and only on routes that carry a budget. Stated rather than implied.",
+    "cors_exposed": [
+      "X-RateLimit-Limit",
+      "X-RateLimit-Remaining",
+      "X-RateLimit-Reset"
+    ]
+  },
+  "limits": [
+    {
+      "id": "public-certificate-verification-per-source",
+      "scope": "per source IP address",
+      "applies_to": [
+        "GET /v1/audit/verify/{audit_trail_id}",
+        "GET /v1/audit/verify/{audit_trail_id}/view"
+      ],
+      "limit": 30,
+      "window_seconds": 60,
+      "authenticated": false,
+      "on_exceed": {
+        "http_status": 429,
+        "error": "rate_limit_exceeded",
+        "headers": [
+          "Retry-After",
+          "X-RateLimit-Limit",
+          "X-RateLimit-Remaining",
+          "X-RateLimit-Reset"
+        ]
+      },
+      "note": "The JSON and HTML certificate-verification routes SHARE this budget. An IPv6 caller is allowed one budget per /64."
+    },
+    {
+      "id": "public-certificate-verification-total",
+      "scope": "aggregate, per service process",
+      "applies_to": [
+        "GET /v1/audit/verify/{audit_trail_id}",
+        "GET /v1/audit/verify/{audit_trail_id}/view"
+      ],
+      "limit": 240,
+      "window_seconds": 60,
+      "authenticated": false,
+      "on_exceed": {
+        "http_status": 429,
+        "error": "rate_limit_exceeded"
+      },
+      "note": "Counted per process. More workers or replicas multiply the allowance, and restarting a worker resets its window. Published as measured, not as a guarantee."
+    },
+    {
+      "id": "console-login",
+      "scope": "per source IP address",
+      "applies_to": [
+        "console sign-in"
+      ],
+      "limit": 5,
+      "window_seconds": 900,
+      "authenticated": false,
+      "note": "Brute-force defence on the console, complemented by a per-account lockout. Not an API route."
+    },
+    {
+      "id": "console-register",
+      "scope": "per source IP address",
+      "applies_to": [
+        "console account creation"
+      ],
+      "limit": 10,
+      "window_seconds": 3600,
+      "authenticated": false,
+      "note": "Not an API route."
+    },
+    {
+      "id": "console-default",
+      "scope": "per source IP address",
+      "applies_to": [
+        "other console routes"
+      ],
+      "limit": 60,
+      "window_seconds": 60,
+      "authenticated": false,
+      "note": "Not an API route."
+    }
+  ],
+  "quotas": [
+    {
+      "id": "trial-observations",
+      "unit": "observation",
+      "included": 500,
+      "period": "one-off, per account",
+      "applies_to": [
+        "POST /v1/govern",
+        "POST /v1/govern/stream"
+      ],
+      "on_exceed": {
+        "http_status": 403,
+        "error": "forbidden"
+      },
+      "note": "Decision of 2026-12-11. Stamped onto the account once at signup; an account created earlier keeps the total stamped at its own creation time."
+    },
+    {
+      "id": "trial-grounding-judge",
+      "unit": "grounding-judge call",
+      "included": 0,
+      "period": "per account",
+      "applies_to": [
+        "POST /v1/govern with documents or rag_context"
+      ],
+      "note": "Decision of 2026-12-12: the offered trial carries every Tier 03 feature EXCEPT the Cohere RAG grounding judge, which is excluded from the account's very first request. Independent of the 500-observation quota."
+    }
+  ],
+  "unmetered": [
+    "GET /v1/health",
+    "GET /v1/rgc/schema",
+    "GET /v1/rgc/jwks",
+    "GET /v1/rgc/verify/{request_id}",
+    "GET /v1/contracts/{name}"
+  ],
+  "unmetered_note": "These routes carry no published admission budget today. That is a statement about what is published, not a promise of unlimited access.",
+  "client_guidance": {
+    "on_429": "wait substantially longer than for a 5xx; 60 s is the cadence used in NeoMundi's own production tooling",
+    "on_5xx": "linear backoff, around 10 s per attempt, up to about 5 attempts",
+    "on_other_4xx": "do not retry; fix the request or the key"
+  }
+}

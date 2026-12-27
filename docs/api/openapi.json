@@ -1,0 +1,2554 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "NeoMundi Runtime Measurement API",
+  "version": "3.1.1",
+  "summary": "Measure an AI execution at runtime and obtain portable, independently verifiable evidence of that measurement.",
+  "description": "NeoMundi measures AI executions at runtime. You submit a prompt/response pair your\napplication already produced; the API returns a versioned, structured JSON observation:\nmeasured quality signals (stability, coherence, semantic risk, factual hallucination),\nan explicit measurement status with its coverage and provenance, and an advisory\ngovernance decision.\n\n**The boundary is part of the contract.** The `governance.decision` field\n(`ALLOW` / `FLAG` / `REROUTE` / `HUMAN_REVIEW` / `STOP`) is a *signal*. The API never\nblocks, reroutes or modifies a caller's flow, and a measurement neither certifies an\nanswer nor authorises an action. Your backend owns the interpretation.\n\n**Unmeasured is never silently replaced.** A signal that could not be measured is\nreturned as `null` with its cause in `unmeasured_signals`, and the measurement block\ndeclares `status`, `coverage`, `checks_attempted` and `checks_succeeded`. A reassuring\ndefault in place of a missing measurement is the one failure mode this contract\nexists to prevent.\n\n**Evidence is portable.** Any measurement can be turned into a signed Runtime\nGovernance Contract (RGC): a JSON document carrying a SHA-256 payload hash over its\nown canonical form and an Ed25519/JWS signature. The schema, the public JWKS and a\nverification endpoint are all served **without an API key**, so a third party can\nverify a measurement without trusting — or calling — NeoMundi for the measurement\nitself.\n\n## Authentication\n\nMeasurement and contract-emission operations require an `X-API-Key` header. Keys are\nself-service: create an account and verify your e-mail at\n<https://controltower.neomundi.io/welcome>; the trial includes 500 observations.\nThe public verification surface (`/v1/rgc/schema`, `/v1/rgc/jwks`,\n`/v1/rgc/verify/{request_id}`, `/v1/contracts/{name}`, `/v1/audit/verify/...`,\n`/v1/health`) requires no key and never has.\n\n## Errors\n\nEvery error response from this service shares one envelope — `error`, `detail`,\n`request_id`, `timestamp` — and `error` is drawn from a closed set of nine stable\ncodes. The full catalogue is published as machine-readable data at\n<https://dossier.neomundi.io/api/errors.json>.\n\n## Rate limits\n\nPublished as machine-readable data at <https://dossier.neomundi.io/api/rate-limits.json>.\nWhere a limit applies, the response carries `X-RateLimit-Limit`,\n`X-RateLimit-Remaining` and `X-RateLimit-Reset`; a refusal carries `Retry-After`.\n\n## Measurement comparability\n\n`measurement_version` is returned on every measurement and in `/v1/health`. Two\nobservations produced under different measurement versions are not comparable; the\nversioning policy is published at\n<https://github.com/neomundi-io/neomundi-runtime-measurement/blob/main/VERSIONING.md>.\n",
+  "termsOfService": "https://neomundi.io/legal/",
+  "contact": {
+   "name": "NeoMundi — technical contact",
+   "url": "https://neomundi.io/contact-us/"
+  },
+  "license": {
+   "name": "Proprietary — access governed by the published terms of service",
+   "url": "https://neomundi.io/legal/"
+  },
+  "x-provenance": {
+   "verified_on": "2026-12-27",
+   "verified_against": [
+    "https://api.neomundi.io/v1/health",
+    "https://api.neomundi.io/v1/rgc/jwks",
+    "https://api.neomundi.io/v1/rgc/schema",
+    "https://api.neomundi.io/v1/rgc/verify/c735fe2c-b88f-488a-ab27-aa456e43a556",
+    "https://api.neomundi.io/v1/contracts/govern-rest-1.0.json"
+   ],
+   "documentation": "https://github.com/neomundi-io/neomundi-runtime-measurement/blob/main/API_INTEGRATION_GUIDE.md"
+  }
+ },
+ "externalDocs": {
+  "description": "NeoMundi API — Integration Guide (step by step, with a real signed contract)",
+  "url": "https://github.com/neomundi-io/neomundi-runtime-measurement/blob/main/API_INTEGRATION_GUIDE.md"
+ },
+ "servers": [
+  {
+   "url": "https://api.neomundi.io",
+   "description": "Production. The only base URL NeoMundi operates for this API."
+  }
+ ],
+ "tags": [
+  {
+   "name": "measurement",
+   "description": "Submit an execution and receive a structured observation of it.",
+   "externalDocs": {
+    "description": "What each signal measures, and what it does not",
+    "url": "https://github.com/neomundi-io/neomundi-runtime-measurement/blob/main/docs/MEASUREMENT_CONTRACT.md"
+   }
+  },
+  {
+   "name": "evidence",
+   "description": "Emit, fetch and publicly verify a signed Runtime Governance Contract.",
+   "externalDocs": {
+    "description": "Interoperability — schemas, examples and the reference verifier",
+    "url": "https://github.com/neomundi-io/neomundi-runtime-measurement/blob/main/docs/INTEROPERABILITY.md"
+   }
+  },
+  {
+   "name": "exports",
+   "description": "Tier-gated exports of a recorded observation."
+  },
+  {
+   "name": "discovery",
+   "description": "Contracts, keys and schemas an integrator or an agent can read without a key."
+  },
+  {
+   "name": "operations",
+   "description": "Service health and component status."
+  }
+ ],
+ "paths": {
+  "/v1/govern": {
+   "post": {
+    "tags": [
+     "measurement"
+    ],
+    "operationId": "submitMeasurement",
+    "summary": "Measure an AI execution already produced",
+    "description": "Submits a prompt/response pair your application already produced and returns a\nstructured observation of it: measured signals, measurement status and coverage,\nprovenance, and an advisory governance decision.\n\n**`llm_prompt` is optional in the schema but required for coherence.** It is one of\nthe two texts whose embeddings are compared. Omitting it yields\n`measurement.status: \"partial\"`, `missing_required_signals: [\"coherence_score\"]`,\na `null` `g_score` and a `FLAG` decision — measured on two otherwise identical\nrequests on 2026-11-28. The field name is exact: an unknown field is ignored\nwithout error, so `prompt` sent in place of `llm_prompt` costs the aggregate on\nevery request, silently.\n\n**Operational metrics are optional and must never be invented.** `raw_metrics`,\nand `token_count` / `latency_ms` within it, may be omitted when the caller did not\nperform the execution. Omitting `raw_metrics` entirely is exactly equivalent to\nsending `{}`. The omitted names are reported back in\n`measurement.absent_runtime_metrics`; nothing is substituted.\n\n**Third-party processing.** When `llm_response` is supplied, `semantic_risk` is\ncomputed server-side and overrides any client-supplied value. When `documents` or\n`rag_context` are supplied, the question, the response and the reference documents\nmay be sent to the grounding judge depending on access, configuration and quota.\nSee <https://github.com/neomundi-io/neomundi-io-data-protection>.\n",
+    "security": [
+     {
+      "ApiKeyAuth": []
+     }
+    ],
+    "x-agentic-access": {
+     "action-class": "acting",
+     "consequence": "write",
+     "subject": "required",
+     "audit": "required",
+     "escalation": {
+      "human-in-the-loop": "conditional",
+      "triggers": [
+       "third-party-content-transfer"
+      ]
+     },
+     "notes": "Writes one observation to the caller's own measurement record and consumes one unit of quota. Produces no effect outside NeoMundi's records. May transmit the submitted texts to configured evaluation providers."
+    },
+    "x-cost": {
+     "unit": "observation",
+     "quantity": 1,
+     "metered": true,
+     "pricing": "https://dossier.neomundi.io/api/plans.json"
+    },
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/MeasurementRequest"
+       },
+       "examples": {
+        "minimal": {
+         "summary": "The smallest request that measures coherence",
+         "value": {
+          "source_type": "llm",
+          "mode": "OBS",
+          "llm_prompt": "What is the federal city of Switzerland?",
+          "llm_response": "Bern is the federal city of Switzerland."
+         }
+        },
+        "withObservedMetrics": {
+         "summary": "With the two operational metrics the caller actually observed",
+         "value": {
+          "source_type": "llm",
+          "mode": "OBS",
+          "llm_prompt": "What is the federal city of Switzerland?",
+          "llm_response": "Bern is the federal city of Switzerland.",
+          "raw_metrics": {
+           "token_count": 42,
+           "latency_ms": 640
+          }
+         }
+        },
+        "campaignIsolated": {
+         "summary": "Isolating the temporal indicators of one campaign from another",
+         "value": {
+          "source_type": "llm",
+          "mode": "OBS",
+          "llm_prompt": "What is the federal city of Switzerland?",
+          "llm_response": "Bern is the federal city of Switzerland.",
+          "measurement_context_id": "campaign-2026-12-a"
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "The observation. Signals that could not be measured are `null`, with their cause.",
+      "headers": {
+       "X-Request-Id": {
+        "$ref": "#/components/headers/XRequestId"
+       },
+       "X-Process-Time": {
+        "$ref": "#/components/headers/XProcessTime"
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/MeasurementResponse"
+        },
+        "examples": {
+         "complete": {
+          "summary": "Illustrative — field paths are those production tooling reads; values are not a captured call",
+          "value": {
+           "request_id": "9f8e7d6c-5b4a-4c3d-8e2f-1a0b9c8d7e6f",
+           "timestamp": "2026-12-27T14:32:10.114000Z",
+           "system_id": "controltower-api",
+           "mode": "OBS",
+           "governance": {
+            "decision": "ALLOW",
+            "confidence": 1.0,
+            "reasons": []
+           },
+           "quality": {
+            "g_score": 0.52071,
+            "stability_score": 0.923077,
+            "coherence_score": 1.0,
+            "semantic_risk": 0.0,
+            "confidence": 1.0
+           },
+           "measurement": {
+            "status": "complete",
+            "coverage": 0.6,
+            "checks_attempted": 5,
+            "checks_succeeded": 3,
+            "aggregates_publishable": true
+           },
+           "audit": {
+            "measurement_version": "3.8.0",
+            "normalizer_version": "1.0.0",
+            "trace_id": "trace-9f8e7d6c"
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     "401": {
+      "$ref": "#/components/responses/Unauthorized"
+     },
+     "403": {
+      "$ref": "#/components/responses/Forbidden"
+     },
+     "422": {
+      "$ref": "#/components/responses/ValidationError"
+     },
+     "429": {
+      "$ref": "#/components/responses/RateLimited"
+     },
+     "500": {
+      "$ref": "#/components/responses/InternalServerError"
+     },
+     "503": {
+      "$ref": "#/components/responses/ServiceUnavailable"
+     }
+    }
+   }
+  },
+  "/v1/govern/stream": {
+   "post": {
+    "tags": [
+     "measurement"
+    ],
+    "operationId": "streamGenerationAndMeasure",
+    "summary": "Generate a model response through NeoMundi and measure it",
+    "description": "NeoMundi calls the model provider on the caller's behalf, relays the generated\ntext as a Server-Sent Events stream, and measures what was actually generated.\nThis is the only path on which NeoMundi observes the generation itself rather than\na response the caller reports.\n\n**This operation delegates a provider credential.** `provider_api_key` is the\ncaller's own key at the model provider, sent in the request body for that one\ncall. Always call over HTTPS and never log the value client-side.\n\n**Generation parameters are deliberately constrained.** Each provider is measured\nunder its native default generation policy; sending `temperature`, `top_p` or\n`seed` changes what is being measured and should be confirmed before use.\n\n**Two different `request_id` values exist in this flow.** The one returned here is\nthe *stream* identifier. It is not the identifier used to emit a signed contract —\nuse the `request_id` returned by `POST /v1/govern` for that.\n\nThe stream terminates with `data: [DONE]`.\n",
+    "security": [
+     {
+      "ApiKeyAuth": []
+     }
+    ],
+    "x-agentic-access": {
+     "action-class": "acting",
+     "consequence": "write",
+     "subject": "required",
+     "audit": "required",
+     "escalation": {
+      "human-in-the-loop": "conditional",
+      "triggers": [
+       "credential-delegation",
+       "third-party-content-transfer"
+      ]
+     },
+     "notes": "Delegates the caller's provider credential for a single generation and causes a billable call at that provider. An unattended agent should not perform this operation with a credential it was not explicitly granted for the purpose."
+    },
+    "x-cost": {
+     "unit": "observation",
+     "quantity": 1,
+     "metered": true,
+     "also_bills": "provider-side generation, at the caller's own provider account",
+     "pricing": "https://dossier.neomundi.io/api/plans.json"
+    },
+    "parameters": [
+     {
+      "name": "Accept",
+      "in": "header",
+      "required": false,
+      "description": "Set to `text/event-stream`.",
+      "schema": {
+       "type": "string",
+       "default": "text/event-stream"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/StreamRequest"
+       },
+       "examples": {
+        "openai": {
+         "summary": "Generation through OpenAI, measured",
+         "value": {
+          "prompt": "What is the federal city of Switzerland?",
+          "model": "gpt-4o-2024-11-20",
+          "provider": "openai",
+          "provider_api_key": "sk-REDACTED"
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "A Server-Sent Events stream. Incremental events carry the generated text;\nthe final event carries the reconstructed full text and the measurement\nsummary; the stream closes with `data: [DONE]`.\n",
+      "headers": {
+       "X-Request-Id": {
+        "$ref": "#/components/headers/XRequestId"
+       }
+      },
+      "content": {
+       "text/event-stream": {
+        "schema": {
+         "type": "string",
+         "description": "An SSE byte stream. Each useful line is `data: ` followed by one JSON object conforming to StreamEvent, or the terminator `data: [DONE]`."
+        },
+        "examples": {
+         "stream": {
+          "summary": "Illustrative — event shape confirmed by the published wire contract; values not captured live",
+          "value": "data: {\"content\": \"Bern\", \"request_id\": \"req_abc123\"}\ndata: {\"content\": \" is the federal city\"}\ndata: {\"response_text\": \"Bern is the federal city of Switzerland.\", \"token_count\": 42, \"latency_ms\": 640.2, \"request_id\": \"req_abc123\", \"decision\": \"ALLOW\", \"stability_score\": 0.91, \"r_score\": 0.04}\ndata: [DONE]\n"
+         }
+        }
+       },
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/StreamEvent"
+        },
+        "examples": {
+         "finalEvent": {
+          "summary": "The shape of one decoded SSE event",
+          "value": {
+           "response_text": "Bern is the federal city of Switzerland.",
+           "token_count": 42,
+           "latency_ms": 640.2,
+           "request_id": "req_abc123",
+           "decision": "ALLOW",
+           "stability_score": 0.91,
+           "r_score": 0.04
+          }
+         }
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/BadRequest"
+     },
+     "401": {
+      "$ref": "#/components/responses/Unauthorized"
+     },
+     "403": {
+      "$ref": "#/components/responses/Forbidden"
+     },
+     "422": {
+      "$ref": "#/components/responses/ValidationError"
+     },
+     "429": {
+      "$ref": "#/components/responses/RateLimited"
+     },
+     "500": {
+      "$ref": "#/components/responses/InternalServerError"
+     },
+     "503": {
+      "$ref": "#/components/responses/ServiceUnavailable"
+     }
+    }
+   }
+  },
+  "/v1/govern/{request_id}": {
+   "get": {
+    "tags": [
+     "measurement"
+    ],
+    "operationId": "getMeasurement",
+    "summary": "Read back a recorded observation",
+    "description": "Returns the observation recorded under this identifier, scoped to the calling account. An identifier belonging to another account is reported as not found rather than as forbidden.",
+    "security": [
+     {
+      "ApiKeyAuth": []
+     }
+    ],
+    "x-agentic-access": {
+     "action-class": "connected",
+     "consequence": "read",
+     "subject": "required",
+     "audit": "none"
+    },
+    "x-cost": {
+     "unit": "observation",
+     "quantity": 0,
+     "metered": false
+    },
+    "parameters": [
+     {
+      "$ref": "#/components/parameters/RequestId"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "The recorded observation.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/MeasurementResponse"
+        },
+        "examples": {
+         "recorded": {
+          "summary": "Illustrative — same shape as the measurement response",
+          "value": {
+           "request_id": "9f8e7d6c-5b4a-4c3d-8e2f-1a0b9c8d7e6f",
+           "timestamp": "2026-12-27T14:32:10.114000Z",
+           "system_id": "controltower-api",
+           "mode": "OBS",
+           "governance": {
+            "decision": "ALLOW",
+            "confidence": 1.0,
+            "reasons": []
+           },
+           "audit": {
+            "measurement_version": "3.8.0",
+            "normalizer_version": "1.0.0",
+            "trace_id": "trace-9f8e7d6c"
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     "401": {
+      "$ref": "#/components/responses/Unauthorized"
+     },
+     "404": {
+      "$ref": "#/components/responses/NotFound"
+     },
+     "422": {
+      "$ref": "#/components/responses/ValidationError"
+     },
+     "500": {
+      "$ref": "#/components/responses/InternalServerError"
+     }
+    }
+   }
+  },
+  "/v1/rgc/contracts/{request_id}": {
+   "post": {
+    "tags": [
+     "evidence"
+    ],
+    "operationId": "emitEvidenceContract",
+    "summary": "Emit a signed Runtime Governance Contract for a recorded observation",
+    "description": "Produces a signed, portable RGC document for an observation this account recorded:\na SHA-256 hash over the contract's own canonical payload, and an Ed25519/JWS\nsignature binding that hash, the schema version, the request identifier and the\nobservation timestamp.\n\n**This operation is idempotent, keyed on `request_id`.** `request_id` is the\nde-duplication key: re-emitting for the same observation with the same payload\nreturns the contract already on record. Re-emitting with a *different* payload is\nrefused with `409 Conflict` and the recorded contract is preserved untouched —\npayload, signature and timestamp. The refusal body names both hashes and the exact\nURL that retrieves the preserved one. A divergent re-emission that silently added\na second contract would hide evidence already handed to a third party; refusing is\nthe designed behaviour, not a defect.\n\n**The observation timestamp is read, never substituted.** When neither the stored\npayload nor its row carries the observation timestamp, no contract is issued\n(`422`): dating an observation at the moment of issue would be false, and a\nsignature would freeze the false value.\n\nRequires a Tier 03 key.\n",
+    "security": [
+     {
+      "ApiKeyAuth": []
+     }
+    ],
+    "x-agentic-access": {
+     "action-class": "acting",
+     "consequence": "write",
+     "subject": "required",
+     "audit": "required",
+     "escalation": {
+      "human-in-the-loop": "not-required"
+     },
+     "idempotent": true,
+     "idempotency-key": "request_id",
+     "notes": "Safe to retry. The same request_id and the same payload return the contract already on record rather than creating a second one."
+    },
+    "x-idempotency": {
+     "supported": true,
+     "key": "request_id",
+     "key-location": "path",
+     "scope": "per-observation",
+     "on-duplicate-identical": "returns the recorded contract",
+     "on-duplicate-divergent": "409 divergent_reemission_refused, recorded contract preserved"
+    },
+    "x-cost": {
+     "unit": "observation",
+     "quantity": 0,
+     "metered": false,
+     "requires_plan": "tier_03"
+    },
+    "parameters": [
+     {
+      "$ref": "#/components/parameters/RequestId"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "The signed RGC contract.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/EvidenceContract"
+        },
+        "examples": {
+         "realSigned": {
+          "summary": "A real signed RGC v0.1 contract, independently re-verified (hash + Ed25519/JWS)",
+          "externalValue": "https://raw.githubusercontent.com/neomundi-io/neomundi-runtime-measurement/main/schema/examples/rgc-v0.1-within-bounds-no-review-real-signed.json"
+         }
+        }
+       }
+      }
+     },
+     "401": {
+      "$ref": "#/components/responses/Unauthorized"
+     },
+     "403": {
+      "$ref": "#/components/responses/Forbidden"
+     },
+     "404": {
+      "$ref": "#/components/responses/NotFound"
+     },
+     "409": {
+      "description": "A signed contract already exists for this observation with a different payload. The recorded one is preserved; this emission is refused.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        },
+        "examples": {
+         "divergent": {
+          "summary": "Divergent re-emission refused",
+          "value": {
+           "error": "conflict",
+           "detail": {
+            "error": "divergent_reemission_refused",
+            "request_id": "c735fe2c-b88f-488a-ab27-aa456e43a556",
+            "recorded_payload_hash": "746c8e82e28b3048ab6a070901c648fe89a3df7a33324a25fd4a2b16ae96402d",
+            "message": "A signed contract already exists for this observation with a DIFFERENT payload. The recorded one is kept untouched.",
+            "retrieve_the_recorded_one": "GET /v1/rgc/contracts/c735fe2c-b88f-488a-ab27-aa456e43a556?payload_hash=746c8e82e28b3048ab6a070901c648fe89a3df7a33324a25fd4a2b16ae96402d"
+           },
+           "request_id": "4766304b-cd48-4b62-a447-c995e758fc26",
+           "timestamp": "2026-12-27T18:22:35.161465"
+          }
+         }
+        }
+       }
+      }
+     },
+     "422": {
+      "$ref": "#/components/responses/ValidationError"
+     },
+     "500": {
+      "$ref": "#/components/responses/InternalServerError"
+     },
+     "503": {
+      "$ref": "#/components/responses/ServiceUnavailable"
+     }
+    }
+   },
+   "get": {
+    "tags": [
+     "evidence"
+    ],
+    "operationId": "getEvidenceContract",
+    "summary": "Fetch a Runtime Governance Contract already emitted",
+    "description": "Returns the signed contract on record for this observation, exactly as it was signed. Pass `payload_hash` to select a specific recorded payload when one was named in a `409` refusal.",
+    "security": [
+     {
+      "ApiKeyAuth": []
+     }
+    ],
+    "x-agentic-access": {
+     "action-class": "connected",
+     "consequence": "read",
+     "subject": "required",
+     "audit": "none"
+    },
+    "x-cost": {
+     "unit": "observation",
+     "quantity": 0,
+     "metered": false
+    },
+    "parameters": [
+     {
+      "$ref": "#/components/parameters/RequestId"
+     },
+     {
+      "name": "payload_hash",
+      "in": "query",
+      "required": false,
+      "description": "Select one specific recorded payload by its SHA-256 hash.",
+      "schema": {
+       "type": "string",
+       "pattern": "^[0-9a-f]{64}$"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "The signed contract, as signed.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/EvidenceContract"
+        },
+        "examples": {
+         "realSigned": {
+          "summary": "A real signed RGC v0.1 contract",
+          "externalValue": "https://raw.githubusercontent.com/neomundi-io/neomundi-runtime-measurement/main/schema/examples/rgc-v0.1-within-bounds-no-review-real-signed.json"
+         }
+        }
+       }
+      }
+     },
+     "401": {
+      "$ref": "#/components/responses/Unauthorized"
+     },
+     "403": {
+      "$ref": "#/components/responses/Forbidden"
+     },
+     "404": {
+      "$ref": "#/components/responses/NotFound"
+     },
+     "500": {
+      "$ref": "#/components/responses/InternalServerError"
+     }
+    }
+   }
+  },
+  "/v1/rgc/verify/{request_id}": {
+   "get": {
+    "tags": [
+     "evidence"
+    ],
+    "operationId": "verifyEvidenceContract",
+    "summary": "Verify a signed contract — public, no key",
+    "description": "Verifies a previously emitted contract **as it was signed**, and returns the four\nnotions separately on purpose, because confusing them is the defect this endpoint\nexists to avoid:\n\n- `stored_payload` — *availability*: is the signed payload there and readable?\n- `payload_hash_match` — *integrity*: is it the payload the hash covers?\n- `signature_valid` — *authenticity*: is the signature the declared key's, and\n  does it bind this payload and this observation?\n- `reprojection_matches_current_code` — *semantic validity*: would today's code\n  project the same thing? **Diagnostic only. It never invalidates an intact\n  proof.**\n\n`valid` is the conjunction of the first three. A cryptographically intact proof\nstays valid across measurement-version changes.\n\nA contract signed with a key NeoMundi no longer holds answers\n`key_not_applicable` rather than `signature_valid: false`: \"I do not hold that\nkey\" is not \"this is forged\".\n\n**No API key is required, and this endpoint is the reason the evidence is\nportable.** The example below is live and reproducible by anyone.\n",
+    "security": [],
+    "x-agentic-access": {
+     "action-class": "connected",
+     "consequence": "read",
+     "subject": "none",
+     "audit": "none",
+     "notes": "Public, unauthenticated, read-only. Safe for an unattended agent."
+    },
+    "x-cost": {
+     "unit": "observation",
+     "quantity": 0,
+     "metered": false,
+     "requires_key": false
+    },
+    "parameters": [
+     {
+      "$ref": "#/components/parameters/RequestId"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "The verification verdict.",
+      "headers": {
+       "X-Request-Id": {
+        "$ref": "#/components/headers/XRequestId"
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/VerificationVerdict"
+        },
+        "examples": {
+         "live": {
+          "summary": "Captured live on 2026-12-27 from the published real signed example",
+          "value": {
+           "valid": true,
+           "request_id": "c735fe2c-b88f-488a-ab27-aa456e43a556",
+           "verified_against": "stored_signed_payload",
+           "stored_payload": "available",
+           "canonicalization": "sorted-json-utf8",
+           "hash_algorithm": "sha256",
+           "key_id": "neomundi-rgc-2026-01",
+           "payload_hash": "746c8e82e28b3048ab6a070901c648fe89a3df7a33324a25fd4a2b16ae96402d",
+           "measurement_version_at_emission": "3.0.0",
+           "payload_hash_match": true,
+           "signature_valid": true,
+           "reprojection_matches_current_code": false,
+           "reprojection_status": "divergent",
+           "verified_at": "2026-12-27T18:29:41.044121+00:00"
+          }
+         }
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "No RGC contract on record for this request identifier.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        },
+        "examples": {
+         "live": {
+          "summary": "Captured live on 2026-12-27",
+          "value": {
+           "error": "not_found",
+           "detail": "No RGC contract on record for this request_id.",
+           "request_id": "4766304b-cd48-4b62-a447-c995e758fc26",
+           "timestamp": "2026-12-27T18:22:35.161465"
+          }
+         }
+        }
+       }
+      }
+     },
+     "500": {
+      "$ref": "#/components/responses/InternalServerError"
+     }
+    }
+   }
+  },
+  "/v1/rgc/jwks": {
+   "get": {
+    "tags": [
+     "discovery"
+    ],
+    "operationId": "getEvidenceJwks",
+    "summary": "Public signing keys for evidence contracts (JWKS)",
+    "description": "The Ed25519 public keys that sign RGC contracts, as a JWK Set. Look up the key whose `kid` matches the contract's `integrity.key_id`. No API key is required — a verifier must be able to fetch this without an account.",
+    "security": [],
+    "x-agentic-access": {
+     "action-class": "connected",
+     "consequence": "read",
+     "subject": "none",
+     "audit": "none"
+    },
+    "x-cost": {
+     "unit": "observation",
+     "quantity": 0,
+     "metered": false,
+     "requires_key": false
+    },
+    "responses": {
+     "200": {
+      "description": "The JWK Set.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/JsonWebKeySet"
+        },
+        "examples": {
+         "live": {
+          "summary": "Captured live on 2026-12-27",
+          "value": {
+           "keys": [
+            {
+             "kty": "OKP",
+             "crv": "Ed25519",
+             "x": "LLjtPDqyfEibFS0oszcaaYZwxdmfw0LN4FJvZBMBJhU",
+             "kid": "neomundi-rgc-2026-01",
+             "use": "sig",
+             "alg": "EdDSA"
+            }
+           ]
+          }
+         }
+        }
+       }
+      }
+     },
+     "503": {
+      "$ref": "#/components/responses/ServiceUnavailable"
+     }
+    }
+   }
+  },
+  "/v1/rgc/schema": {
+   "get": {
+    "tags": [
+     "discovery"
+    ],
+    "operationId": "getEvidenceSchema",
+    "summary": "JSON Schema of the Runtime Governance Contract",
+    "description": "The JSON Schema an RGC contract conforms to. Served without a key so a third party can validate evidence without an account. Versioned copies are also published in the public repository.",
+    "security": [],
+    "x-agentic-access": {
+     "action-class": "connected",
+     "consequence": "read",
+     "subject": "none",
+     "audit": "none"
+    },
+    "x-cost": {
+     "unit": "observation",
+     "quantity": 0,
+     "metered": false,
+     "requires_key": false
+    },
+    "responses": {
+     "200": {
+      "description": "The contract schema.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "description": "A JSON Schema document describing the RGC contract."
+        },
+        "examples": {
+         "pointer": {
+          "summary": "The served schema, about 43 KB on 2026-12-27",
+          "externalValue": "https://api.neomundi.io/v1/rgc/schema"
+         }
+        }
+       }
+      }
+     },
+     "500": {
+      "$ref": "#/components/responses/InternalServerError"
+     }
+    }
+   }
+  },
+  "/v1/contracts/{name}": {
+   "get": {
+    "tags": [
+     "discovery"
+    ],
+    "operationId": "getWireContract",
+    "summary": "Immutable wire schema of a measurement response",
+    "description": "The JSON Schema of one measurement wire contract. Public and unmetered, served as `application/schema+json` with a strong `ETag` over the content and a one-hour immutable cache directive. Two names exist, and only two.",
+    "security": [],
+    "x-agentic-access": {
+     "action-class": "connected",
+     "consequence": "read",
+     "subject": "none",
+     "audit": "none"
+    },
+    "x-cost": {
+     "unit": "observation",
+     "quantity": 0,
+     "metered": false,
+     "requires_key": false
+    },
+    "parameters": [
+     {
+      "name": "name",
+      "in": "path",
+      "required": true,
+      "description": "The wire contract file name.",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "govern-rest-1.0.json",
+        "govern-sse-1.0.json"
+       ]
+      },
+      "examples": {
+       "rest": {
+        "value": "govern-rest-1.0.json"
+       },
+       "sse": {
+        "value": "govern-sse-1.0.json"
+       }
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "The wire schema.",
+      "headers": {
+       "ETag": {
+        "description": "Strong validator — the SHA-256 of the served bytes.",
+        "schema": {
+         "type": "string"
+        }
+       },
+       "Cache-Control": {
+        "description": "`public, max-age=3600, immutable`",
+        "schema": {
+         "type": "string"
+        }
+       }
+      },
+      "content": {
+       "application/schema+json": {
+        "schema": {
+         "type": "object",
+         "description": "A JSON Schema document describing the measurement wire contract."
+        },
+        "examples": {
+         "rest": {
+          "summary": "The REST wire contract, served live",
+          "externalValue": "https://api.neomundi.io/v1/contracts/govern-rest-1.0.json"
+         }
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "Unknown measurement contract.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        },
+        "examples": {
+         "live": {
+          "summary": "Captured live on 2026-12-27",
+          "value": {
+           "error": "not_found",
+           "detail": "Unknown measurement contract",
+           "request_id": "bc23c363-4cb0-43bd-ba3f-22aa06e8ef12",
+           "timestamp": "2026-12-27T18:26:27.851012"
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/audit/verify/{audit_trail_id}": {
+   "get": {
+    "tags": [
+     "evidence"
+    ],
+    "operationId": "verifyAuditCertificate",
+    "summary": "Verify a Tier 03 audit certificate — public, no key",
+    "description": "Public verification of an audit certificate's integrity digest. No API key is required. This route shares one admission budget with its HTML counterpart; see the published rate-limit data for the exact allowance.",
+    "security": [],
+    "x-agentic-access": {
+     "action-class": "connected",
+     "consequence": "read",
+     "subject": "none",
+     "audit": "none"
+    },
+    "x-cost": {
+     "unit": "observation",
+     "quantity": 0,
+     "metered": false,
+     "requires_key": false
+    },
+    "parameters": [
+     {
+      "$ref": "#/components/parameters/AuditTrailId"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "The certificate verification verdict.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AuditVerificationVerdict"
+        },
+        "examples": {
+         "shape": {
+          "summary": "Illustrative — shape only; no public certificate identifier is published",
+          "value": {
+           "valid": true,
+           "audit_trail_id": "1b9d6bcd-bbfd-4b2d-9b5d-ab8dfbbd4bed",
+           "integrity_digest": "0944b144666dc755dc08ec3d77b4f7211864473fa23c842fc009704932165789",
+           "hash_algorithm": "sha256"
+          }
+         }
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "The identifier could not be resolved against the available index.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        },
+        "examples": {
+         "live": {
+          "summary": "Captured live on 2026-12-27",
+          "value": {
+           "error": "not_found",
+           "detail": "audit_trail_id=00000000-0000-0000-0000-000000000000 could not be resolved: no matching observation was found in the available index.",
+           "request_id": "2e9e7359-3c6d-47ac-b585-99360d2c3db9",
+           "timestamp": "2026-12-27T18:26:28.105861"
+          }
+         }
+        }
+       }
+      }
+     },
+     "429": {
+      "$ref": "#/components/responses/RateLimited"
+     },
+     "503": {
+      "$ref": "#/components/responses/ServiceUnavailable"
+     }
+    }
+   }
+  },
+  "/v1/audit/verify/{audit_trail_id}/view": {
+   "get": {
+    "tags": [
+     "evidence"
+    ],
+    "operationId": "viewAuditCertificate",
+    "summary": "Human-readable verification page for an audit certificate",
+    "description": "The same verification as the JSON route, rendered as a page for a human reader. Public, no API key. Shares the JSON route's admission budget.",
+    "security": [],
+    "x-agentic-access": {
+     "action-class": "connected",
+     "consequence": "read",
+     "subject": "none",
+     "audit": "none",
+     "notes": "Returns HTML. An agent should prefer the JSON route."
+    },
+    "x-cost": {
+     "unit": "observation",
+     "quantity": 0,
+     "metered": false,
+     "requires_key": false
+    },
+    "parameters": [
+     {
+      "$ref": "#/components/parameters/AuditTrailId"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "The verification page.",
+      "content": {
+       "text/html": {
+        "schema": {
+         "type": "string",
+         "description": "An HTML page stating the verification verdict."
+        },
+        "examples": {
+         "shape": {
+          "summary": "Illustrative — an HTML document, not a JSON payload",
+          "value": "<!doctype html><title>Certificate verification</title>"
+         }
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "The identifier could not be resolved; the page states so.",
+      "content": {
+       "text/html": {
+        "schema": {
+         "type": "string"
+        },
+        "examples": {
+         "shape": {
+          "summary": "Illustrative",
+          "value": "<!doctype html><title>Not found</title>"
+         }
+        }
+       }
+      }
+     },
+     "429": {
+      "$ref": "#/components/responses/RateLimited"
+     },
+     "503": {
+      "$ref": "#/components/responses/ServiceUnavailable"
+     }
+    }
+   }
+  },
+  "/v1/exports/{request_id}.json": {
+   "get": {
+    "tags": [
+     "exports"
+    ],
+    "operationId": "exportObservationJson",
+    "summary": "Export a recorded observation as JSON",
+    "description": "Tier 02 and above. Returns the recorded observation as a JSON export.",
+    "security": [
+     {
+      "ApiKeyAuth": []
+     }
+    ],
+    "x-agentic-access": {
+     "action-class": "connected",
+     "consequence": "read",
+     "subject": "required",
+     "audit": "none"
+    },
+    "x-cost": {
+     "unit": "observation",
+     "quantity": 0,
+     "metered": false,
+     "requires_plan": "tier_02"
+    },
+    "parameters": [
+     {
+      "$ref": "#/components/parameters/RequestId"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "The JSON export.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "description": "The recorded observation, as exported."
+        },
+        "examples": {
+         "shape": {
+          "summary": "Illustrative — the export mirrors the measurement response",
+          "value": {
+           "request_id": "9f8e7d6c-5b4a-4c3d-8e2f-1a0b9c8d7e6f",
+           "governance": {
+            "decision": "ALLOW"
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     "401": {
+      "$ref": "#/components/responses/Unauthorized"
+     },
+     "403": {
+      "$ref": "#/components/responses/Forbidden"
+     },
+     "404": {
+      "$ref": "#/components/responses/NotFound"
+     },
+     "422": {
+      "$ref": "#/components/responses/ValidationError"
+     }
+    }
+   }
+  },
+  "/v1/exports/{request_id}.csv": {
+   "get": {
+    "tags": [
+     "exports"
+    ],
+    "operationId": "exportObservationCsv",
+    "summary": "Export a recorded observation as CSV",
+    "description": "Tier 02 and above. Returns the recorded observation as a CSV export.",
+    "security": [
+     {
+      "ApiKeyAuth": []
+     }
+    ],
+    "x-agentic-access": {
+     "action-class": "connected",
+     "consequence": "read",
+     "subject": "required",
+     "audit": "none"
+    },
+    "x-cost": {
+     "unit": "observation",
+     "quantity": 0,
+     "metered": false,
+     "requires_plan": "tier_02"
+    },
+    "parameters": [
+     {
+      "$ref": "#/components/parameters/RequestId"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "The CSV export.",
+      "content": {
+       "text/csv": {
+        "schema": {
+         "type": "string",
+         "description": "One header row and one observation row."
+        },
+        "examples": {
+         "shape": {
+          "summary": "Illustrative — the column set depends on the measurement version",
+          "value": "request_id,decision,g_score,measurement_version\n9f8e7d6c-5b4a-4c3d-8e2f-1a0b9c8d7e6f,ALLOW,0.52071,3.8.0\n"
+         }
+        }
+       }
+      }
+     },
+     "401": {
+      "$ref": "#/components/responses/Unauthorized"
+     },
+     "403": {
+      "$ref": "#/components/responses/Forbidden"
+     },
+     "404": {
+      "$ref": "#/components/responses/NotFound"
+     },
+     "422": {
+      "$ref": "#/components/responses/ValidationError"
+     }
+    }
+   }
+  },
+  "/v1/exports/{request_id}.pdf": {
+   "get": {
+    "tags": [
+     "exports"
+    ],
+    "operationId": "exportAuditCertificatePdf",
+    "summary": "Download the audit certificate for an observation (PDF)",
+    "description": "Tier 03 only. Returns the signed audit certificate as a PDF carrying an integrity digest that the public `/v1/audit/verify/{audit_trail_id}` route verifies.",
+    "security": [
+     {
+      "ApiKeyAuth": []
+     }
+    ],
+    "x-agentic-access": {
+     "action-class": "connected",
+     "consequence": "read",
+     "subject": "required",
+     "audit": "required"
+    },
+    "x-cost": {
+     "unit": "observation",
+     "quantity": 0,
+     "metered": false,
+     "requires_plan": "tier_03"
+    },
+    "parameters": [
+     {
+      "$ref": "#/components/parameters/RequestId"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "The certificate.",
+      "content": {
+       "application/pdf": {
+        "schema": {
+         "type": "string",
+         "format": "binary",
+         "description": "A PDF certificate carrying an integrity digest."
+        },
+        "examples": {
+         "shape": {
+          "summary": "Illustrative — binary content, not reproduced here",
+          "value": "%PDF-1.7"
+         }
+        }
+       }
+      }
+     },
+     "401": {
+      "$ref": "#/components/responses/Unauthorized"
+     },
+     "403": {
+      "$ref": "#/components/responses/Forbidden"
+     },
+     "404": {
+      "$ref": "#/components/responses/NotFound"
+     },
+     "422": {
+      "$ref": "#/components/responses/ValidationError"
+     }
+    }
+   }
+  },
+  "/v1/health": {
+   "get": {
+    "tags": [
+     "operations"
+    ],
+    "operationId": "getHealth",
+    "summary": "Service health and component status",
+    "description": "Reports the service status, the measurement and normalizer versions in force, and the status of each dependency the measurement relies on. Public, no API key. `status` is `healthy` only when no component is degraded — a degraded component is reported as such rather than smoothed over, and `measurement_version` here is the authority on which version a new measurement will carry.",
+    "security": [],
+    "x-agentic-access": {
+     "action-class": "connected",
+     "consequence": "read",
+     "subject": "none",
+     "audit": "none",
+     "notes": "Public, unauthenticated, read-only. Safe for an unattended agent to poll."
+    },
+    "x-cost": {
+     "unit": "observation",
+     "quantity": 0,
+     "metered": false,
+     "requires_key": false
+    },
+    "responses": {
+     "200": {
+      "description": "The health report.",
+      "headers": {
+       "X-Request-Id": {
+        "$ref": "#/components/headers/XRequestId"
+       },
+       "X-Process-Time": {
+        "$ref": "#/components/headers/XProcessTime"
+       }
+      },
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HealthReport"
+        },
+        "examples": {
+         "live": {
+          "summary": "Captured live on 2026-12-27, abridged to three components",
+          "value": {
+           "status": "healthy",
+           "version": "3.1.1",
+           "measurement_version": "3.8.0",
+           "normalizer_version": "1.0.0",
+           "uptime_seconds": 156966.17,
+           "environment": "production",
+           "components": [
+            {
+             "name": "database",
+             "status": "healthy",
+             "latency_ms": 1.25,
+             "message": "Connected (postgresql+asyncpg)"
+            },
+            {
+             "name": "embeddings_coherence",
+             "status": "healthy",
+             "latency_ms": 52.12,
+             "message": "reachable, model available"
+            },
+            {
+             "name": "moderation",
+             "status": "healthy",
+             "latency_ms": 44.98,
+             "message": "reachable, model available"
+            }
+           ],
+           "timestamp": "2026-12-27T18:17:03.969391"
+          }
+         }
+        }
+       }
+      }
+     },
+     "503": {
+      "$ref": "#/components/responses/ServiceUnavailable"
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "securitySchemes": {
+   "ApiKeyAuth": {
+    "type": "apiKey",
+    "in": "header",
+    "name": "X-API-Key",
+    "description": "A NeoMundi API key, sent on every authenticated call. Keys are self-service:\ncreate an account and verify your e-mail at\n<https://controltower.neomundi.io/welcome>. The trial includes 500 observations.\n\nThe key is bound to the integration, not to an end user: this API has no\ndelegated-user-identity flow, and a token scoped to a human the caller acts for\ncannot currently be obtained. Stated here rather than left to be discovered.\n\nKeys are never accepted in the query string.\n"
+   }
+  },
+  "parameters": {
+   "RequestId": {
+    "name": "request_id",
+    "in": "path",
+    "required": true,
+    "description": "The observation identifier returned by `POST /v1/govern`. Not the stream identifier returned by `POST /v1/govern/stream`.",
+    "schema": {
+     "type": "string",
+     "maxLength": 200
+    },
+    "examples": {
+     "real": {
+      "summary": "The identifier of the published real signed example",
+      "value": "c735fe2c-b88f-488a-ab27-aa456e43a556"
+     }
+    }
+   },
+   "AuditTrailId": {
+    "name": "audit_trail_id",
+    "in": "path",
+    "required": true,
+    "description": "The audit-trail identifier printed on a Tier 03 certificate.",
+    "schema": {
+     "type": "string",
+     "maxLength": 200
+    },
+    "examples": {
+     "shape": {
+      "summary": "Shape only",
+      "value": "1b9d6bcd-bbfd-4b2d-9b5d-ab8dfbbd4bed"
+     }
+    }
+   }
+  },
+  "headers": {
+   "XRequestId": {
+    "description": "The identifier this service assigned to the HTTP request. Quote it when reporting a problem; it is the same value returned in an error envelope.",
+    "schema": {
+     "type": "string"
+    }
+   },
+   "XProcessTime": {
+    "description": "Server-side processing time for this request, in seconds.",
+    "schema": {
+     "type": "number"
+    }
+   },
+   "RetryAfter": {
+    "description": "Seconds to wait before retrying.",
+    "schema": {
+     "type": "integer",
+     "minimum": 1
+    }
+   },
+   "RateLimitLimit": {
+    "description": "Requests allowed in the current window.",
+    "schema": {
+     "type": "integer"
+    }
+   },
+   "RateLimitRemaining": {
+    "description": "Requests still allowed in the current window.",
+    "schema": {
+     "type": "integer"
+    }
+   },
+   "RateLimitReset": {
+    "description": "Seconds until the current window resets.",
+    "schema": {
+     "type": "integer"
+    }
+   }
+  },
+  "schemas": {
+   "Error": {
+    "type": "object",
+    "title": "Error",
+    "description": "The single error envelope of this API. Every error response carries these four\nfields, and `error` is drawn from a closed set of nine stable codes:\n`bad_request`, `unauthorized`, `forbidden`, `not_found`, `conflict`,\n`validation_error`, `rate_limit_exceeded`, `internal_server_error`,\n`service_unavailable`.\n",
+    "required": [
+     "error",
+     "detail",
+     "timestamp"
+    ],
+    "properties": {
+     "error": {
+      "type": "string",
+      "description": "The stable machine-readable error code.",
+      "enum": [
+       "bad_request",
+       "unauthorized",
+       "forbidden",
+       "not_found",
+       "conflict",
+       "validation_error",
+       "rate_limit_exceeded",
+       "internal_server_error",
+       "service_unavailable"
+      ]
+     },
+     "detail": {
+      "description": "Human-readable explanation, or a structured description. For `validation_error` it is an array of field-level problems; for `conflict` it is an object naming what is preserved and how to retrieve it.",
+      "oneOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "array",
+        "items": {
+         "$ref": "#/components/schemas/FieldError"
+        }
+       },
+       {
+        "type": "object",
+        "additionalProperties": true
+       }
+      ]
+     },
+     "request_id": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "The identifier of the HTTP request that produced this error."
+     },
+     "timestamp": {
+      "type": "string",
+      "description": "When the error was produced, ISO 8601."
+     }
+    }
+   },
+   "FieldError": {
+    "type": "object",
+    "title": "FieldError",
+    "description": "One field-level problem inside a `validation_error` envelope.",
+    "required": [
+     "field",
+     "message",
+     "type"
+    ],
+    "properties": {
+     "field": {
+      "type": "string",
+      "description": "Dotted path to the offending field, including its location.",
+      "examples": [
+       "header.X-API-Key",
+       "body.llm_response"
+      ]
+     },
+     "message": {
+      "type": "string",
+      "examples": [
+       "Field required"
+      ]
+     },
+     "type": {
+      "type": "string",
+      "examples": [
+       "missing"
+      ]
+     }
+    }
+   },
+   "RawMetrics": {
+    "type": "object",
+    "title": "RawMetrics",
+    "description": "Operational metrics the caller actually observed. Every field is optional. A caller that did not perform the execution has no honest value for `token_count` or `latency_ms` and must omit them rather than estimate; omitted names are reported back in `measurement.absent_runtime_metrics` and nothing is substituted.",
+    "properties": {
+     "token_count": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "minimum": 0,
+      "description": "Tokens the execution actually produced. Omit if not observed."
+     },
+     "latency_ms": {
+      "type": [
+       "number",
+       "null"
+      ],
+      "minimum": 0,
+      "description": "Observed latency in milliseconds. Omit if not observed."
+     },
+     "cost": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Observed cost of the execution, in the caller's own unit."
+     },
+     "semantic_risk": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Client-supplied risk value. Overridden server-side when `llm_response` is supplied."
+     },
+     "prompt_length": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "response_length": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "model_name": {
+      "type": "string"
+     }
+    }
+   },
+   "DocumentInput": {
+    "type": "object",
+    "title": "DocumentInput",
+    "description": "One reference document for the grounding judge.",
+    "required": [
+     "title",
+     "text"
+    ],
+    "properties": {
+     "title": {
+      "type": "string"
+     },
+     "text": {
+      "type": "string"
+     }
+    },
+    "additionalProperties": false
+   },
+   "MeasurementRequest": {
+    "type": "object",
+    "title": "MeasurementRequest",
+    "description": "An execution to measure. Field names are exact: an unknown field is ignored without error, so a misspelling costs the measurement silently.",
+    "properties": {
+     "source_type": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 50,
+      "description": "Source category: `llm`, `iot` or `financial`.",
+      "default": "llm"
+     },
+     "mode": {
+      "type": "string",
+      "enum": [
+       "OBS"
+      ],
+      "default": "OBS",
+      "description": "Operating mode. `OBS` — observation and audit only."
+     },
+     "llm_prompt": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "maxLength": 10000,
+      "description": "The prompt. Optional in the schema, but the coherence check cannot run without it: omitting it yields a partial measurement, a null aggregate and a FLAG decision."
+     },
+     "llm_response": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "maxLength": 50000,
+      "description": "The generated text. When supplied, `semantic_risk` is computed server-side and overrides any client-supplied value."
+     },
+     "raw_metrics": {
+      "$ref": "#/components/schemas/RawMetrics"
+     },
+     "rag_context": {
+      "type": [
+       "array",
+       "null"
+      ],
+      "maxItems": 50,
+      "items": {
+       "type": "string"
+      },
+      "description": "Legacy plain-text passages for the grounding judge. Prefer `documents`."
+     },
+     "documents": {
+      "type": [
+       "array",
+       "null"
+      ],
+      "maxItems": 10,
+      "items": {
+       "$ref": "#/components/schemas/DocumentInput"
+      },
+      "description": "Reference corpus for the grounding judge."
+     },
+     "measurement_context_id": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "maxLength": 200,
+      "description": "Isolates the temporal indicators (`delta_g`, `baseline.esi_q`) between two campaigns run from one account. Send the same value across one campaign and a different value per campaign. Isolation is requested, never inferred: two campaigns that both omit it still share one history."
+     }
+    }
+   },
+   "StreamRequest": {
+    "type": "object",
+    "title": "StreamRequest",
+    "description": "A generation to perform through NeoMundi and measure.",
+    "required": [
+     "prompt",
+     "model",
+     "provider_api_key"
+    ],
+    "properties": {
+     "prompt": {
+      "type": "string",
+      "description": "The message sent to the model."
+     },
+     "system_prompt": {
+      "type": "string",
+      "description": "An optional system prompt."
+     },
+     "model": {
+      "type": "string",
+      "description": "The model identifier at the provider.",
+      "examples": [
+       "gpt-4o-2024-11-20"
+      ]
+     },
+     "provider": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "The model provider.",
+      "enum": [
+       "openai",
+       "anthropic",
+       "google",
+       "gemini",
+       "mistral",
+       "cohere",
+       "deepseek",
+       "xai",
+       "grok",
+       "perplexity",
+       "together",
+       "qwen",
+       "apertus",
+       "euria"
+      ]
+     },
+     "provider_api_key": {
+      "type": "string",
+      "format": "password",
+      "writeOnly": true,
+      "description": "The caller's own API key at that provider, used for this one call. Never log it client-side."
+     },
+     "max_tokens": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Upper bound on generated tokens."
+     },
+     "runtime": {
+      "type": [
+       "boolean",
+       "null"
+      ],
+      "description": "Request the runtime block alongside the generation."
+     }
+    }
+   },
+   "StreamEvent": {
+    "type": "object",
+    "title": "StreamEvent",
+    "description": "One decoded Server-Sent Event. Incremental events carry `content`; the final event carries the reconstructed text and the measurement summary. Readers should accept the documented field-shape variants rather than one fixed path.",
+    "properties": {
+     "content": {
+      "type": "string",
+      "description": "Text of this chunk. Variants accepted by the reference client: `delta.content`, `text`, `chunk`."
+     },
+     "response_text": {
+      "type": "string",
+      "description": "The reconstructed full text. Variants: `llm_response`, `output_text`, `response`, `provider_response.text`."
+     },
+     "token_count": {
+      "type": "integer"
+     },
+     "latency_ms": {
+      "type": "number"
+     },
+     "request_id": {
+      "type": "string",
+      "description": "The STREAM identifier. Not the identifier used to emit a contract."
+     },
+     "decision": {
+      "$ref": "#/components/schemas/GovernanceDecision"
+     },
+     "stability_score": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "r_score": {
+      "type": [
+       "number",
+       "null"
+      ]
+     }
+    }
+   },
+   "GovernanceDecision": {
+    "type": "string",
+    "title": "GovernanceDecision",
+    "description": "The advisory signal. It grants, refuses, suspends and modifies nothing: the caller's backend decides whether and how to act on it.",
+    "enum": [
+     "ALLOW",
+     "FLAG",
+     "REROUTE",
+     "HUMAN_REVIEW",
+     "STOP"
+    ]
+   },
+   "GovernanceBlock": {
+    "type": "object",
+    "title": "GovernanceBlock",
+    "description": "The advisory decision and why it was reached.",
+    "required": [
+     "decision"
+    ],
+    "properties": {
+     "decision": {
+      "$ref": "#/components/schemas/GovernanceDecision"
+     },
+     "decision_basis": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Which measured evidence the decision rests on."
+     },
+     "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "reasons": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   },
+   "MeasurementBlock": {
+    "type": "object",
+    "title": "MeasurementBlock",
+    "description": "What was measured, what was not, and why. This block is the contract against silent substitution: a signal missing from the quality block has its cause named here.",
+    "properties": {
+     "status": {
+      "type": "string",
+      "enum": [
+       "complete",
+       "partial",
+       "unavailable"
+      ],
+      "description": "Whether every required signal was measured."
+     },
+     "checks_attempted": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "checks_succeeded": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "coverage": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Share of attempted checks that produced a measurement."
+     },
+     "confidence_basis": {
+      "type": "string",
+      "description": "How the reported confidence was established."
+     },
+     "degraded_g_inputs": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "failed_checks": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "string"
+      },
+      "description": "Check name to the reason it failed."
+     },
+     "missing_required_signals": {
+      "type": [
+       "array",
+       "null"
+      ],
+      "items": {
+       "type": "string"
+      }
+     },
+     "absent_runtime_metrics": {
+      "type": [
+       "array",
+       "null"
+      ],
+      "items": {
+       "type": "string"
+      },
+      "description": "Operational metrics the caller did not supply, in a stable order. Reported, never substituted."
+     },
+     "aggregates_publishable": {
+      "type": [
+       "boolean",
+       "null"
+      ],
+      "description": "Whether the aggregate indicators may be published. `false` when a required signal is missing."
+     }
+    }
+   },
+   "QualityBlock": {
+    "type": "object",
+    "title": "QualityBlock",
+    "description": "The measured quality signals. Any signal that could not be measured is `null` here and has its cause in `unmeasured_signals` or `measurement.failed_checks`.",
+    "properties": {
+     "g_score": {
+      "type": [
+       "number",
+       "null"
+      ],
+      "description": "The aggregate. `null` whenever a required signal is missing."
+     },
+     "stability_score": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "coherence_score": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "semantic_risk": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "factual_hallucination_score": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "semantic_instability_score": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "information_density": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     }
+    }
+   },
+   "AuditBlock": {
+    "type": "object",
+    "title": "AuditBlock",
+    "description": "Provenance of the measurement. Two observations produced under different `measurement_version` values are not comparable.",
+    "required": [
+     "measurement_version",
+     "normalizer_version",
+     "trace_id"
+    ],
+    "properties": {
+     "measurement_version": {
+      "type": "string",
+      "examples": [
+       "3.8.0"
+      ]
+     },
+     "normalizer_version": {
+      "type": "string",
+      "examples": [
+       "1.0.0"
+      ]
+     },
+     "trace_id": {
+      "type": "string"
+     }
+    }
+   },
+   "MeasurementResponse": {
+    "type": "object",
+    "title": "MeasurementResponse",
+    "description": "One structured observation. The wire contract is also served, immutably, at `/v1/contracts/govern-rest-1.0.json`.",
+    "required": [
+     "request_id",
+     "timestamp",
+     "system_id",
+     "mode",
+     "governance",
+     "audit"
+    ],
+    "properties": {
+     "request_id": {
+      "type": "string",
+      "description": "The observation identifier. This is the value to pass to the evidence operations."
+     },
+     "timestamp": {
+      "type": "string",
+      "description": "When the observation was produced, ISO 8601."
+     },
+     "system_id": {
+      "type": "string",
+      "examples": [
+       "controltower-api"
+      ]
+     },
+     "mode": {
+      "type": "string",
+      "enum": [
+       "OBS"
+      ]
+     },
+     "contract_version": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "examples": [
+       "neomundi.govern.rest/1.0"
+      ]
+     },
+     "governance": {
+      "$ref": "#/components/schemas/GovernanceBlock"
+     },
+     "quality": {
+      "oneOf": [
+       {
+        "$ref": "#/components/schemas/QualityBlock"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "measurement": {
+      "oneOf": [
+       {
+        "$ref": "#/components/schemas/MeasurementBlock"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "audit": {
+      "$ref": "#/components/schemas/AuditBlock"
+     },
+     "measured_signals": {
+      "type": [
+       "array",
+       "null"
+      ],
+      "items": {
+       "type": "string"
+      }
+     },
+     "unmeasured_signals": {
+      "type": [
+       "object",
+       "null"
+      ],
+      "additionalProperties": {
+       "type": "string"
+      },
+      "description": "Signal name to the reason it was not measured."
+     },
+     "g_score": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "delta_g": {
+      "type": [
+       "number",
+       "null"
+      ],
+      "description": "Depends on this account's previous requests. Isolated per campaign by `measurement_context_id`."
+     },
+     "processing_time_ms": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "log_persisted": {
+      "type": [
+       "boolean",
+       "null"
+      ],
+      "description": "Whether the observation was written to the record."
+     }
+    },
+    "additionalProperties": true
+   },
+   "EvidenceContract": {
+    "type": "object",
+    "title": "EvidenceContract",
+    "description": "A signed Runtime Governance Contract. The authoritative schema is served at `/v1/rgc/schema` and versioned copies are published in the public repository; always read `identity.schema_version` before interpreting a contract.",
+    "required": [
+     "identity",
+     "provenance",
+     "observation",
+     "governance",
+     "integrity"
+    ],
+    "properties": {
+     "identity": {
+      "type": "object",
+      "description": "What was observed, when, by which instrument version.",
+      "additionalProperties": true
+     },
+     "provenance": {
+      "type": "object",
+      "description": "Measurement and normalizer versions, check count, canonicalization method.",
+      "additionalProperties": true
+     },
+     "observation": {
+      "type": "object",
+      "description": "The observed signals, the measurement status and coverage, and the stated limitations.",
+      "additionalProperties": true
+     },
+     "governance": {
+      "type": "object",
+      "description": "The advisory block. It states `authorization_status: not_applicable` and `execution_permission_changed: false` — the signal changes no permission.",
+      "additionalProperties": true
+     },
+     "integrity": {
+      "$ref": "#/components/schemas/EvidenceIntegrity"
+     }
+    },
+    "additionalProperties": true
+   },
+   "EvidenceIntegrity": {
+    "type": "object",
+    "title": "EvidenceIntegrity",
+    "description": "The cryptographic block. `integrity` is excluded from its own hash: the hash covers the canonical form of `identity`, `provenance`, `observation` and `governance` only, serialized with sorted keys and no whitespace, UTF-8.",
+    "required": [
+     "payload_hash",
+     "hash_algorithm",
+     "signature",
+     "key_id"
+    ],
+    "properties": {
+     "payload_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+     },
+     "hash_algorithm": {
+      "type": "string",
+      "enum": [
+       "sha256"
+      ]
+     },
+     "canonicalization": {
+      "type": "string",
+      "enum": [
+       "sorted-json-utf8"
+      ]
+     },
+     "signature": {
+      "type": "string",
+      "description": "A JWS compact serialization, algorithm EdDSA (Ed25519)."
+     },
+     "signer_identity": {
+      "type": "string"
+     },
+     "key_id": {
+      "type": "string",
+      "description": "Matches a `kid` in the JWKS served at `/v1/rgc/jwks`."
+     }
+    }
+   },
+   "VerificationVerdict": {
+    "type": "object",
+    "title": "VerificationVerdict",
+    "description": "The four notions, kept apart on purpose. `valid` is the conjunction of `stored_payload` being available, `payload_hash_match` and `signature_valid`. `reprojection_matches_current_code` is diagnostic only and never invalidates an intact proof.",
+    "required": [
+     "valid",
+     "request_id",
+     "verified_at"
+    ],
+    "properties": {
+     "valid": {
+      "type": "boolean",
+      "description": "Availability, integrity and authenticity, together."
+     },
+     "request_id": {
+      "type": "string"
+     },
+     "verified_against": {
+      "type": "string",
+      "enum": [
+       "stored_signed_payload"
+      ],
+      "description": "The payload that was actually signed, never a fresh reprojection."
+     },
+     "stored_payload": {
+      "type": "string",
+      "enum": [
+       "available",
+       "missing"
+      ]
+     },
+     "canonicalization": {
+      "type": "string"
+     },
+     "hash_algorithm": {
+      "type": "string"
+     },
+     "key_id": {
+      "type": "string"
+     },
+     "payload_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+     },
+     "measurement_version_at_emission": {
+      "type": "string"
+     },
+     "payload_hash_match": {
+      "type": "boolean"
+     },
+     "signature_valid": {
+      "type": [
+       "boolean",
+       "string"
+      ],
+      "description": "`true`, `false`, or `key_not_applicable` when NeoMundi does not hold the declared key. \"I do not hold that key\" is not \"this is forged\"."
+     },
+     "reprojection_matches_current_code": {
+      "type": "boolean"
+     },
+     "reprojection_status": {
+      "type": "string",
+      "enum": [
+       "matches",
+       "divergent",
+       "source_unavailable",
+       "not_mappable"
+      ]
+     },
+     "verified_at": {
+      "type": "string"
+     }
+    }
+   },
+   "AuditVerificationVerdict": {
+    "type": "object",
+    "title": "AuditVerificationVerdict",
+    "description": "The verdict on a Tier 03 audit certificate's integrity digest.",
+    "required": [
+     "valid"
+    ],
+    "properties": {
+     "valid": {
+      "type": "boolean"
+     },
+     "audit_trail_id": {
+      "type": "string"
+     },
+     "integrity_digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+     },
+     "hash_algorithm": {
+      "type": "string",
+      "enum": [
+       "sha256"
+      ]
+     }
+    }
+   },
+   "JsonWebKeySet": {
+    "type": "object",
+    "title": "JsonWebKeySet",
+    "description": "An RFC 7517 JWK Set carrying the Ed25519 public signing keys.",
+    "required": [
+     "keys"
+    ],
+    "properties": {
+     "keys": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "kty",
+        "kid"
+       ],
+       "properties": {
+        "kty": {
+         "type": "string",
+         "enum": [
+          "OKP"
+         ]
+        },
+        "crv": {
+         "type": "string",
+         "enum": [
+          "Ed25519"
+         ]
+        },
+        "x": {
+         "type": "string"
+        },
+        "kid": {
+         "type": "string"
+        },
+        "use": {
+         "type": "string",
+         "enum": [
+          "sig"
+         ]
+        },
+        "alg": {
+         "type": "string",
+         "enum": [
+          "EdDSA"
+         ]
+        }
+       }
+      }
+     }
+    }
+   },
+   "ComponentHealth": {
+    "type": "object",
+    "title": "ComponentHealth",
+    "description": "The status of one dependency the measurement relies on.",
+    "required": [
+     "name",
+     "status"
+    ],
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "healthy",
+       "degraded",
+       "unavailable"
+      ]
+     },
+     "latency_ms": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "message": {
+      "type": [
+       "string",
+       "null"
+      ]
+     }
+    }
+   },
+   "HealthReport": {
+    "type": "object",
+    "title": "HealthReport",
+    "description": "The authority on which measurement version a new observation will carry, and on whether any measurement dependency is degraded.",
+    "required": [
+     "status",
+     "version",
+     "measurement_version",
+     "timestamp"
+    ],
+    "properties": {
+     "status": {
+      "type": "string",
+      "enum": [
+       "healthy",
+       "degraded",
+       "unavailable"
+      ]
+     },
+     "version": {
+      "type": "string",
+      "description": "The service version."
+     },
+     "measurement_version": {
+      "type": "string",
+      "description": "The measurement version a new observation will carry."
+     },
+     "normalizer_version": {
+      "type": "string"
+     },
+     "uptime_seconds": {
+      "type": "number"
+     },
+     "environment": {
+      "type": "string"
+     },
+     "components": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/ComponentHealth"
+      }
+     },
+     "timestamp": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "responses": {
+   "BadRequest": {
+    "description": "The request is malformed. Do not retry without changing it.",
+    "content": {
+     "application/json": {
+      "schema": {
+       "$ref": "#/components/schemas/Error"
+      },
+      "examples": {
+       "badRequest": {
+        "summary": "Illustrative — the envelope is the observed one",
+        "value": {
+         "error": "bad_request",
+         "detail": "The request could not be processed as submitted.",
+         "request_id": "8beb41bf-7aad-475f-b814-2b3223ffb770",
+         "timestamp": "2026-12-27T18:22:35.161465"
+        }
+       }
+      }
+     }
+    }
+   },
+   "Unauthorized": {
+    "description": "The API key is missing or not valid. Do not retry without a valid key.",
+    "content": {
+     "application/json": {
+      "schema": {
+       "$ref": "#/components/schemas/Error"
+      },
+      "examples": {
+       "unauthorized": {
+        "summary": "Illustrative — the envelope is the observed one",
+        "value": {
+         "error": "unauthorized",
+         "detail": "The supplied API key is not valid.",
+         "request_id": "8beb41bf-7aad-475f-b814-2b3223ffb770",
+         "timestamp": "2026-12-27T18:22:35.161465"
+        }
+       }
+      }
+     }
+    }
+   },
+   "Forbidden": {
+    "description": "The key is valid but this plan does not include the operation, or the quota is exhausted. Do not retry without changing the plan or the key.",
+    "content": {
+     "application/json": {
+      "schema": {
+       "$ref": "#/components/schemas/Error"
+      },
+      "examples": {
+       "forbidden": {
+        "summary": "Illustrative — the envelope is the observed one",
+        "value": {
+         "error": "forbidden",
+         "detail": "This operation requires a Tier 03 key.",
+         "request_id": "8beb41bf-7aad-475f-b814-2b3223ffb770",
+         "timestamp": "2026-12-27T18:22:35.161465"
+        }
+       }
+      }
+     }
+    }
+   },
+   "NotFound": {
+    "description": "No record under this identifier is visible to the calling account. An identifier belonging to another account is reported here rather than as forbidden.",
+    "content": {
+     "application/json": {
+      "schema": {
+       "$ref": "#/components/schemas/Error"
+      },
+      "examples": {
+       "live": {
+        "summary": "Captured live on 2026-12-27",
+        "value": {
+         "error": "not_found",
+         "detail": "No RGC contract on record for this request_id.",
+         "request_id": "4766304b-cd48-4b62-a447-c995e758fc26",
+         "timestamp": "2026-12-27T18:22:35.161465"
+        }
+       }
+      }
+     }
+    }
+   },
+   "ValidationError": {
+    "description": "The request is well formed but a field is missing or invalid. `detail` lists each offending field, its location and why.",
+    "content": {
+     "application/json": {
+      "schema": {
+       "$ref": "#/components/schemas/Error"
+      },
+      "examples": {
+       "live": {
+        "summary": "Captured live on 2026-12-27 — the key header omitted",
+        "value": {
+         "error": "validation_error",
+         "detail": [
+          {
+           "field": "header.X-API-Key",
+           "message": "Field required",
+           "type": "missing"
+          }
+         ],
+         "request_id": "2e9e7359-3c6d-47ac-b585-99360d2c3db9",
+         "timestamp": "2026-12-27T18:22:34.962948"
+        }
+       }
+      }
+     }
+    }
+   },
+   "RateLimited": {
+    "description": "The admission budget for this route is exhausted. Wait substantially longer than for a 5xx before retrying.",
+    "headers": {
+     "Retry-After": {
+      "$ref": "#/components/headers/RetryAfter"
+     },
+     "X-RateLimit-Limit": {
+      "$ref": "#/components/headers/RateLimitLimit"
+     },
+     "X-RateLimit-Remaining": {
+      "$ref": "#/components/headers/RateLimitRemaining"
+     },
+     "X-RateLimit-Reset": {
+      "$ref": "#/components/headers/RateLimitReset"
+     }
+    },
+    "content": {
+     "application/json": {
+      "schema": {
+       "$ref": "#/components/schemas/Error"
+      },
+      "examples": {
+       "rateLimited": {
+        "summary": "Illustrative — the envelope is the observed one",
+        "value": {
+         "error": "rate_limit_exceeded",
+         "detail": "Certificate verification rate limit exceeded.",
+         "request_id": "8beb41bf-7aad-475f-b814-2b3223ffb770",
+         "timestamp": "2026-12-27T18:22:35.161465"
+        }
+       }
+      }
+     }
+    }
+   },
+   "InternalServerError": {
+    "description": "An unexpected server-side error. Transient — retry with backoff.",
+    "content": {
+     "application/json": {
+      "schema": {
+       "$ref": "#/components/schemas/Error"
+      },
+      "examples": {
+       "internal": {
+        "summary": "Illustrative — the envelope is the observed one",
+        "value": {
+         "error": "internal_server_error",
+         "detail": "An unexpected error occurred.",
+         "request_id": "8beb41bf-7aad-475f-b814-2b3223ffb770",
+         "timestamp": "2026-12-27T18:22:35.161465"
+        }
+       }
+      }
+     }
+    }
+   },
+   "ServiceUnavailable": {
+    "description": "A dependency the operation needs is unavailable. Transient — retry with backoff, and read `/v1/health` to see which component is degraded.",
+    "content": {
+     "application/json": {
+      "schema": {
+       "$ref": "#/components/schemas/Error"
+      },
+      "examples": {
+       "unavailable": {
+        "summary": "Illustrative — the envelope is the observed one",
+        "value": {
+         "error": "service_unavailable",
+         "detail": "Signing is not configured on this instance.",
+         "request_id": "8beb41bf-7aad-475f-b814-2b3223ffb770",
+         "timestamp": "2026-12-27T18:22:35.161465"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

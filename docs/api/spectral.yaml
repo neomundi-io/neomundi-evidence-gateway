@@ -1,0 +1,346 @@
+# NeoMundi — API contract ruleset (Spectral).
+#
+# These are NeoMundi's own rules for its own contract, on top of the standard
+# OpenAPI ruleset. They encode the three things this house will not ship a
+# contract without, and they are enforced, not aspirational: the published
+# contract at https://dossier.neomundi.io/api/openapi.yaml passes this file
+# with zero errors and zero warnings.
+#
+#   1. An operation an agent cannot classify is an operation an agent should
+#      not call. Hence `neomundi-agentic-access-declared` and its vocabulary
+#      rules — an agent must be able to read, from the contract alone, whether
+#      an operation acts or only reads, what it consumes, and whether a human
+#      belongs in the loop.
+#   2. A cost that is not declared is a cost discovered on an invoice. Hence
+#      `neomundi-cost-declared`.
+#   3. A measurement that cannot be retried safely cannot be trusted under
+#      failure. Hence the idempotency rules on mutating evidence operations.
+#
+# Severities are used as three distinct statements, not as decoration:
+#   error — the contract is wrong and must not be published;
+#   warn  — the contract is publishable but an integrator will be surprised;
+#   info  — a convention of this house, worth knowing, costing nothing.
+#
+# Run: npx --yes @stoplight/spectral-cli lint docs/api/openapi.yaml \
+#        --ruleset docs/api/spectral.yaml
+extends:
+  - spectral:oas
+
+rules:
+  # --- Severity recalibrations of the standard ruleset -------------------
+  # An operation without a description is publishable; it is not acceptable
+  # here, because the description is where a boundary gets stated.
+  operation-description: error
+  operation-tag-defined: error
+  oas3-unused-component: warn
+  info-contact: error
+  info-license: warn
+  contact-properties: info
+  operation-singular-tag: info
+
+  # --- Agent legibility --------------------------------------------------
+  neomundi-agentic-access-declared:
+    description: >-
+      Every operation must carry an x-agentic-access block. An agent that cannot tell
+      whether an operation acts or only reads has to guess, and guessing is how an
+      unattended agent spends somebody's money.
+    message: '{{path}} — no x-agentic-access block'
+    severity: error
+    given: $.paths[*][get,put,post,delete,patch]
+    then:
+      field: x-agentic-access
+      function: truthy
+
+  neomundi-agentic-action-class-known:
+    description: >-
+      x-agentic-access.action-class must be one of the two values this vocabulary
+      defines. An invented class is worse than none: it parses, and it misleads.
+    message: '{{path}} — action-class must be acting or connected'
+    severity: error
+    given: $.paths[*][get,put,post,delete,patch].x-agentic-access
+    then:
+      field: action-class
+      function: enumeration
+      functionOptions:
+        values: [acting, connected]
+
+  neomundi-agentic-consequence-known:
+    description: x-agentic-access.consequence must be read or write.
+    message: '{{path}} — consequence must be read or write'
+    severity: error
+    given: $.paths[*][get,put,post,delete,patch].x-agentic-access
+    then:
+      field: consequence
+      function: enumeration
+      functionOptions:
+        values: [read, write]
+
+  neomundi-agentic-audit-declared:
+    description: >-
+      Every operation must state whether it is audited. "Unstated" is not an answer a
+      compliance reader can act on.
+    message: '{{path}} — x-agentic-access.audit not declared'
+    severity: warn
+    given: $.paths[*][get,put,post,delete,patch].x-agentic-access
+    then:
+      field: audit
+      function: truthy
+
+  neomundi-acting-operation-declares-escalation:
+    description: >-
+      An operation classified as acting must say whether a human belongs in the loop.
+      Silence on that question reads as "no", and that is exactly the wrong default
+      for a credential-delegating call.
+    message: '{{path}} — an acting operation must declare escalation'
+    severity: warn
+    given: $.paths[*][post,put,patch,delete].x-agentic-access[?(@['action-class'] == 'acting')]
+    then:
+      field: escalation
+      function: truthy
+
+  # --- Cost legibility ---------------------------------------------------
+  neomundi-cost-declared:
+    description: >-
+      Every operation must declare what it costs, including when it costs nothing.
+      A metered API that does not say which calls are metered makes every integrator
+      measure it themselves.
+    message: '{{path}} — no x-cost block'
+    severity: error
+    given: $.paths[*][get,put,post,delete,patch]
+    then:
+      field: x-cost
+      function: truthy
+
+  neomundi-cost-quantity-numeric:
+    description: x-cost.quantity must be a number, so a gateway can sum it.
+    message: '{{path}} — x-cost.quantity must be numeric'
+    severity: error
+    given: $.paths[*][get,put,post,delete,patch].x-cost
+    then:
+      field: quantity
+      function: schema
+      functionOptions:
+        schema:
+          type: number
+          minimum: 0
+
+  neomundi-metered-operation-points-at-pricing:
+    description: A metered operation must link the published price list.
+    message: '{{path}} — metered but no pricing pointer'
+    severity: warn
+    given: $.paths[*][get,put,post,delete,patch].x-cost[?(@.metered == true)]
+    then:
+      field: pricing
+      function: truthy
+
+  # --- Retry safety ------------------------------------------------------
+  neomundi-mutating-evidence-is-idempotent:
+    description: >-
+      An operation that issues signed evidence must declare how it behaves on a
+      retry. Evidence emitted twice, silently, hides the copy already handed to a
+      third party.
+    message: '{{path}} — evidence emission without an x-idempotency block'
+    severity: error
+    given: $.paths[?(@property.match(/rgc\/contracts/))].post
+    then:
+      field: x-idempotency
+      function: truthy
+
+  neomundi-idempotency-names-its-key:
+    description: An idempotency declaration must name the key it de-duplicates on.
+    message: '{{path}} — x-idempotency without a key'
+    severity: error
+    given: $.paths[*][post,put,patch,delete].x-idempotency
+    then:
+      field: key
+      function: truthy
+
+  neomundi-idempotency-states-duplicate-behaviour:
+    description: >-
+      An idempotency declaration must state what happens on an identical retry, not
+      only that retries are "safe".
+    message: '{{path}} — x-idempotency does not state on-duplicate-identical'
+    severity: warn
+    given: $.paths[*][post,put,patch,delete].x-idempotency
+    then:
+      field: on-duplicate-identical
+      function: truthy
+
+  # --- Error semantics ---------------------------------------------------
+  neomundi-errors-share-one-envelope:
+    description: >-
+      Every 4xx and 5xx JSON response must reference the shared Error schema. One
+      envelope across a whole API is the difference between an integrator writing one
+      error handler and writing nine.
+    message: '{{path}} — error response does not $ref the shared Error schema'
+    severity: error
+    # Read the document as authored, not as resolved: resolution inlines the
+    # Error schema and erases the very $ref this rule is about.
+    resolved: false
+    given: $.paths[*][get,put,post,delete,patch].responses[?(@property.match(/^[45]/))].content['application/json'].schema
+    then:
+      field: $ref
+      function: truthy
+
+  neomundi-error-codes-are-enumerated:
+    description: >-
+      The Error schema must enumerate its codes. A stable code set that is not written
+      down is not stable, it is merely unchanged so far.
+    severity: error
+    given: $.components.schemas.Error.properties.error
+    then:
+      field: enum
+      function: truthy
+
+  neomundi-rate-limited-response-carries-retry-after:
+    description: A 429 must tell the caller how long to wait.
+    message: '{{path}} — 429 without Retry-After'
+    severity: warn
+    given: $.components.responses[?(@property.match(/RateLimited/))]
+    then:
+      field: headers.Retry-After
+      function: truthy
+
+  # --- Boundary statements -----------------------------------------------
+  neomundi-contract-states-its-boundary:
+    description: >-
+      The contract description must state what a measurement is not. Every published
+      NeoMundi surface carries its boundary; the machine-readable one is not exempt.
+    severity: error
+    given: $.info.description
+    then:
+      function: pattern
+      functionOptions:
+        match: '(certifies|authorise|authorize|advisory)'
+
+  neomundi-contract-declares-provenance:
+    description: >-
+      The contract must declare when it was last checked against the running service,
+      and against what. A specification nobody re-reads against reality becomes
+      fiction quietly.
+    severity: error
+    given: $.info
+    then:
+      field: x-provenance
+      function: truthy
+
+  neomundi-provenance-is-dated:
+    description: x-provenance must carry the date it was verified.
+    severity: error
+    given: $.info.x-provenance
+    then:
+      field: verified_on
+      function: truthy
+
+  # --- Operation hygiene -------------------------------------------------
+  neomundi-operation-has-summary:
+    description: Every operation needs a one-line summary a human can scan.
+    message: '{{path}} — no summary'
+    severity: error
+    given: $.paths[*][get,put,post,delete,patch]
+    then:
+      field: summary
+      function: truthy
+
+  neomundi-operation-declares-security:
+    description: >-
+      Every operation must declare its security explicitly, including the public ones
+      with an empty array. Inheriting the global default leaves a reader unable to
+      tell "public" from "nobody wrote it down".
+    message: '{{path}} — security not declared on the operation'
+    severity: error
+    given: $.paths[*][get,put,post,delete,patch]
+    then:
+      field: security
+      function: defined
+
+  neomundi-operation-documents-success:
+    description: Every operation must document at least one success response.
+    message: '{{path}} — no 2xx response'
+    severity: warn
+    given: $.paths[*][get,put,post,delete,patch].responses
+    then:
+      function: schema
+      functionOptions:
+        schema:
+          type: object
+          anyOf:
+            - required: ['200']
+            - required: ['201']
+            - required: ['202']
+            - required: ['204']
+
+  neomundi-no-credentials-in-query:
+    description: >-
+      An API key in the query string lands in access logs, proxy logs, browser history
+      and referrer headers. It is never accepted here.
+    severity: error
+    given: $.components.securitySchemes[?(@.type == 'apiKey')]
+    then:
+      field: in
+      function: enumeration
+      functionOptions:
+        values: [header, cookie]
+
+  neomundi-no-deprecated-oauth-grant:
+    description: >-
+      The implicit and resource-owner-password grants must not be declared. Neither
+      is appropriate for a new integration.
+    severity: error
+    given: $.components.securitySchemes[?(@.type == 'oauth2')].flows
+    then:
+      function: schema
+      functionOptions:
+        schema:
+          type: object
+          not:
+            anyOf:
+              - required: [implicit]
+              - required: [password]
+
+  neomundi-servers-are-absolute-and-real:
+    description: >-
+      A server URL must be an absolute https host, not a template nobody can resolve
+      and not localhost.
+    severity: error
+    given: $.servers[*].url
+    then:
+      function: pattern
+      functionOptions:
+        match: '^https://[a-z0-9.-]+\.[a-z]{2,}(/.*)?$'
+        notMatch: 'localhost|127\.0\.0\.1|example\.(com|org)|\{'
+
+  # --- House conventions -------------------------------------------------
+  neomundi-schema-has-title:
+    description: A component schema should carry a title, so generated clients name it well.
+    message: '{{path}} — component schema without a title'
+    severity: info
+    given: $.components.schemas[*]
+    then:
+      field: title
+      function: truthy
+
+  neomundi-schema-has-description:
+    description: A component schema should say what it is for.
+    message: '{{path}} — component schema without a description'
+    severity: info
+    given: $.components.schemas[*]
+    then:
+      field: description
+      function: truthy
+
+  neomundi-tag-has-description:
+    description: A tag should explain the group it names.
+    severity: info
+    given: $.tags[*]
+    then:
+      field: description
+      function: truthy
+
+  neomundi-external-docs-on-contract:
+    description: The contract should point at the narrative documentation that explains it.
+    severity: info
+    given: $
+    then:
+      field: externalDocs
+      function: truthy

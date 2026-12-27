@@ -1,0 +1,135 @@
+# NeoMundi — OpenAPI Overlay 1.0.0: the agent-facing profile of the public contract.
+#
+# WHY AN OVERLAY RATHER THAN A SECOND CONTRACT. There is one contract, and it
+# is `openapi.yaml`. An unattended agent, though, needs the same contract read
+# with different emphasis: which operations it must never run on its own, which
+# credential it is about to delegate, and which surface it can reach with no
+# key at all. Writing that as a second specification would create two documents
+# that drift. Writing it as an overlay keeps one source of truth and states the
+# difference explicitly, as data.
+#
+# Apply with any OpenAPI Overlay 1.0.0 processor, for example:
+#   npx --yes bump overlay docs/api/openapi.yaml docs/api/overlay.yaml
+#
+# WHAT THIS OVERLAY DOES NOT DO. It removes no operation and changes no schema.
+# An agent profile that hid operations would make the agent's view disagree with
+# the service, which is the failure this house refuses. It only annotates.
+overlay: 1.0.0
+info:
+  title: NeoMundi agent-facing profile
+  version: 1.0.0
+extends: https://dossier.neomundi.io/api/openapi.json
+actions:
+  # -- 1. Say, at the top, what an agent is reading --------------------------
+  - target: $.info
+    update:
+      x-audience: autonomous-agent
+      x-profile: >-
+        The NeoMundi Runtime Measurement API, annotated for an agent that may act without a
+        human watching. Three operations can spend money or move a credential; everything
+        else reads. The advisory decision this API returns authorises nothing: an agent
+        that treats STOP as an instruction is applying its own policy, not this API's.
+      x-agent-entry-points:
+        keyless:
+          - GET /v1/health
+          - GET /v1/rgc/schema
+          - GET /v1/rgc/jwks
+          - GET /v1/rgc/verify/{request_id}
+          - GET /v1/contracts/{name}
+          - GET /v1/audit/verify/{audit_trail_id}
+        requires_key:
+          - POST /v1/govern
+          - POST /v1/govern/stream
+          - POST /v1/rgc/contracts/{request_id}
+      x-agent-must-not-assume:
+        - A null signal is a measurement outcome, not a zero. Never coalesce it.
+        - >-
+          Two observations under different measurement_version values are not comparable.
+          Read it from audit, or from GET /v1/health before a run.
+        - >-
+          The request_id returned by POST /v1/govern/stream is not the identifier the
+          evidence and export operations take. Passing it yields 404 and no explanation.
+        - >-
+          An unknown request field is ignored without error. `prompt` sent in place of
+          `llm_prompt` silently costs the coherence signal and the aggregate.
+
+  # -- 2. Name the one call that delegates somebody else's credential --------
+  - target: $.paths['/v1/govern/stream'].post
+    update:
+      x-agent-guardrail:
+        severity: stop-and-ask
+        reason: >-
+          This operation sends the caller's own model-provider API key to NeoMundi for one
+          generation and causes a billable call at that provider. An agent must hold an
+          explicit grant for that specific purpose before running it.
+        preconditions:
+          - the provider credential was granted for delegated generation, in writing
+          - the caller accepted that NeoMundi performs the provider call on their behalf
+        alternative: >-
+          Call the model yourself, then submit the pair to POST /v1/govern. The measurement
+          is the same; nothing is delegated.
+
+  # -- 3. Name the calls that spend quota ------------------------------------
+  - target: $.paths['/v1/govern'].post
+    update:
+      x-agent-guardrail:
+        severity: budgeted
+        reason: >-
+          Consumes one observation of quota and may transmit the submitted texts to
+          configured evaluation providers.
+        preconditions:
+          - a budget for this run exists and is not exhausted
+          - the submitted texts may lawfully leave the caller's boundary
+
+  # -- 4. Say that retrying evidence emission is safe, and why ---------------
+  - target: $.paths['/v1/rgc/contracts/{request_id}'].post
+    update:
+      x-agent-guardrail:
+        severity: safe-to-retry
+        reason: >-
+          Idempotent on request_id. An identical retry returns the contract already on
+          record; a divergent one is refused with 409 and the recorded contract is
+          preserved untouched. An agent recovering from a timeout should retry rather
+          than assume failure.
+
+  # -- 5. Mark the keyless surface as safe for unattended use ----------------
+  - target: $.paths['/v1/rgc/verify/{request_id}'].get
+    update:
+      x-agent-guardrail:
+        severity: safe
+        reason: Public, unauthenticated, read-only. No quota, no side effect.
+  - target: $.paths['/v1/health'].get
+    update:
+      x-agent-guardrail:
+        severity: safe
+        reason: >-
+          Public, unauthenticated, read-only. Poll this before a run to read the
+          measurement_version a new observation will carry and to see whether any
+          measurement dependency is degraded.
+  - target: $.paths['/v1/rgc/jwks'].get
+    update:
+      x-agent-guardrail:
+        severity: safe
+        reason: Public, unauthenticated, read-only. Cache the keys by kid.
+  - target: $.paths['/v1/rgc/schema'].get
+    update:
+      x-agent-guardrail:
+        severity: safe
+        reason: Public, unauthenticated, read-only.
+  - target: $.paths['/v1/contracts/{name}'].get
+    update:
+      x-agent-guardrail:
+        severity: safe
+        reason: >-
+          Public, unauthenticated, read-only, and immutable — served with a strong ETag
+          and a one-hour immutable cache directive.
+
+  # -- 6. Tell an agent what a 429 on the public surface actually means -------
+  - target: $.paths['/v1/audit/verify/{audit_trail_id}'].get
+    update:
+      x-agent-guardrail:
+        severity: safe
+        reason: Public, unauthenticated, read-only.
+        shared_budget: >-
+          Shares one admission budget with the HTML route at the same path. Thirty calls
+          per source per minute; a 429 here means the HTML route is affected too.

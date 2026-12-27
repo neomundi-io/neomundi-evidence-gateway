@@ -1,0 +1,71 @@
+# NeoMundi
+
+> NeoMundi measures AI executions at runtime. You submit a prompt/response pair your
+> application already produced; the Runtime Measurement API returns a versioned,
+> structured JSON observation - measured quality signals, an explicit measurement
+> status with its coverage and provenance, and an advisory governance decision. Any
+> measurement can be turned into a signed, portable evidence contract that a third
+> party verifies without a key.
+
+Three things to know before you read anything else:
+
+- **The decision is a signal, not an action.** `governance.decision` is advisory. The
+  API never blocks, reroutes or modifies a caller's flow, and a measurement neither
+  certifies an answer nor authorises an action.
+- **Unmeasured is never silently replaced.** A signal that could not be measured comes
+  back as `null`, with its cause. The measurement block states its status, its coverage
+  and how many checks were attempted and succeeded.
+- **`measurement_version` decides comparability.** Two observations produced under
+  different measurement versions are not comparable. It is returned on every
+  measurement and by `/v1/health`.
+
+## API contract
+
+- [OpenAPI 3.1 (JSON)](https://dossier.neomundi.io/api/openapi.json): the complete public contract, 15 operations.
+- [OpenAPI 3.1 (YAML)](https://dossier.neomundi.io/api/openapi.yaml): the same contract, with its provenance notes.
+- [Error catalogue](https://dossier.neomundi.io/api/errors.json): the closed set of nine stable error codes and the single error envelope.
+- [Rate limits and quotas](https://dossier.neomundi.io/api/rate-limits.json): the admission budgets actually in force, and the headers actually emitted.
+- [Access plans and pricing](https://dossier.neomundi.io/api/plans.json): per-observation prices, the 500-observation trial, and what each plan includes.
+- [Measurement vocabulary](https://dossier.neomundi.io/api/vocabulary.json): every signal and status value, with what it measures and what it does not.
+- [Declared conformance](https://dossier.neomundi.io/api/conformance.json): which standards are met, and which are explicitly not.
+- [Spectral ruleset](https://dossier.neomundi.io/api/spectral.yaml): the governance rules this contract is linted against.
+
+## Getting started
+
+- [Quickstart](https://dossier.neomundi.io/quickstart/): the first measurement.
+- [Integration guide](https://github.com/neomundi-io/neomundi-runtime-measurement/blob/main/API_INTEGRATION_GUIDE.md): step by step, with a real signed contract.
+- [Sign up](https://controltower.neomundi.io/welcome): self-service, e-mail and password; the trial includes 500 observations.
+- [Python SDK](https://github.com/neomundi-io/neomundi-python-sdk): `pip install neomundi`.
+- [MCP connector](https://github.com/neomundi-io/neomundi-measurement-mcp): the `measure_execution` tool, listed in the official MCP registry as `io.github.neomundi-io/measurement`.
+
+## Verify evidence without an account
+
+- `GET https://api.neomundi.io/v1/rgc/verify/c735fe2c-b88f-488a-ab27-aa456e43a556` - a real signed contract, verifiable by anyone, no key.
+- `GET https://api.neomundi.io/v1/rgc/schema` - the contract schema.
+- `GET https://api.neomundi.io/v1/rgc/jwks` - the Ed25519 public signing keys.
+- [Reference verifier and real signed examples](https://github.com/neomundi-io/neomundi-runtime-measurement/tree/main/schema/examples).
+
+## Agents
+
+- [A2A agent card](https://dossier.neomundi.io/.well-known/agent-card.json): identity, skills, endpoint and auth.
+- [AGENTS.md](https://dossier.neomundi.io/AGENTS.md): how an agent should use this API, and what it must not assume.
+- [api-catalog](https://dossier.neomundi.io/.well-known/api-catalog): RFC 9727 linkset of every machine-readable artifact.
+- [apis.json](https://dossier.neomundi.io/apis.json): the provider index.
+
+## Boundaries and limits
+
+- [What a consumer may and may not conclude](https://github.com/neomundi-io/neomundi-runtime-measurement/blob/main/docs/CONSUMER_BOUNDARIES.md)
+- [Measurement contract](https://github.com/neomundi-io/neomundi-runtime-measurement/blob/main/docs/MEASUREMENT_CONTRACT.md)
+- [Versioning and deprecation](https://github.com/neomundi-io/neomundi-runtime-measurement/blob/main/VERSIONING.md)
+- [Data processing](https://github.com/neomundi-io/neomundi-io-data-protection)
+- [Security posture](https://dossier.neomundi.io/security/)
+
+## Optional
+
+- [Developer dossier](https://dossier.neomundi.io/): architecture, topologies, capability matrix, evidence coverage.
+- [Integration registry](https://github.com/neomundi-io/neomundi-integrations): LangChain, LlamaIndex, Dify, LiteLLM, MLflow, OpenTelemetry and others, each with a computed evidence level.
+- [Metric contract](https://github.com/neomundi-io/neomundi-metric-contract): the canonical definitions behind the vocabulary.
+- [Capability registry](https://github.com/neomundi-io/neomundi-capability-registry): no capability counted without a resolvable witness.
+- [Terms of service](https://neomundi.io/legal/) - [Privacy policy](https://neomundi.io/privacy-policy/)
+
+Published by NeoMundi. Verified 2026-12-27.
