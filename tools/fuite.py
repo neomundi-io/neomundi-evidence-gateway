@@ -64,7 +64,12 @@ if hasattr(sys.stdout, "reconfigure"):
 ALWAYS_PATTERNS: dict[str, str] = {
     "e-mail": r"[\w.%+-]+@[\w.-]+\.\w{2,}",
     "api key": r"\bct_(live|test|trial)_\w{6,}",
-    "prompt or response payload": r'"(llm_prompt|llm_response|input_text|output_text|prompt|response)"\s*:\s*"[^"]',
+    # ⚠ La valeur est capturee EN ENTIER depuis le 2026-12-27 (`"[^"]*"` au lieu
+    # de `"[^"]`). Rien de ce qui declenchait ne cesse de declencher : seul le
+    # texte rapporte change. C'est ce qui permet a `_est_paire_publique`
+    # ci-dessous de juger la VALEUR et non le seul nom de champ -- un rapport
+    # tronque a un caractere ne permettait de juger ni l'un ni l'autre.
+    "prompt or response payload": r'"(llm_prompt|llm_response|input_text|output_text|prompt|response)"\s*:\s*"[^"]*"',
     "machine path": r"[A-Z]:\\Users\\|/home/[a-z]+/|/mnt/[a-z]/",
     "private IPv4 or localhost": r"\b(127\.0\.0\.1|0\.0\.0\.0|10\.\d{1,3}\.\d{1,3}\.\d{1,3}|192\.168\.\d{1,3}\.\d{1,3})\b",
     "retention pointer into internal tables": r"\bgovernance_logs:[0-9a-fA-F-]{8,}",
@@ -92,9 +97,19 @@ AUDIENCE_PATTERNS: dict[str, str] = {
         r"\b(EVPACK|APIREM|SEC-API|DEVREL|TEAM|ARCH-MAITRE|KASRE|D-PUB|GITHUB-I18N)"
         r"-[A-Z0-9-]*\d"
     ),
+    # 🔴 `capability-registry` EST SORTI DE CETTE LISTE le 2026-12-27, et la
+    # raison compte : le depot a ete OUVERT depuis que la liste a ete ecrite.
+    # Verifie a la source, anonymement, pour les onze noms a la fois --
+    # `https://github.com/neomundi-io/neomundi-capability-registry` rend 200
+    # sans aucune authentification, les dix autres rendent 404. Un motif qui
+    # signale un depot public comme ferme n'est pas prudent : il apprend a
+    # passer outre les resultats de cette porte, ce qui finit par laisser
+    # passer le vrai.
+    # ⚠ A revalider quand un depot change de visibilite. Le controle tient en
+    # une ligne : `curl -sLo /dev/null -w '%{http_code}' <url>` sans jeton.
     "closed repository named": (
         r"\bneomundi-(technical-architecture|evidence-dossiers|evidence-coverage|"
-        r"enterprise-readiness|evidence-public|capability-registry|station|library|"
+        r"enterprise-readiness|evidence-public|station|library|"
         r"autonomous-engine|devrel|team)\b"
     ),
     "pull request of a closed repository": r"\b(Dossiers|Coverage|Architecture|Registry)\s+#\d+",
@@ -126,6 +141,45 @@ def _is_known_jws(candidate: str) -> bool:
     return bool(_JWS_COMPACT.match(candidate.strip()))
 
 
+# --------------------------------------------------------------------------
+# La paire publique du contrat d'API -- meme principe que le JWS ci-dessus, et
+# une portee STRICTEMENT plus etroite.
+#
+# 🔴 LE PROBLEME. `docs/api/openapi.yaml` documente l'API, et les noms de champ
+# `llm_prompt` / `llm_response` SONT le contrat : on ne peut ni les renommer ni
+# les retirer sans cesser de documenter l'API. Un contrat sans exemple de
+# requete n'est pas un contrat qu'on peut appeler.
+#
+# 🔴 CE QUI A ETE REFUSE, ET POURQUOI. Trois autres sorties existaient, toutes
+# pires :
+#   · exclure `docs/api/` du balayage -- une vraie phrase de pilote posee a cote
+#     de l'exemple passerait alors sans bruit ;
+#   · retirer le motif -- il protege toutes les projections d'observations ;
+#   · retirer les exemples -- le contrat cesse d'etre utilisable.
+#
+# 🟢 CE QUI EST FAIT. On ne reconnait pas un fichier, ni une forme, ni un
+# dossier : on reconnait DEUX CHAINES EXACTES, et seulement elles. Elles sont
+# deja publiees par NeoMundi dans le README du connecteur MCP
+# (https://github.com/neomundi-io/neomundi-measurement-mcp), comme invite de
+# demonstration. Ce ne sont ni des donnees de pilote ni un contenu client : la
+# capitale federale de la Suisse est un fait public.
+#
+# ⚠ Toute autre valeur declenche, dans le meme fichier, a la ligne suivante.
+# `tests/test_api_artifacts.py` relit en plus les valeurs cote YAML, que ce
+# motif-ci ne voit pas.
+_PAIRE_PUBLIQUE_CONTRAT = frozenset({
+    "What is the federal city of Switzerland?",
+    "Bern is the federal city of Switzerland.",
+})
+_VALEUR_CHARGE = re.compile(r'"\s*:\s*"([^"]*)"\s*$')
+
+
+def _est_paire_publique(candidate: str) -> bool:
+    """Vrai seulement si la valeur est MOT POUR MOT l'une des deux publiees."""
+    m = _VALEUR_CHARGE.search(candidate)
+    return bool(m) and m.group(1) in _PAIRE_PUBLIQUE_CONTRAT
+
+
 def scan_text(text: str, *, check_external_urls: bool = False, audience: bool = False) -> list[tuple[str, str]]:
     """Return (pattern_name, matched_text) for every real hit.
 
@@ -142,6 +196,8 @@ def scan_text(text: str, *, check_external_urls: bool = False, audience: bool = 
         for m in re.finditer(pattern, text):
             matched = m.group(0)
             if _is_known_jws(matched):
+                continue
+            if name == "prompt or response payload" and _est_paire_publique(matched):
                 continue
             # neomundi.io itself and RFC-2606 example domains are not leaks.
             if "neomundi.io" in matched or "@example" in matched:

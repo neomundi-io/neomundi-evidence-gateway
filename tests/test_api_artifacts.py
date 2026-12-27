@@ -138,6 +138,50 @@ def controle_la_paire_publique_est_la_seule() -> None:
           f"{intrus}" if intrus else "0 intrus")
 
 
+def controle_temoin_negatif_de_l_exemption() -> None:
+    """🔴 Le controle le plus important de ce fichier : prouver que l'exemption N'EST PAS un trou.
+
+    `tools/fuite.py` laisse passer deux chaines exactes, deja publiees. Si
+    l'exemption etait trop large -- un fichier, un dossier, une forme -- une
+    phrase de pilote glissee a cote passerait aussi. Ce temoin le verifie dans
+    les deux sens, a chaque execution, plutot que de s'en remettre a la lecture
+    du motif.
+
+    ⚠ Sans ce controle, l'exemption serait une affirmation. Avec lui, c'est un
+    constat.
+    """
+    autorise = '{"llm_prompt": "What is the federal city of Switzerland?"}'
+    refuse = '{"llm_prompt": "Quelle est la situation du dossier de Monsieur Dupont ?"}'
+    refuse_proche = '{"llm_response": "Bern is the federal city of Switzerland. And also..."}'
+
+    passe = [n for n, _ in fuite.scan_text(autorise)]
+    bloque = [n for n, _ in fuite.scan_text(refuse)]
+    bloque_proche = [n for n, _ in fuite.scan_text(refuse_proche)]
+
+    ennuis = []
+    if "prompt or response payload" in passe:
+        ennuis.append("la paire publique devrait passer et ne passe pas")
+    if "prompt or response payload" not in bloque:
+        ennuis.append("UNE AUTRE VALEUR PASSE -- l'exemption est trop large")
+    if "prompt or response payload" not in bloque_proche:
+        ennuis.append("une valeur QUI COMMENCE comme la paire passe -- comparaison non exacte")
+
+    _dire("FAIL" if ennuis else "PASS",
+          "l'exemption de fuite est exacte : la paire publique passe, toute autre valeur bloque",
+          f"{ennuis}" if ennuis else "3 temoins concordants (autorise, refuse, refuse-proche)")
+
+
+def controle_aucun_depot_prive_nomme() -> None:
+    """Le balayage d'audience de la CI, reproduit ici sur les nouvelles surfaces."""
+    cibles = [API, WK, DOCS / "apis.json", DOCS / "llms.txt", DOCS / "AGENTS.md"]
+    hits = [f"{c.name} :: {m} :: {e}"
+            for cible in cibles for c, m, e in fuite.scan_path(cible, audience=True)
+            if m != "prompt or response payload"]
+    _dire("FAIL" if hits else "PASS",
+          "aucun depot prive, identifiant de defaut interne ou table de production nomme",
+          f"{hits}" if hits else "0 hit en balayage d'audience")
+
+
 def controle_le_contrat_est_valide() -> None:
     try:
         import yaml
@@ -240,6 +284,8 @@ def main() -> int:
         controle_tout_json_se_lit,
         controle_fuite_bornee,
         controle_la_paire_publique_est_la_seule,
+        controle_temoin_negatif_de_l_exemption,
+        controle_aucun_depot_prive_nomme,
         controle_le_contrat_est_valide,
         controle_yaml_et_json_concordent,
         controle_chaque_operation_est_lisible_par_un_agent,
