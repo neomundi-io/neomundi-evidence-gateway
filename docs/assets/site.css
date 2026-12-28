@@ -209,3 +209,7 @@ footer .small { font-size:.85rem; margin-top:10px }
   .tw,pre { overflow:visible }
   table { min-width:0; font-size:9pt; overflow-wrap:anywhere }
 }
+
+.presentation-film a { display: inline-flex; align-items: center; gap: 1rem; }
+.presentation-film img { flex: none; }
+@media print { .presentation-film { break-inside: avoid; } }
