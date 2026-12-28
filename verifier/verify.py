@@ -912,7 +912,7 @@ def controle_completude(
 
     C est la question que l integrite ne pose pas. Une archive peut etre
     parfaitement coherente avec elle-meme et ne livrer qu une PARTIE de son
-    registre -- l evaluation ODA3 du 6 novembre a mesure 151 enregistrements
+    registre -- l evaluation a mesure 151 enregistrements
     de 6 types au registre pour 120 de 4 types a l export, et un manifeste
     annoncant 151. Les 31 retenus n etaient nommes nulle part.
 
