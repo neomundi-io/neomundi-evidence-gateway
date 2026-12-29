@@ -54,6 +54,12 @@ Le 30 novembre 2026, Farzad Abbasi (AEGIS) a reproduit les huit contrôles du pr
 
 [![Reproduit en externe](https://img.shields.io/badge/Reproduit_en_externe-8%2F8_contr%C3%B4les-0f766e?style=flat-square)](references/REVIEWS.fr.md#farzad-abbasi--aegis--réplication-externe-du-protocole-de-qualification) [![Rapport](https://img.shields.io/badge/Rapport-publi%C3%A9_sans_modification-475569?style=flat-square)](references/AEGIS_Independent_Qualification_Replay_0.4.2.md) [![Rejouer](https://img.shields.io/badge/Rejouer-20_minutes%2C_sans_compte-2563eb?style=flat-square)](references/INDEPENDENT_QUALIFICATION_PROTOCOL.md)
 
+## Autre vérification externe
+
+[Test externe du vérificateur — AI Assurance Directory](references/AI_ASSURANCE_DIRECTORY_2026-12-24.md#français) · [AI Assurance Directory](https://aiassurancedirectory.com)
+
+Le périmètre et les limites figurent dans la fiche dédiée.
+
 <a id="trois-composants"></a>
 <a id="employer-le-gateway"></a>
 <a id="contrats"></a>
