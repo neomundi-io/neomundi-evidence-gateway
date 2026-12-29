@@ -14,9 +14,9 @@ FILES = {"fr": "index.fr.html", "en": "index.html", "es": "index.es.html"}
 HOME = {"fr": "https://neomundi.io/fr/", "en": "https://neomundi.io/", "es": "https://neomundi.io/es/"}
 CONTACT = {"fr": "contact/", "en": "contact-us/", "es": "contacto/"}
 SECTIONS = (
-    ("evaluate", "overview", "capability-matrix", "topologies"),
+    ("evaluate", "overview", "metrology", "capability-matrix", "topologies"),
     ("architecture-functional", "architecture-technical", "architecture-solution"),
-    ("integrate", "quickstart", "connectors", "measure-runtime"),
+    ("integrate", "quickstart", "connectors", "measure-runtime", "guarantees"),
     ("security", "evidence-coverage"),
 )
 EVIDENCE = ("evidence-packs", "verify")
@@ -33,6 +33,7 @@ LABELS = {
     "group-evaluate": ("Évaluer NeoMundi", "Evaluate NeoMundi", "Evaluar NeoMundi"),
     "evaluate": ("Critères d’évaluation", "Evaluation criteria", "Criterios de evaluación"),
     "overview": ("Fonctionnement", "How it works", "Cómo funciona"),
+    "metrology": ("Qualités métrologiques", "Metrological qualities", "Cualidades metrológicas"),
     "capability-matrix": ("Capacités et limites", "Capabilities and limits", "Capacidades y límites"),
     "topologies": ("Architectures testées", "Tested architectures", "Arquitecturas probadas"),
     "group-architecture-functional": ("Architecture", "Architecture", "Arquitectura"),
@@ -44,6 +45,7 @@ LABELS = {
     "quickstart": ("Première mesure", "First measurement", "Primera medición"),
     "connectors": ("Connecteurs", "Connectors", "Conectores"),
     "measure-runtime": ("Mesure en production", "Production measurement", "Medición en producción"),
+    "guarantees": ("Garanties et limites métrologiques", "Guarantees and metrological limits", "Garantías y límites metrológicos"),
     "group-security": ("Sécurité et données", "Security and data", "Seguridad y datos"),
     "security": ("Données et cadre juridique", "Data and legal matters", "Datos y aspectos legales"),
     "evidence-coverage": ("Couverture réglementaire", "Regulatory coverage", "Cobertura normativa"),
