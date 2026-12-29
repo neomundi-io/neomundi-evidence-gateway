@@ -52,6 +52,12 @@ Farzad Abbasi (AEGIS) reproduced the eight controls of the public verification p
 
 [![Externally reproduced](https://img.shields.io/badge/Externally_reproduced-8%2F8_controls-0f766e?style=flat-square)](references/REVIEWS.md#farzad-abbasi--aegis--external-replay-of-the-qualification-protocol) [![Report](https://img.shields.io/badge/Report-published_unmodified-475569?style=flat-square)](references/AEGIS_Independent_Qualification_Replay_0.4.2.md) [![Reproduce](https://img.shields.io/badge/Reproduce-20_minutes%2C_no_account-2563eb?style=flat-square)](references/INDEPENDENT_QUALIFICATION_PROTOCOL.md)
 
+## Other external verification
+
+[External verifier test — AI Assurance Directory](references/AI_ASSURANCE_DIRECTORY_2026-12-24.md) · [AI Assurance Directory](https://aiassurancedirectory.com)
+
+Read the scope and limitations in the dedicated note.
+
 <a id="three-components"></a>
 <a id="use-the-gateway"></a>
 <a id="contracts"></a>
