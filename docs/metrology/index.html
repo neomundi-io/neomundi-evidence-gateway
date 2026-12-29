@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metrological qualities of the NeoMundi instrument · Enterprise dossier — NeoMundi</title>
+<meta name="description" content="What the NeoMundi measurement chain guarantees, on what scope it is demonstrated, and what is not.">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32.png">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+
+<!-- dossier-nav -->
+<a class="skip" href="#content">Skip to content</a>
+<header>
+  <div class="frame bar">
+    <a class="brand" href="https://neomundi.io/"><img src="../assets/favicon.svg" width="40" height="40" alt="">NeoMundi</a>
+    <a class="dossier-title" href="../index.html">Enterprise dossier</a>
+    <a class="contact" href="https://neomundi.io/contact-us/?demande=preuve-audit">Discuss a pilot ↗</a>
+    <nav class="bar-lang" aria-label="Language"><a id="lang-fr-link" href="index.fr.html" lang="fr" hreflang="fr">FR</a> <a id="lang-en-link" href="index.html" lang="en" hreflang="en" aria-current="true">EN</a> <a id="lang-es-link" href="index.es.html" lang="es" hreflang="es">ES</a></nav>
+  </div>
+</header>
+<nav class="frame crumb" aria-label="Breadcrumb"><a href="https://neomundi.io/">NeoMundi</a> <span aria-hidden="true">›</span> <a href="../index.html">Enterprise dossier</a> <span aria-hidden="true">›</span> <span aria-current="page">Metrological qualities</span></nav>
+<div class="frame layout">
+  <aside>
+    <button type="button" class="menu-toggle" hidden aria-controls="contents" aria-expanded="false">Contents</button>
+    <nav id="contents" aria-label="Contents">
+      <p class="nav-label">Contents</p>
+      <a href="../index.html">Introduction</a>
+      <details open><summary>Evaluate NeoMundi</summary>
+        <a href="../evaluate/index.html">Evaluation criteria</a>
+        <a href="../overview/index.html">How it works</a>
+        <a href="../metrology/index.html" aria-current="page">Metrological qualities</a>
+        <a href="../capability-matrix/index.html">Capabilities and limits</a>
+        <a href="../topologies/index.html">Tested architectures</a>
+      </details>
+      <details><summary>Architecture</summary>
+        <a href="../architecture-functional/index.html">Functional architecture</a>
+        <a href="../architecture-technical/index.html">Technical architecture</a>
+        <a href="../architecture-solution/index.html">Solution architecture</a>
+      </details>
+      <details><summary>Integrate NeoMundi</summary>
+        <a href="../integrate/index.html">Integration steps</a>
+        <a href="../quickstart/index.html">First measurement</a>
+        <a href="../connectors/index.html">Connectors</a>
+        <a href="../measure-runtime/index.html">Production measurement</a>
+        <a href="../guarantees/index.html">Guarantees and metrological limits</a>
+      </details>
+      <details><summary>Security and data</summary>
+        <a href="../security/index.html">Data and legal matters</a>
+        <a href="../evidence-coverage/index.html">Regulatory coverage</a>
+      </details>
+      <p class="nav-label">Evidence and verification</p>
+      <a href="../evidence-packs/index.html">EU AI Act example</a>
+      <a href="../verify/index.html">Verify evidence</a>
+    </nav>
+  </aside>
+<!-- /dossier-nav -->
+<main id="content" tabindex="-1">
+<div class="wrap">
+
+  <div class="hero">
+    <h1>Metrological qualities of the NeoMundi instrument</h1>
+    <p class="lede">Six qualities, each with its real status and demonstrated scope. None is presented as universal, and the reservations are written in the same place as the gains.</p>
+    <details class="reader"><summary>Reading guide</summary>
+      <!-- READER_GUIDE_START --><div class="reader-guide" aria-label="Reading guide"><div><span>Why it matters</span><p>A quality announced without its scope is not a quality.</p></div><div><span>Who for</span><p>Executives, institutional partners, audit teams.</p></div><div><span>Time</span><p>10 minutes.</p></div></div><!-- READER_GUIDE_END -->
+    </details>
+  </div>
+  <section class="tight">
+    <div class="sec-head"><div class="kicker">What this document is</div></div>
+    <p>A self-contained reading sheet, for a partner, a prospect or an auditor. It summarises; it is not the authority. The norm lives in the technical reference, and its integrator-facing expression in the “Guarantees and metrological limits” section.</p>
+  </section>
+<section class="tight"><div class="sec-head"><div class="kicker">Four statuses, never conflated</div></div><div class="grid g2"><div class="card"><div class="kicker">Formalised requirement</div><p>A rule the code must hold. It asserts nothing about reality.</p></div><div class="card"><div class="kicker">Experimental proof</div><p>A dated measurement, under named conditions. It asserts nothing beyond them.</p></div><div class="card"><div class="kicker">Production validation</div><p>The property was observed on the service actually served.</p></div><div class="card"><div class="kicker">Generalisation not demonstrated</div><p>What one might believe is settled, and is not.</p></div></div></section>
+  <section class="tight">
+    <div class="tw"><table>
+      <thead><tr><th>Quality</th><th>What it guarantees</th><th>Status</th><th>Demonstrated scope</th></tr></thead>
+      <tbody><tr><td><strong>Measurement context isolation</strong></td><td>The temporal indicators of one campaign are not compared with another’s. Isolation is requested, never inferred: two campaigns that both omit the field share one history.</td><td><span class="pill p-ok">Production validation</span></td><td>One measurement account, 29 December 2026, through an interleaved two-conversation trial.</td></tr><tr><td><strong>Code provenance by digests</strong></td><td>The revision serving a NeoMundi surface is read from the bytes, never from a document that announces it. A modified tree is declared as such rather than presented under a version number.</td><td><span class="pill p-ok">Production validation</span></td><td>Two components, one of them an install with no code repository, 29 December 2026.</td></tr><tr><td><strong>Agreement between recorded and displayed measurement</strong></td><td>What an interface shows and what the ledger keeps carry the same values, joined by a turn identifier.</td><td><span class="pill p-ok">Production validation</span></td><td>Twenty reconciled readouts, six fields confronted, no discrepancy.</td></tr><tr><td><strong>Verifiability of results</strong></td><td>Evidence can be checked without us: open verifiers, a frozen public corpus, and a served revision readable from outside.</td><td><span class="pill p-ok">Experimental proof</span></td><td>Public verification surfaces, no account and no key.</td></tr><tr><td><strong>Reproducibility of the validation protocols</strong></td><td>Each quality above carries a replayable protocol whose acceptance criteria are written before the measurement.</td><td><span class="pill p-warn">Formalised requirement</span></td><td>Protocols written and replayed internally; the detail is handed over during a pilot.</td></tr><tr><td><strong>Identified scientific limits</strong></td><td>Three reservations are maintained, and they are not details: cross-account isolation not demonstrated, reference lifetime bounded but not established, and a gap between two contract documents.</td><td><span class="pill p-off">Generalisation not demonstrated</span></td><td>See the “Guarantees and metrological limits” section.</td></tr></tbody>
+    </table></div>
+  </section>
+  <section class="tight">
+    <div class="sec-head"><div class="kicker">What none of these qualities establishes</div></div>
+    <p>The integrity of the measurement chain is not the correctness of the answers an AI produces. A faithful instrument can faithfully measure a wrong answer — and that is exactly what it must do. Nothing here is a certification, a declaration of conformity, or legal advice.</p>
+    <div class="cta-row"><a class="btn primary" href="../guarantees/index.html">The detail, invariant by invariant →</a><a class="btn ghost" href="https://neomundi.io/contact-us/?request=audit-evidence">Discuss a pilot →</a></div>
+  </section>
+
+</div>
+</main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="hr"></div>
+    <p><a href="https://neomundi.io/">neomundi.io</a> · <a href="https://controltower.neomundi.io/welcome">Create an account</a></p>
+    <p class="small">NeoMundi Evidence Gateway. An Evidence Pack is neither a certification, nor a declaration of conformity, nor legal advice.</p>
+  </div>
+</footer>
+
+<script src="../assets/site.js"></script>
+<script src="../assets/i18n.js"></script>
+<script>
+initLanguageBanner({en: "index.html", fr: "index.fr.html", es: "index.es.html"});
+document.getElementById("lang-fr-link").onclick=function(){try{localStorage.setItem("neomundi-lang","fr");}catch(e){}};
+document.getElementById("lang-es-link").onclick=function(){try{localStorage.setItem("neomundi-lang","es");}catch(e){}};
+</script>
+</body>
+</html>

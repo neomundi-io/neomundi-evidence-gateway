@@ -27,6 +27,10 @@ RUBRIQUES = (
     "evidence-packs", "verify", "measure-runtime", "connectors", "quickstart",
     # Rubrique Architecture, ajoutee le 2026-12-26.
     "architecture-functional", "architecture-technical", "architecture-solution",
+    # Rubriques metrologiques, ajoutees le 2026-12-29. Les inscrire ICI n'est pas
+    # une formalite : sans cette ligne le scan de fuite dedie IGNORE ces dossiers,
+    # et rien ne le signale.
+    "metrology", "guarantees",
 )
 
 BILAN: list[tuple[str, str, str]] = []
@@ -72,7 +76,18 @@ def controle_aucun_lien_interne_mort() -> None:
             url = m.group(1)
             if url.startswith(("http://", "https://", "#", "mailto:")):
                 continue
-            cible = (page.parent / url).resolve()
+            # 🔴 Retirer la chaine de requete et le fragment AVANT de resoudre.
+            # Sans cela, un parametre anti-cache legitime — `?v=organisation`,
+            # ajoute aux trois visites guidees le 2026-12-29 — faisait declarer
+            # ABSENT un fichier bien present : le chemin resolu portait le `?`.
+            # Le controle devenait rouge sur `main` sans qu'aucun lien ne soit
+            # casse, et un controle qui crie a tort finit par ne plus etre lu.
+            # Ce n'est pas un assouplissement : le CHEMIN est toujours resolu,
+            # et un chemin faux reste refuse.
+            chemin_seul = url.split("?", 1)[0].split("#", 1)[0]
+            if not chemin_seul:
+                continue
+            cible = (page.parent / chemin_seul).resolve()
             if not cible.exists():
                 casses.append(f"{page.relative_to(RACINE)} -> {url} (absent)")
             elif docs_resolu not in (cible, *cible.parents):

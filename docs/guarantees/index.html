@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guarantees and metrological limits · Enterprise dossier — NeoMundi</title>
+<meta name="description" content="Three invariants of the NeoMundi measurement chain: what they require, what they bring, on what scope they are demonstrated, and what they do not establish.">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32.png">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+
+<!-- dossier-nav -->
+<a class="skip" href="#content">Skip to content</a>
+<header>
+  <div class="frame bar">
+    <a class="brand" href="https://neomundi.io/"><img src="../assets/favicon.svg" width="40" height="40" alt="">NeoMundi</a>
+    <a class="dossier-title" href="../index.html">Enterprise dossier</a>
+    <a class="contact" href="https://neomundi.io/contact-us/?demande=preuve-audit">Discuss a pilot ↗</a>
+    <nav class="bar-lang" aria-label="Language"><a id="lang-fr-link" href="index.fr.html" lang="fr" hreflang="fr">FR</a> <a id="lang-en-link" href="index.html" lang="en" hreflang="en" aria-current="true">EN</a> <a id="lang-es-link" href="index.es.html" lang="es" hreflang="es">ES</a></nav>
+  </div>
+</header>
+<nav class="frame crumb" aria-label="Breadcrumb"><a href="https://neomundi.io/">NeoMundi</a> <span aria-hidden="true">›</span> <a href="../index.html">Enterprise dossier</a> <span aria-hidden="true">›</span> <span aria-current="page">Guarantees and metrological limits</span></nav>
+<div class="frame layout">
+  <aside>
+    <button type="button" class="menu-toggle" hidden aria-controls="contents" aria-expanded="false">Contents</button>
+    <nav id="contents" aria-label="Contents">
+      <p class="nav-label">Contents</p>
+      <a href="../index.html">Introduction</a>
+      <details><summary>Evaluate NeoMundi</summary>
+        <a href="../evaluate/index.html">Evaluation criteria</a>
+        <a href="../overview/index.html">How it works</a>
+        <a href="../metrology/index.html">Metrological qualities</a>
+        <a href="../capability-matrix/index.html">Capabilities and limits</a>
+        <a href="../topologies/index.html">Tested architectures</a>
+      </details>
+      <details><summary>Architecture</summary>
+        <a href="../architecture-functional/index.html">Functional architecture</a>
+        <a href="../architecture-technical/index.html">Technical architecture</a>
+        <a href="../architecture-solution/index.html">Solution architecture</a>
+      </details>
+      <details open><summary>Integrate NeoMundi</summary>
+        <a href="../integrate/index.html">Integration steps</a>
+        <a href="../quickstart/index.html">First measurement</a>
+        <a href="../connectors/index.html">Connectors</a>
+        <a href="../measure-runtime/index.html">Production measurement</a>
+        <a href="../guarantees/index.html" aria-current="page">Guarantees and metrological limits</a>
+      </details>
+      <details><summary>Security and data</summary>
+        <a href="../security/index.html">Data and legal matters</a>
+        <a href="../evidence-coverage/index.html">Regulatory coverage</a>
+      </details>
+      <p class="nav-label">Evidence and verification</p>
+      <a href="../evidence-packs/index.html">EU AI Act example</a>
+      <a href="../verify/index.html">Verify evidence</a>
+    </nav>
+  </aside>
+<!-- /dossier-nav -->
+<main id="content" tabindex="-1">
+<div class="wrap">
+
+  <div class="hero">
+    <h1>Guarantees and metrological limits</h1>
+    <p class="lede">Permanent section. Each invariant carries a stable identifier, a protocol you can replay yourself, and its limits — written in the same place as its guarantees.</p>
+    <details class="reader"><summary>Reading guide</summary>
+      <!-- READER_GUIDE_START --><div class="reader-guide" aria-label="Reading guide"><div><span>Why it matters</span><p>Every guarantee carries the protocol that lets you refute it.</p></div><div><span>Who for</span><p>Integrators, architects, compliance teams.</p></div><div><span>Time</span><p>30 minutes, protocols included.</p></div></div><!-- READER_GUIDE_END -->
+    </details>
+  </div>
+  <section class="tight">
+    <div class="sec-head"><div class="kicker">What this section is not</div></div>
+    <p>It is not the authority: the internal technical reference remains the single source of truth, and this page is its integrator-facing expression. It carries no guarantee on the <strong>correctness</strong> of the answers an AI produces — a faithful instrument faithfully measures a wrong answer.</p>
+  </section>
+<section class="tight"><div class="sec-head"><div class="kicker">Four statuses, never conflated</div></div><div class="grid g2"><div class="card"><div class="kicker">Formalised requirement</div><p>A rule the code must hold. It asserts nothing about reality.</p></div><div class="card"><div class="kicker">Experimental proof</div><p>A dated measurement, under named conditions. It asserts nothing beyond them.</p></div><div class="card"><div class="kicker">Production validation</div><p>The property was observed on the service actually served.</p></div><div class="card"><div class="kicker">Generalisation not demonstrated</div><p>What one might believe is settled, and is not.</p></div></div></section>
+<section class="tight" id="INV-MESURE-01"><div class="sec-head"><div class="kicker">INV-MESURE-01</div><h2>A comparison’s reference never crosses a conversation</h2></div><div class="tw"><table><tbody><tr><th scope="row">Metrological requirement</th><td>Every measurement carries a non-empty <code>measurement_context_id</code> naming its unit of comparison. The three ways of not sending one — missing field, empty string, explicit <code>null</code> — are equivalent and share a single history: isolation is requested, never inferred.</td></tr><tr><th scope="row">Concrete benefit</th><td>The temporal difference you read on an answer relates to <em>your</em> campaign, not to a neighbour’s measuring from the same account.</td></tr><tr><th scope="row">Demonstrated scope</th><td>One measurement account. Interleaved trial of two conversations A and B, 29 December 2026.</td></tr><tr><th scope="row">Validation status</th><td><span class="pill p-ok">Production validation</span></td></tr><tr><th scope="row">Verification protocol</th><td>Send two measurements under two distinct <code>measurement_context_id</code> values: the first measurement of each context returns <code>delta_g: null</code>. A second measurement in the same context returns the difference from the first. Interleave A, B, A, B: each difference must relate to the first turn of <em>its own</em> conversation. ⚠ <code>null</code> is not <code>0</code>: check the type, not only the value.</td></tr><tr><th scope="row">Known limits</th><td>Isolation <strong>between two distinct accounts</strong> is not demonstrated: the trials covered one account, and the published contract itself describes the field as isolating “between two campaigns run from one account”. The reference lifetime is a <strong>sliding</strong> window, reset on every measurement, of which only the <strong>bounds</strong> are established: between 15 and 66 minutes. It is neither 60 minutes nor a civil hour.</td></tr><tr><th scope="row">Publishable evidence</th><td><a href="../api/openapi.json">Published OpenAPI contract</a> — <code>MeasurementRequest.measurement_context_id</code>, maximum length 200, and the description stating “isolation is requested, never inferred”.</td></tr></tbody></table></div></section>
+<section class="tight" id="INV-MESURE-02"><div class="sec-head"><div class="kicker">INV-MESURE-02</div><h2>The provenance of served code is read from the bytes</h2></div><div class="tw"><table><tbody><tr><th scope="row">Metrological requirement</th><td>The revision of a component in service is never read from a document, nor from a file that announces it. It is established from the image label, from a health route that publishes it, or — for an install with no code repository — by confronting the SHA-256 digests of the served files with those of the repository.</td></tr><tr><th scope="row">Concrete benefit</th><td>You can establish, from outside and without taking our word for it, which version produced a measurement. A modified tree is declared as such rather than presented under a version number that is not its own.</td></tr><tr><th scope="row">Demonstrated scope</th><td>Two components, one of them an install with no code repository, 29 December 2026.</td></tr><tr><th scope="row">Validation status</th><td><span class="pill p-ok">Production validation</span></td></tr><tr><th scope="row">Verification protocol</th><td>Call <a href="https://api.neomundi.io/v1/health"><code>GET /v1/health</code></a>: the measurement version in service appears there, with no key. Confront it with <code>audit.measurement_version</code> on your own observations — two different versions are not comparable.</td></tr><tr><th scope="row">Known limits</th><td>Digest confrontation covers the <strong>files listed</strong>, not a whole tree: it does not see a file that was added and not listed. It says what is <strong>installed</strong>, not what is <strong>running</strong>: a container started before a copy keeps serving the image of that time.</td></tr><tr><th scope="row">Publishable evidence</th><td><a href="https://api.neomundi.io/v1/health"><code>GET /v1/health</code></a> · <a href="../verify/index.html">Verify evidence</a></td></tr></tbody></table></div></section>
+<section class="tight" id="INV-MESURE-03"><div class="sec-head"><div class="kicker">INV-MESURE-03</div><h2>What is displayed is what is recorded</h2></div><div class="tw"><table><tbody><tr><th scope="row">Metrological requirement</th><td>For every measured turn, the value returned to the interface and the one kept in the ledger are the same, joined by a turn identifier. The reconciliation names the fields it actually confronted.</td></tr><tr><th scope="row">Concrete benefit</th><td>A displayed figure is never an orphan figure: it also exists in a ledger, and the reconciliation proves it field by field.</td></tr><tr><th scope="row">Demonstrated scope</th><td>Twenty reconciled readouts, six fields confronted, no discrepancy, 29 December 2026.</td></tr><tr><th scope="row">Validation status</th><td><span class="pill p-ok">Production validation</span></td></tr><tr><th scope="row">Verification protocol</th><td>Keep the <code>request_id</code> returned by each measurement and confront it with what your interface displays. For a signed piece of evidence, <code>GET /v1/rgc/verify/{request_id}</code> verifies <strong>without a key</strong>.</td></tr><tr><th scope="row">Known limits</th><td>Reconciliation observes a discrepancy; it does not say which side is right. ⚠ Read signals <strong>from the block the contract declares</strong>: the response also carries undeclared fields, among them a homonym of <code>stability_score</code> that is its complement. A field absent on one side is declared non-comparable, never equal to zero.</td></tr><tr><th scope="row">Publishable evidence</th><td><a href="../api/openapi.json">Published OpenAPI contract</a> — <code>MeasurementResponse.quality</code> · <a href="../verify/index.html">Verify evidence</a></td></tr></tbody></table></div></section>
+  <section class="tight">
+    <div class="sec-head"><div class="kicker">The three reservations, gathered</div></div>
+    <ul><li><strong>Cross-account isolation: not demonstrated.</strong> All trials covered a single measurement account.</li><li><strong>Exact reference lifetime: not established.</strong> Sliding window, experimental bounds of 15 to 66 minutes. Any more precise value would be invented.</li><li><strong>A gap between two contract documents.</strong> The <code>measurement_context_id</code> field is declared in the published OpenAPI contract, but absent from the older internal audit export of the request envelope. The gap is in the export, and it is tracked as such.</li></ul>
+    <div class="cta-row"><a class="btn ghost" href="../metrology/index.html">The summary sheet →</a><a class="btn primary" href="https://neomundi.io/contact-us/?request=audit-evidence">Discuss a pilot →</a></div>
+  </section>
+
+</div>
+</main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="hr"></div>
+    <p><a href="https://neomundi.io/">neomundi.io</a> · <a href="https://controltower.neomundi.io/welcome">Create an account</a></p>
+    <p class="small">NeoMundi Evidence Gateway. An Evidence Pack is neither a certification, nor a declaration of conformity, nor legal advice.</p>
+  </div>
+</footer>
+
+<script src="../assets/site.js"></script>
+<script src="../assets/i18n.js"></script>
+<script>
+initLanguageBanner({en: "index.html", fr: "index.fr.html", es: "index.es.html"});
+document.getElementById("lang-fr-link").onclick=function(){try{localStorage.setItem("neomundi-lang","fr");}catch(e){}};
+document.getElementById("lang-es-link").onclick=function(){try{localStorage.setItem("neomundi-lang","es");}catch(e){}};
+</script>
+</body>
+</html>
