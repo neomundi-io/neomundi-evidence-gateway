@@ -1,3 +1,4 @@
+import { controlesMentions } from "./mentions.js";
 const labels = {campagnes:'Campagnes et observations Station',qualites:'Qualités métrologiques',capacites:'Capacités produit',garanties:'Garanties techniques',provenance:'Provenance des preuves',interoperabilite:'Interopérabilité',connecteurs:'Qualifications des connecteurs'};
 const family = document.querySelector('#family');
 const entry = document.querySelector('#entry');
@@ -39,7 +40,7 @@ async function start() {
       if (text) element(article,'p',text);
       if (path) link(article,action,path);
     }
-    section('Données originales',item.originaux?'Question et réponses conservées dans la projection publique.':'Les pièces référencées sont indiquées ci-dessous. La disponibilité des originaux complets reste à établir pour cette entrée.',item.originaux,'Lire les observations');
+    section('Données originales',(item.originaux || item.archive)?'Question et réponses conservées dans la projection publique.':'Les pièces référencées sont indiquées ci-dessous. La disponibilité des originaux complets reste à établir pour cette entrée.',item.originaux || item.archive,'Lire les observations');
     for (const href of item.pieces || []) link(element(article,'p',''),'Consulter la pièce référencée',href);
     section('Empreintes et preuves',item.empreintes?'Comparaison entre les octets publics lus à la date du relevé et les empreintes inscrites dans le bulletin.':item.famille==='provenance'?'Le banc confronte les archives au manifeste versionné.':'Aucun contrôle indépendant d’empreinte rattaché à cette entrée.',item.famille==='provenance'?item.verifier:null,'Ouvrir le vérificateur');
     for (const c of item.empreintes || []) {
@@ -50,8 +51,9 @@ async function start() {
       link(row,'Ouvrir la source contrôlée',c.url);
     }
     if (item.constat) element(article,'p',item.constat.note || '');
-    section('Calcul ou contrôle reproductible',item.verifier?'Exécutable dans le navigateur.':'Aucun calcul exécutable et validé pour ce résultat dans le Lab.',item.verifier,'Exécuter le contrôle');
-    section('Contre-épreuve',item.contre?'Une copie altérée doit être refusée.':'Aucun jeu de contre-épreuve validé et rattaché à cette entrée.',item.contre,'Rejouer la contre-épreuve');
+    section('Calcul ou contrôle reproductible',(item.verifier || item.regle)?'Exécutable dans le navigateur.':'Aucun calcul exécutable et validé pour ce résultat dans le Lab.',item.verifier,'Exécuter le contrôle');
+    section('Contre-épreuve',item.regle?'Changer une mention sur une copie doit déplacer le résultat d’une unité.':item.contre?'Une copie altérée doit être refusée.':'Aucun jeu de contre-épreuve validé et rattaché à cette entrée.',item.contre,'Rejouer la contre-épreuve');
+    if(item.regle) controlesMentions(article,item);
     section('Protocole',item.protocole?'Règle ou versions utilisées pour le rejeu.':'La source versionnée ci-dessus documente le périmètre. Aucun protocole de rejeu autonome qualifié ici.',item.protocole,'Consulter la règle ou les versions');
   }
   function options(id) {

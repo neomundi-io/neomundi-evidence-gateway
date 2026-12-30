@@ -1,9 +1,10 @@
 {
   "schema": 1,
-  "controle": "2026-12-30T21:45:06.160029+00:00",
+  "controle": "2026-12-30T21:46:38.735511+00:00",
   "sources": {
     "dossier": "1a8ee462fa490273949feb52f8e30c4dbe21b17d",
-    "journal": "af29b8032e8cc260aa450ca7208939c9ca2ea0de"
+    "journal": "af29b8032e8cc260aa450ca7208939c9ca2ea0de",
+    "archives": "a1308d869ae5bb0d584313ee60ee75b13fb78897"
   },
   "entrees": [
     {
@@ -1352,7 +1353,15 @@
           "lue": "47e5127076dabfc7f2bc0703966041b96cfa5fcc234661daa1af6c6f195c559c",
           "etat": "concordante"
         }
-      ]
+      ],
+      "archive": "https://raw.githubusercontent.com/neomundi-io/neomundi-station-public/a1308d869ae5bb0d584313ee60ee75b13fb78897/campagnes/france-travail-cumul-v1/2026-12-29/releve.json",
+      "attendu": [
+        7,
+        11
+      ],
+      "jour": "2026-12-29",
+      "regle": "mention-70",
+      "protocole": "mentions.js"
     },
     {
       "famille": "campagnes",
@@ -1382,7 +1391,15 @@
           "lue": "3c6a499309ff3b3c2d4195b5d40fcbf2d2fcd5a9368781f79592397120af75bf",
           "etat": "concordante"
         }
-      ]
+      ],
+      "archive": "https://raw.githubusercontent.com/neomundi-io/neomundi-station-public/a1308d869ae5bb0d584313ee60ee75b13fb78897/campagnes/ia-services-publics-v1/2026-12-29/releve.json",
+      "attendu": [
+        0,
+        24
+      ],
+      "jour": "2026-12-29",
+      "regle": "formulaire-rsa",
+      "protocole": "mentions.js"
     },
     {
       "famille": "campagnes",

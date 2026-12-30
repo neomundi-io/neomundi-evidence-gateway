@@ -109,8 +109,15 @@ def campaigns():
                     actual=None
                     state="inaccessible"
                 checks.append(dict(url=link,attendue=expected,lue=actual,etat=state))
+            extra={}
+            rule=controls().get("campagnes/"+cid+"/"+day,{}).get("regle")
+            if rule:
+                assert rule in ("mention-70","formulaire-rsa") and len(checks)==1
+                archive=checks[0]["url"].replace("/archives-publiques-quotidiennes/","/"+PINS["archives"]+"/")
+                assert PINS["archives"] in archive and hashlib.sha256(read(archive)).hexdigest()==checks[0]["attendue"]
+                extra=dict(archive=archive,attendu=edition["day"]["count"],jour=day)
             record("campagnes",cid+"/"+day,edition["day"]["fr"]["caption"],url,
-                   cid+" · "+day,empreintes=checks)
+                   cid+" · "+day,empreintes=checks,**extra)
 
 def controls():
     return json.loads((LAB/"catalogue-controles.json").read_text("utf8"))
@@ -125,7 +132,7 @@ def validate(items):
         assert all(i[k] for k in ("titre","source","perimetre"))
         assert i["source"].startswith("https://")
         paths=mapping.get(i["famille"]+"/"+i["id"],{})
-        assert set(paths)<={"verifier","contre","protocole","originaux"}
+        assert set(paths)<={"regle","verifier","contre","protocole","originaux"}
         for k in ("verifier","contre","protocole","originaux"):
             assert i.get(k)==paths.get(k)
             if k in i:
