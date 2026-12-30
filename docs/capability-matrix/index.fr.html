@@ -71,6 +71,7 @@
       <code>non_qualifie</code> — gardée visible, exclue du total
       comptabilisé.
     </p>
+    <p><a href="https://neomundi-research-ai-evidence-lab.static.hf.space/catalogue.html?famille=capacites">Consulter les preuves et les limites dans le laboratoire</a></p>
     <details class="reader"><summary>Guide de lecture</summary>
       <!-- READER_GUIDE_START --><div class="reader-guide" aria-label="Ce que vous allez découvrir"><div><span>Ce que vous allez découvrir</span><p>Ce que NeoMundi sait réellement produire, comment chaque capacité est qualifiée et quelles limites restent visibles.</p></div><div><span>Pourquoi c’est utile</span><p>Elle sépare une capacité démontrée d’une simple affirmation.</p></div><div><span>À la fin, vous saurez</span><p>Identifier les capacités utilisables, leur niveau de preuve et leurs limites.</p></div><div><span>Pour qui</span><p>Décideur, audit, DSI et CTO.</p></div></div><!-- READER_GUIDE_END -->
     </details>
@@ -499,7 +500,7 @@
     if (!rows.length) { list.innerHTML = '<p class="small">Aucune capacité ne correspond à ces filtres.</p>'; return; }
     list.innerHTML = `<div class="grid g2">${rows.map(c => `
       <div class="card">
-        <div class="lbl">${esc(c.domaine)} · <span class="mono">${esc(c.id)}</span></div>
+        <div class="lbl">${esc(c.domaine)} · <span class="mono">${esc(c.id)}</span> · <a href="https://neomundi-research-ai-evidence-lab.static.hf.space/catalogue.html?famille=capacites&amp;id=${encodeURIComponent(c.id)}">Vérifier cette capacité</a></div>
         <h3 class="hd" style="margin-top:6px">${esc(td(c.id, "libelle", c.libelle))}</h3>
         <p class="small" style="margin:0 0 var(--s3)">${esc(td(c.id, "sait_faire", c.sait_faire || ""))}</p>
         <div style="margin-bottom:var(--s3)">${pill(c.qualification)} <span class="pill p-off">${esc(c.automatisation || "")}</span></div>
@@ -513,6 +514,16 @@
   list.classList.remove("loading");
   render();
 })();
+</script>
+<script>
+for (const label of document.querySelectorAll('.lbl .mono')) {
+  const id = label.textContent.trim();
+  if (!id.startsWith('CAP-')) continue;
+  const a = document.createElement('a');
+  a.href = 'https://neomundi-research-ai-evidence-lab.static.hf.space/catalogue.html?' + new URLSearchParams({famille:'capacites',id});
+  a.textContent = 'Vérifier cette capacité';
+  label.parentElement.append(' · ',a);
+}
 </script>
 </body>
 </html>

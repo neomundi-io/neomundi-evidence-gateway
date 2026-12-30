@@ -1,0 +1,21 @@
+{
+  "campagnes/support-inc-042-v1/2026-12-29": {
+    "verifier": "inc042.html",
+    "contre": "inc042.html",
+    "protocole": "inc042.js",
+    "originaux": "inc042-observations.json"
+  },
+  "provenance/corpus-conformite": {
+    "verifier": "index.html",
+    "contre": "index.html",
+    "protocole": "PINNED.json"
+  },
+  "campagnes/dinum-opengatellm-drift-1/2026-12-29": {
+    "regle": "mention-70",
+    "protocole": "mentions.js"
+  },
+  "campagnes/ia-services-publics-v1/2026-12-29": {
+    "regle": "formulaire-rsa",
+    "protocole": "mentions.js"
+  }
+}
