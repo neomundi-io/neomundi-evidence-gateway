@@ -58,6 +58,12 @@ RACINE = Path(__file__).resolve().parents[1]
 SPACE = RACINE / "huggingface" / "evidence-lab"
 CONFORMANCE = RACINE / "verifier" / "conformance"
 
+# 🔴 Sans cette ligne, l import ci-dessous ECRIT un `__pycache__/` dans le
+# repertoire du Space -- celui-la meme que le cas « le Space porte exactement
+# ses fichiers » interdit. L epreuve creait donc le defaut qu elle denonce, et
+# restait rouge pour toujours apres un premier passage. Mesure du 2026-12-30 :
+# c est aussi ainsi qu un `.pyc` est parti sur le Hub au premier envoi.
+sys.dont_write_bytecode = True
 sys.path.insert(0, str(SPACE))
 
 import lab  # noqa: E402
@@ -136,11 +142,15 @@ def cas_carte() -> None:
     else:
         noter("FAIL", "`app_file` designe un fichier reel", str(fichier))
 
+    # 🔴 Les REPERTOIRES comptent aussi. Mesure du 2026-12-30 : un
+    # `__pycache__/` laisse par cette epreuve meme est parti sur le Hub au
+    # premier envoi, parce que ce cas ne regardait que les fichiers du
+    # premier niveau. Le Space ne publie que ce qu il sert.
     attendus = ("index.html", "lab.js", "lab.css", "lab.py", "textes.json",
                 "PINNED.json", "README.md")
     absents = [n for n in attendus if not (SPACE / n).is_file()]
-    surplus = sorted(p.name for p in SPACE.iterdir()
-                     if p.is_file() and p.name not in attendus)
+    surplus = sorted(p.name + ("/" if p.is_dir() else "")
+                     for p in SPACE.iterdir() if p.name not in attendus)
     if absents:
         noter("FAIL", "le Space porte exactement ses fichiers",
               "absents : %s" % ", ".join(absents))
