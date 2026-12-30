@@ -51,7 +51,7 @@ SUITES: tuple[tuple[str, int, str | None, tuple[str, ...]], ...] = (
     ("tests/test_options_documentees.py", 12, None, ()),
     ("tests/test_paquet_pip.py", 14, "dist", ()),
     # Plancher MESURE le 2026-12-30, sur `hf/evidence-lab-20261230`.
-    ("tests/test_space_evidence_lab.py", 30, None, ()),
+    ("tests/test_space_evidence_lab.py", 36, None, ()),
     ("tests/test_trust_store.py", 6, None, ()),
 )
 

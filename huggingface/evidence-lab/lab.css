@@ -1,0 +1,202 @@
+/* NeoMundi AI Evidence Lab -- sobre, lisible, sans dependance.
+   Palette claire par defaut, variante sombre sur `prefers-color-scheme`. */
+
+:root {
+  --fond: #fbfbfd;
+  --fond-bloc: #ffffff;
+  --fond-code: #f4f5f8;
+  --trait: #dcdfe6;
+  --texte: #1a1c22;
+  --texte-faible: #5b6070;
+  --accent: #1d4ed8;
+  --pass: #0f7a3d;
+  --fail: #b42318;
+  --nontest: #8a6d1f;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fond: #0f1115;
+    --fond-bloc: #171a21;
+    --fond-code: #11141a;
+    --trait: #2a2f3a;
+    --texte: #e8eaf0;
+    --texte-faible: #a1a8bb;
+    --accent: #7aa2ff;
+    --pass: #54c07e;
+    --fail: #ff7a6e;
+    --nontest: #e0bb55;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0 auto;
+  padding: 0 1.25rem 4rem;
+  max-width: 1180px;
+  background: var(--fond);
+  color: var(--texte);
+  font: 16px/1.62 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.saut {
+  position: absolute; left: -9999px;
+}
+.saut:focus { left: 1rem; top: 1rem; background: var(--fond-bloc); padding: .5rem 1rem; }
+
+header { padding: 2rem 0 1rem; }
+
+.bandeau-haut {
+  display: flex; flex-wrap: wrap; gap: 1rem;
+  align-items: center; justify-content: space-between;
+  margin-bottom: 1.75rem;
+}
+
+.marque {
+  margin: 0; font-size: .82rem; letter-spacing: .09em;
+  text-transform: uppercase; color: var(--texte-faible);
+}
+
+.langues { display: flex; align-items: center; gap: .4rem; }
+.langues .etiquette {
+  font-size: .78rem; color: var(--texte-faible); margin-right: .25rem;
+}
+.langues button {
+  font: inherit; font-size: .82rem; cursor: pointer;
+  padding: .25rem .6rem; border: 1px solid var(--trait); border-radius: 4px;
+  background: var(--fond-bloc); color: var(--texte-faible);
+}
+.langues button.actif {
+  border-color: var(--accent); color: var(--accent); font-weight: 600;
+}
+
+h1 {
+  font-size: clamp(1.45rem, 3.1vw, 2.1rem);
+  line-height: 1.26; margin: 0 0 1.1rem; max-width: 46ch; font-weight: 650;
+}
+
+.chapeau { max-width: 76ch; color: var(--texte); margin: 0 0 .9rem; }
+
+.etat {
+  display: flex; align-items: center; gap: .65rem;
+  padding: .7rem 1rem; margin: 1.5rem 0;
+  border: 1px solid var(--trait); border-radius: 6px;
+  background: var(--fond-bloc); font-size: .9rem;
+}
+.pastille {
+  width: .62rem; height: .62rem; border-radius: 50%;
+  background: var(--nontest); flex: 0 0 auto;
+}
+.etat.prete .pastille { background: var(--pass); }
+.etat.echec .pastille { background: var(--fail); }
+.etat.echec { border-color: var(--fail); }
+
+.onglets {
+  display: flex; flex-wrap: wrap; gap: .3rem;
+  border-bottom: 1px solid var(--trait); margin-bottom: 2rem;
+}
+.onglets button {
+  font: inherit; font-size: .9rem; cursor: pointer;
+  display: flex; align-items: center; gap: .5rem;
+  padding: .6rem .85rem; border: 0; background: none;
+  color: var(--texte-faible); border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+.onglets button .num {
+  font-variant-numeric: tabular-nums; font-size: .74rem;
+  color: var(--texte-faible); border: 1px solid var(--trait);
+  border-radius: 3px; padding: 0 .32rem;
+}
+.onglets button.actif {
+  color: var(--texte); border-bottom-color: var(--accent); font-weight: 600;
+}
+.onglets button.actif .num { border-color: var(--accent); color: var(--accent); }
+
+.panneau { display: none; }
+.panneau.actif { display: block; }
+
+h2 { font-size: 1.22rem; margin: 0 0 .9rem; font-weight: 650; }
+h3 { font-size: 1.02rem; margin: 2rem 0 .7rem; font-weight: 650; }
+p, li { max-width: 80ch; }
+
+.commandes {
+  display: flex; flex-wrap: wrap; gap: 1.25rem;
+  align-items: flex-start; margin: 1.5rem 0;
+}
+
+button.primaire {
+  font: inherit; font-weight: 600; cursor: pointer;
+  padding: .62rem 1.15rem; border-radius: 6px;
+  border: 1px solid var(--accent); background: var(--accent); color: #fff;
+}
+button.primaire:disabled { opacity: .45; cursor: not-allowed; }
+
+.bascule { display: flex; gap: .55rem; align-items: flex-start; font-size: .9rem; max-width: 46ch; }
+.bascule small { color: var(--texte-faible); }
+.bascule input { margin-top: .35rem; }
+
+.fichier { display: flex; flex-direction: column; gap: .35rem; font-size: .9rem; }
+
+.deux-colonnes {
+  display: grid; gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+}
+
+.resume { font-size: .88rem; margin-bottom: .9rem; }
+.resume dl { display: grid; grid-template-columns: auto 1fr; gap: .2rem .9rem; margin: .5rem 0; }
+.resume dt { color: var(--texte-faible); }
+.resume dd { margin: 0; font-family: var(--mono); font-size: .82rem; word-break: break-all; }
+.resume .etat-pass { color: var(--pass); font-weight: 650; }
+.resume .etat-fail { color: var(--fail); font-weight: 650; }
+
+.legende { font-size: .78rem; color: var(--texte-faible); margin: 0 0 .3rem; }
+
+.sortie {
+  margin: 0; padding: .9rem 1rem; overflow-x: auto; max-height: 30rem;
+  background: var(--fond-code); border: 1px solid var(--trait); border-radius: 6px;
+  font-family: var(--mono); font-size: .78rem; line-height: 1.55;
+  white-space: pre-wrap; word-break: break-word;
+}
+.commandes-sh { max-height: none; }
+
+table {
+  border-collapse: collapse; width: 100%; max-width: 90ch;
+  margin: .5rem 0 1.25rem; font-size: .9rem;
+}
+th, td { border: 1px solid var(--trait); padding: .5rem .7rem; text-align: left; vertical-align: top; }
+th { background: var(--fond-code); font-weight: 650; }
+
+code {
+  font-family: var(--mono); font-size: .86em;
+  background: var(--fond-code); padding: .08em .32em; border-radius: 3px;
+}
+pre code { background: none; padding: 0; }
+
+a { color: var(--accent); }
+
+.note {
+  border-left: 3px solid var(--trait); padding-left: .9rem;
+  color: var(--texte); font-size: .92rem;
+}
+
+.controles { list-style: none; padding: 0; }
+.controles li { margin-bottom: .55rem; font-size: .9rem; }
+.controles .marque-pass { color: var(--pass); font-weight: 650; font-family: var(--mono); }
+.controles .marque-fail { color: var(--fail); font-weight: 650; font-family: var(--mono); }
+.controles .detail { color: var(--texte-faible); }
+
+#epinglage dl { display: grid; grid-template-columns: auto 1fr; gap: .25rem 1rem; font-size: .88rem; }
+#epinglage dt { color: var(--texte-faible); }
+#epinglage dd { margin: 0; font-family: var(--mono); font-size: .8rem; word-break: break-all; }
+
+footer {
+  margin-top: 3.5rem; padding-top: 1.25rem;
+  border-top: 1px solid var(--trait);
+  font-size: .82rem; color: var(--texte-faible);
+}
+
+@media (max-width: 640px) {
+  .onglets button { font-size: .84rem; padding: .5rem .55rem; }
+}
