@@ -1,3 +1,4 @@
+import { showReplay } from "./rejeu-capacites.js";
 import { controlesMentions } from "./mentions.js";
 const labels = {usages:'Cas d’usage Station',campagnes:'Campagnes et observations Station',qualites:'Qualités métrologiques',capacites:'Capacités produit',garanties:'Garanties techniques',provenance:'Provenance des preuves',interoperabilite:'Interopérabilité',connecteurs:'Qualifications des connecteurs'};
 const family = document.querySelector('#family');
@@ -37,6 +38,7 @@ async function start() {
     }
     element(article,'h2',item.titre);
     element(article,'p',item.perimetre);
+    if(item.famille==='capacites') showReplay(article,item.id);
     link(article,item.famille==='usages'?'Lire la fiche Station':'Lire la source versionnée',item.source);
     if(item.references_station) {
       element(article,'h3','Pièces et documents cités sur Station');
@@ -70,7 +72,7 @@ async function start() {
       if(c.origine) link(element(row,'p',''),'Consulter la source à son adresse actuelle',c.origine);
     }
     if (item.constat) element(article,'p',item.constat.note || '');
-    section('Calcul ou contrôle reproductible',(item.verifier || item.regle)?'Exécutable dans le navigateur.':'Aucun calcul exécutable et validé pour ce résultat dans le Lab.',item.verifier,'Exécuter le contrôle');
+    section('Calcul ou contrôle reproductible',item.famille==='capacites'?'Consulter le détail du rejeu de la matrice ci-dessus. Les témoins de contrat disposent d’un contrôle dans le navigateur.':(item.verifier || item.regle)?'Exécutable dans le navigateur.':'Aucun calcul exécutable et validé pour ce résultat dans le Lab.',item.verifier,'Exécuter le contrôle');
     section('Contre-épreuve',item.regle?'Changer une mention sur une copie doit déplacer le résultat d’une unité.':item.contre?'Une copie altérée doit être refusée.':'Aucun jeu de contre-épreuve validé et rattaché à cette entrée.',item.contre,'Rejouer la contre-épreuve');
     if(item.regle) controlesMentions(article,item);
     section('Protocole',item.protocole?'Règle ou versions utilisées pour le rejeu.':'La source versionnée ci-dessus documente le périmètre. Aucun protocole de rejeu autonome qualifié ici.',item.protocole,'Consulter la règle ou les versions');

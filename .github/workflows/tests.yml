@@ -123,6 +123,7 @@ jobs:
       - name: Le Space public ne publie que ce qu il a REELLEMENT joue
         run: |
           python tools/build_evidence_index.py --check
+          python tests/test_rejeu_matrice.py
           python tests/test_space_evidence_lab.py
 
       - name: Cas 4 et 5 -- aucune verification n a lieu, et le code le dit

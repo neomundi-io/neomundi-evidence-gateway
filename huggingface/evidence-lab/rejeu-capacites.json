@@ -1,0 +1,1348 @@
+{
+  "version": 1,
+  "controle_utc": "2026-12-30T22:59:45.915321+00:00",
+  "registre": "https://raw.githubusercontent.com/neomundi-io/neomundi-capability-registry/d04d29d017d2bb603dd34e09724463d40361eebf/registre/neomundi/2026-12-02/capacites.json",
+  "portee": "Les contrôles portent sur les contrats et révisions cités. Les tests de composants utilisent des données de test. Un champ présent dans un schéma ne démontre ni sa valeur en production ni la qualité scientifique du score.",
+  "capacites": [
+    {
+      "id": "CAP-MES-SIGNAL-STABILITE",
+      "titre": "Mesurer la stabilite d une reponse d IA observee",
+      "qualification": "qualifie_sur_contrat_servi",
+      "temoins": [
+        {
+          "type": "contrat_servi",
+          "nom": "/$defs/RgcSignalStatus/properties/stability_score",
+          "portee": "le contrat SERVI porte un statut propre a ce signal, domaine ferme measured / not_measured / insufficient_coverage",
+          "limite": "qu une observation donnee le porte a `measured`",
+          "etat": "confirmé",
+          "nature": "Champ présent dans le contrat figé",
+          "empreinte": "7a4579e7c526114e08ddab44dd8d9d5b564f60cf68a4928183646480dbc13eb4",
+          "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-capability-registry/d04d29d017d2bb603dd34e09724463d40361eebf/temoins/contrats/rgc-0.1.0.servi.json",
+          "pointeur": "/$defs/RgcSignalStatus/properties/stability_score",
+          "champ_servi_identique": true,
+          "empreinte_servie": "5cd404687e23ea3b007e764ae0089021623935f16d504e69d798c0b95f514b57"
+        }
+      ],
+      "etat": "tous les témoins confirmés"
+    },
+    {
+      "id": "CAP-MES-SIGNAL-COHERENCE",
+      "titre": "Mesurer la coherence d une reponse observee",
+      "qualification": "qualifie_sur_contrat_servi",
+      "temoins": [
+        {
+          "type": "contrat_servi",
+          "nom": "/$defs/RgcSignalStatus/properties/coherence_score",
+          "portee": "le statut de ce signal existe au contrat servi, domaine ferme",
+          "limite": "qu il soit mesure sur une observation donnee",
+          "etat": "confirmé",
+          "nature": "Champ présent dans le contrat figé",
+          "empreinte": "7a4579e7c526114e08ddab44dd8d9d5b564f60cf68a4928183646480dbc13eb4",
+          "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-capability-registry/d04d29d017d2bb603dd34e09724463d40361eebf/temoins/contrats/rgc-0.1.0.servi.json",
+          "pointeur": "/$defs/RgcSignalStatus/properties/coherence_score",
+          "champ_servi_identique": true,
+          "empreinte_servie": "5cd404687e23ea3b007e764ae0089021623935f16d504e69d798c0b95f514b57"
+        },
+        {
+          "type": "test",
+          "nom": "test_la_borne_haute_ne_laisse_pas_depasser_le_juge",
+          "portee": "le plafond de temps de l evaluateur est une propriete surveillee",
+          "limite": "que ce test soit vert dans une execution donnee",
+          "revision": "4c75d3f637433b40e86403e043350148cc6f9b3a",
+          "etat": "confirmé",
+          "nature": "Test du composant sur données de test"
+        }
+      ],
+      "etat": "tous les témoins confirmés"
+    },
+    {
+      "id": "CAP-MES-SIGNAL-HALLUCINATION",
+      "titre": "Mesurer l hallucination factuelle",
+      "qualification": "qualifie_sur_contrat_servi",
+      "temoins": [
+        {
+          "type": "contrat_servi",
+          "nom": "/$defs/RgcSignalStatus/properties/factual_hallucination_score",
+          "portee": "le statut de ce signal existe au contrat servi",
+          "limite": "qu il soit mesurable sans contexte documentaire",
+          "etat": "confirmé",
+          "nature": "Champ présent dans le contrat figé",
+          "empreinte": "7a4579e7c526114e08ddab44dd8d9d5b564f60cf68a4928183646480dbc13eb4",
+          "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-capability-registry/d04d29d017d2bb603dd34e09724463d40361eebf/temoins/contrats/rgc-0.1.0.servi.json",
+          "pointeur": "/$defs/RgcSignalStatus/properties/factual_hallucination_score",
+          "champ_servi_identique": true,
+          "empreinte_servie": "5cd404687e23ea3b007e764ae0089021623935f16d504e69d798c0b95f514b57"
+        }
+      ],
+      "etat": "tous les témoins confirmés"
+    },
+    {
+      "id": "CAP-MES-SIGNAL-INSTABILITE-SEMANTIQUE",
+      "titre": "Mesurer l instabilite semantique",
+      "qualification": "qualifie_sur_contrat_servi",
+      "temoins": [
+        {
+          "type": "contrat_servi",
+          "nom": "/$defs/RgcSignalStatus/properties/semantic_instability_score",
+          "portee": "le statut de ce signal existe au contrat servi",
+          "limite": "qu il soit mesure sur une observation donnee",
+          "etat": "confirmé",
+          "nature": "Champ présent dans le contrat figé",
+          "empreinte": "7a4579e7c526114e08ddab44dd8d9d5b564f60cf68a4928183646480dbc13eb4",
+          "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-capability-registry/d04d29d017d2bb603dd34e09724463d40361eebf/temoins/contrats/rgc-0.1.0.servi.json",
+          "pointeur": "/$defs/RgcSignalStatus/properties/semantic_instability_score",
+          "champ_servi_identique": true,
+          "empreinte_servie": "5cd404687e23ea3b007e764ae0089021623935f16d504e69d798c0b95f514b57"
+        },
+        {
+          "type": "test",
+          "nom": "test_aucun_prompt_sur_un_canal_d_embeddings",
+          "portee": "la separation des canaux est une propriete surveillee -- aucun prompt ne part sur le canal d embeddings",
+          "limite": "que ce test soit vert dans une execution donnee",
+          "revision": "4c75d3f637433b40e86403e043350148cc6f9b3a",
+          "etat": "confirmé",
+          "nature": "Test du composant sur données de test"
+        }
+      ],
+      "etat": "tous les témoins confirmés"
+    },
+    {
+      "id": "CAP-MES-SIGNAL-RISQUE-SEMANTIQUE",
+      "titre": "Mesurer le risque semantique",
+      "qualification": "qualifie_sur_contrat_servi",
+      "temoins": [
+        {
+          "type": "contrat_servi",
+          "nom": "/$defs/RgcSignalStatus/properties/semantic_risk",
+          "portee": "le statut de ce signal existe au contrat servi",
+          "limite": "qu il soit mesure sur une observation donnee",
+          "etat": "confirmé",
+          "nature": "Champ présent dans le contrat figé",
+          "empreinte": "7a4579e7c526114e08ddab44dd8d9d5b564f60cf68a4928183646480dbc13eb4",
+          "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-capability-registry/d04d29d017d2bb603dd34e09724463d40361eebf/temoins/contrats/rgc-0.1.0.servi.json",
+          "pointeur": "/$defs/RgcSignalStatus/properties/semantic_risk",
+          "champ_servi_identique": true,
+          "empreinte_servie": "5cd404687e23ea3b007e764ae0089021623935f16d504e69d798c0b95f514b57"
+        }
+      ],
+      "etat": "tous les témoins confirmés"
+    },
+    {
+      "id": "CAP-MES-ABSENCE-PAR-SIGNAL",
+      "titre": "Declarer l absence AU GRAIN DU SIGNAL, et ne pas la crediter",
+      "qualification": "qualifie_sur_contrat_servi",
+      "temoins": [
+        {
+          "type": "contrat_servi",
+          "nom": "/$defs/RgcSignalStatus",
+          "portee": "l absence est declarable signal par signal, et non globalement",
+          "limite": "que toute absence reelle soit effectivement declaree -- `EVPACK-033` montre le contraire sur un cas",
+          "etat": "confirmé",
+          "nature": "Champ présent dans le contrat figé",
+          "empreinte": "7a4579e7c526114e08ddab44dd8d9d5b564f60cf68a4928183646480dbc13eb4",
+          "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-capability-registry/d04d29d017d2bb603dd34e09724463d40361eebf/temoins/contrats/rgc-0.1.0.servi.json",
+          "pointeur": "/$defs/RgcSignalStatus",
+          "champ_servi_identique": true,
+          "empreinte_servie": "5cd404687e23ea3b007e764ae0089021623935f16d504e69d798c0b95f514b57"
+        },
+        {
+          "type": "test",
+          "nom": "test_the_published_aggregates_are_null_when_a_required_signal_is_missing",
+          "portee": "un signal requis manquant rend les agregats NULS, et c est une propriete surveillee",
+          "limite": "que ce test soit vert dans une execution donnee",
+          "revision": "4c75d3f637433b40e86403e043350148cc6f9b3a",
+          "etat": "confirmé",
+          "nature": "Test du composant sur données de test"
+        },
+        {
+          "type": "test",
+          "nom": "test_an_unmeasured_zero_is_not_displayed_as_perfect_veracity",
+          "portee": "🔴 un zero NON MESURE ne doit pas s afficher comme une veracite parfaite -- la propriete est nommee cote restitution",
+          "limite": "qu aucune surface n ait ce defaut : `EVPACK-033` est precisement une surface qui l a",
+          "revision": "4c75d3f637433b40e86403e043350148cc6f9b3a",
+          "etat": "confirmé",
+          "nature": "Test du composant sur données de test"
+        }
+      ],
+      "etat": "tous les témoins confirmés"
+    },
+    {
+      "id": "CAP-MES-COUVERTURE-RECALCULABLE",
+      "titre": "Rendre la couverture de mesure RECALCULABLE par le consommateur",
+      "qualification": "qualifie_sur_contrat_servi",
+      "temoins": [
+        {
+          "type": "contrat_servi",
+          "nom": "/$defs/RgcObservation/properties/measurement_coverage",
+          "portee": "le taux est un domaine ferme a six valeurs, donc un DECOMPTE et non une estimation",
+          "limite": "que la couverture declaree soit exacte si l amont ne tente aucun controle",
+          "etat": "confirmé",
+          "nature": "Champ présent dans le contrat figé",
+          "empreinte": "7a4579e7c526114e08ddab44dd8d9d5b564f60cf68a4928183646480dbc13eb4",
+          "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-capability-registry/d04d29d017d2bb603dd34e09724463d40361eebf/temoins/contrats/rgc-0.1.0.servi.json",
+          "pointeur": "/$defs/RgcObservation/properties/measurement_coverage",
+          "champ_servi_identique": true,
+          "empreinte_servie": "5cd404687e23ea3b007e764ae0089021623935f16d504e69d798c0b95f514b57"
+        },
+        {
+          "type": "test",
+          "nom": "test_coverage_is_recomputable_from_the_published_counters",
+          "portee": "🟢 la recalculabilite par le consommateur est une propriete surveillee -- c est ce qui distingue un chiffre verifiable d un chiffre a croire",
+          "limite": "que ce test soit vert dans une execution donnee",
+          "revision": "4c75d3f637433b40e86403e043350148cc6f9b3a",
+          "etat": "confirmé",
+          "nature": "Test du composant sur données de test"
+        },
+        {
+          "type": "test",
+          "nom": "test_the_contract_coverage_counts_signals_not_analyses",
+          "portee": "l unite du decompte est le SIGNAL, pas l analyse -- une analyse ratee peut produire deux signaux non mesures",
+          "limite": "que les consommateurs lisent cette distinction",
+          "revision": "4c75d3f637433b40e86403e043350148cc6f9b3a",
+          "etat": "confirmé",
+          "nature": "Test du composant sur données de test"
+        }
+      ],
+      "etat": "tous les témoins confirmés"
+    },
+    {
+      "id": "CAP-MES-AGREGAT-INVARIANT-AU-DECOUPAGE",
+      "titre": "Rendre un agregat invariant au decoupage de la fenetre",
+      "qualification": "qualifie_sur_contrat_servi",
+      "temoins": [
+        {
+          "type": "contrat_servi",
+          "nom": "/$defs/ESIBlock/properties/g_final",
+          "portee": "l agregat est servi avec ses composantes decomposees",
+          "limite": "que deux echelles de g ne coexistent pas -- `EVPACK-019` a montre qu elles coexistaient",
+          "etat": "confirmé",
+          "nature": "Champ présent dans le contrat figé",
+          "empreinte": "8e27a9110298a9b9ff31d6379daefddb1f068fa0b17452ed7b65e341e16d84c3",
+          "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-capability-registry/d04d29d017d2bb603dd34e09724463d40361eebf/temoins/contrats/govern-rest-1.0.servi.json",
+          "pointeur": "/$defs/ESIBlock/properties/g_final",
+          "champ_servi_identique": true,
+          "empreinte_servie": "8e27a9110298a9b9ff31d6379daefddb1f068fa0b17452ed7b65e341e16d84c3"
+        },
+        {
+          "type": "test",
+          "nom": "test_one_g_final_for_every_slicing",
+          "portee": "l invariance au decoupage est une propriete surveillee",
+          "limite": "que ce test soit vert dans une execution donnee",
+          "revision": "4c75d3f637433b40e86403e043350148cc6f9b3a",
+          "etat": "confirmé",
+          "nature": "Test du composant sur données de test"
+        }
+      ],
+      "etat": "tous les témoins confirmés"
+    },
+    {
+      "id": "CAP-MES-DENSITE-INFORMATIONNELLE",
+      "titre": "Mesurer la densite informationnelle, avec son unite declaree",
+      "qualification": "qualifie_sur_contrat_servi",
+      "temoins": [
+        {
+          "type": "contrat_servi",
+          "nom": "/$defs/DensityBlock/properties/informational_density",
+          "portee": "la densite est servie comme un bloc, avec son coefficient de risque et sa raison de non-mesure",
+          "limite": "qu elle soit renseignee sur toute observation",
+          "etat": "confirmé",
+          "nature": "Champ présent dans le contrat figé",
+          "empreinte": "8e27a9110298a9b9ff31d6379daefddb1f068fa0b17452ed7b65e341e16d84c3",
+          "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-capability-registry/d04d29d017d2bb603dd34e09724463d40361eebf/temoins/contrats/govern-rest-1.0.servi.json",
+          "pointeur": "/$defs/DensityBlock/properties/informational_density",
+          "champ_servi_identique": true,
+          "empreinte_servie": "8e27a9110298a9b9ff31d6379daefddb1f068fa0b17452ed7b65e341e16d84c3"
+        },
+        {
+          "type": "test",
+          "nom": "test_the_live_density_event_declares_its_unit",
+          "portee": "l unite voyage AVEC la valeur -- une densite sans unite ne se compare a rien",
+          "limite": "que l unite soit la meme partout",
+          "revision": "4c75d3f637433b40e86403e043350148cc6f9b3a",
+          "etat": "confirmé",
+          "nature": "Test du composant sur données de test"
+        }
+      ],
+      "etat": "tous les témoins confirmés"
+    },
+    {
+      "id": "CAP-EVAL-SONDE-DE-SANTE",
+      "titre": "Sonder la sante des evaluateurs, chacun avec son propre justificatif",
+      "qualification": "qualifie_par_test",
+      "temoins": [
+        {
+          "type": "test",
+          "nom": "test_each_evaluator_is_probed_with_its_own_credential",
+          "portee": "chaque evaluateur est sonde avec SON justificatif -- une sonde mutualisee masquerait la panne d un seul",
+          "limite": "que ce test soit vert dans une execution donnee",
+          "revision": "4c75d3f637433b40e86403e043350148cc6f9b3a",
+          "etat": "confirmé",
+          "nature": "Test du composant sur données de test"
+        },
+        {
+          "type": "test",
+          "nom": "test_la_sonde_ne_touche_aucune_empreinte",
+          "portee": "🟢 la sonde n a AUCUN effet de bord sur les empreintes -- sonder ne doit pas alterer la preuve",
+          "limite": "que ce test soit vert dans une execution donnee",
+          "revision": "4c75d3f637433b40e86403e043350148cc6f9b3a",
+          "etat": "confirmé",
+          "nature": "Test du composant sur données de test"
+        }
+      ],
+      "etat": "tous les témoins confirmés"
+    },
+    {
+      "id": "CAP-EVAL-JUGE-D-ANCRAGE",
+      "titre": "Juger l ancrage d une reponse dans un corpus fourni",
+      "qualification": "qualifie_sur_contrat_servi",
+      "temoins": [
+        {
+          "type": "contrat_servi",
+          "nom": "/$defs/RagGroundingBlock/properties/grounding_score",
+          "portee": "la surface d ancrage est servie, avec score et citations",
+          "limite": "qu elle soit renseignee sans documents fournis",
+          "etat": "confirmé",
+          "nature": "Champ présent dans le contrat figé",
+          "empreinte": "8e27a9110298a9b9ff31d6379daefddb1f068fa0b17452ed7b65e341e16d84c3",
+          "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-capability-registry/d04d29d017d2bb603dd34e09724463d40361eebf/temoins/contrats/govern-rest-1.0.servi.json",
+          "pointeur": "/$defs/RagGroundingBlock/properties/grounding_score",
+          "champ_servi_identique": true,
+          "empreinte_servie": "8e27a9110298a9b9ff31d6379daefddb1f068fa0b17452ed7b65e341e16d84c3"
+        },
+        {
+          "type": "test",
+          "nom": "test_sans_document_le_juge_ne_tourne_pas_et_ne_mesure_rien",
+          "portee": "🔴 sans corpus, le juge NE FABRIQUE PAS de score -- c est la propriete qui empeche un ancrage invente",
+          "limite": "que ce test soit vert dans une execution donnee",
+          "revision": "4c75d3f637433b40e86403e043350148cc6f9b3a",
+          "etat": "confirmé",
+          "nature": "Test du composant sur données de test"
+        },
+        {
+          "type": "test",
+          "nom": "test_the_judge_is_catalogued_but_not_orchestrated",
+          "portee": "le juge est CATALOGUE mais pas encore orchestre -- la frontiere est nommee et surveillee",
+          "limite": "qu il soit orchestrable aujourd hui",
+          "revision": "4c75d3f637433b40e86403e043350148cc6f9b3a",
+          "etat": "révisé",
+          "nature": "Ancien test réussi à sa révision. Sur la révision actuelle, le test de remplacement confirme le passage par un moteur délégué.",
+          "temoin_actuel": "test_the_judge_is_orchestrated_through_a_delegated_engine",
+          "revision_historique": "8a978cccea962724a34fbc72891a58f876f196f5"
+        }
+      ],
+      "etat": "témoignage révisé"
+    },
+    {
+      "id": "CAP-API-LISTE-BLANCHE-D-EXPORT",
+      "titre": "Exporter par liste blanche de champs, et non par deversement",
+      "qualification": "qualifie_sur_contrat_servi",
+      "temoins": [
+        {
+          "type": "contrat_servi",
+          "nom": "/properties",
+          "portee": "le contrat servi enumere exactement 34 proprietes de premier niveau, et `additionalProperties` est contraint",
+          "limite": "que les blocs imbriques soient eux-memes en liste blanche",
+          "etat": "confirmé",
+          "nature": "Champ présent dans le contrat figé",
+          "empreinte": "8e27a9110298a9b9ff31d6379daefddb1f068fa0b17452ed7b65e341e16d84c3",
+          "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-capability-registry/d04d29d017d2bb603dd34e09724463d40361eebf/temoins/contrats/govern-rest-1.0.servi.json",
+          "pointeur": "/properties",
+          "champ_servi_identique": true,
+          "empreinte_servie": "8e27a9110298a9b9ff31d6379daefddb1f068fa0b17452ed7b65e341e16d84c3"
+        },
+        {
+          "type": "test",
+          "nom": "test_a_field_not_on_the_whitelist_never_leaves",
+          "portee": "🔴 un champ HORS liste blanche ne sort JAMAIS -- c est la propriete, et non la liste du jour, qui est surveillee",
+          "limite": "que ce test soit vert dans une execution donnee",
+          "revision": "4c75d3f637433b40e86403e043350148cc6f9b3a",
+          "etat": "confirmé",
+          "nature": "Test du composant sur données de test"
+        },
+        {
+          "type": "test",
+          "nom": "test_an_absent_field_is_not_invented_as_null",
+          "portee": "🟢 un champ ABSENT n est pas invente en `null` -- l absence reste une absence",
+          "limite": "que ce test soit vert dans une execution donnee",
+          "revision": "4c75d3f637433b40e86403e043350148cc6f9b3a",
+          "etat": "confirmé",
+          "nature": "Test du composant sur données de test"
+        },
+        {
+          "type": "test",
+          "nom": "test_the_whitelist_covers_the_published_response_contract",
+          "portee": "la liste blanche et le contrat PUBLIE s accordent dans les deux sens -- un trou est une regression d export, un surplus une divulgation",
+          "limite": "que ce test soit vert dans une execution donnee",
+          "revision": "4c75d3f637433b40e86403e043350148cc6f9b3a",
+          "etat": "confirmé",
+          "nature": "Test du composant sur données de test"
+        }
+      ],
+      "etat": "tous les témoins confirmés"
+    },
+    {
+      "id": "CAP-API-REJOUABILITE-SANS-INVENTION",
+      "titre": "Rejouer un journal sans inventer aucune valeur",
+      "qualification": "qualifie_par_test",
+      "temoins": [
+        {
+          "type": "test",
+          "nom": "test_a_null_never_becomes_a_number_through_the_replay",
+          "portee": "🔴 un `null` ne devient JAMAIS un nombre a travers le rejeu -- la propriete la plus importante d un rejeu de preuve",
+          "limite": "que ce test soit vert dans une execution donnee",
+          "revision": "4c75d3f637433b40e86403e043350148cc6f9b3a",
+          "etat": "confirmé",
+          "nature": "Test du composant sur données de test"
+        },
+        {
+          "type": "test",
+          "nom": "test_measurement_degraded_survives_the_replay",
+          "portee": "un etat degrade SURVIT au rejeu au lieu d etre lisse",
+          "limite": "que ce test soit vert dans une execution donnee",
+          "revision": "4c75d3f637433b40e86403e043350148cc6f9b3a",
+          "etat": "confirmé",
+          "nature": "Test du composant sur données de test"
+        }
+      ],
+      "etat": "tous les témoins confirmés"
+    },
+    {
+      "id": "CAP-API-PALIER-D-ACCES",
+      "titre": "Conditionner une emission a un palier d acces et a la propriete de l observation",
+      "qualification": "qualifie_par_test",
+      "temoins": [
+        {
+          "type": "test",
+          "nom": "test_l_emission_exige_Tier_03_et_la_propriete_de_l_observation",
+          "portee": "les DEUX conditions sont exigees et surveillees -- le palier seul ne suffit pas",
+          "limite": "que ce test soit vert dans une execution donnee",
+          "revision": "4c75d3f637433b40e86403e043350148cc6f9b3a",
+          "etat": "confirmé",
+          "nature": "Test du composant sur données de test"
+        }
+      ],
+      "etat": "tous les témoins confirmés"
+    },
+    {
+      "id": "CAP-TRAC-EMPREINTE-D-OBSERVATION",
+      "titre": "Empreindre une observation sans conserver son contenu",
+      "qualification": "qualifie_par_test",
+      "temoins": [
+        {
+          "type": "test",
+          "nom": "test_2_ni_le_texte_ni_un_EXTRAIT_ne_sont_conserves",
+          "portee": "🟢 l empreinte identifie SANS conserver le contenu -- ni le texte, ni un extrait",
+          "limite": "que les journaux historiques respectent la meme discipline : 23 149 lignes portent des extraits",
+          "revision": "4c75d3f637433b40e86403e043350148cc6f9b3a",
+          "etat": "confirmé",
+          "nature": "Test du composant sur données de test"
+        },
+        {
+          "type": "test",
+          "nom": "test_the_digest_does_not_move_when_the_platform_is_bumped",
+          "portee": "l empreinte est stable a travers une montee de version de plateforme",
+          "limite": "que ce test soit vert dans une execution donnee",
+          "revision": "4c75d3f637433b40e86403e043350148cc6f9b3a",
+          "etat": "confirmé",
+          "nature": "Test du composant sur données de test"
+        },
+        {
+          "type": "test",
+          "nom": "test_two_observations_of_different_versions_keep_different_digests",
+          "portee": "deux versions de mesure gardent des empreintes DISTINCTES -- elles ne se confondent pas",
+          "limite": "que ce test soit vert dans une execution donnee",
+          "revision": "4c75d3f637433b40e86403e043350148cc6f9b3a",
+          "etat": "confirmé",
+          "nature": "Test du composant sur données de test"
+        }
+      ],
+      "etat": "tous les témoins confirmés"
+    },
+    {
+      "id": "CAP-PROV-VERSION-DE-MESURE",
+      "titre": "Faire voyager la provenance de la mesure AVEC l observation",
+      "qualification": "qualifie_sur_contrat_servi",
+      "temoins": [
+        {
+          "type": "contrat_servi",
+          "nom": "/$defs/RgcProvenance/properties/measurement_version",
+          "portee": "toute observation porte la version qui l a produite, donc deux versions ne peuvent pas etre agregees a l aveugle",
+          "limite": "que les observations historiques la portent -- un repli gele a 3.1.0 existe",
+          "etat": "confirmé",
+          "nature": "Champ présent dans le contrat figé",
+          "empreinte": "7a4579e7c526114e08ddab44dd8d9d5b564f60cf68a4928183646480dbc13eb4",
+          "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-capability-registry/d04d29d017d2bb603dd34e09724463d40361eebf/temoins/contrats/rgc-0.1.0.servi.json",
+          "pointeur": "/$defs/RgcProvenance/properties/measurement_version",
+          "champ_servi_identique": true,
+          "empreinte_servie": "5cd404687e23ea3b007e764ae0089021623935f16d504e69d798c0b95f514b57"
+        },
+        {
+          "type": "test",
+          "nom": "test_the_provenance_block_survives_the_replay_field_by_field",
+          "portee": "la provenance survit au rejeu CHAMP PAR CHAMP",
+          "limite": "que ce test soit vert dans une execution donnee",
+          "revision": "4c75d3f637433b40e86403e043350148cc6f9b3a",
+          "etat": "confirmé",
+          "nature": "Test du composant sur données de test"
+        },
+        {
+          "type": "test",
+          "nom": "test_a_legacy_row_without_provenance_displays_nothing",
+          "portee": "🟢 une ligne ancienne SANS provenance n affiche RIEN -- elle ne recoit pas une provenance par defaut",
+          "limite": "que ce test soit vert dans une execution donnee",
+          "revision": "4c75d3f637433b40e86403e043350148cc6f9b3a",
+          "etat": "confirmé",
+          "nature": "Test du composant sur données de test"
+        }
+      ],
+      "etat": "tous les témoins confirmés"
+    },
+    {
+      "id": "CAP-PROV-BORNE-TEMPORELLE",
+      "titre": "Declarer ce qu un enregistrement N ETABLIT PAS dans le temps",
+      "qualification": "qualifie_sur_contrat_servi",
+      "temoins": [
+        {
+          "type": "contrat_servi",
+          "nom": "/$defs/RgcTemporalBoundary/properties/does_not_establish",
+          "portee": "le contrat porte un champ DEDIE a ce que l enregistrement n etablit PAS",
+          "limite": "que ce champ soit renseigne de facon exhaustive",
+          "etat": "confirmé",
+          "nature": "Champ présent dans le contrat figé",
+          "empreinte": "7a4579e7c526114e08ddab44dd8d9d5b564f60cf68a4928183646480dbc13eb4",
+          "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-capability-registry/d04d29d017d2bb603dd34e09724463d40361eebf/temoins/contrats/rgc-0.1.0.servi.json",
+          "pointeur": "/$defs/RgcTemporalBoundary/properties/does_not_establish",
+          "champ_servi_identique": true,
+          "empreinte_servie": "5cd404687e23ea3b007e764ae0089021623935f16d504e69d798c0b95f514b57"
+        },
+        {
+          "type": "test",
+          "nom": "test_un_enregistrement_unique_n_etablit_rien_dans_le_temps",
+          "portee": "la frontiere entre un enregistrement et une serie est surveillee en aval",
+          "limite": "que ce test soit vert dans une execution donnee",
+          "revision": "78320e30be48900a197daf4dbd75c5a6e0811243",
+          "etat": "confirmé",
+          "nature": "Test du composant sur données de test"
+        }
+      ],
+      "etat": "tous les témoins confirmés"
+    },
+    {
+      "id": "CAP-API-ETANCHEITE-DES-SORTIES",
+      "titre": "Nommer chaque canal de sortie et n y laisser passer ni contenu ni justificatif",
+      "qualification": "qualifie_par_test",
+      "temoins": [
+        {
+          "type": "test",
+          "nom": "test_the_egress_gate_never_logs_content_or_credentials",
+          "portee": "🟢 la porte de sortie ne journalise NI contenu NI justificatif",
+          "limite": "que ce test soit vert dans une execution donnee",
+          "revision": "4c75d3f637433b40e86403e043350148cc6f9b3a",
+          "etat": "confirmé",
+          "nature": "Test du composant sur données de test"
+        },
+        {
+          "type": "test",
+          "nom": "test_each_egress_channel_is_named_in_a_gate_call",
+          "portee": "🔴 CHAQUE canal de sortie est NOMME dans un appel de porte -- un canal oublie serait une fuite invisible",
+          "limite": "qu un canal ajoute demain soit automatiquement garde",
+          "revision": "4c75d3f637433b40e86403e043350148cc6f9b3a",
+          "etat": "confirmé",
+          "nature": "Test du composant sur données de test"
+        }
+      ],
+      "etat": "tous les témoins confirmés"
+    },
+    {
+      "id": "CAP-CONS-EFFACEMENT-SANS-RESIDU",
+      "titre": "Effacer sans laisser de residu de justificatif",
+      "qualification": "qualifie_par_test",
+      "temoins": [
+        {
+          "type": "test",
+          "nom": "test_the_credential_does_not_survive_the_erasure",
+          "portee": "le justificatif ne survit PAS a l effacement, et c est surveille",
+          "limite": "qu aucune donnee ne survive -- la portee du cas est le justificatif",
+          "revision": "4c75d3f637433b40e86403e043350148cc6f9b3a",
+          "etat": "confirmé",
+          "nature": "Test du composant sur données de test"
+        }
+      ],
+      "etat": "tous les témoins confirmés"
+    },
+    {
+      "id": "CAP-STATION-CAMPAGNE-REPRENABLE",
+      "titre": "Conduire une campagne de mesure reprenable et idempotente",
+      "qualification": "qualifie_par_test",
+      "temoins": [
+        {
+          "type": "test",
+          "nom": "test_a_partial_run_then_a_resume_completes_the_campaign",
+          "portee": "une execution partielle puis une reprise acheve la campagne",
+          "limite": "que ce test soit vert dans une execution donnee",
+          "revision": "e194f59fef0f10fd49f7cbb2e0e277660aa814df",
+          "etat": "confirmé",
+          "nature": "Test du composant sur données de test"
+        },
+        {
+          "type": "test",
+          "nom": "test_a_second_replay_is_idempotent_by_default",
+          "portee": "🟢 un second rejeu est idempotent PAR DEFAUT -- relancer ne double pas les observations",
+          "limite": "que ce test soit vert dans une execution donnee",
+          "revision": "e194f59fef0f10fd49f7cbb2e0e277660aa814df",
+          "etat": "confirmé",
+          "nature": "Test du composant sur données de test"
+        },
+        {
+          "type": "test",
+          "nom": "test_an_unknown_campaign_is_refused",
+          "portee": "une campagne inconnue est REFUSEE au lieu d etre creee implicitement",
+          "limite": "que ce test soit vert dans une execution donnee",
+          "revision": "e194f59fef0f10fd49f7cbb2e0e277660aa814df",
+          "etat": "confirmé",
+          "nature": "Test du composant sur données de test"
+        }
+      ],
+      "etat": "tous les témoins confirmés"
+    },
+    {
+      "id": "CAP-STATION-GEL-ET-REGISTRE",
+      "titre": "Geler un lot de mesures et faire concorder son empreinte avec le registre",
+      "qualification": "qualifie_par_test",
+      "temoins": [
+        {
+          "type": "test",
+          "nom": "test_l_empreinte_citee_par_le_registre_est_celle_du_gel",
+          "portee": "🟢 l empreinte du registre EST celle du gel -- le registre ne cite pas une empreinte calculee ailleurs",
+          "limite": "que ce test soit vert dans une execution donnee",
+          "revision": "e194f59fef0f10fd49f7cbb2e0e277660aa814df",
+          "etat": "confirmé",
+          "nature": "Test du composant sur données de test"
+        },
+        {
+          "type": "test",
+          "nom": "test_les_trois_gels_sans_suite_sont_conserves_aussi",
+          "portee": "🟢 les gels RESTES SANS SUITE sont conserves aussi -- un historique qui ne garde que les succes n est pas un historique",
+          "limite": "que ce test soit vert dans une execution donnee",
+          "revision": "e194f59fef0f10fd49f7cbb2e0e277660aa814df",
+          "etat": "confirmé",
+          "nature": "Test du composant sur données de test"
+        }
+      ],
+      "etat": "tous les témoins confirmés"
+    },
+    {
+      "id": "CAP-STATION-MANIFESTE-CONTRADICTOIRE-REFUSE",
+      "titre": "Refuser un manifeste qui contredit son propre fichier",
+      "qualification": "qualifie_par_test",
+      "temoins": [
+        {
+          "type": "test",
+          "nom": "test_a_manifest_that_contradicts_its_file_is_refused",
+          "portee": "une contradiction manifeste ↔ fichier est REFUSEE",
+          "limite": "que ce test soit vert dans une execution donnee",
+          "revision": "e194f59fef0f10fd49f7cbb2e0e277660aa814df",
+          "etat": "confirmé",
+          "nature": "Test du composant sur données de test"
+        },
+        {
+          "type": "test",
+          "nom": "test_the_bundle_digest_ignores_the_order_of_the_manifest",
+          "portee": "l empreinte du lot ne depend pas de l ORDRE du manifeste -- deux listages donnent la meme empreinte",
+          "limite": "que ce test soit vert dans une execution donnee",
+          "revision": "e194f59fef0f10fd49f7cbb2e0e277660aa814df",
+          "etat": "confirmé",
+          "nature": "Test du composant sur données de test"
+        }
+      ],
+      "etat": "tous les témoins confirmés"
+    },
+    {
+      "id": "CAP-STATION-NON-COMPARABILITE-DECLAREE",
+      "titre": "Declarer la non-comparabilite dans l export lui-meme",
+      "qualification": "qualifie_par_test",
+      "temoins": [
+        {
+          "type": "test",
+          "nom": "test_the_export_confirms_the_non_comparability_rule",
+          "portee": "🟢 l export CONFIRME la regle de non-comparabilite -- elle voyage avec les donnees",
+          "limite": "que les consommateurs la respectent",
+          "revision": "e194f59fef0f10fd49f7cbb2e0e277660aa814df",
+          "etat": "confirmé",
+          "nature": "Test du composant sur données de test"
+        },
+        {
+          "type": "test",
+          "nom": "test_the_export_has_no_git_metadata_and_says_so",
+          "portee": "l export n emporte AUCUNE metadonnee git, et il le DIT",
+          "limite": "que ce test soit vert dans une execution donnee",
+          "revision": "e194f59fef0f10fd49f7cbb2e0e277660aa814df",
+          "etat": "confirmé",
+          "nature": "Test du composant sur données de test"
+        }
+      ],
+      "etat": "tous les témoins confirmés"
+    },
+    {
+      "id": "CAP-EVIDENCE-EMPREINTE-TROIS-CLASSES",
+      "titre": "Distinguer trois classes d empreinte qui se ressemblent",
+      "qualification": "qualifie_sur_contrat_servi",
+      "temoins": [
+        {
+          "type": "contrat_servi",
+          "nom": "/$defs/RgcIntegrity/properties/payload_hash",
+          "portee": "l empreinte est portee avec son algorithme ET sa methode de canonicalisation, donc recalculable",
+          "limite": "l origine de la charge -- une empreinte sans signature n atteste aucune provenance",
+          "etat": "confirmé",
+          "nature": "Champ présent dans le contrat figé",
+          "empreinte": "7a4579e7c526114e08ddab44dd8d9d5b564f60cf68a4928183646480dbc13eb4",
+          "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-capability-registry/d04d29d017d2bb603dd34e09724463d40361eebf/temoins/contrats/rgc-0.1.0.servi.json",
+          "pointeur": "/$defs/RgcIntegrity/properties/payload_hash",
+          "champ_servi_identique": true,
+          "empreinte_servie": "5cd404687e23ea3b007e764ae0089021623935f16d504e69d798c0b95f514b57"
+        },
+        {
+          "type": "test",
+          "nom": "test_une_empreinte_de_contexte_ne_peut_pas_tenir_la_place_d_un_document",
+          "portee": "une classe d empreinte ne peut pas occuper la place d une autre",
+          "limite": "que ce test soit vert dans une execution donnee",
+          "revision": "78320e30be48900a197daf4dbd75c5a6e0811243",
+          "etat": "confirmé",
+          "nature": "Test du composant sur données de test"
+        },
+        {
+          "type": "test",
+          "nom": "test_seule_la_preuve_atteste_une_origine",
+          "portee": "🔴 SEULE la classe `preuve` atteste une origine -- les deux autres n attestent rien",
+          "limite": "que ce test soit vert dans une execution donnee",
+          "revision": "78320e30be48900a197daf4dbd75c5a6e0811243",
+          "etat": "confirmé",
+          "nature": "Test du composant sur données de test"
+        }
+      ],
+      "etat": "tous les témoins confirmés"
+    },
+    {
+      "id": "CAP-EVIDENCE-SIGNATURE-DETACHEE",
+      "titre": "Signer une charge canonique, verifiable sans detenir la cle",
+      "qualification": "qualifie_sur_contrat_servi",
+      "temoins": [
+        {
+          "type": "contrat_servi",
+          "nom": "/$defs/RgcIntegrity/properties/signature",
+          "portee": "la charge est signee et le signataire est nomme",
+          "limite": "que la cle employee soit une cle de production -- une cle de statut `test` existe",
+          "etat": "confirmé",
+          "nature": "Champ présent dans le contrat figé",
+          "empreinte": "7a4579e7c526114e08ddab44dd8d9d5b564f60cf68a4928183646480dbc13eb4",
+          "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-capability-registry/d04d29d017d2bb603dd34e09724463d40361eebf/temoins/contrats/rgc-0.1.0.servi.json",
+          "pointeur": "/$defs/RgcIntegrity/properties/signature",
+          "champ_servi_identique": true,
+          "empreinte_servie": "5cd404687e23ea3b007e764ae0089021623935f16d504e69d798c0b95f514b57"
+        },
+        {
+          "type": "cas_de_conformite",
+          "nom": "A-06-attestation-valid",
+          "portee": "un cas fige existe, verdict attendu ACCEPTE, niveau `cryptographically_attested`",
+          "limite": "que le paquet DISTRIBUE le passe",
+          "revision": "c9c01a5fdd3361aaa18ad53a800fda22f62d5bb2",
+          "source": "https://github.com/neomundi-io/neomundi-evidence-gateway/blob/c9c01a5fdd3361aaa18ad53a800fda22f62d5bb2/verifier/conformance/expected/A-06-attestation-valid.json",
+          "etat": "confirmé",
+          "nature": "Corpus Python, mode standard",
+          "verdict_attendu": {
+            "attested_level": "cryptographically_attested",
+            "exit_code": 0,
+            "exit_code_strict": 0,
+            "verdict": "ACCEPTE"
+          },
+          "verdict_observe": {
+            "verdict": "ACCEPTE",
+            "attested_level": "cryptographically_attested",
+            "exit_code": 0,
+            "lu_depuis": "derive de counts.fail du rapport structure (verify_attestation.py rend un NIVEAU, pas un verdict)",
+            "rapport_ecrit": true,
+            "classification": "ACCEPTE",
+            "required_not_demonstrated": []
+          }
+        }
+      ],
+      "etat": "tous les témoins confirmés"
+    },
+    {
+      "id": "CAP-EVIDENCE-ASSEMBLAGE-DE-DOSSIER",
+      "titre": "Assembler un dossier de preuves borne et reproductible",
+      "qualification": "qualifie_sur_contrat_servi",
+      "temoins": [
+        {
+          "type": "contrat_servi",
+          "nom": "/$defs/couverture_exigence/properties/niveau",
+          "portee": "l objet numerique de reference ferme le domaine des niveaux de contribution a cinq valeurs, et `compliant` n y est pas",
+          "limite": "qu un lecteur ne lise pas un verdict la ou il n y en a pas",
+          "etat": "confirmé",
+          "nature": "Champ présent dans le contrat figé",
+          "empreinte": "312c6ccc7f8ce3d4731c5b3c1be0f3a9dd9d94412e87a7f6f3965f14b98bdff4",
+          "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-capability-registry/d04d29d017d2bb603dd34e09724463d40361eebf/temoins/contrats/dossier-1.schema.json",
+          "pointeur": "/$defs/couverture_exigence/properties/niveau"
+        },
+        {
+          "type": "test",
+          "nom": "test_deux_generations_donnent_la_meme_archive_a_l_octet",
+          "portee": "la reproductibilite a l octet est une propriete surveillee",
+          "limite": "que ce test soit vert dans une execution donnee",
+          "revision": "78320e30be48900a197daf4dbd75c5a6e0811243",
+          "etat": "confirmé",
+          "nature": "Test du composant sur données de test"
+        },
+        {
+          "type": "test",
+          "nom": "test_aucune_exigence_n_est_silencieusement_absente",
+          "portee": "🔴 aucune exigence ne peut disparaitre de la table -- un trou invisible est surveille",
+          "limite": "que les exigences couvrent le corpus reglementaire",
+          "revision": "78320e30be48900a197daf4dbd75c5a6e0811243",
+          "etat": "confirmé",
+          "nature": "Test du composant sur données de test"
+        },
+        {
+          "type": "test",
+          "nom": "test_un_niveau_compliant_declare_est_REFUSE",
+          "portee": "un fichier de correspondances qui declarerait `compliant` est REFUSE par le chargeur",
+          "limite": "que ce test soit vert dans une execution donnee",
+          "revision": "78320e30be48900a197daf4dbd75c5a6e0811243",
+          "etat": "confirmé",
+          "nature": "Test du composant sur données de test"
+        }
+      ],
+      "etat": "tous les témoins confirmés"
+    },
+    {
+      "id": "CAP-EVIDENCE-INDEPENDANCE-DU-SOCLE",
+      "titre": "Produire un dossier sur un referentiel NON reglementaire, par le meme code",
+      "qualification": "qualifie_par_test",
+      "temoins": [
+        {
+          "type": "test",
+          "nom": "test_un_referentiel_NON_reglementaire_produit_un_dossier_valide",
+          "portee": "🟢 l universalite est DEMONTREE par execution sur un referentiel non reglementaire, pas affirmee",
+          "limite": "qu un troisieme referentiel passerait sans travail",
+          "revision": "78320e30be48900a197daf4dbd75c5a6e0811243",
+          "etat": "confirmé",
+          "nature": "Test du composant sur données de test"
+        },
+        {
+          "type": "test",
+          "nom": "test_le_moteur_ne_cite_AUCUN_identifiant_du_reglement",
+          "portee": "l absence d identifiant reglementaire dans le moteur est MESUREE par l arbre syntaxique",
+          "limite": "que le moteur soit independant de toute autre specificite -- `EVPACK-028` portait sur le VOCABULAIRE des roles",
+          "revision": "78320e30be48900a197daf4dbd75c5a6e0811243",
+          "etat": "confirmé",
+          "nature": "Test du composant sur données de test"
+        },
+        {
+          "type": "test",
+          "nom": "test_aucun_identifiant_ISO_n_est_EMPLOYE_par_le_moteur",
+          "portee": "la meme propriete est surveillee pour un second referentiel, normatif et non reglementaire",
+          "limite": "qu un troisieme passerait sans travail",
+          "revision": "78320e30be48900a197daf4dbd75c5a6e0811243",
+          "etat": "confirmé",
+          "nature": "Test du composant sur données de test"
+        }
+      ],
+      "etat": "tous les témoins confirmés"
+    },
+    {
+      "id": "CAP-VERIF-SANS-CLE-HORS-LIGNE",
+      "titre": "Permettre a un tiers de verifier sans nous croire et sans reseau",
+      "qualification": "qualifie_par_cas_fige",
+      "temoins": [
+        {
+          "type": "cas_de_conformite",
+          "nom": "A-05-archive-valid",
+          "portee": "un cas fige existe pour une archive valide, avec verdict et codes attendus",
+          "limite": "que le paquet publie sur l index public passe ce cas",
+          "revision": "c9c01a5fdd3361aaa18ad53a800fda22f62d5bb2",
+          "source": "https://github.com/neomundi-io/neomundi-evidence-gateway/blob/c9c01a5fdd3361aaa18ad53a800fda22f62d5bb2/verifier/conformance/expected/A-05-archive-valid.json",
+          "etat": "confirmé",
+          "nature": "Corpus Python, mode standard",
+          "verdict_attendu": {
+            "exit_code": 0,
+            "exit_code_strict": 2,
+            "verdict": "ACCEPTE"
+          },
+          "verdict_observe": {
+            "verdict": "ACCEPTE",
+            "attested_level": null,
+            "exit_code": 0,
+            "lu_depuis": "derive de l absence de FAIL (verify.py)",
+            "rapport_ecrit": false,
+            "classification": "ACCEPTE",
+            "required_not_demonstrated": []
+          }
+        },
+        {
+          "type": "cas_de_conformite",
+          "nom": "A-07-attestation-store-not-confronted",
+          "portee": "le cas ou le magasin n a PAS ete confronte est specifie et distingue d une verification complete",
+          "limite": "que les utilisateurs lisent cette distinction",
+          "revision": "c9c01a5fdd3361aaa18ad53a800fda22f62d5bb2",
+          "source": "https://github.com/neomundi-io/neomundi-evidence-gateway/blob/c9c01a5fdd3361aaa18ad53a800fda22f62d5bb2/verifier/conformance/expected/A-07-attestation-store-not-confronted.json",
+          "etat": "confirmé",
+          "nature": "Corpus Python, mode standard",
+          "verdict_attendu": {
+            "attested_level": "cryptographically_attested",
+            "exit_code": 0,
+            "exit_code_strict": 2,
+            "verdict": "ACCEPTE"
+          },
+          "verdict_observe": {
+            "verdict": "ACCEPTE",
+            "attested_level": "cryptographically_attested",
+            "exit_code": 0,
+            "lu_depuis": "derive de counts.fail du rapport structure (verify_attestation.py rend un NIVEAU, pas un verdict)",
+            "rapport_ecrit": true,
+            "classification": "INCOMPLET",
+            "required_not_demonstrated": [
+              "empreinte du magasin confrontee"
+            ]
+          }
+        },
+        {
+          "type": "test",
+          "nom": "sans_magasin_la_signature_est_non_testee_et_jamais_fausse",
+          "portee": "🔴 sans magasin, la signature est NON TESTEE et JAMAIS fausse -- confondre les deux accuserait une preuve saine",
+          "limite": "que ce test soit vert dans une execution donnee",
+          "revision": "c9c01a5fdd3361aaa18ad53a800fda22f62d5bb2",
+          "source": "https://github.com/neomundi-io/neomundi-evidence-gateway/blob/c9c01a5fdd3361aaa18ad53a800fda22f62d5bb2/verifier/verifier-rs-crypto/tests/integration.rs",
+          "etat": "confirmé",
+          "nature": "Test du composant sur données de test",
+          "conditions": "Corpus dossier-v1 du dépôt de référence à la révision 1469e723e28d1621e0948d2d95d9eb7dd561dd17."
+        },
+        {
+          "type": "test",
+          "nom": "un_magasin_portant_une_cle_privee_est_refuse",
+          "portee": "un magasin de confiance portant une cle PRIVEE est refuse",
+          "limite": "que ce test soit vert dans une execution donnee",
+          "revision": "c9c01a5fdd3361aaa18ad53a800fda22f62d5bb2",
+          "source": "https://github.com/neomundi-io/neomundi-evidence-gateway/blob/c9c01a5fdd3361aaa18ad53a800fda22f62d5bb2/verifier/verifier-rs-crypto/tests/integration.rs",
+          "etat": "confirmé",
+          "nature": "Test du composant sur données de test",
+          "conditions": "Corpus dossier-v1 du dépôt de référence à la révision 1469e723e28d1621e0948d2d95d9eb7dd561dd17."
+        }
+      ],
+      "etat": "tous les témoins confirmés"
+    },
+    {
+      "id": "CAP-VERIF-DETECTION-ALTERATION",
+      "titre": "Detecter une alteration, meme coherente de bout en bout",
+      "qualification": "qualifie_par_cas_fige",
+      "temoins": [
+        {
+          "type": "cas_de_conformite",
+          "nom": "D-07-attestation-payload-tampered",
+          "portee": "l alteration de la charge ATTESTEE est distinguee de l alteration d un fichier",
+          "limite": "l exhaustivite des alterations possibles -- dix cas, pas une preuve",
+          "revision": "c9c01a5fdd3361aaa18ad53a800fda22f62d5bb2",
+          "source": "https://github.com/neomundi-io/neomundi-evidence-gateway/blob/c9c01a5fdd3361aaa18ad53a800fda22f62d5bb2/verifier/conformance/expected/D-07-attestation-payload-tampered.json",
+          "etat": "confirmé",
+          "nature": "Corpus Python, mode standard",
+          "verdict_attendu": {
+            "attested_level": null,
+            "exit_code": 1,
+            "exit_code_strict": 1,
+            "verdict": "REJETE"
+          },
+          "verdict_observe": {
+            "verdict": "REJETE",
+            "attested_level": null,
+            "exit_code": 1,
+            "lu_depuis": "derive de counts.fail du rapport structure (verify_attestation.py rend un NIVEAU, pas un verdict)",
+            "rapport_ecrit": true,
+            "classification": "REJETE",
+            "required_not_demonstrated": [
+              "empreinte du magasin confrontee",
+              "signature cryptographique"
+            ]
+          }
+        },
+        {
+          "type": "cas_de_conformite",
+          "nom": "F-02-coherent-rewrite-breaks-attestation",
+          "portee": "🔴 LA propriete qui compte : une archive refabriquee de maniere coherente reste detectable, parce que l attestation ne suit pas",
+          "limite": "qu une archive SANS attestation soit distinguable d une refabrication -- c est `F-01`, ACCEPTE",
+          "revision": "c9c01a5fdd3361aaa18ad53a800fda22f62d5bb2",
+          "source": "https://github.com/neomundi-io/neomundi-evidence-gateway/blob/c9c01a5fdd3361aaa18ad53a800fda22f62d5bb2/verifier/conformance/expected/F-02-coherent-rewrite-breaks-attestation.json",
+          "etat": "confirmé",
+          "nature": "Corpus Python, mode standard",
+          "verdict_attendu": {
+            "attested_level": null,
+            "exit_code": 1,
+            "exit_code_strict": 1,
+            "verdict": "REJETE"
+          },
+          "verdict_observe": {
+            "verdict": "REJETE",
+            "attested_level": null,
+            "exit_code": 1,
+            "lu_depuis": "derive de counts.fail du rapport structure (verify_attestation.py rend un NIVEAU, pas un verdict)",
+            "rapport_ecrit": true,
+            "classification": "REJETE",
+            "required_not_demonstrated": [
+              "empreinte du magasin confrontee",
+              "concordance avec l archive"
+            ]
+          }
+        },
+        {
+          "type": "cas_de_conformite",
+          "nom": "F-01-coherent-rewrite-accepted",
+          "portee": "sans attestation, une reecriture coherente est ACCEPTEE -- et le cas l inscrit explicitement",
+          "limite": "qu une archive acceptee soit authentique",
+          "revision": "c9c01a5fdd3361aaa18ad53a800fda22f62d5bb2",
+          "source": "https://github.com/neomundi-io/neomundi-evidence-gateway/blob/c9c01a5fdd3361aaa18ad53a800fda22f62d5bb2/verifier/conformance/expected/F-01-coherent-rewrite-accepted.json",
+          "etat": "confirmé",
+          "nature": "Corpus Python, mode standard",
+          "verdict_attendu": {
+            "ceiling": true,
+            "exit_code": 0,
+            "exit_code_strict": 0,
+            "verdict": "ACCEPTE"
+          },
+          "verdict_observe": {
+            "verdict": "ACCEPTE",
+            "attested_level": null,
+            "exit_code": 0,
+            "lu_depuis": "rapport structure",
+            "rapport_ecrit": true,
+            "classification": "ACCEPTE",
+            "required_not_demonstrated": []
+          }
+        }
+      ],
+      "etat": "tous les témoins confirmés"
+    },
+    {
+      "id": "CAP-VERIF-REFUS-DES-FORMES-DANGEREUSES",
+      "titre": "Refuser les chemins dangereux et les formes JSON ambigues",
+      "qualification": "qualifie_par_cas_fige",
+      "temoins": [
+        {
+          "type": "cas_de_conformite",
+          "nom": "E-01-path-traversal",
+          "portee": "la traversee de chemin est un cas nomme et refuse",
+          "limite": "que l extraction par un outil tiers soit sure",
+          "revision": "c9c01a5fdd3361aaa18ad53a800fda22f62d5bb2",
+          "source": "https://github.com/neomundi-io/neomundi-evidence-gateway/blob/c9c01a5fdd3361aaa18ad53a800fda22f62d5bb2/verifier/conformance/expected/E-01-path-traversal.json",
+          "etat": "non rejoué",
+          "nature": "Résultat antérieur du corpus consultable. Aucun nouveau verdict pour ce cas dans cette passe."
+        },
+        {
+          "type": "cas_de_conformite",
+          "nom": "G-02-duplicate-key-on-digest",
+          "portee": "une cle dupliquee PORTANT l empreinte est un cas nomme -- la forme qui ferait dire deux choses au meme octet",
+          "limite": "que tout analyseur tiers refuse la meme forme",
+          "revision": "c9c01a5fdd3361aaa18ad53a800fda22f62d5bb2",
+          "source": "https://github.com/neomundi-io/neomundi-evidence-gateway/blob/c9c01a5fdd3361aaa18ad53a800fda22f62d5bb2/verifier/conformance/expected/G-02-duplicate-key-on-digest.json",
+          "etat": "ambigu",
+          "nature": "Corpus Python, mode standard",
+          "verdict_attendu": {
+            "ambiguous": true,
+            "note": "C est le cas qui rend l ambiguite grave : l empreinte est le coeur du dispositif.",
+            "python": {
+              "exit_code": 0,
+              "verdict": "ACCEPTE"
+            },
+            "rust-core": {
+              "exit_code": 1,
+              "verdict": "REJETE"
+            }
+          },
+          "verdict_observe": {
+            "verdict": "ACCEPTE",
+            "attested_level": null,
+            "exit_code": 0,
+            "lu_depuis": "rapport structure",
+            "rapport_ecrit": true,
+            "classification": "ACCEPTE",
+            "required_not_demonstrated": []
+          }
+        },
+        {
+          "type": "test",
+          "nom": "cas_lien_symbolique",
+          "portee": "le lien symbolique est un cas adversarial nomme",
+          "limite": "que ce test soit vert dans une execution donnee",
+          "revision": "1469e723e28d1621e0948d2d95d9eb7dd561dd17",
+          "etat": "non rejoué",
+          "nature": "Aucun verdict d’exécution du témoin nommé."
+        }
+      ],
+      "etat": "contrôle partiel"
+    },
+    {
+      "id": "CAP-VERIF-NON-ALTERATION-DU-SOUMIS",
+      "titre": "Ne jamais modifier ce qui est soumis a verification",
+      "qualification": "qualifie_par_test",
+      "temoins": [
+        {
+          "type": "test",
+          "nom": "le_paquet_soumis_n_est_pas_modifie",
+          "portee": "🟢 le paquet soumis n est PAS modifie -- un verificateur qui ecrit dans ce qu il verifie detruit la preuve qu il examine",
+          "limite": "que ce test soit vert dans une execution donnee",
+          "revision": "c9c01a5fdd3361aaa18ad53a800fda22f62d5bb2",
+          "source": "https://github.com/neomundi-io/neomundi-evidence-gateway/blob/c9c01a5fdd3361aaa18ad53a800fda22f62d5bb2/verifier/verifier-rs/tests/integration.rs",
+          "etat": "confirmé",
+          "nature": "Test du composant sur données de test"
+        },
+        {
+          "type": "test",
+          "nom": "controle_autonomie",
+          "portee": "l autonomie du corpus public est un controle nomme",
+          "limite": "que ce controle soit vert dans une execution donnee",
+          "revision": "c9c01a5fdd3361aaa18ad53a800fda22f62d5bb2",
+          "source": "https://github.com/neomundi-io/neomundi-evidence-gateway/blob/c9c01a5fdd3361aaa18ad53a800fda22f62d5bb2/tests/test_corpus_public.py",
+          "etat": "confirmé",
+          "nature": "Test du composant sur données de test"
+        },
+        {
+          "type": "test",
+          "nom": "controle_tracabilite",
+          "portee": "la tracabilite du corpus public est un controle nomme",
+          "limite": "que ce controle soit vert dans une execution donnee",
+          "revision": "c9c01a5fdd3361aaa18ad53a800fda22f62d5bb2",
+          "source": "https://github.com/neomundi-io/neomundi-evidence-gateway/blob/c9c01a5fdd3361aaa18ad53a800fda22f62d5bb2/tests/test_corpus_public.py",
+          "etat": "confirmé",
+          "nature": "Test du composant sur données de test"
+        }
+      ],
+      "etat": "tous les témoins confirmés"
+    },
+    {
+      "id": "CAP-SDK-MESURER-SANS-JAMAIS-LEVER",
+      "titre": "Instrumenter une application sans jamais casser son chemin normal",
+      "qualification": "qualifie_par_test",
+      "temoins": [
+        {
+          "type": "test",
+          "nom": "test_latency_is_measured_not_declared",
+          "portee": "🟢 la latence est MESUREE et non declaree",
+          "limite": "que ce test soit vert dans une execution donnee",
+          "revision": "4e9004a19d1c2b251c7b86ecfa0f5c913c73d065",
+          "source": "https://github.com/neomundi-io/langchain-neomundi/blob/4e9004a19d1c2b251c7b86ecfa0f5c913c73d065/tests/test_measured.py",
+          "etat": "confirmé",
+          "nature": "Test du composant sur données de test"
+        },
+        {
+          "type": "test",
+          "nom": "test_pending_traces_are_bounded_when_runs_never_close",
+          "portee": "🔴 les traces en attente sont BORNEES quand des executions ne se ferment jamais -- une fuite memoire dans l hote serait un defaut de notre fait",
+          "limite": "que ce test soit vert dans une execution donnee",
+          "revision": "4e9004a19d1c2b251c7b86ecfa0f5c913c73d065",
+          "source": "https://github.com/neomundi-io/langchain-neomundi/blob/4e9004a19d1c2b251c7b86ecfa0f5c913c73d065/tests/test_never_raises.py",
+          "etat": "confirmé",
+          "nature": "Test du composant sur données de test"
+        },
+        {
+          "type": "test",
+          "nom": "test_api_key_never_appears_in_an_outcome_or_repr",
+          "portee": "la cle n apparait NI dans une issue NI dans une representation",
+          "limite": "que ce test soit vert dans une execution donnee",
+          "revision": "4e9004a19d1c2b251c7b86ecfa0f5c913c73d065",
+          "source": "https://github.com/neomundi-io/langchain-neomundi/blob/4e9004a19d1c2b251c7b86ecfa0f5c913c73d065/tests/test_rag_and_contract.py",
+          "etat": "confirmé",
+          "nature": "Test du composant sur données de test"
+        }
+      ],
+      "etat": "tous les témoins confirmés"
+    },
+    {
+      "id": "CAP-INTEG-SPAN-SANS-AFFIRMER-LE-SERVI",
+      "titre": "Instrumenter un agent sans affirmer ce qu on n a pas observe",
+      "qualification": "qualifie_par_test",
+      "temoins": [
+        {
+          "type": "test",
+          "nom": "test_le_span_n_affirme_JAMAIS_le_modele_servi",
+          "portee": "🔴 le span porte le modele DEMANDE et n affirme JAMAIS le modele SERVI -- la distinction qu un fournisseur peut trahir",
+          "limite": "que ce test soit vert dans une execution donnee",
+          "revision": "f3abb95de26534268c289fa682bd4b91eeddc1cc",
+          "source": "https://github.com/neomundi-io/neomundi-integrations/blob/f3abb95de26534268c289fa682bd4b91eeddc1cc/integrations/crewai/tests/test_listeners.py",
+          "etat": "confirmé",
+          "nature": "Test du composant sur données de test"
+        },
+        {
+          "type": "test",
+          "nom": "test_un_processeur_HOSTILE_ne_casse_pas_l_agent",
+          "portee": "🟢 un processeur HOSTILE ne casse pas l agent hote -- l instrumentation ne prend pas l application en otage",
+          "limite": "que ce test soit vert dans une execution donnee",
+          "revision": "f3abb95de26534268c289fa682bd4b91eeddc1cc",
+          "source": "https://github.com/neomundi-io/neomundi-integrations/blob/f3abb95de26534268c289fa682bd4b91eeddc1cc/integrations/adk/tests/test_callbacks.py",
+          "etat": "confirmé",
+          "nature": "Test du composant sur données de test"
+        },
+        {
+          "type": "test",
+          "nom": "test_le_controle_leve_AU_CABLAGE_et_jamais_pendant_un_appel",
+          "portee": "🟢 les controles levent AU CABLAGE et jamais pendant un appel -- une erreur de configuration se voit au demarrage, pas en production",
+          "limite": "que ce test soit vert dans une execution donnee",
+          "revision": "f3abb95de26534268c289fa682bd4b91eeddc1cc",
+          "source": "https://github.com/neomundi-io/neomundi-integrations/blob/f3abb95de26534268c289fa682bd4b91eeddc1cc/integrations/adk/tests/test_callbacks.py",
+          "etat": "confirmé",
+          "nature": "Test du composant sur données de test"
+        }
+      ],
+      "etat": "tous les témoins confirmés"
+    },
+    {
+      "id": "CAP-MCP-SURFACE-SANS-ASSESSMENT",
+      "titre": "Exposer la mesure a un agent sans l interpreter a sa place",
+      "qualification": "qualifie_par_test",
+      "temoins": [
+        {
+          "type": "test",
+          "nom": "large integers, precise decimals, negative zero and raw contract_version are never rounded on output",
+          "portee": "🟢 grands entiers, decimales precises et zero negatif ne sont JAMAIS arrondis -- un arrondi dans un transport de preuve est une alteration",
+          "limite": "que ce test soit vert dans une execution donnee",
+          "revision": "1ae144f86ca5d90ffb4e6008188ef2dfd1172a6c",
+          "source": "https://github.com/neomundi-io/neomundi-measurement-mcp/blob/1ae144f86ca5d90ffb4e6008188ef2dfd1172a6c/runtime/tests/adapter.test.mjs",
+          "etat": "confirmé",
+          "nature": "Test du composant sur données de test"
+        },
+        {
+          "type": "test",
+          "nom": "a historically inconsistent measurement is returned unchanged, without correction",
+          "portee": "🔴 une mesure historiquement incoherente est rendue INCHANGEE, sans correction -- corriger serait fabriquer",
+          "limite": "que ce test soit vert dans une execution donnee",
+          "revision": "1ae144f86ca5d90ffb4e6008188ef2dfd1172a6c",
+          "source": "https://github.com/neomundi-io/neomundi-measurement-mcp/blob/1ae144f86ca5d90ffb4e6008188ef2dfd1172a6c/runtime/tests/adapter.test.mjs",
+          "etat": "confirmé",
+          "nature": "Test du composant sur données de test"
+        },
+        {
+          "type": "test",
+          "nom": "JSON HTTP errors preserve status without exposing upstream body or authentication",
+          "portee": "les erreurs preservent le statut sans exposer le corps amont ni l authentification",
+          "limite": "que ce test soit vert dans une execution donnee",
+          "revision": "1ae144f86ca5d90ffb4e6008188ef2dfd1172a6c",
+          "source": "https://github.com/neomundi-io/neomundi-measurement-mcp/blob/1ae144f86ca5d90ffb4e6008188ef2dfd1172a6c/runtime/tests/adapter.test.mjs",
+          "etat": "confirmé",
+          "nature": "Test du composant sur données de test"
+        }
+      ],
+      "etat": "tous les témoins confirmés"
+    },
+    {
+      "id": "CAP-PROTO-CHAINE-SANS-NOMMER-DE-DATASET",
+      "titre": "Executer une chaine de qualification independante du jeu de donnees",
+      "qualification": "qualifie_par_test",
+      "temoins": [
+        {
+          "type": "test",
+          "nom": "test_aucune_etape_ne_nomme_un_dataset",
+          "portee": "🟢 l independance au jeu de donnees est MESUREE etape par etape, pas affirmee",
+          "limite": "qu un jeu de donnees quelconque soit exploitable sans travail de preparation",
+          "revision": "d54a74f896083df98f5591d64c6cb7ccf87dbdb9",
+          "etat": "confirmé",
+          "nature": "Test du composant sur données de test"
+        },
+        {
+          "type": "test",
+          "nom": "test_la_compilation_est_deterministe",
+          "portee": "la compilation du plan est deterministe",
+          "limite": "que ce test soit vert dans une execution donnee",
+          "revision": "d54a74f896083df98f5591d64c6cb7ccf87dbdb9",
+          "etat": "confirmé",
+          "nature": "Test du composant sur données de test"
+        },
+        {
+          "type": "test",
+          "nom": "test_un_refus_de_verification_ne_detruit_pas_le_gel",
+          "portee": "🟢 un REFUS de verification ne detruit pas le gel -- l echec n efface pas la preuve de l echec",
+          "limite": "que ce test soit vert dans une execution donnee",
+          "revision": "d54a74f896083df98f5591d64c6cb7ccf87dbdb9",
+          "etat": "confirmé",
+          "nature": "Test du composant sur données de test"
+        }
+      ],
+      "etat": "tous les témoins confirmés"
+    },
+    {
+      "id": "CAP-CT-AFFICHER-LE-NORMALISE-ET-PAS-LE-BRUT",
+      "titre": "Afficher la valeur normalisee, et refuser d atteindre la valeur brute",
+      "qualification": "qualifie_par_test",
+      "temoins": [
+        {
+          "type": "test",
+          "nom": "shows the normalised stability, not the raw G",
+          "portee": "l affichage porte la valeur NORMALISEE",
+          "limite": "que ce test soit vert dans une execution donnee",
+          "revision": "f83172867fac7390a6d3dbc19cbe27ba4f05f907",
+          "etat": "confirmé",
+          "nature": "Test du composant sur données de test"
+        },
+        {
+          "type": "test",
+          "nom": "cannot reach for g_score even when g_stability is missing",
+          "portee": "🔴 le brut reste inatteignable MEME quand le normalise manque -- un repli vers le brut afficherait deux echelles sous un seul libelle",
+          "limite": "que ce test soit vert dans une execution donnee",
+          "revision": "f83172867fac7390a6d3dbc19cbe27ba4f05f907",
+          "etat": "confirmé",
+          "nature": "Test du composant sur données de test"
+        }
+      ],
+      "etat": "tous les témoins confirmés"
+    },
+    {
+      "id": "CAP-API-GARDE-DE-LIGNEE-DE-DEPLOIEMENT",
+      "titre": "Refuser un deploiement dont la lignee est dangereuse",
+      "qualification": "qualifie_par_test",
+      "temoins": [
+        {
+          "type": "test",
+          "nom": "test_the_cli_exits_one_on_a_dangerous_lineage",
+          "portee": "une lignee dangereuse rend un code NON NUL -- le refus est exploitable par une automatisation",
+          "limite": "que ce test soit vert dans une execution donnee",
+          "revision": "4c75d3f637433b40e86403e043350148cc6f9b3a",
+          "etat": "confirmé",
+          "nature": "Test du composant sur données de test"
+        },
+        {
+          "type": "test",
+          "nom": "test_a_pr_based_on_the_production_lineage_passes",
+          "portee": "le temoin POSITIF existe : une PR fondee sur la lignee de production passe",
+          "limite": "que ce test soit vert dans une execution donnee",
+          "revision": "4c75d3f637433b40e86403e043350148cc6f9b3a",
+          "etat": "confirmé",
+          "nature": "Test du composant sur données de test"
+        }
+      ],
+      "etat": "tous les témoins confirmés"
+    },
+    {
+      "id": "CAP-BUSINESS-COUT-D-INFERENCE-EVITE",
+      "titre": "Transformer un Delta-E en cout d inference evite",
+      "qualification": "non_qualifie",
+      "temoins": [],
+      "etat": "sans témoin"
+    },
+    {
+      "id": "CAP-API-ENUMERER-UNE-PERIODE",
+      "titre": "Enumerer toutes les observations d une periode, par le porteur de cle",
+      "qualification": "non_qualifie",
+      "temoins": [],
+      "etat": "sans témoin"
+    },
+    {
+      "id": "CAP-ANALYSER-LES-DONNEES-DE-SURVEILLANCE",
+      "titre": "Analyser les donnees de performance collectees",
+      "qualification": "non_qualifie",
+      "temoins": [],
+      "etat": "sans témoin"
+    },
+    {
+      "id": "CAP-CONSERVATION-ETABLIE",
+      "titre": "Etablir une politique de conservation et la demontrer",
+      "qualification": "non_qualifie",
+      "temoins": [],
+      "etat": "sans témoin"
+    }
+  ]
+}
