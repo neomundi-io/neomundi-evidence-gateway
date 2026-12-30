@@ -1,5 +1,5 @@
 import { controlesMentions } from "./mentions.js";
-const labels = {campagnes:'Campagnes et observations Station',qualites:'Qualités métrologiques',capacites:'Capacités produit',garanties:'Garanties techniques',provenance:'Provenance des preuves',interoperabilite:'Interopérabilité',connecteurs:'Qualifications des connecteurs'};
+const labels = {usages:'Cas d’usage Station',campagnes:'Campagnes et observations Station',qualites:'Qualités métrologiques',capacites:'Capacités produit',garanties:'Garanties techniques',provenance:'Provenance des preuves',interoperabilite:'Interopérabilité',connecteurs:'Qualifications des connecteurs'};
 const family = document.querySelector('#family');
 const entry = document.querySelector('#entry');
 const article = document.querySelector('#record');
@@ -13,7 +13,9 @@ function element(parent, tag, value) {
 function link(parent, text, href) {
   const url = new URL(href, location.href);
   if (url.protocol !== 'https:' && url.origin !== location.origin) return;
-  element(parent,'a',text).href = url.href;
+  const anchor = element(parent,'a',text);
+  anchor.href = url.href;
+  return anchor;
 }
 async function start() {
   const response = await fetch('catalogue.json');
@@ -27,6 +29,7 @@ async function start() {
     article.replaceChildren();
     const item = entrees.find(i => i.famille===family.value && i.id===entry.value);
     const query = new URLSearchParams({famille:family.value,id:entry.value});
+    if(params.get('id')===entry.value && params.get('famille')===family.value && params.has('piece')) query.set('piece',params.get('piece'));
     history.replaceState(null,'','?'+query);
     if (!item) {
       element(article,'p','Aucun dossier indexé pour cette sélection. Sa vérification reste à établir.');
@@ -34,7 +37,21 @@ async function start() {
     }
     element(article,'h2',item.titre);
     element(article,'p',item.perimetre);
-    link(article,'Lire la source versionnée',item.source);
+    link(article,item.famille==='usages'?'Lire la fiche Station':'Lire la source versionnée',item.source);
+    if(item.references_station) {
+      element(article,'h3','Pièces et documents cités sur Station');
+      if(!item.references_station.length) element(article,'p','Aucune pièce publique citée dans le corps de cette fiche.');
+      const selected=query.get('piece');
+      const refs=item.references_station;
+      const found=refs.find(r=>r.id===selected);
+      if(selected && !found) element(article,'p','Cette référence ne figure pas dans le relevé actuel.');
+      if(found) {
+        const panel=element(article,'p','Pièce sélectionnée · ');
+        link(panel,found.libelle,found.url);
+      }
+      const list=element(article,'ul','');
+      for(const r of refs) link(element(list,'li',''),r.libelle,r.url);
+    }
     function section(title, text, path, action) {
       element(article,'h3',title);
       if (text) element(article,'p',text);

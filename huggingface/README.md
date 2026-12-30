@@ -238,3 +238,5 @@ La couverture des campagnes est celle des éditions effectivement listées par l
 ### Nos capacités, nos preuves
 
 Pour toute nouvelle affirmation présentée comme vérifiée, conserver la version exacte du jeu de données et de la règle utilisés, leur origine, leur accès autorisé et les limites du contrôle. Une référence à la dernière version d’un fichier n’établit pas son état à la date du résultat. Le catalogue conserve ses épingles de révision pour les capacités, les qualités, les garanties et les connecteurs. Pour un bulletin portant une pièce figée, le Lab contrôle la copie au commit du bulletin. Une copie réservée reste signalée comme non vérifiée publiquement.
+
+Les fiches publiques Station sont indexées par famille et identifiant. Le paramètre `piece` sélectionne la référence exacte citée sur la fiche. Une référence documentaire ne reçoit aucun verdict automatique. Le générateur accepte `--station-dir <répertoire>` pour lire une copie des deux index et des seuls fichiers HTML servis dans `cas-usage/` et `connecteurs/`. Cette lecture évite de solliciter le serveur page par page. L’empreinte de chaque page lue est consignée dans le catalogue.

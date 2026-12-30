@@ -1,5 +1,6 @@
 """Build the public evidence index from versioned publications. Run from repository root."""
 import hashlib
+from sources_station import importer
 import json
 import re
 import sys
@@ -169,11 +170,18 @@ def validate(items):
     mapping=controls()
     ids={i["famille"]+"/"+i["id"] for i in items}
     assert set(mapping)<=ids
-    assert {i["famille"] for i in items}=={"campagnes","qualites","capacites","garanties","interoperabilite","connecteurs","provenance"}
+    assert {i["famille"] for i in items}=={"usages","campagnes","qualites","capacites","garanties","interoperabilite","connecteurs","provenance"}
     assert items and len({(i["famille"],i["id"]) for i in items})==len(items)
     for i in items:
         assert all(i[k] for k in ("titre","source","perimetre"))
         assert i["source"].startswith("https://")
+        if "references_station" in i:
+            refs=i["references_station"]
+            assert re.fullmatch("[0-9a-f]{64}",i["empreinte_fiche"])
+            assert len({r["id"] for r in refs})==len(refs)
+            for r in refs:
+                assert r["libelle"] and r["url"].startswith("https://")
+                assert r["id"]==hashlib.sha256(r["url"].encode()).hexdigest()[:20]
         paths=mapping.get(i["famille"]+"/"+i["id"],{})
         assert set(paths)<={"regle","verifier","contre","protocole","originaux"}
         for k in ("verifier","contre","protocole","originaux"):
@@ -195,6 +203,7 @@ if __name__=="__main__":
     else:
         dossier()
         campaigns()
+        importer(read,entries,sys.argv[sys.argv.index("--station-dir")+1] if "--station-dir" in sys.argv else None)
         mapping=controls()
         for item in entries:
             item.update(mapping.get(item["famille"]+"/"+item["id"],{}))
