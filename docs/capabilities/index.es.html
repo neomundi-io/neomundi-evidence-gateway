@@ -119,7 +119,23 @@
   </section>
 
   <section class="tight">
-    <div class="sec-head"><div class="kicker">3 · Verificar una prueba sin nosotros — sin clave y sin conexión</div><p><span class="pill p-ok">Demostrado en un perímetro definido</span></p></div>
+    <div class="sec-head"><div class="kicker">3 · Saber respecto a qué varía una variación</div><p><span class="pill p-ok">Demostrado en un perímetro definido</span></p></div>
+    <dl>
+      <dt>¿Para qué sirve?</dt>
+      <dd>Una diferencia mostrada — «la calidad varió en −0,08» — no significa nada mientras se ignore <strong>respecto a qué</strong>. Esta capacidad evita la diferencia huérfana: la que se lee en pantalla sin poder decir de qué medición se aparta.</dd>
+      <dt>¿Cómo funciona?</dt>
+      <dd>En cada medición, el registro nombra la <strong>conversación</strong> a la que pertenece, su <strong>rango</strong> dentro de esa conversación, la <strong>medición de referencia</strong> y dónde leer la puntuación. <em>Ejemplo.</em> En el primer turno no hay referencia: la diferencia vale «no disponible», nunca cero — y el registro dice que es porque era la primera.</dd>
+      <dt>¿Qué está realmente demostrado?</dt>
+      <dd><strong>Verificado en producción el 30 de diciembre de 2026.</strong> En una conversación de prueba de dos turnos: variación <code>−0,08109</code>, <strong>igual a la diferencia de las dos puntuaciones</strong> (<code>0,4248 − 0,50589</code>), y concordante entre lo que muestra la pantalla y lo que queda registrado. 🟢 Y el control <strong>rechaza una filiación falsa</strong> — tres casos fabricados, tres rechazos: una referencia que apunta a otra conversación, dos mediciones en el mismo rango, y una variación anunciada sin referencia alguna. Decisión y protocolo: <a href="../capability-matrix/index.es.html">registro de capacidades</a>, dominio <em>provenance</em>.</dd>
+      <dt>¿Cuáles son los límites?</dt>
+      <dd>🔴 <strong>Esto solo vale para las mediciones posteriores al 30 de diciembre de 2026.</strong> Los registros anteriores quedarán sin filiación, <strong>definitivamente</strong>: ninguna reconstrucción es posible sin fabricar una prueba, y no la intentamos. ⚠ Una diferencia que no coincide con la de las dos puntuaciones se declara <strong>no probada</strong>, nunca «falsa» — la ventana de referencia del instrumento es deslizante. 🔴 Y es una <strong>verificación técnica</strong>: ni una certificación, ni una conformidad reglamentaria, ni una cualificación científica.</dd>
+      <dt>Lo que puedo decir al respecto</dt>
+      <dd><strong>«NeoMundi registra respecto a qué varía cada variación: la conversación, el rango y la medición de referencia. Una filiación falsa o ambigua es rechazada.»</strong></dd>
+    </dl>
+  </section>
+
+  <section class="tight">
+    <div class="sec-head"><div class="kicker">4 · Verificar una prueba sin nosotros — sin clave y sin conexión</div><p><span class="pill p-ok">Demostrado en un perímetro definido</span></p></div>
     <dl>
       <dt>¿Para qué sirve?</dt>
       <dd>Una prueba que hay que pedirnos que confirmemos no es una prueba. Un auditor, un cliente o un socio debe poder comprobar un archivo de pruebas por su cuenta: sin cuenta, sin clave y sin red.</dd>
@@ -135,7 +151,7 @@
   </section>
 
   <section class="tight">
-    <div class="sec-head"><div class="kicker">4 · Saber qué versión del código produjo una medición</div><p><span class="pill p-ok">Demostrado en un perímetro definido</span></p></div>
+    <div class="sec-head"><div class="kicker">5 · Saber qué versión del código produjo una medición</div><p><span class="pill p-ok">Demostrado en un perímetro definido</span></p></div>
     <dl>
       <dt>¿Para qué sirve?</dt>
       <dd>Comparar dos mediciones producidas por dos versiones distintas del software no tiene sentido. Para ello hay que saber qué versión se ejecutó, y no leerlo en un documento que lo anuncia.</dd>
@@ -151,7 +167,7 @@
   </section>
 
   <section class="tight">
-    <div class="sec-head"><div class="kicker">5 · No mezclar dos campañas de medición</div><p><span class="pill p-ok">Demostrado en un perímetro definido</span></p></div>
+    <div class="sec-head"><div class="kicker">6 · No mezclar dos campañas de medición</div><p><span class="pill p-ok">Demostrado en un perímetro definido</span></p></div>
     <dl>
       <dt>¿Para qué sirve?</dt>
       <dd>Si dos usos distintos comparten un mismo historial, una diferencia leída en uno puede venir del otro. Esta capacidad mantiene la comparación en su propio carril.</dd>
@@ -167,7 +183,7 @@
   </section>
 
   <section class="tight">
-    <div class="sec-head"><div class="kicker">6 · Comprobar que el esquema publicado es el que sirve la API</div><p><span class="pill p-ok">Demostrado en un perímetro definido</span></p></div>
+    <div class="sec-head"><div class="kicker">7 · Comprobar que el esquema publicado es el que sirve la API</div><p><span class="pill p-ok">Demostrado en un perímetro definido</span></p></div>
     <dl>
       <dt>¿Para qué sirve?</dt>
       <dd>Un socio que conecta su sistema al nuestro valida los datos recibidos contra un <strong>esquema</strong>: la descripción de su forma. Si el esquema publicado difiere del que aplica el servicio, valida contra la regla equivocada.</dd>
@@ -183,7 +199,7 @@
   </section>
 
   <section class="tight">
-    <div class="sec-head"><div class="kicker">7 · Releer las pruebas conservadas de un conector</div><p><span class="pill p-ok">Demostrado en un perímetro definido</span></p></div>
+    <div class="sec-head"><div class="kicker">8 · Releer las pruebas conservadas de un conector</div><p><span class="pill p-ok">Demostrado en un perímetro definido</span></p></div>
     <dl>
       <dt>¿Para qué sirve?</dt>
       <dd>Cuando se conservan las piezas de una observación, hay que poder releerlas más tarde y comprobar que lo que afirman se sostiene. Beneficiario: quien reabre un expediente meses después.</dd>
@@ -199,7 +215,7 @@
   </section>
 
   <section class="tight">
-    <div class="sec-head"><div class="kicker">8 · Negarse a medir antes que publicar una cifra de origen desconocido</div><p><span class="pill p-ok">Demostrado en un perímetro definido</span></p></div>
+    <div class="sec-head"><div class="kicker">9 · Negarse a medir antes que publicar una cifra de origen desconocido</div><p><span class="pill p-ok">Demostrado en un perímetro definido</span></p></div>
     <dl>
       <dt>¿Para qué sirve?</dt>
       <dd>Muchas herramientas muestran un recuento de consumo sin decir de dónde viene. Si se trata de una estimación propia presentada como una lectura del proveedor, la factura y la medición acaban contradiciéndose.</dd>
@@ -215,7 +231,7 @@
   </section>
 
   <section class="tight">
-    <div class="sec-head"><div class="kicker">9 · El catálogo de conectores y las arquitecturas probadas</div><p><span class="pill p-warn">En cualificación</span></p></div>
+    <div class="sec-head"><div class="kicker">10 · El catálogo de conectores y las arquitecturas probadas</div><p><span class="pill p-warn">En cualificación</span></p></div>
     <dl>
       <dt>¿Para qué sirve?</dt>
       <dd>Saber si NeoMundi se conecta a la pila que ya utiliza, y en qué topología se ha ejercitado realmente.</dd>
@@ -231,7 +247,7 @@
   </section>
 
   <section class="tight">
-    <div class="sec-head"><div class="kicker">10 · Una extensión del contrato público para la procedencia</div><p><span class="pill p-acc">Propuesto, no activado</span></p></div>
+    <div class="sec-head"><div class="kicker">11 · Una extensión del contrato público para la procedencia</div><p><span class="pill p-acc">Propuesto, no activado</span></p></div>
     <dl>
       <dt>¿Para qué sirve?</dt>
       <dd>Hoy faltan dos datos en el contrato transportado: contra qué unidad de comparación se calculó una diferencia, y de dónde procede el número transportado. Añadirlos haría legible un registro sin contexto externo.</dd>
@@ -247,7 +263,7 @@
   </section>
 
   <section class="tight">
-    <div class="sec-head"><div class="kicker">11 · La conservación de los datos</div><p><span class="pill">No establecido</span></p></div>
+    <div class="sec-head"><div class="kicker">12 · La conservación de los datos</div><p><span class="pill">No establecido</span></p></div>
     <dl>
       <dt>¿Para qué sirve?</dt>
       <dd>Un comprador casi siempre pregunta cuánto tiempo se guardan los datos. La respuesta honesta figura aquí, y no en un silencio.</dd>
