@@ -48,7 +48,9 @@ async function start() {
       element(row,'summary','Empreinte '+c.etat+' · '+new URL(c.url).pathname.split('/').pop());
       element(row,'p','Attendue : '+c.attendue);
       element(row,'p','Lue : '+(c.lue || 'indisponible'));
-      link(row,'Ouvrir la source contrôlée',c.url);
+      if(c.motif) element(row,'p',c.motif);
+      link(row,c.origine?'Télécharger la copie figée':c.motif?'Ouvrir la projection publique actuelle':'Ouvrir la source contrôlée',c.url);
+      if(c.origine) link(element(row,'p',''),'Consulter la source à son adresse actuelle',c.origine);
     }
     if (item.constat) element(article,'p',item.constat.note || '');
     section('Calcul ou contrôle reproductible',(item.verifier || item.regle)?'Exécutable dans le navigateur.':'Aucun calcul exécutable et validé pour ce résultat dans le Lab.',item.verifier,'Exécuter le contrôle');
