@@ -223,3 +223,13 @@ footer .small { font-size:.85rem; margin-top:10px }
 .repere tbody td:nth-child(3) { border-left:3px solid var(--blue); }
 .repere dt { margin-top:.8rem; font-weight:700; }
 .repere dd { margin-left:0; }
+#recherche-outils input { padding:.45rem; max-width:100%; }
+#comparaison-outils tr[hidden] { display:none; }
+@media screen and (max-width:720px) {
+  #comparaison-outils { min-width:0; }
+  #comparaison-outils thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  #comparaison-outils tbody, #comparaison-outils tr, #comparaison-outils td, #comparaison-outils tbody th { display:block; }
+  #comparaison-outils tbody th { background:var(--soft); }
+  #comparaison-outils tbody td::before { content:attr(data-label); display:block; font-size:.8rem; font-weight:700; }
+  #comparaison-outils tr { margin-bottom:1.3rem; }
+}
