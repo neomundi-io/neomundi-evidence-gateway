@@ -175,6 +175,13 @@ def validate(items):
     for i in items:
         assert all(i[k] for k in ("titre","source","perimetre"))
         assert i["source"].startswith("https://")
+        if "references_station" in i:
+            refs=i["references_station"]
+            assert re.fullmatch("[0-9a-f]{64}",i["empreinte_fiche"])
+            assert len({r["id"] for r in refs})==len(refs)
+            for r in refs:
+                assert r["libelle"] and r["url"].startswith("https://")
+                assert r["id"]==hashlib.sha256(r["url"].encode()).hexdigest()[:20]
         paths=mapping.get(i["famille"]+"/"+i["id"],{})
         assert set(paths)<={"regle","verifier","contre","protocole","originaux"}
         for k in ("verifier","contre","protocole","originaux"):
