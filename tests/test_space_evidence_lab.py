@@ -151,6 +151,7 @@ def cas_carte() -> None:
     attendus = ("index.html", "lab.js", "lab.css", "lab.py", "textes.json",
                 "PINNED.json", "README.md", "inc042.html", "inc042.js",
                 "catalogue.html", "catalogue.js", "catalogue.json", "catalogue-sources.json", "catalogue-controles.json", "mentions.js",
+                "rejeu-capacites.json", "rejeu-capacites.js",
                 "inc042-observations.json", "inc042-bulletin.json")
     absents = [n for n in attendus if not (SPACE / n).is_file()]
     surplus = sorted(p.name + ("/" if p.is_dir() else "")
