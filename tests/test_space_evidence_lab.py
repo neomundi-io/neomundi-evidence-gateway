@@ -46,9 +46,11 @@ de la carte. L etat du Space se lit sur le Hub, et nulle part ailleurs.
 from __future__ import annotations
 
 import copy
+import io
 import json
 import re
 import sys
+import zipfile
 import tempfile
 import urllib.error
 import urllib.request
@@ -482,6 +484,8 @@ def cas_bout_en_bout() -> None:
           "empreinte declaree par PyPI, et `verify.py` deballe conforme a "
           "l epinglage")
 
+    cas_divergence(octets_roue, epingle)
+
     octets = lab.lecteur_disque(RACINE)(epingle)
     acquise = lab.acquerir(octets, epingle,
                            Path(tempfile.mkdtemp(prefix="lab-e2e-")))
@@ -525,6 +529,132 @@ def cas_bout_en_bout() -> None:
         noter("FAIL", "un appel ne contamine pas le suivant",
               "code %s apres un appel strict : les arguments ont fuite"
               % apres.code)
+
+
+def cas_divergence(octets_roue: bytes, epingle: dict) -> None:
+    """HFLAB-01 — la roue PUBLIEE confrontee a `verifier/`, fichier par fichier.
+
+    🔴 CE QUE CE CAS FERME. Le 2026-12-30, `verifier/verify.py` de `main` et
+    celui de la roue 0.4.2 differaient de 95 lignes dont 32 de code, et
+    `NOTICE` affirmait encore qu ils etaient identiques a l octet. Rien ne
+    l avait dit : aucune porte ne regardait la roue PUBLIEE, seulement celle
+    qu elle venait de construire -- qui, elle, sort toujours de la source.
+
+    Ce cas exige que toute divergence soit **declaree** dans
+    `PINNED.json: wheel.divergence_source`, et il refuse dans les DEUX sens :
+
+      * un fichier qui diverge sans etre declare -> FAIL. La derive ne peut
+        plus redevenir silencieuse ;
+      * un fichier declare divergent qui ne l est plus -> FAIL. Une
+        declaration ne survit pas a sa correction, sinon elle finit par
+        decrire un passe que personne ne relit.
+
+    ⚠ Ce cas n EXIGE PAS que la divergence soit nulle. La reduire demande une
+    publication, qui est un geste humain garde. Il exige qu elle soit SUE.
+    """
+    declaration = epingle["wheel"].get("divergence_source")
+    if not declaration:
+        noter("FAIL", "la divergence roue/source est declaree",
+              "`wheel.divergence_source` absent de PINNED.json")
+        return
+
+    attendus_identiques = set(declaration["identiques"])
+    attendus_divergents = set(declaration["divergents"])
+
+    with zipfile.ZipFile(io.BytesIO(octets_roue)) as archive:
+        membres = [n for n in archive.namelist()
+                   if n.startswith("neomundi_evidence/_verifier/")
+                   and n.endswith(".py")]
+        mesures: dict[str, bool] = {}
+        for membre in membres:
+            relatif = membre.split("neomundi_evidence/_verifier/", 1)[1]
+            source = RACINE / "verifier" / relatif
+            if not source.is_file():
+                noter("FAIL", "chaque fichier de la roue a sa source",
+                      "%s n a pas de source sous verifier/" % relatif)
+                return
+            mesures[relatif] = (lab.empreinte(archive.read(membre))
+                                == lab.empreinte(source.read_bytes()))
+
+    identiques = {n for n, egal in mesures.items() if egal}
+    divergents = {n for n, egal in mesures.items() if not egal}
+
+    non_declares = sorted(divergents - attendus_divergents)
+    perimes = sorted(attendus_divergents - divergents)
+    mal_classes = sorted(attendus_identiques - identiques)
+
+    if non_declares:
+        noter("FAIL", "aucune divergence roue/source non declaree",
+              "%s diverge(nt) de la roue publiee sans etre declare(s) dans "
+              "PINNED.json. Une derive silencieuse est exactement ce que "
+              "HFLAB-01 a coute." % ", ".join(non_declares))
+    elif perimes:
+        noter("FAIL", "aucune divergence roue/source non declaree",
+              "%s est declare divergent et ne l est plus : la declaration "
+              "decrit un passe. La retirer." % ", ".join(perimes))
+    elif mal_classes:
+        noter("FAIL", "aucune divergence roue/source non declaree",
+              "%s est declare identique et ne l est pas." % ", ".join(mal_classes))
+    else:
+        noter("PASS", "aucune divergence roue/source non declaree",
+              "%d fichier(s) identique(s) a l octet, %d declare(s) divergent(s) "
+              "— et la declaration est a jour dans les deux sens"
+              % (len(identiques), len(divergents)))
+
+
+def cas_rapport_machine() -> None:
+    """HFLAB-02 — le rapport `--json` ne doit pas changer de langue en silence.
+
+    🔴 CE QUI EST MESURE, et qui etait sous-estime dans le constat initial :
+    le rapport machine est **entierement invariant** a `--lang`, et il est
+    **mixte** -- `controls` et `required_not_demonstrated` toujours en
+    francais, `does_not_establish` toujours en anglais. Le premier constat ne
+    nommait qu un champ sur trois.
+
+    ⚠ Ce cas NE BENIT PAS cet etat. Il protege le CONTRAT : `schema` vaut
+    `neomundi.evidence.verification-report/1`, et un consommateur qui apparie
+    des chaines ne doit pas voir sa langue changer sous la meme version de
+    schema. Rendre le rapport traduisible est une evolution legitime -- elle
+    exige alors un schema `/2`, et ce cas rougira pour l exiger.
+    """
+    corpus = RACINE / "verifier" / "conformance" / "fixtures" / "A-valid"
+    archive = corpus / "A-05-archive-valid" / "archive.zip"
+    if not archive.is_file():
+        noter("NOT TESTED", "le rapport machine ne change pas de langue",
+              "archive de reference absente : %s" % archive)
+        return
+
+    rapports = {}
+    for langue in ("fr", "en"):
+        copie = Path(tempfile.mkdtemp(prefix="lab-rap-%s-" % langue)) / "archive.zip"
+        copie.write_bytes(archive.read_bytes())
+        resultat = lab.verifier(RACINE / "verifier", copie, langue, False)
+        if not resultat.ok or not resultat.rapport:
+            noter("NOT TESTED", "le rapport machine ne change pas de langue",
+                  "le verificateur n a pas rendu de rapport en %s : %s"
+                  % (langue, resultat.raison))
+            return
+        rapports[langue] = resultat.rapport
+
+    champs = sorted(set(rapports["fr"]) | set(rapports["en"]))
+    # `archive` porte un chemin temporaire different a chaque appel : il n a
+    # rien a voir avec la langue, et le comparer accuserait a tort.
+    champs = [c for c in champs if c != "archive"]
+    differents = [c for c in champs
+                  if rapports["fr"].get(c) != rapports["en"].get(c)]
+
+    if differents:
+        noter("FAIL", "le rapport machine ne change pas de langue sous le "
+                      "meme schema",
+              "%s change(nt) avec --lang sous `%s`. Si c est voulu, le schema "
+              "doit passer a /2 : un consommateur qui apparie des chaines ne "
+              "peut pas voir sa langue bouger sans que la version le dise."
+              % (", ".join(differents), rapports["fr"].get("schema")))
+    else:
+        noter("PASS", "le rapport machine ne change pas de langue sous le "
+                      "meme schema",
+              "%d champs identiques entre --lang fr et --lang en, schema `%s`"
+              % (len(champs), rapports["fr"].get("schema")))
 
 
 def cas_declarations() -> None:
@@ -596,6 +726,7 @@ def main() -> int:
     cas_commandes_publiees()
     cas_acquisition()
     cas_bout_en_bout()
+    cas_rapport_machine()
     cas_declarations()
 
     reussis = sum(1 for e, _, _ in bilan if e == "PASS")

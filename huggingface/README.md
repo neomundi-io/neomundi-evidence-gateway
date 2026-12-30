@@ -10,17 +10,19 @@ the next publication and leaves no trace in this repository.
 > [`neomundi-io/.github`](https://github.com/neomundi-io/.github), published by its own workflow.
 > Do not look for it here, and do not duplicate it here.
 
-## What the Space does
+---
+
+## 1. What the Space does
 
 It runs the **distributed** verifier — the `neomundi-evidence-verify` wheel from PyPI — on two
 archives from the frozen public conformance corpus: one intact, one with a single byte added to a
 member. It shows the verifier's output verbatim with its exit code, in English or French, offers a
-`--strict` toggle, and accepts an archive the reader supplies.
+`--strict` toggle, and accepts an archive the reader supplies (up to 25 MB).
 
 It implements no verification logic. Every count it displays is read from the verifier's own
 machine-readable report (`--json`), never parsed out of its prose.
 
-## 🔴 It is a STATIC Space, and that is not a style choice
+## 2. 🔴 It is a STATIC Space, and that is not a style choice
 
 Measured on 2026-12-30: `create_repo(space_sdk="gradio")` on the `neomundi-research` organisation
 returns **402 Payment Required** — *"Static Spaces are free for everyone, but hosting Gradio and
@@ -33,61 +35,141 @@ So the verifier runs **in the reader's browser**, through Pyodide. Do not "upgra
 `tests/test_space_evidence_lab.py` fails if the card stops saying `static`.
 
 ⚠ And the browser is better for what this page demonstrates, not merely cheaper: no server of ours
-sits between the reader's question and the answer, and they can watch their own machine do the
-work. The three prerequisites were measured before committing to it — the wheel is
-`py3-none-any` with no mandatory dependency, `verify.py` imports nothing outside the standard
-library and spawns no subprocess, and both `raw.githubusercontent.com` and `files.pythonhosted.org`
-send `Access-Control-Allow-Origin: *`.
+sits between the reader's question and the answer. The three prerequisites were measured before
+committing to it — the wheel is `py3-none-any` with no mandatory dependency, `verify.py` imports
+nothing outside the standard library and spawns no subprocess, and both `raw.githubusercontent.com`
+and `files.pythonhosted.org` send `Access-Control-Allow-Origin: *`.
 
-## The files, and what each is answerable for
+## 3. Architecture — what happens, in order
+
+```
+index.html  ──loads──>  lab.css          (same origin)
+            ──loads──>  lab.js  (module, same origin)
+                            │
+                            ├─1─ fetch PINNED.json, textes.json      same origin
+                            ├─2─ import pyodide.mjs                  cdn.jsdelivr.net
+                            │      └─ boots CPython in WebAssembly
+                            ├─3─ fetch the wheel                     files.pythonhosted.org
+                            │      └─ lab.installer_roue()  ── sha256 vs PyPI's own digest
+                            │              └─ unzip, check verify.py digest, add to sys.path
+                            ├─4─ fetch 6 corpus pieces at a pinned commit
+                            │                                        raw.githubusercontent.com
+                            │      └─ lab.acquerir()  ── 3 integrity controls, or REFUSE
+                            └─5─ on click: lab.verifier()
+                                   └─ runpy.run_path(verify.py, "__main__")
+                                        argv set, stdout captured, exit code returned verbatim
+```
 
 | File | Answerable for |
 |---|---|
-| `PINNED.json` | the commit, the versions, the wheel URL, and the sha256 + byte size of everything fetched |
-| `lab.py` | the three integrity controls, unpacking the wheel, and calling the verifier — **runs in the browser *and* in CI** |
-| `lab.js` | fetching, rendering, and the clicks. It verifies nothing and judges nothing |
-| `textes.json` | the English and French prose, including one template per control |
-| `index.html`, `lab.css` | the page |
+| `PINNED.json` | commit, versions, wheel URL, every sha256, the upload cap, the declared source divergence |
+| `lab.py` | the three integrity controls, unpacking the wheel, calling the verifier — **runs in the browser *and* in CI** |
+| `lab.js` | fetching, rendering, clicks. It verifies nothing and judges nothing |
+| `textes.json` | English and French prose, one template per control; figures are substituted from the pin |
+| `index.html`, `lab.css` | the page and the Content-Security-Policy |
 | `README.md` | the Hub card |
 
-## Three rules this directory lives under
+🔴 **No subprocess exists in a browser.** The command line's `neomundi-evidence` front-end *launches*
+`verify.py`; here the same file is executed in the same interpreter with `sys.argv` set. `lab.verifier`
+restores `sys.argv`, `sys.path` and the working directory in a `finally` — without that, a second
+call inherits the first call's `--strict` and shows an exit code belonging to another run. A CI case
+exercises exactly that.
 
-🔴 **No result is written in the source.** Not a count, not an exit code, not a digest — in Python,
-in JavaScript or in HTML. Everything numeric on the page comes from a call made when the reader
-pressed the button. The CI test fails if a verdict count appears in any of those files.
+⚠ Consequence to keep stated on the page: exit codes **3** and **4** belong to the front-end and
+cannot occur here.
 
-🔴 **The conformance corpus is never copied into the Space.** `NOTICE` reserves rights over
-`verifier/conformance/`: read, run, rely on — no reuse licence. The page reads it at a pinned commit
-over HTTPS and ships none of it. Adding a fixture to this directory would be a licence breach, not
-a convenience — and the CI test fails on any file it does not expect.
+## 4. The trust boundary, and the Content-Security-Policy
 
-🔴 **No degraded mode.** If a digest diverges, the page shows the reason and no verdict. A verdict
-displayed on bytes it cannot identify would not be a measurement.
+Three things are downloaded, and they are **not trusted the same way**:
 
-## Changing the pin
+| what | pinned by | if it changes |
+|---|---|---|
+| the wheel | **sha256** — the digest PyPI itself declares | refused, no verdict shown |
+| the corpus (6 pieces) | **sha256** ×2 — `PINNED.json` *and* the corpus's own `SHA256SUMS` | refused, no verdict shown |
+| Pyodide | **version only**, from jsDelivr | 🔴 **not detectable by this page** |
 
-When the corpus or the verifier moves, `PINNED.json` is what changes — and the CI test is what
-tells you it must:
+The runtime is the component that executes everything else, and it is trusted **by origin, not by
+digest**: its loader pulls several further files, and no single `integrity` attribute covers them.
+This is stated on the page rather than left for the reader to infer from the digests above.
+
+What narrows the exposure is the CSP in `index.html`:
+
+```
+default-src 'none'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval';
+connect-src 'self' https://cdn.jsdelivr.net https://raw.githubusercontent.com
+            https://files.pythonhosted.org;
+style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'
+```
+
+⚠ **Measured on 2026-12-30**: with `'wasm-unsafe-eval'` and **without** `'unsafe-eval'`, Pyodide
+314.0.8 boots, installs the wheel and runs the verifier. The wider permission is therefore not
+granted. If a Pyodide upgrade ever needs it, that is a decision to take knowingly, not a line to add
+quietly.
+
+**The reader's archive never leaves the browser** — there is no server here to receive it. The
+25 MB cap in `PINNED.json: limites.archive_max_octets` protects the reader's own tab: `lab.js`
+refuses before reading the file, `lab.py` refuses again and remains the authority. One value, two
+readers, and the page's prose quotes it from the pin rather than repeating it.
+
+## 5. Licences of everything involved
+
+| component | licence | shipped by this Space? |
+|---|---|---|
+| this page (`evidence-lab/`) | Apache-2.0, with the verifier | yes |
+| `neomundi-evidence-verify` wheel | Apache-2.0 | **no** — fetched from PyPI at runtime |
+| Pyodide 314.0.8 (and the CPython it carries) | MPL-2.0 (Pyodide), PSF-2.0 (CPython) | **no** — fetched from jsDelivr at runtime |
+| the conformance corpus | 🔴 **rights reserved** — read, run, rely on; no reuse licence | **no**, and this is a constraint, not an omission |
+
+🔴 **The corpus is never copied into the Space.** `NOTICE` reserves rights over
+`verifier/conformance/`. The page reads it at a pinned commit over HTTPS and ships none of it.
+Adding a fixture to this directory would be a licence breach, not a convenience — and the CI test
+fails on any file it does not expect, directories included.
+
+## 6. Maintenance
+
+### Changing the pin
+
+When the corpus or the verifier moves, `PINNED.json` is what changes — and the CI test is what tells
+you it must:
 
 ```sh
 python tests/test_space_evidence_lab.py
 ```
 
-It compares the pin to this repository's own tree (digests, byte sizes,
-`verifier/conformance/VERSION`, `neomundi_evidence.__version__`), **downloads the wheel from PyPI**
-and checks it against the sha256 PyPI declares, then runs the verifier the page runs and asserts the
-exit codes. A stale pin fails there, with both values named.
+It compares the pin to this repository's tree (digests, byte sizes,
+`verifier/conformance/VERSION`, `neomundi_evidence.__version__`), **downloads the published wheel**
+and checks it against the sha256 PyPI declares, confronts the wheel's six verifier files with
+`verifier/`, then runs the verifier the page runs and asserts the exit codes. A stale pin fails
+there, with both values named.
 
 ⚠ Record a digest only after reading it **twice** — from the working tree *and* from the bytes the
 source serves. `core.autocrlf` converts text files at checkout, so a digest taken from the tree
-alone can be the machine's rather than the blob's. For the current pin both readings were taken on
-2026-12-30 and agreed.
+alone can be the machine's rather than the blob's.
 
-⚠ `wheel.verify_py_sha256` is the digest of the `verify.py` **inside the wheel** — it is *not* the
-one in `verifier/`. On 2026-12-30 those two differed by 95 lines, 32 of them code. The page runs
-what PyPI distributes, and says so.
+### The declared source divergence (HFLAB-01)
 
-## Publishing
+`wheel.divergence_source` in `PINNED.json` records, file by file, where the **published** wheel
+differs from `verifier/`. On 2026-12-30: five of six byte-identical, `verify.py` differing by 95
+lines (32 of code).
+
+🔴 The CI case refuses in **both** directions: a file that diverges without being declared, and a
+declaration that has gone stale. So the drift cannot become silent again, and the declaration
+cannot outlive its correction. **Reducing** the divergence requires a release — see below.
+
+### Upgrading Pyodide
+
+Change `runtime.pyodide` and `runtime.pyodide_url` together in `PINNED.json`, then **open the page
+in a browser**. CI cannot tell you whether a runtime upgrade works; no browser runs there. Check in
+particular that the CSP still suffices without `'unsafe-eval'`.
+
+### Releasing the verifier
+
+`publish.yml` is deliberately a human act: manual dispatch, a typed `PUBLIER` confirmation, and a
+protected GitHub environment per index. **It is not part of maintaining this Space**, and nothing
+here should trigger it. After a release, the pin must be updated: new version, new wheel URL, new
+wheel sha256, new `verify_py_sha256`, and `wheel.divergence_source` re-measured.
+
+## 7. Publication
 
 ```sh
 # the token needs `repo.write` on the `neomundi-research` organisation
@@ -99,6 +181,13 @@ hf upload neomundi-research/ai-evidence-lab huggingface/evidence-lab . --repo-ty
 ⚠ **Never `--delete="*"`.** It removes the Space's `.gitattributes` along with everything else not
 in the upload. A plain upload touches only what it sends.
 
+⚠ **Exclude `__pycache__`.** Measured on 2026-12-30: a `.pyc` left by the CI test travelled to the
+Hub on the first upload. `publier_space.py` now passes
+`ignore_patterns=["__pycache__/*", "*.pyc", ".DS_Store"]`, and the CI case counts directories too.
+
+⚠ `create_repo(space_sdk="static")` drops a template `style.css` the page does not load. Delete it
+(`nettoyer_space.py` does).
+
 After publishing, read the runtime stage rather than assuming it:
 
 ```sh
@@ -106,17 +195,26 @@ curl -s https://huggingface.co/api/spaces/neomundi-research/ai-evidence-lab | \
   python -c "import json,sys; d=json.load(sys.stdin); print(d['runtime']['stage'], d['sha'])"
 ```
 
-`RUNNING` is the only stage that means the page is served. For a static Space it says nothing about
-whether Pyodide started in the reader's browser — **open the page and watch the status strip turn
-green** before calling a deployment verified.
+🔴 **`RUNNING` means the files are served. It says nothing about whether Pyodide started.** For a
+static Space the only authority on "it works" is **opening the page** and watching the status strip
+turn green. A deployment is not verified until that has been done.
 
-🔴 **A green CI here does not mean the Space works.** No browser runs in CI, on purpose. CI
-establishes the pin, the declarations and the Python the page executes; the browser establishes the
-rest, and only by being opened.
+## 8. What CI establishes, and what it does not
 
-## Not yet done, and named rather than implied
+🟢 CI establishes: the pin against the tree and against the corpus's own manifest; the published
+wheel's digest against PyPI's declaration; the six-file divergence against its declaration; the
+exit codes `0`, `1`, `2` on the real wheel; the refusal of each integrity control when falsified;
+the bilingual completeness of every prose key and every control template; that no verdict count is
+written anywhere in the source; that the machine report does not change language under one schema
+version; and that the directory holds exactly its seven files.
 
-Publication is **manual**, by token. The organisation card next door is published by GitHub Actions
+🔴 CI does **not** establish: that the page renders, that Pyodide boots, that the CSP suffices in a
+given browser, or that the Space is up. No browser runs in CI, on purpose. Those are read on the
+Hub, by opening the page.
+
+## 9. Not yet done, and named rather than implied
+
+Publication is **manual, by token**. The organisation card next door is published by GitHub Actions
 over OIDC with no stored secret — the better pattern, and the one this Space should adopt. It needs
 a *Trusted Publishers* entry created on the Space's own settings page, which **no API exposes**
 (`/api/spaces/<id>/trusted-publishers` returns 404). Until that entry exists, the token path is the

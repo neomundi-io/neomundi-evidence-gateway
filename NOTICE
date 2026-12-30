@@ -50,8 +50,28 @@ COVERED BY APACHE-2.0 (the public verifier)
 The Python wheel `neomundi-evidence-verify` distributes exactly NINE files:
 the three of `neomundi_evidence/` and the SIX verifier files listed above
 (`verify`, `verify_attestation`, `canonical`, `i18n`, `timestamp`,
-`adapters/ingest`). Measured on the built wheel, each of the six byte-identical
-to its source under `verifier/`.
+`adapters/ingest`). Each is byte-identical to its source under `verifier/`
+**in the wheel that is built**, and the publication workflow refuses one that
+is not.
+
+  CORRECTION, 30 December 2026. The sentence above describes the wheel at
+  BUILD time, and it was read for years as if it described the wheel that is
+  PUBLISHED. Those are not the same claim once `main` moves.
+
+  Measured against the published 0.4.2 on 30 December 2026: five of the six
+  are byte-identical; `verify.py` is not. It differs by 95 lines, 32 of them
+  code — `main` carries a control branch on the `payload_hash` binding that
+  0.4.2 does not. `neomundi_evidence.__version__` did not change.
+
+  🔴 This is recorded, not excused. The divergence is declared file by file
+  in `huggingface/evidence-lab/PINNED.json` under `wheel.divergence_source`,
+  and `tests/test_space_evidence_lab.py` downloads the published wheel on
+  every run and REFUSES any divergence that is not declared there — and any
+  declaration that has gone stale. It can no longer become silently false.
+
+  Delivering the difference to users requires a release, which `publish.yml`
+  makes a deliberate human act. Until then, what PyPI serves is 0.4.2, and
+  anything written about the published verifier must describe 0.4.2.
 
 The two Rust crates already carried `license = "Apache-2.0"` in their own
 `Cargo.toml` before this notice existed. That earlier declaration is

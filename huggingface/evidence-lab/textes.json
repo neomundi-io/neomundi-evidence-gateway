@@ -49,7 +49,7 @@
     "nonestab_p": "The verifier publishes this list itself, in its machine-readable report, under <code>does_not_establish</code>. The lines below are read from that report after the run &mdash; they are not written on this page.",
     "nonestab_empty": "Run the comparison first: this list is read from the verifier's own report, not stored here.",
     "own_h": "Verify an archive you hold",
-    "own_p": "The same verifier, on your file. It is read inside your browser's own sandboxed filesystem and never uploaded &mdash; there is no server here to upload it to. Close the tab and it is gone.<br><br>If your archive does not follow the Evidence protocol, expect the verifier to say so plainly rather than guess.",
+    "own_p": "The same verifier, on your file, up to {max}&nbsp;MB. It is read inside your browser's own sandboxed filesystem and never uploaded &mdash; there is no server here to upload it to. Close the tab and it is gone.<br><br>If your archive does not follow the Evidence protocol, expect the verifier to say so plainly rather than guess.",
     "own_pick": "Choose a .zip archive",
     "own_run": "Run the verifier on this archive",
     "own_waiting": "No archive selected.",
@@ -81,7 +81,10 @@
       "roue_fichiers": "the wheel carries the verifier's files — {membres} members unpacked; the {fichiers} verification files are present",
       "verify_empreinte": "digest of the verifier actually executed — {court}, the verify.py that wheel {version} distributes",
       "refus": "refused — {raison}"
-    }
+    },
+    "own_too_big": "Archive of {mo} MB — beyond the {max} MB this bench reads in a browser. Nothing was attempted. Run the command on your own machine, where there is no limit.",
+    "prov_confiance_h": "The trust boundary, drawn rather than implied",
+    "prov_confiance": "<p>Three things are downloaded before anything runs, and they are not trusted the same way.</p><ul><li><strong>The verifier wheel</strong> and <strong>the corpus</strong> are pinned <em>by sha256</em> — the wheel against the digest PyPI itself declares, the corpus against the digests it publishes in its own <code>SHA256SUMS</code>. If a byte differs, this page shows no verdict.</li><li><strong>The Python runtime</strong> (Pyodide) is pinned <em>by version only</em>, and loaded from jsDelivr. Its loader fetches several further files, and no single <code>integrity</code> attribute can cover them. 🔴 <strong>So the runtime is trusted by origin, not by digest</strong> — and it is the component that executes everything else. We state it rather than let the pinned digests above imply otherwise.</li></ul><p>What narrows that exposure: a <strong>Content-Security-Policy</strong> on this page allows scripts and connections from exactly three hosts — jsDelivr, <code>raw.githubusercontent.com</code> and <code>files.pythonhosted.org</code> — and nothing else. Nowhere to send your data, and nowhere else to load code from. Measured on 2026-12-30: the policy grants <code>'wasm-unsafe-eval'</code> and <strong>not</strong> <code>'unsafe-eval'</code>, because Pyodide starts and runs without the wider one.</p><p>Your archive never leaves the browser: there is no server here to receive it.</p>"
   },
   "fr": {
     "lang_label": "Langue",
@@ -117,7 +120,7 @@
     "nonestab_p": "Le vérificateur publie cette liste lui-même, dans son rapport lisible par machine, sous <code>does_not_establish</code>. Les lignes ci-dessous en sont lues après l'appel &mdash; elles ne sont pas écrites sur cette page.",
     "nonestab_empty": "Jouez d'abord la comparaison : cette liste est lue dans le rapport du vérificateur, elle n'est pas stockée ici.",
     "own_h": "Vérifier une archive que vous détenez",
-    "own_p": "Le même vérificateur, sur votre fichier. Il est lu dans le système de fichiers isolé de votre propre navigateur et n'est jamais téléversé &mdash; il n'y a ici aucun serveur vers lequel le téléverser. Fermez l'onglet, il a disparu.<br><br>Si votre archive ne suit pas le protocole Evidence, attendez-vous à ce que le vérificateur le dise franchement plutôt que de deviner.",
+    "own_p": "Le même vérificateur, sur votre fichier, jusqu'à {max}&nbsp;Mo. Il est lu dans le système de fichiers isolé de votre propre navigateur et n'est jamais téléversé &mdash; il n'y a ici aucun serveur vers lequel le téléverser. Fermez l'onglet, il a disparu.<br><br>Si votre archive ne suit pas le protocole Evidence, attendez-vous à ce que le vérificateur le dise franchement plutôt que de deviner.",
     "own_pick": "Choisir une archive .zip",
     "own_run": "Jouer le vérificateur sur cette archive",
     "own_waiting": "Aucune archive choisie.",
@@ -149,6 +152,9 @@
       "roue_fichiers": "la roue porte les fichiers du vérificateur — {membres} membres déballés ; les {fichiers} fichiers de vérification sont présents",
       "verify_empreinte": "empreinte du vérificateur réellement exécuté — {court}, le verify.py que la roue {version} distribue",
       "refus": "refusé — {raison}"
-    }
+    },
+    "own_too_big": "Archive de {mo} Mo — au-delà des {max} Mo que ce banc lit dans un navigateur. Rien n'a été tenté. Jouez la commande chez vous, où elle n'a pas de limite.",
+    "prov_confiance_h": "La frontière de confiance, tracée plutôt que sous-entendue",
+    "prov_confiance": "<p>Trois choses sont téléchargées avant que quoi que ce soit ne tourne, et elles ne sont pas accordées de la même façon.</p><ul><li><strong>La roue du vérificateur</strong> et <strong>le corpus</strong> sont épinglés <em>par sha256</em> — la roue contre l'empreinte que PyPI déclare elle-même, le corpus contre celles qu'il publie dans son propre <code>SHA256SUMS</code>. Si un octet diffère, cette page n'affiche aucun verdict.</li><li><strong>L'interprète Python</strong> (Pyodide) est épinglé <em>par version seulement</em>, et chargé depuis jsDelivr. Son chargeur tire ensuite plusieurs fichiers, et aucun attribut <code>integrity</code> ne peut les couvrir tous. 🔴 <strong>L'interprète est donc accordé à son origine, pas à son empreinte</strong> — et c'est lui qui exécute tout le reste. Nous le disons, plutôt que de laisser les empreintes ci-dessus suggérer le contraire.</li></ul><p>Ce qui réduit cette exposition : une <strong>Content-Security-Policy</strong> sur cette page n'autorise scripts et connexions que vers exactement trois hôtes — jsDelivr, <code>raw.githubusercontent.com</code> et <code>files.pythonhosted.org</code> — et rien d'autre. Nulle part où envoyer vos données, nulle part ailleurs où charger du code. Mesuré le 2026-12-30 : la politique accorde <code>'wasm-unsafe-eval'</code> et <strong>pas</strong> <code>'unsafe-eval'</code>, parce que Pyodide démarre et tourne sans la plus large.</p><p>Votre archive ne quitte jamais le navigateur : il n'y a ici aucun serveur pour la recevoir.</p>"
   }
 }
