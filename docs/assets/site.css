@@ -233,3 +233,8 @@ footer .small { font-size:.85rem; margin-top:10px }
   #comparaison-outils tbody td::before { content:attr(data-label); display:block; font-size:.8rem; font-weight:700; }
   #comparaison-outils tr { margin-bottom:1.3rem; }
 }
+
+.capability > summary { padding: .5rem 0; }
+.capability > summary .kicker { display: inline; }
+.capability > summary .pill { margin-inline-start: .5rem; }
+.capability > summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
