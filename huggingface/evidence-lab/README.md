@@ -41,7 +41,8 @@ at all.
 - **What a verdict means.** `PASS`, `FAIL`, `NOT TESTED` and the five exit codes — plus the list of
   what a *passing* verification still does not establish, read from the verifier's own
   machine-readable report rather than written on the page.
-- **Your own archive.** The same verifier, your file, read inside your browser's sandbox.
+- **Your own archive.** The same verifier, your file, up to 25 MB, read inside your browser's
+  sandbox — there is no server here to upload it to.
 - **Reproduce it locally.** The exact commands, pinned to the exact wheel and commit this page ran.
 - **Provenance, rights, limits.** The commit, the digests checked before anything ran, what the
   licence covers and what it does not.
@@ -103,6 +104,25 @@ rather than to the verifier. You will see those on your own machine.
 2026-12-30: 95 differing lines, 32 of them code, adding a control branch on the `payload_hash`
 binding that `0.4.2` does not carry. This page deliberately runs what PyPI distributes, because that
 is what you get when you reproduce it.
+
+## The trust boundary, drawn rather than implied
+
+Three things are downloaded before anything runs, and they are **not trusted the same way**.
+
+- **The verifier wheel** and **the corpus** are pinned *by sha256* — the wheel against the digest
+  PyPI itself declares, the corpus against the digests it publishes in its own `SHA256SUMS`. If one
+  byte differs, no verdict is shown.
+- **The Python runtime** (Pyodide, pinned by version) is loaded from jsDelivr. Its loader fetches
+  several further files, and no single `integrity` attribute can cover them. 🔴 **The runtime is
+  therefore trusted by origin, not by digest** — and it is the component that executes everything
+  else. Saying so is the point: the pinned digests above would otherwise imply more than they
+  establish.
+
+What narrows that exposure: a **Content-Security-Policy** on the page allows scripts and
+connections from exactly three hosts — jsDelivr, `raw.githubusercontent.com` and
+`files.pythonhosted.org` — and nothing else. Measured on 2026-12-30, the policy grants
+`'wasm-unsafe-eval'` and **not** `'unsafe-eval'`: Pyodide starts, installs the wheel and runs the
+verifier without the wider permission, so the wider permission is not granted.
 
 ## Rights, and the line this Space does not cross
 

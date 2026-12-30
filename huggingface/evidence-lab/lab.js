@@ -28,8 +28,26 @@ let pret = false;
 
 /* ---------------------------------------------------------------- prose -- */
 
+/* Les valeurs que la prose peut citer. Elles sont LUES dans l epinglage, pas
+ * ecrites dans `textes.json`.
+ *
+ * 🔴 Defaut vu a l ecran le 2026-12-30 : la prose annoncait « up to 25 MB » en
+ * dur pendant que le plafond vivait dans `PINNED.json`. Deux sources pour un
+ * seul nombre finissent toujours par diverger, et c est le lecteur qui lit la
+ * mauvaise. */
+function valeurs() {
+  const plafond = (EPINGLE && EPINGLE.limites
+                   && EPINGLE.limites.archive_max_octets) || 0;
+  return { max: String(Math.floor(plafond / 1048576)) };
+}
+
 function t(cle) {
-  return (TEXTES && TEXTES[LANGUE] && TEXTES[LANGUE][cle]) || "";
+  let valeur = (TEXTES && TEXTES[LANGUE] && TEXTES[LANGUE][cle]) || "";
+  const v = valeurs();
+  for (const [nom, val] of Object.entries(v)) {
+    valeur = valeur.split("{" + nom + "}").join(val);
+  }
+  return valeur;
 }
 
 function poserProse() {
@@ -387,6 +405,19 @@ async function verifierDepot() {
   if (!pret) return;
   const fichier = $("#depot").files[0];
   if (!fichier) return;
+
+  /* 🔴 Refuser AVANT de lire. `lab.py` porte le meme plafond et reste
+   * l autorite, mais le franchir ici eviterait d avoir deja charge le
+   * fichier entier en memoire pour apprendre qu il est trop gros. */
+  const plafond = (EPINGLE.limites && EPINGLE.limites.archive_max_octets) || 0;
+  if (plafond && fichier.size > plafond) {
+    // `{max}` est deja substitue par `t()`, qui le lit dans l epinglage ;
+    // seule la taille MESUREE du fichier reste a poser.
+    $("#sortie-propre").textContent = t("own_too_big")
+      .replace("{mo}", (fichier.size / 1048576).toFixed(1));
+    return;
+  }
+
   $("#sortie-propre").textContent = t("running").replace(/&hellip;/g, "…");
   await new Promise((r) => setTimeout(r, 0));
   pyodide.FS.mkdirTree("/lab/depot");

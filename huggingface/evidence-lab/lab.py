@@ -65,6 +65,18 @@ from pathlib import Path
 PASS = "PASS"
 FAIL = "FAIL"
 
+#: Taille maximale acceptee pour une archive deposee par un lecteur.
+#:
+#: 🔴 Ce plafond avait DISPARU au passage du banc en statique : il vivait dans
+#: le `runner.py` de la version Gradio, retire avec elle. Sans lui, une archive
+#: de plusieurs gigaoctets est ecrite dans le systeme de fichiers en memoire de
+#: Pyodide, et l onglet du lecteur se fige sans un mot. Une limite qui refuse
+#: en le disant vaut mieux qu un navigateur qui meurt.
+#:
+#: ⚠ Il protege le lecteur de lui-meme, et rien d autre : tout se passe dans
+#: SON navigateur, et aucun de nos serveurs n est exposé.
+TAILLE_MAX = 25 * 1024 * 1024
+
 
 def empreinte(octets: bytes) -> str:
     return hashlib.sha256(octets).hexdigest()
@@ -290,6 +302,15 @@ def verifier(verificateur: Path, archive: Path, langue: str = "en",
     if not Path(archive).is_file():
         return Resultat(False, raison="archive introuvable : %s"
                                       % Path(archive).name)
+
+    taille = Path(archive).stat().st_size
+    if taille > TAILLE_MAX:
+        return Resultat(
+            False,
+            raison="archive de %.1f Mo : au-dela des %d Mo que ce banc lit "
+                   "dans un navigateur. Rien n a ete tente. Jouez la commande "
+                   "chez vous, ou elle n a pas de limite."
+                   % (taille / 1048576, TAILLE_MAX // 1048576))
 
     rapport = Path(archive).parent / "rapport.json"
     arguments = ["--lang", langue, "--json", rapport.name]

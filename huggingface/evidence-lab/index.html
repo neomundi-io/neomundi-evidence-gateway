@@ -5,6 +5,33 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NeoMundi AI Evidence Lab</title>
 <meta name="description" content="Run the public NeoMundi Evidence verifier in your browser on an intact and a tampered archive.">
+
+<!-- 🔴 La page telecharge un interprete et l execute. Sans cette politique,
+     elle pourrait en telecharger un depuis n importe ou. Les trois hotes
+     nommes ici sont EXACTEMENT ceux que `PINNED.json` designe : l interprete,
+     la roue du verificateur, et le corpus. Tout le reste est refuse par le
+     navigateur, y compris une exfiltration qu un script compromis tenterait.
+
+     ⚠ Ce que cette politique n etablit PAS : que l interprete soit celui
+     qu on croit. Pyodide se charge par VERSION, pas par empreinte -- son
+     chargeur tire ensuite plusieurs fichiers dont aucun `integrity` ne peut
+     couvrir l ensemble. La roue et le corpus, eux, sont confrontes a leur
+     sha256 avant emploi. La frontiere de confiance est donc : jsDelivr pour
+     l interprete, et des empreintes pour tout ce qui est verifie.
+
+     ⚠ `'wasm-unsafe-eval'` est exige par WebAssembly. Mesure du 2026-12-30 :
+     avec lui seul -- sans `'unsafe-eval'` -- Pyodide 314.0.8 demarre, installe
+     la roue et joue le verificateur. La permission la plus large n a donc pas
+     ete accordee « au cas ou ». -->
+<meta http-equiv="Content-Security-Policy" content="
+  default-src 'none';
+  script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval';
+  connect-src 'self' https://cdn.jsdelivr.net https://raw.githubusercontent.com https://files.pythonhosted.org;
+  style-src 'self';
+  img-src 'self' data:;
+  base-uri 'none';
+  form-action 'none'">
+
 <link rel="stylesheet" href="lab.css">
 </head>
 <body>
@@ -109,6 +136,8 @@
     <ul id="controles" class="controles"></ul>
     <h3 data-t="prov_pin_h"></h3>
     <div id="epinglage"></div>
+    <h3 data-t="prov_confiance_h"></h3>
+    <div data-t="prov_confiance" data-html></div>
     <h3 data-t="prov_browser_h"></h3>
     <div data-t="prov_browser" data-html></div>
     <h3 data-t="prov_diff_h"></h3>

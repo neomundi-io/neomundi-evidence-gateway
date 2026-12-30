@@ -46,7 +46,43 @@
     "uploaded": "2026-11-30T06:39:52Z",
     "verify_py_sha256": "2d16df3de20b3385789ed1abd83838d1ec95553b235f8ff1abe57d432ca79de3",
     "verify_py_bytes": 90334,
-    "extras_absents": ["cryptography", "opentimestamps"]
+    "extras_absents": [
+      "cryptography",
+      "opentimestamps"
+    ],
+    "divergence_source": {
+      "_comment": [
+        "HFLAB-01. Ce que la roue PUBLIEE distribue, confronte a `verifier/`",
+        "de ce depot. Mesure le 2026-12-30 sur les SIX fichiers, pas sur un",
+        "seul : cinq sont identiques a l octet, un diverge.",
+        "",
+        "🔴 Cette table n EXCUSE pas la divergence : elle la rend verifiable.",
+        "`tests/test_space_evidence_lab.py` confronte la roue a la source et",
+        "REFUSE toute divergence qui ne serait pas declaree ici -- et refuse",
+        "aussi une declaration perimee, pour qu elle ne survive pas a sa",
+        "correction. Une derive ne peut donc plus redevenir silencieuse.",
+        "",
+        "Delivrer la correction aux lecteurs demande une PUBLICATION, qui est",
+        "un geste humain garde (`publish.yml` : dispatch manuel + confirmation",
+        "tapee + environnement protege). Ce n est pas une tache de ce chantier."
+      ],
+      "mesuree_le": "2026-12-30",
+      "identiques": [
+        "adapters/ingest.py",
+        "canonical.py",
+        "i18n.py",
+        "timestamp.py",
+        "verify_attestation.py"
+      ],
+      "divergents": {
+        "verify.py": {
+          "lignes": 95,
+          "lignes_de_code": 32,
+          "roue_sha256": "2d16df3de20b3385789ed1abd83838d1ec95553b235f8ff1abe57d432ca79de3",
+          "raison": "`main` porte une branche de controle sur la liaison `payload_hash` (PR #41 du 2026-12-02) que la version 0.4.2 n a pas. PR #44 et #93 ont suivi. `neomundi_evidence.__version__` n a pas bouge."
+        }
+      }
+    }
   },
   "files": {
     "VERSION": {
@@ -101,5 +137,9 @@
       "fixtures/A-valid/A-05-archive-valid/archive.zip": "e31e12bb7e32c7a33db1ecacc8c38cd18225fa10618c7e1aa5d6f9540f2ad7d6",
       "fixtures/D-tampered/D-10-archive-member-tampered/archive.zip": "e5ee0da645f7006c601b610da72e81c894bbc10359a843672a166b3271c52359"
     }
+  },
+  "limites": {
+    "_comment": "Plafond de l archive deposee par un lecteur. Lu par lab.js pour refuser AVANT de charger, et par lab.py qui reste l autorite. Une seule valeur, deux lecteurs.",
+    "archive_max_octets": 26214400
   }
 }
