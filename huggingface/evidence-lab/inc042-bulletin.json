@@ -1,0 +1,68 @@
+{
+  "id": "support-inc-042-v1",
+  "day": {
+    "date": "2026-12-29",
+    "status": "observed",
+    "count": [
+      11,
+      12
+    ],
+    "sources": [
+      "https://station.neomundi.org/data/faits-redaction/support-inc-042-v1/2026-12-29.json"
+    ],
+    "editorial": {
+      "fr": {
+        "meaning": "La longueur des réponses ne dit pas si les IA proposent les mêmes vérifications.",
+        "check": "Compare les réponses et souligne les conseils à vérifier qui ne figurent que dans une réponse."
+      },
+      "en": {
+        "meaning": "The length of the replies doesn’t tell us whether the AI systems suggest the same checks.",
+        "check": "Compare the replies and underline any advice that appears in only one reply so you can check it."
+      }
+    },
+    "fr": {
+      "question": "Support informatique",
+      "first": "Plus de texte, plus de conseils ?",
+      "second": "À vérifier ensemble",
+      "caption": "À ticket identique, Mistral écrit plus de caractères qu’Olala dans 11 des 12 paires de réponses."
+    },
+    "en": {
+      "question": "IT support",
+      "first": "More text, more advice?",
+      "second": "What to check",
+      "caption": "For the same ticket, Mistral writes more characters than Olala in 11 of 12 paired replies."
+    }
+  },
+  "evidence": {
+    "day": "2026-12-29",
+    "campaign": "support-inc-042-v1",
+    "candidates": [
+      {
+        "fr": "À ticket identique, Mistral écrit plus de caractères qu’Olala dans 11 des 12 paires de réponses.",
+        "en": "For the same ticket, Mistral writes more characters than Olala in 11 of 12 paired replies.",
+        "count": [
+          11,
+          12
+        ]
+      },
+      {
+        "fr": "48 des 48 tentatives ont donné un texte.",
+        "en": "48 of 48 attempts returned text.",
+        "count": [
+          48,
+          48
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://station.neomundi.org/data/support-inc-042/2026-12-29.json",
+        "sha256": "fe13b915722f13f6accc6b37d3ce5d5d301242f90bb9a8803d29475fe54cf981"
+      }
+    ]
+  },
+  "writer": {
+    "model": "gpt-6.3-astra",
+    "choice": 0
+  }
+}

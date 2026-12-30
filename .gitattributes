@@ -39,3 +39,4 @@ verifier/examples/** -text
 # fins de ligne et changerait son empreinte, donc la citation. C est le
 # document d un TIERS : il n est pas normalise, il n est pas reformate.
 references/AEGIS_Independent_Qualification_Replay_0.4.2.md -text
+huggingface/evidence-lab/inc042-*.json -text
