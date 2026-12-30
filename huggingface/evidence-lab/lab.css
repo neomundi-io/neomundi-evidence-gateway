@@ -200,3 +200,4 @@ footer {
 @media (max-width: 640px) {
   .onglets button { font-size: .84rem; padding: .5rem .55rem; }
 }
+.texte-observation { white-space: pre-wrap; overflow-wrap: anywhere; }

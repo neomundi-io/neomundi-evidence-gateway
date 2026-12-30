@@ -16,6 +16,7 @@
     "La rubrique `controles` porte un gabarit par controle emis par lab.py. Les valeurs entre accolades sont MESUREES et substituees a l affichage : aucun chiffre n est ecrit ici. Un controle sans gabarit dans les deux langues fait rougir tests/test_space_evidence_lab.py."
   ],
   "en": {
+    "ticket_link": "Recalculate a published result · IT support ticket (French)",
     "lang_label": "Language",
     "hook": "AI benchmarks tell you how models perform. But can you verify the evidence behind the results?",
     "lede": "This page runs the <strong>public NeoMundi Evidence verifier</strong> &mdash; the wheel published on PyPI, downloaded and checked against the digest PyPI itself declares &mdash; on two archives from the frozen public conformance corpus. One is intact. In the other, a single byte was added to one member.",
@@ -87,6 +88,7 @@
     "prov_confiance": "<p>Three things are downloaded before anything runs, and they are not trusted the same way.</p><ul><li><strong>The verifier wheel</strong> and <strong>the corpus</strong> are pinned <em>by sha256</em> — the wheel against the digest PyPI itself declares, the corpus against the digests it publishes in its own <code>SHA256SUMS</code>. If a byte differs, this page shows no verdict.</li><li><strong>The Python runtime</strong> (Pyodide) is pinned <em>by version only</em>, and loaded from jsDelivr. Its loader fetches several further files, and no single <code>integrity</code> attribute can cover them. 🔴 <strong>So the runtime is trusted by origin, not by digest</strong> — and it is the component that executes everything else. We state it rather than let the pinned digests above imply otherwise.</li></ul><p>What narrows that exposure: a <strong>Content-Security-Policy</strong> on this page allows scripts and connections from exactly three hosts — jsDelivr, <code>raw.githubusercontent.com</code> and <code>files.pythonhosted.org</code> — and nothing else. Nowhere to send your data, and nowhere else to load code from. Measured on 2026-12-30: the policy grants <code>'wasm-unsafe-eval'</code> and <strong>not</strong> <code>'unsafe-eval'</code>, because Pyodide starts and runs without the wider one.</p><p>Your archive never leaves the browser: there is no server here to receive it.</p>"
   },
   "fr": {
+    "ticket_link": "Vérifier un résultat publié · le ticket informatique du 29 décembre",
     "lang_label": "Langue",
     "hook": "Les classements d'IA disent comment un modèle se comporte. Mais pouvez-vous vérifier la preuve derrière le résultat ?",
     "lede": "Cette page joue le <strong>vérificateur public NeoMundi Evidence</strong> &mdash; la roue publiée sur PyPI, téléchargée et confrontée à l'empreinte que PyPI déclare elle-même &mdash; sur deux archives du corpus public de conformité gelé. L'une est intacte. Dans l'autre, un octet a été ajouté à un membre.",
