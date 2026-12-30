@@ -42,6 +42,11 @@ SURFACES = (
     "docs/demo/index.html",
     "README.md",
     "README.fr.md",
+    # Ajoutee le 2026-12-30. La carte du Space Hugging Face offre des commandes
+    # a un tiers exactement comme les autres : elle est donc jugee par la meme
+    # porte. Une option qu elle nommerait sans que la ROUE la connaisse serait
+    # inatteignable pour qui installe le paquet.
+    "huggingface/evidence-lab/README.md",
 )
 
 # Les outils cites par ces surfaces. L option doit exister dans l UN d eux.
@@ -70,6 +75,12 @@ ETRANGERES = {
     "--max-time", "--fail",                              # curl
     "--no-profile", "--command",                         # powershell
     "--check",                                           # sha256sum
+    # Ajoutee le 2026-12-30 : la carte du Space fige le corpus par
+    # `git clone --depth 1` puis `git fetch --depth 1 origin <sha>` dans le
+    # meme bloc que la commande de verification. Sans cette entree, une option
+    # de GIT est imputee a notre outil -- premier faux positif de cette porte,
+    # et il n etait apparu qu une fois un bloc melant les deux commandes.
+    "--depth",                                           # git
 }
 
 BLOC_MD = re.compile(r"```[a-z]*\n(.*?)```", re.S)

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeoMundi AI Evidence Lab</title>
+<meta name="description" content="Run the public NeoMundi Evidence verifier in your browser on an intact and a tampered archive.">
+<link rel="stylesheet" href="lab.css">
+</head>
+<body>
+<a class="saut" href="#principal">Skip to content</a>
+
+<header>
+  <div class="bandeau-haut">
+    <p class="marque">NeoMundi Research &middot; AI Evidence Lab</p>
+    <div class="langues" role="group" id="langues">
+      <span class="etiquette" data-t="lang_label">Language</span>
+      <button type="button" data-langue="en" class="actif">EN</button>
+      <button type="button" data-langue="fr">FR</button>
+    </div>
+  </div>
+  <h1 data-t="hook">AI benchmarks tell you how models perform. But can you verify the evidence behind the results?</h1>
+  <p class="chapeau" data-t="lede" data-html></p>
+  <p class="chapeau" data-t="lede2" data-html></p>
+</header>
+
+<div id="etat" class="etat" role="status" aria-live="polite">
+  <span class="pastille" id="pastille"></span>
+  <span id="etat-texte" data-t="status_boot">Starting the Python runtime in your browser&hellip;</span>
+</div>
+
+<nav class="onglets" id="onglets" role="tablist">
+  <button type="button" role="tab" data-cible="comparer" class="actif"><span class="num">1</span><span data-t="tab_compare">Compare</span></button>
+  <button type="button" role="tab" data-cible="verdicts"><span class="num">2</span><span data-t="tab_verdicts">What a verdict means</span></button>
+  <button type="button" role="tab" data-cible="propre"><span class="num">3</span><span data-t="tab_own">Your own archive</span></button>
+  <button type="button" role="tab" data-cible="rejouer"><span class="num">4</span><span data-t="tab_repro">Reproduce it locally</span></button>
+  <button type="button" role="tab" data-cible="provenance"><span class="num">5</span><span data-t="tab_prov">Provenance, rights, limits</span></button>
+</nav>
+
+<main id="principal">
+
+  <section id="comparer" class="panneau actif" role="tabpanel">
+    <h2 data-t="compare_h"></h2>
+    <p data-t="compare_p" data-html></p>
+
+    <div class="commandes">
+      <button type="button" id="jouer" class="primaire" disabled data-t="compare_run"></button>
+      <label class="bascule">
+        <input type="checkbox" id="strict">
+        <span><span data-t="strict_label" data-html></span><br><small data-t="strict_help"></small></span>
+      </label>
+    </div>
+
+    <div class="deux-colonnes">
+      <article>
+        <h3 data-t="col_intact"></h3>
+        <div class="resume" id="resume-intact"></div>
+        <p class="legende" data-t="verbatim"></p>
+        <pre class="sortie" id="sortie-intact" data-t="waiting"></pre>
+      </article>
+      <article>
+        <h3 data-t="col_tampered"></h3>
+        <div class="resume" id="resume-tampered"></div>
+        <p class="legende" data-t="verbatim"></p>
+        <pre class="sortie" id="sortie-tampered" data-t="waiting"></pre>
+      </article>
+    </div>
+  </section>
+
+  <section id="verdicts" class="panneau" role="tabpanel">
+    <h2 data-t="verdicts_h"></h2>
+    <div data-t="verdicts_table" data-html></div>
+    <h3 data-t="codes_h"></h3>
+    <div data-t="codes_table" data-html></div>
+    <p class="note" data-t="codes_note" data-html></p>
+    <h3 data-t="nonestab_h"></h3>
+    <p data-t="nonestab_p" data-html></p>
+    <ul id="non-etabli"><li data-t="nonestab_empty"></li></ul>
+  </section>
+
+  <section id="propre" class="panneau" role="tabpanel">
+    <h2 data-t="own_h"></h2>
+    <p data-t="own_p" data-html></p>
+    <div class="commandes">
+      <label class="fichier">
+        <span data-t="own_pick"></span>
+        <input type="file" id="depot" accept=".zip,application/zip">
+      </label>
+      <button type="button" id="jouer-propre" class="primaire" disabled data-t="own_run"></button>
+    </div>
+    <p class="legende" data-t="verbatim"></p>
+    <pre class="sortie" id="sortie-propre" data-t="own_waiting"></pre>
+  </section>
+
+  <section id="rejouer" class="panneau" role="tabpanel">
+    <h2 data-t="repro_h"></h2>
+    <p data-t="repro_p"></p>
+    <pre class="sortie commandes-sh" id="commandes"></pre>
+    <p data-t="repro_after" data-html></p>
+    <h3 data-t="links_h"></h3>
+    <div data-t="links" data-html></div>
+    <h3 data-t="feedback_h"></h3>
+    <div data-t="feedback" data-html></div>
+  </section>
+
+  <section id="provenance" class="panneau" role="tabpanel">
+    <h2 data-t="prov_h"></h2>
+    <h3 data-t="prov_integrity_h"></h3>
+    <ul id="controles" class="controles"></ul>
+    <h3 data-t="prov_pin_h"></h3>
+    <div id="epinglage"></div>
+    <h3 data-t="prov_browser_h"></h3>
+    <div data-t="prov_browser" data-html></div>
+    <h3 data-t="prov_diff_h"></h3>
+    <div data-t="prov_diff" data-html></div>
+    <h3 data-t="prov_rights_h"></h3>
+    <div data-t="prov_rights" data-html></div>
+    <h3 data-t="prov_notbench_h"></h3>
+    <div data-t="prov_notbench" data-html></div>
+  </section>
+
+</main>
+
+<footer>
+  <p>Source of this page:
+    <a href="https://github.com/neomundi-io/neomundi-evidence-gateway/tree/main/huggingface/evidence-lab"><code>huggingface/evidence-lab/</code></a>
+    in <a href="https://github.com/neomundi-io/neomundi-evidence-gateway">neomundi-io/neomundi-evidence-gateway</a>.
+    Edit it there, not here.</p>
+</footer>
+
+<script type="module" src="lab.js"></script>
+</body>
+</html>

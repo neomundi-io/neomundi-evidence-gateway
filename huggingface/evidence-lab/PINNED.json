@@ -1,0 +1,105 @@
+{
+  "schema": "neomundi.evidence.space-pin/1",
+  "_comment": [
+    "Ce que ce fichier EPINGLE, et pourquoi il existe.",
+    "",
+    "Le banc tourne dans le navigateur du lecteur. Il y telecharge trois",
+    "choses : la roue du verificateur depuis PyPI, les deux archives de",
+    "demonstration depuis GitHub, et les fiches de cas qui vont avec. Chacune",
+    "est confrontee a une empreinte AVANT d etre employee, et le banc refuse",
+    "plutot que de montrer un verdict sur des octets non identifies.",
+    "",
+    "🔴 L empreinte de la roue n est pas la notre : c est celle que PyPI",
+    "DECLARE pour ce fichier. Le banc etablit donc qu il execute l artefact",
+    "publie sous ce numero de version, et non un fichier qui lui ressemble.",
+    "",
+    "🔴 `verify_py_sha256` est celui du `verify.py` DE LA ROUE. Il ne vaut PAS",
+    "celui de `verifier/verify.py` sur `main` : mesure du 2026-12-30, les deux",
+    "different de 95 lignes, dont 32 de code -- `main` porte une branche de",
+    "controle sur la liaison `payload_hash` que la roue 0.4.2 n a pas. Le banc",
+    "fait tourner ce que PyPI distribue, parce que c est ce qu un lecteur",
+    "obtient. Confondre les deux ferait annoncer une capacite inatteignable.",
+    "",
+    "Les empreintes du corpus ont ete relevees deux fois le 2026-12-30 : sur",
+    "l arbre de travail, et sur les octets que GitHub sert a ce commit. Les",
+    "deux releves concordent. Une empreinte relevee sur le seul arbre de",
+    "travail aurait pu etre celle de la MACHINE, pas celle du blob."
+  ],
+  "repository": "neomundi-io/neomundi-evidence-gateway",
+  "commit": "53048bde7c6573682939b669d514a933118aa164",
+  "pinned_on": "2026-12-30",
+  "corpus_version": "1.3.0",
+  "verifier_version": "0.4.2",
+  "protocol": "evidence-protocol/1 revision 1.0.0-rc.1",
+  "base_url": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway",
+  "runtime": {
+    "pyodide": "314.0.8",
+    "pyodide_url": "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/pyodide.mjs"
+  },
+  "wheel": {
+    "package": "neomundi-evidence-verify",
+    "version": "0.4.2",
+    "filename": "neomundi_evidence_verify-0.4.2-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/f9/db/fb4338464b8726a7ffd27e8db4b86b7dfe4f53d1eda0504a4acdca5cc26e/neomundi_evidence_verify-0.4.2-py3-none-any.whl",
+    "sha256": "ea727289a3a7472f619874962645279759927c4cbebbea8ad33a86ff6cb08a64",
+    "bytes": 128683,
+    "uploaded": "2026-11-30T06:39:52Z",
+    "verify_py_sha256": "2d16df3de20b3385789ed1abd83838d1ec95553b235f8ff1abe57d432ca79de3",
+    "verify_py_bytes": 90334,
+    "extras_absents": ["cryptography", "opentimestamps"]
+  },
+  "files": {
+    "VERSION": {
+      "path": "verifier/conformance/VERSION",
+      "sha256": "64d23f858ef51b0f996e4966d4e27c0371b437e2d2787890b1f7ad22d4ec5663",
+      "bytes": 6
+    },
+    "SHA256SUMS": {
+      "path": "verifier/conformance/SHA256SUMS",
+      "sha256": "e3edeb26c54363ace46737563f4824f79a0adab2baebcb8351bb15d632a6a297",
+      "bytes": 21202
+    },
+    "intact/archive.zip": {
+      "path": "verifier/conformance/fixtures/A-valid/A-05-archive-valid/archive.zip",
+      "sha256": "e31e12bb7e32c7a33db1ecacc8c38cd18225fa10618c7e1aa5d6f9540f2ad7d6",
+      "bytes": 20237
+    },
+    "intact/expected.json": {
+      "path": "verifier/conformance/expected/A-05-archive-valid.json",
+      "sha256": "985d11e9e22de73dcfdcfa5e5a80634b1955cf103dbc76e4d1ca891fc9a53990",
+      "bytes": 1809
+    },
+    "tampered/archive.zip": {
+      "path": "verifier/conformance/fixtures/D-tampered/D-10-archive-member-tampered/archive.zip",
+      "sha256": "e5ee0da645f7006c601b610da72e81c894bbc10359a843672a166b3271c52359",
+      "bytes": 20238
+    },
+    "tampered/expected.json": {
+      "path": "verifier/conformance/expected/D-10-archive-member-tampered.json",
+      "sha256": "da22faf3a869184cf9d1c1b98b1c0a8b82159c484e677ad7c515735c447c950c",
+      "bytes": 1315
+    }
+  },
+  "cases": [
+    {
+      "key": "intact",
+      "id": "A-05-archive-valid",
+      "family": "A-valid",
+      "archive": "intact/archive.zip",
+      "expected": "intact/expected.json"
+    },
+    {
+      "key": "tampered",
+      "id": "D-10-archive-member-tampered",
+      "family": "D-tampered",
+      "archive": "tampered/archive.zip",
+      "expected": "tampered/expected.json"
+    }
+  ],
+  "cross_checks": {
+    "sha256sums_declares": {
+      "fixtures/A-valid/A-05-archive-valid/archive.zip": "e31e12bb7e32c7a33db1ecacc8c38cd18225fa10618c7e1aa5d6f9540f2ad7d6",
+      "fixtures/D-tampered/D-10-archive-member-tampered/archive.zip": "e5ee0da645f7006c601b610da72e81c894bbc10359a843672a166b3271c52359"
+    }
+  }
+}
