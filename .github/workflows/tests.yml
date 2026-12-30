@@ -110,6 +110,19 @@ jobs:
       - name: Le corpus public de conformite est celui que nous annoncons
         run: python tests/test_corpus_public.py
 
+      # 🔴 Le Space Hugging Face est une surface PUBLIQUE qui joue ce
+      # verificateur devant n importe qui. Trois facons de le rendre faux :
+      # ecrire un decompte au lieu de le mesurer, epingler des octets que le
+      # corpus ne declare pas, annoncer une version que le depot a depassee.
+      # Cette porte les ferme, et met en echec POUR DE BON les trois controles
+      # d integrite du Space -- un garde-fou dont on n a jamais vu l echec
+      # n est pas un garde-fou.
+      #
+      # ⚠ Ce pas N ETABLIT PAS que le Space tourne : `gradio` n est pas
+      # installe ici, et l etat d execution se lit sur le Hub.
+      - name: Le Space public ne publie que ce qu il a REELLEMENT joue
+        run: python tests/test_space_evidence_lab.py
+
       - name: Cas 4 et 5 -- aucune verification n a lieu, et le code le dit
         run: python tests/test_gateway.py
 

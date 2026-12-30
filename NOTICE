@@ -31,6 +31,19 @@ COVERED BY APACHE-2.0 (the public verifier)
   contracts/                              the gateway's request/response schemas
   tests/, demo/, examples/                tests, demonstration, example requests
   docs/, references/                      documentation of the above
+  huggingface/evidence-lab/               the public Hugging Face Space that
+                                          runs the distributed verifier
+
+      The Space is a FRONT-END and nothing else: it fetches an archive, calls
+      `neomundi-evidence` installed from PyPI, and shows its output verbatim.
+      It implements no control of its own.
+
+      🔴 It ships NO part of `verifier/conformance/`. It reads the two
+      demonstration archives at a pinned commit of this public repository at
+      startup, checks them against the digests the corpus itself publishes,
+      and refuses to display a verdict if one diverges. That is deliberate:
+      the rights reserved below over the corpus are a constraint on the Space,
+      not an oversight in it.
 
 The Python wheel `neomundi-evidence-verify` distributes exactly NINE files:
 the three of `neomundi_evidence/` and the SIX verifier files listed above
