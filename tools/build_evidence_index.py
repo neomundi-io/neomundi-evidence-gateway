@@ -90,10 +90,12 @@ def dossier():
            )
 
 def inventory(cid,day,primary):
+    if primary["etat"] == "accès autorisé":
+        return "Copie figée conservée sous accès autorisé. Son contenu reste non vérifié par le Lab public."
     if primary["etat"] != "concordante":
         return "Les octets utilisés pour le bulletin ne sont pas confirmés à cette adresse. Le contenu actuellement servi ne peut pas les remplacer."
     raw=read(primary["url"]).decode("utf-8-sig")
-    if "/octopus-jours/" in primary["url"]:
+    if "/octopus-jours/" in primary.get("origine",primary["url"]):
         raw="\n".join(line for line in raw.splitlines() if not line.startswith("//"))
     try:
         doc=json.loads(raw)
@@ -129,13 +131,27 @@ def campaigns():
                     raise ValueError("Source non reconnue "+link)
                 expected=src["sha256"]
                 assert re.fullmatch("[0-9a-f]{64}",expected)
+                frozen=src.get("frozen")
+                origin=link
+                if frozen is not None:
+                    if frozen["sha256"]!=expected or type(frozen["bytes"]) is not int or frozen["bytes"]<0:
+                        raise ValueError("Métadonnées de gel incohérentes")
+                    if frozen["access"]=="authorized":
+                        checks.append(dict(url=origin,attendue=expected,lue=None,etat="accès autorisé",motif=frozen["reason"]))
+                        continue
+                    if frozen["access"]!="public":
+                        raise ValueError("Accès à la copie inconnu")
+                    link=EDITIONS+"pieces/"+expected+".bin"
                 try:
-                    actual=hashlib.sha256(read(link)).hexdigest()
+                    raw=read(link)
+                    actual=hashlib.sha256(raw).hexdigest()
+                    if frozen and actual==expected and len(raw)!=frozen["bytes"]:
+                        raise ValueError("Taille de la copie incohérente")
                     state="concordante" if actual==expected else "différente"
                 except OSError:
                     actual=None
                     state="inaccessible"
-                checks.append(dict(url=link,attendue=expected,lue=actual,etat=state))
+                checks.append(dict(url=link,attendue=expected,lue=actual,etat=state,origine=origin) if frozen else dict(url=link,attendue=expected,lue=actual,etat=state))
             extra={}
             rule=controls().get("campagnes/"+cid+"/"+day,{}).get("regle")
             if rule:
@@ -165,6 +181,9 @@ def validate(items):
             if k in i:
                 assert Path(i[k]).name==i[k] and (LAB/i[k]).is_file()
         for c in i.get("empreintes",[]):
+            if c["etat"]=="accès autorisé":
+                assert c["lue"] is None and c["motif"]
+                continue
             assert c["etat"]==("inaccessible" if c["lue"] is None else "concordante" if c["attendue"]==c["lue"] else "différente")
 
 if __name__=="__main__":

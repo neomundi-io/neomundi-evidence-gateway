@@ -234,3 +234,7 @@ Pour étendre la couverture :
 4. Livrer la projection et ses révisions dans la même PR. Le Space est publié depuis le dépôt après la CI. Conserver le lien direct sur la page qui porte l’affirmation.
 
 La couverture des campagnes est celle des éditions effectivement listées par la révision du journal. Un résultat absent de ce registre, un original privé et un calcul sans adaptateur ne reçoivent aucun verdict. Une empreinte différente appelle une comparaison avec la version archivée du fichier, en particulier si l’adresse désigne un export évolutif. Le constat seul ne permet pas de dater ou d’expliquer la modification.
+
+### Nos capacités, nos preuves
+
+Pour toute nouvelle affirmation présentée comme vérifiée, conserver la version exacte du jeu de données et de la règle utilisés, leur origine, leur accès autorisé et les limites du contrôle. Une référence à la dernière version d’un fichier n’établit pas son état à la date du résultat. Le catalogue conserve ses épingles de révision pour les capacités, les qualités, les garanties et les connecteurs. Pour un bulletin portant une pièce figée, le Lab contrôle la copie au commit du bulletin. Une copie réservée reste signalée comme non vérifiée publiquement.
