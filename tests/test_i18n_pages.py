@@ -28,6 +28,7 @@ TRIPLES = [
     ("connectors/index.html", "connectors/index.fr.html", "connectors/index.es.html"),
     ("quickstart/index.html", "quickstart/index.fr.html", "quickstart/index.es.html"),
     ("evaluate/index.html", "evaluate/index.fr.html", "evaluate/index.es.html"),
+    ("capabilities/index.html", "capabilities/index.fr.html", "capabilities/index.es.html"),
     ("metrology/index.html", "metrology/index.fr.html", "metrology/index.es.html"),
     ("guarantees/index.html", "guarantees/index.fr.html", "guarantees/index.es.html"),
     ("integrate/index.html", "integrate/index.fr.html", "integrate/index.es.html"),

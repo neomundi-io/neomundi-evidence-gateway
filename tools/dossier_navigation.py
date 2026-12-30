@@ -14,7 +14,7 @@ FILES = {"fr": "index.fr.html", "en": "index.html", "es": "index.es.html"}
 HOME = {"fr": "https://neomundi.io/fr/", "en": "https://neomundi.io/", "es": "https://neomundi.io/es/"}
 CONTACT = {"fr": "contact/", "en": "contact-us/", "es": "contacto/"}
 SECTIONS = (
-    ("evaluate", "overview", "metrology", "capability-matrix", "topologies"),
+    ("capabilities", "evaluate", "overview", "metrology", "capability-matrix", "topologies"),
     ("architecture-functional", "architecture-technical", "architecture-solution"),
     ("integrate", "quickstart", "connectors", "measure-runtime", "guarantees"),
     ("security", "evidence-coverage"),
@@ -30,7 +30,9 @@ LABELS = {
     "crumb": ("Fil d’Ariane", "Breadcrumb", "Ruta de navegación"),
     "language": ("Langue", "Language", "Idioma"),
     "contact": ("Discuter d’un pilote", "Discuss a pilot", "Hablar de un piloto"),
+    "group-capabilities": ("Évaluer NeoMundi", "Evaluate NeoMundi", "Evaluar NeoMundi"),
     "group-evaluate": ("Évaluer NeoMundi", "Evaluate NeoMundi", "Evaluar NeoMundi"),
+    "capabilities": ("Capacités démontrées et arguments", "Demonstrated capabilities and arguments", "Capacidades demostradas y argumentos"),
     "evaluate": ("Critères d’évaluation", "Evaluation criteria", "Criterios de evaluación"),
     "overview": ("Fonctionnement", "How it works", "Cómo funciona"),
     "metrology": ("Qualités métrologiques", "Metrological qualities", "Cualidades metrológicas"),
