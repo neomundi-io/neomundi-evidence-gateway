@@ -119,7 +119,23 @@
   </section>
 
   <section class="tight">
-    <div class="sec-head"><div class="kicker">3 · Vérifier une preuve sans nous — sans clé, hors ligne</div><p><span class="pill p-ok">Démontré dans un périmètre défini</span></p></div>
+    <div class="sec-head"><div class="kicker">3 · Savoir de quoi une variation est l’écart</div><p><span class="pill p-ok">Démontré dans un périmètre défini</span></p></div>
+    <dl>
+      <dt>À quoi ça sert ?</dt>
+      <dd>Un écart affiché — « la qualité a varié de −0,08 » — ne veut rien dire tant qu’on ignore <strong>par rapport à quoi</strong>. Cette capacité évite l’écart orphelin : celui qu’on lit à l’écran sans pouvoir dire de quelle mesure il s’écarte.</dd>
+      <dt>Comment ça fonctionne ?</dt>
+      <dd>À chaque mesure, l’enregistrement nomme la <strong>conversation</strong> à laquelle elle appartient, son <strong>rang</strong> dans cette conversation, la <strong>mesure de référence</strong> et l’endroit où lire le score. <em>Exemple.</em> Au premier tour il n’y a pas de référence : l’écart vaut « non renseigné », jamais zéro — et l’enregistrement dit que c’est parce que c’était le premier.</dd>
+      <dt>Qu’est-ce qui est réellement démontré ?</dt>
+      <dd><strong>Vérifié en production le 30 décembre 2026.</strong> Sur une conversation de test de deux tours : variation <code>−0,08109</code>, <strong>égale à la différence des deux scores</strong> (<code>0,4248 − 0,50589</code>), et concordante entre ce que l’écran affiche et ce qui est enregistré. 🟢 Et le contrôle <strong>rejette une filiation fausse</strong> — trois cas fabriqués, trois refus : une référence pointant une autre conversation, deux mesures au même rang, et une variation annoncée sans aucune référence. Décision et protocole : <a href="../capability-matrix/index.fr.html">registre des capacités</a>, domaine <em>provenance</em>.</dd>
+      <dt>Quelles sont les limites ?</dt>
+      <dd>🔴 <strong>Cela ne vaut que pour les mesures postérieures au 30 décembre 2026.</strong> Les enregistrements antérieurs resteront sans filiation, <strong>définitivement</strong> : aucune reconstruction n’est possible sans fabriquer une preuve, et nous ne la tentons pas. ⚠ Un écart qui ne correspond pas à la différence des deux scores est déclaré <strong>non prouvé</strong>, jamais « faux » — la fenêtre de référence de l’instrument est glissante. 🔴 Et c’est une <strong>vérification technique</strong> : ni une certification, ni une conformité réglementaire, ni une qualification scientifique.</dd>
+      <dt>Ce que je peux en dire</dt>
+      <dd><strong>« NeoMundi enregistre de quoi chaque variation est l’écart : la conversation, le rang et la mesure de référence. Une filiation fausse ou ambiguë est rejetée. »</strong></dd>
+    </dl>
+  </section>
+
+  <section class="tight">
+    <div class="sec-head"><div class="kicker">4 · Vérifier une preuve sans nous — sans clé, hors ligne</div><p><span class="pill p-ok">Démontré dans un périmètre défini</span></p></div>
     <dl>
       <dt>À quoi ça sert ?</dt>
       <dd>Une preuve qu’il faut nous demander de confirmer n’est pas une preuve. Un auditeur, un client ou un partenaire doit pouvoir contrôler une archive de preuves seul, sans compte, sans clé et sans réseau.</dd>
@@ -135,7 +151,7 @@
   </section>
 
   <section class="tight">
-    <div class="sec-head"><div class="kicker">4 · Savoir quelle version du code a produit une mesure</div><p><span class="pill p-ok">Démontré dans un périmètre défini</span></p></div>
+    <div class="sec-head"><div class="kicker">5 · Savoir quelle version du code a produit une mesure</div><p><span class="pill p-ok">Démontré dans un périmètre défini</span></p></div>
     <dl>
       <dt>À quoi ça sert ?</dt>
       <dd>Comparer deux mesures produites par deux versions différentes du logiciel n’a pas de sens. Encore faut-il savoir quelle version a tourné — et ne pas la lire dans un document qui l’annonce.</dd>
@@ -151,7 +167,7 @@
   </section>
 
   <section class="tight">
-    <div class="sec-head"><div class="kicker">5 · Ne pas mélanger deux campagnes de mesure</div><p><span class="pill p-ok">Démontré dans un périmètre défini</span></p></div>
+    <div class="sec-head"><div class="kicker">6 · Ne pas mélanger deux campagnes de mesure</div><p><span class="pill p-ok">Démontré dans un périmètre défini</span></p></div>
     <dl>
       <dt>À quoi ça sert ?</dt>
       <dd>Si deux usages différents partagent un même historique, un écart lu sur l’un vient peut-être de l’autre. Cette capacité garantit qu’une comparaison reste dans son propre couloir.</dd>
@@ -167,7 +183,7 @@
   </section>
 
   <section class="tight">
-    <div class="sec-head"><div class="kicker">6 · Vérifier que le schéma publié est bien celui que l’API sert</div><p><span class="pill p-ok">Démontré dans un périmètre défini</span></p></div>
+    <div class="sec-head"><div class="kicker">7 · Vérifier que le schéma publié est bien celui que l’API sert</div><p><span class="pill p-ok">Démontré dans un périmètre défini</span></p></div>
     <dl>
       <dt>À quoi ça sert ?</dt>
       <dd>Un partenaire qui branche son système sur le nôtre valide les données reçues contre un <strong>schéma</strong> — la description de leur forme. Si le schéma publié diffère de celui que le service applique, il valide contre la mauvaise règle.</dd>
@@ -183,7 +199,7 @@
   </section>
 
   <section class="tight">
-    <div class="sec-head"><div class="kicker">7 · Relire les preuves conservées d’un connecteur</div><p><span class="pill p-ok">Démontré dans un périmètre défini</span></p></div>
+    <div class="sec-head"><div class="kicker">8 · Relire les preuves conservées d’un connecteur</div><p><span class="pill p-ok">Démontré dans un périmètre défini</span></p></div>
     <dl>
       <dt>À quoi ça sert ?</dt>
       <dd>Quand on conserve les pièces d’une observation, encore faut-il pouvoir les relire plus tard et vérifier que ce qu’elles affirment tient. Bénéficiaire : qui doit rouvrir un dossier des mois après.</dd>
@@ -199,7 +215,7 @@
   </section>
 
   <section class="tight">
-    <div class="sec-head"><div class="kicker">8 · Refuser de mesurer plutôt que publier un chiffre dont on ignore l’origine</div><p><span class="pill p-ok">Démontré dans un périmètre défini</span></p></div>
+    <div class="sec-head"><div class="kicker">9 · Refuser de mesurer plutôt que publier un chiffre dont on ignore l’origine</div><p><span class="pill p-ok">Démontré dans un périmètre défini</span></p></div>
     <dl>
       <dt>À quoi ça sert ?</dt>
       <dd>Beaucoup d’outils affichent un décompte de consommation sans dire d’où il vient. S’il s’agit d’une estimation maison présentée comme un relevé du fournisseur, la facture et la mesure se contredisent un jour.</dd>
@@ -215,7 +231,7 @@
   </section>
 
   <section class="tight">
-    <div class="sec-head"><div class="kicker">9 · Le catalogue de connecteurs et les architectures testées</div><p><span class="pill p-warn">En qualification</span></p></div>
+    <div class="sec-head"><div class="kicker">10 · Le catalogue de connecteurs et les architectures testées</div><p><span class="pill p-warn">En qualification</span></p></div>
     <dl>
       <dt>À quoi ça sert ?</dt>
       <dd>Savoir si NeoMundi se branche sur la pile que vous utilisez déjà, et dans quelle topologie cela a réellement été éprouvé.</dd>
@@ -231,7 +247,7 @@
   </section>
 
   <section class="tight">
-    <div class="sec-head"><div class="kicker">10 · Une extension du contrat public pour la provenance</div><p><span class="pill p-acc">Proposé, non activé</span></p></div>
+    <div class="sec-head"><div class="kicker">11 · Une extension du contrat public pour la provenance</div><p><span class="pill p-acc">Proposé, non activé</span></p></div>
     <dl>
       <dt>À quoi ça sert ?</dt>
       <dd>Deux informations manquent aujourd’hui au contrat transporté : contre quelle unité de comparaison un écart a été calculé, et d’où vient le nombre transporté. Les ajouter rendrait un enregistrement lisible sans contexte extérieur.</dd>
@@ -247,7 +263,7 @@
   </section>
 
   <section class="tight">
-    <div class="sec-head"><div class="kicker">11 · La conservation des données</div><p><span class="pill">Non établi</span></p></div>
+    <div class="sec-head"><div class="kicker">12 · La conservation des données</div><p><span class="pill">Non établi</span></p></div>
     <dl>
       <dt>À quoi ça sert ?</dt>
       <dd>Un acheteur demande presque toujours combien de temps les données sont gardées. La réponse honnête figure ici plutôt que dans un silence.</dd>

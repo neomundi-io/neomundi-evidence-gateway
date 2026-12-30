@@ -119,7 +119,23 @@
   </section>
 
   <section class="tight">
-    <div class="sec-head"><div class="kicker">3 · Verify a piece of evidence without us — no key, offline</div><p><span class="pill p-ok">Demonstrated within a defined scope</span></p></div>
+    <div class="sec-head"><div class="kicker">3 · Knowing what a variation is a variation from</div><p><span class="pill p-ok">Demonstrated within a defined scope</span></p></div>
+    <dl>
+      <dt>What is it for?</dt>
+      <dd>A displayed difference — “quality varied by −0.08” — means nothing until you know <strong>from what</strong>. This capability prevents the orphan difference: the one you read on screen without being able to say which measurement it differs from.</dd>
+      <dt>How does it work?</dt>
+      <dd>With every measurement, the record names the <strong>conversation</strong> it belongs to, its <strong>rank</strong> within that conversation, the <strong>reference measurement</strong>, and where to read the score. <em>Example.</em> On the first turn there is no reference: the difference reads “not available”, never zero — and the record says it is because it was the first.</dd>
+      <dt>What is actually demonstrated?</dt>
+      <dd><strong>Verified in production on 30 December 2026.</strong> Across a two-turn test conversation: variation <code>−0.08109</code>, <strong>equal to the difference between the two scores</strong> (<code>0.4248 − 0.50589</code>), and matching between what the screen shows and what is recorded. 🟢 And the control <strong>rejects a wrong lineage</strong> — three fabricated cases, three refusals: a reference pointing at another conversation, two measurements at the same rank, and a variation claimed with no reference at all. Decision and protocol: <a href="../capability-matrix/index.html">capability register</a>, <em>provenance</em> domain.</dd>
+      <dt>What are the limits?</dt>
+      <dd>🔴 <strong>This holds only for measurements made after 30 December 2026.</strong> Earlier records will remain without lineage, <strong>permanently</strong>: no reconstruction is possible without fabricating evidence, and we do not attempt it. ⚠ A difference that does not match the gap between the two scores is declared <strong>not proven</strong>, never “false” — the instrument's reference window is sliding. 🔴 And this is a <strong>technical verification</strong>: not a certification, not regulatory compliance, not a scientific qualification.</dd>
+      <dt>What I can say about it</dt>
+      <dd><strong>“NeoMundi records what each variation is a variation from: the conversation, the rank and the reference measurement. A wrong or ambiguous lineage is rejected.”</strong></dd>
+    </dl>
+  </section>
+
+  <section class="tight">
+    <div class="sec-head"><div class="kicker">4 · Verify a piece of evidence without us — no key, offline</div><p><span class="pill p-ok">Demonstrated within a defined scope</span></p></div>
     <dl>
       <dt>What is it for?</dt>
       <dd>Evidence you must ask us to confirm is not evidence. An auditor, a customer or a partner must be able to check an evidence archive alone — no account, no key, no network.</dd>
@@ -135,7 +151,7 @@
   </section>
 
   <section class="tight">
-    <div class="sec-head"><div class="kicker">4 · Know which version of the code produced a measurement</div><p><span class="pill p-ok">Demonstrated within a defined scope</span></p></div>
+    <div class="sec-head"><div class="kicker">5 · Know which version of the code produced a measurement</div><p><span class="pill p-ok">Demonstrated within a defined scope</span></p></div>
     <dl>
       <dt>What is it for?</dt>
       <dd>Comparing two measurements produced by two different software versions is meaningless. That requires knowing which version ran — and not reading it from a document that announces it.</dd>
@@ -151,7 +167,7 @@
   </section>
 
   <section class="tight">
-    <div class="sec-head"><div class="kicker">5 · Never mix two measurement campaigns</div><p><span class="pill p-ok">Demonstrated within a defined scope</span></p></div>
+    <div class="sec-head"><div class="kicker">6 · Never mix two measurement campaigns</div><p><span class="pill p-ok">Demonstrated within a defined scope</span></p></div>
     <dl>
       <dt>What is it for?</dt>
       <dd>If two different uses share one history, a difference read on one may come from the other. This capability keeps a comparison in its own lane.</dd>
@@ -167,7 +183,7 @@
   </section>
 
   <section class="tight">
-    <div class="sec-head"><div class="kicker">6 · Check that the published schema is the one the API serves</div><p><span class="pill p-ok">Demonstrated within a defined scope</span></p></div>
+    <div class="sec-head"><div class="kicker">7 · Check that the published schema is the one the API serves</div><p><span class="pill p-ok">Demonstrated within a defined scope</span></p></div>
     <dl>
       <dt>What is it for?</dt>
       <dd>A partner wiring their system to ours validates the data they receive against a <strong>schema</strong> — the description of its shape. If the published schema differs from the one the service applies, they validate against the wrong rule.</dd>
@@ -183,7 +199,7 @@
   </section>
 
   <section class="tight">
-    <div class="sec-head"><div class="kicker">7 · Re-read a connector’s retained evidence</div><p><span class="pill p-ok">Demonstrated within a defined scope</span></p></div>
+    <div class="sec-head"><div class="kicker">8 · Re-read a connector’s retained evidence</div><p><span class="pill p-ok">Demonstrated within a defined scope</span></p></div>
     <dl>
       <dt>What is it for?</dt>
       <dd>When the items of an observation are retained, you must still be able to re-read them later and check that what they assert holds. Beneficiary: whoever reopens a dossier months afterwards.</dd>
@@ -199,7 +215,7 @@
   </section>
 
   <section class="tight">
-    <div class="sec-head"><div class="kicker">8 · Refuse to measure rather than publish a figure of unknown origin</div><p><span class="pill p-ok">Demonstrated within a defined scope</span></p></div>
+    <div class="sec-head"><div class="kicker">9 · Refuse to measure rather than publish a figure of unknown origin</div><p><span class="pill p-ok">Demonstrated within a defined scope</span></p></div>
     <dl>
       <dt>What is it for?</dt>
       <dd>Many tools display a consumption count without saying where it came from. If it is an in-house estimate presented as a provider reading, the invoice and the measurement contradict each other one day.</dd>
@@ -215,7 +231,7 @@
   </section>
 
   <section class="tight">
-    <div class="sec-head"><div class="kicker">9 · The connector catalogue and the tested architectures</div><p><span class="pill p-warn">In qualification</span></p></div>
+    <div class="sec-head"><div class="kicker">10 · The connector catalogue and the tested architectures</div><p><span class="pill p-warn">In qualification</span></p></div>
     <dl>
       <dt>What is it for?</dt>
       <dd>Knowing whether NeoMundi plugs into the stack you already run, and in which topology that was actually exercised.</dd>
@@ -231,7 +247,7 @@
   </section>
 
   <section class="tight">
-    <div class="sec-head"><div class="kicker">10 · An extension of the public contract for provenance</div><p><span class="pill p-acc">Proposed, not activated</span></p></div>
+    <div class="sec-head"><div class="kicker">11 · An extension of the public contract for provenance</div><p><span class="pill p-acc">Proposed, not activated</span></p></div>
     <dl>
       <dt>What is it for?</dt>
       <dd>Two things are missing today from the transported contract: which unit of comparison a difference was computed against, and where the transported number came from. Adding them would make a record readable without outside context.</dd>
@@ -247,7 +263,7 @@
   </section>
 
   <section class="tight">
-    <div class="sec-head"><div class="kicker">11 · Data retention</div><p><span class="pill">Not established</span></p></div>
+    <div class="sec-head"><div class="kicker">12 · Data retention</div><p><span class="pill">Not established</span></p></div>
     <dl>
       <dt>What is it for?</dt>
       <dd>A buyer almost always asks how long data is kept. The honest answer belongs here rather than in a silence.</dd>
