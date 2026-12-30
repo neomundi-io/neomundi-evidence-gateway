@@ -10,15 +10,27 @@ async function load(path) {
   requireValue(response.ok, 'Pièce inaccessible.');
   return response.arrayBuffer();
 }
-button.onclick = async () => {
-  button.disabled = true;
+const negative = document.querySelector('#negative');
+async function verify(alter) {
+  button.disabled = negative.disabled = true;
   list.replaceChildren();
   status.textContent = 'Lecture des pièces…';
   try {
     const [archive, bulletin] = await Promise.all(['inc042-observations.json', 'inc042-bulletin.json'].map(load));
     const decode = bytes => JSON.parse(new TextDecoder().decode(bytes));
     const edition = decode(bulletin);
-    requireValue(await hash(archive) === edition.evidence.sources[0].sha256, 'L’archive diffère de celle référencée dans le bulletin.');
+    const expected = edition.evidence.sources[0].sha256;
+    if (alter) {
+      requireValue(await hash(archive) === expected, 'Source initiale différente.');
+      new Uint8Array(archive)[0] ^= 1;
+    }
+    const matchesArchive = await hash(archive) === expected;
+    if (!matchesArchive && alter) {
+      status.textContent = 'Contre-épreuve réussie. La copie avec un octet modifié est refusée avant le calcul.';
+      return;
+    }
+    requireValue(matchesArchive, 'L’archive diffère de celle référencée dans le bulletin.');
+    requireValue(!alter, 'Altération non détectée.');
     const {observations, question, journee} = decode(archive);
     requireValue(journee === '2026-12-29' && edition.day.date === journee && observations.length === 48 && new Set(observations.map(r => r.observation_id)).size === 48, 'Périmètre inattendu.');
     const pairs = new Map();
@@ -56,6 +68,8 @@ button.onclick = async () => {
   } catch (error) {
     status.textContent = 'Vérification interrompue. ' + error.message;
   } finally {
-    button.disabled = false;
+    button.disabled = negative.disabled = false;
   }
-};
+}
+button.onclick = () => verify(false);
+negative.onclick = () => verify(true);

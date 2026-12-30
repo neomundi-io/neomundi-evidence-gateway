@@ -219,3 +219,18 @@ over OIDC with no stored secret — the better pattern, and the one this Space s
 a *Trusted Publishers* entry created on the Space's own settings page, which **no API exposes**
 (`/api/spaces/<id>/trusted-publishers` returns 404). Until that entry exists, the token path is the
 only one, and the token is never committed, logged or passed as a command argument.
+
+## Registre des vérifications scientifiques
+
+La page `catalogue.html?famille=campagnes&id=support-inc-042-v1%2F2026-12-29` ouvre un résultat daté. Toutes les familles utilisent le même parcours. Une sélection inconnue reste explicitement hors couverture.
+
+Le fichier `catalogue-sources.json` épingle les révisions publiques du dossier et du journal. Le générateur lit les registres de capacités et de topologies, les publications de métrologie, de garanties et de connecteurs ainsi que chaque édition du journal épinglé. Il indexe leurs identifiants, périmètres et références. Les données expérimentales restent dans leurs dépôts. Les deux fichiers INC-042 du premier banc sont des copies datées de projections publiques. Pour les autres campagnes, une empreinte concordante porte sur le fichier cité, qui peut lui-même être une projection ou un compteur.
+
+Pour étendre la couverture :
+
+1. Publier la pièce, son périmètre et, lorsque disponibles, les données, le protocole et la contre-épreuve dans le registre compétent. Préserver les restrictions sur les originaux.
+2. Avancer les révisions dans `huggingface/evidence-lab/catalogue-sources.json`. Déclarer les contrôles réellement exécutables sous la clé `famille/identifiant` dans `catalogue-controles.json`. Les chemins y désignent des fichiers du Space. Ajouter tout nouveau fichier servi à la liste contrôlée par le test du Space.
+3. Depuis la racine du dépôt, exécuter `python tools/build_evidence_index.py` puis `python tools/build_evidence_index.py --check`. Le premier lit les sources publiques, compare les SHA-256 et écrit une projection horodatée. Le second contrôle la cohérence du catalogue hors ligne. Examiner les différences et tester le chemin nominal et le chemin altéré dans un navigateur avant publication.
+4. Livrer la projection et ses révisions dans la même PR. Le Space est publié depuis le dépôt après la CI. Conserver le lien direct sur la page qui porte l’affirmation.
+
+La couverture des campagnes est celle des éditions effectivement listées par la révision du journal. Un résultat absent de ce registre, un original privé et un calcul sans adaptateur ne reçoivent aucun verdict. Une empreinte différente appelle une comparaison avec la version archivée du fichier, en particulier si l’adresse désigne un export évolutif. Le constat seul ne permet pas de dater ou d’expliquer la modification.

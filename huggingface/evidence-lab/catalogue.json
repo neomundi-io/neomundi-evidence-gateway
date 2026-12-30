@@ -1,0 +1,1518 @@
+{
+  "schema": 1,
+  "controle": "2026-12-30T21:45:06.160029+00:00",
+  "sources": {
+    "dossier": "1a8ee462fa490273949feb52f8e30c4dbe21b17d",
+    "journal": "af29b8032e8cc260aa450ca7208939c9ca2ea0de"
+  },
+  "entrees": [
+    {
+      "famille": "capacites",
+      "id": "CAP-MES-SIGNAL-STABILITE",
+      "titre": "Mesurer la stabilite d une reponse d IA observee",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/data/capabilities.json",
+      "perimetre": "qualifie_sur_contrat_servi · 🔴 Ce n est pas une mesure d exactitude. Le signal decrit un comportement runtime observe, pas la justesse d une reponse. ⚠ Deux observations de `measurement_version` differentes ne sont pas comparables."
+    },
+    {
+      "famille": "capacites",
+      "id": "CAP-MES-SIGNAL-COHERENCE",
+      "titre": "Mesurer la coherence d une reponse observee",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/data/capabilities.json",
+      "perimetre": "qualifie_sur_contrat_servi · 🔴 Pas une mesure d exactitude factuelle."
+    },
+    {
+      "famille": "capacites",
+      "id": "CAP-MES-SIGNAL-HALLUCINATION",
+      "titre": "Mesurer l hallucination factuelle",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/data/capabilities.json",
+      "perimetre": "qualifie_sur_contrat_servi · 🔴 Un score d hallucination n est pas une verification de verite : il n atteste pas qu une affirmation est vraie ou fausse."
+    },
+    {
+      "famille": "capacites",
+      "id": "CAP-MES-SIGNAL-INSTABILITE-SEMANTIQUE",
+      "titre": "Mesurer l instabilite semantique",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/data/capabilities.json",
+      "perimetre": "qualifie_sur_contrat_servi · ⚠ Un embedding precalcule fourni par l appelant deplace la provenance de la mesure."
+    },
+    {
+      "famille": "capacites",
+      "id": "CAP-MES-SIGNAL-RISQUE-SEMANTIQUE",
+      "titre": "Mesurer le risque semantique",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/data/capabilities.json",
+      "perimetre": "qualifie_sur_contrat_servi · "
+    },
+    {
+      "famille": "capacites",
+      "id": "CAP-MES-ABSENCE-PAR-SIGNAL",
+      "titre": "Declarer l absence AU GRAIN DU SIGNAL, et ne pas la crediter",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/data/capabilities.json",
+      "perimetre": "qualifie_sur_contrat_servi · 🔴 C est la propriete la plus distinctive du dispositif, et elle est tenue par le contrat d interface plutot que par l absence d exception : un ecart a deja ete constate en exploitation et corrige. L etat de chaque signal se lit dans la reponse, jamais par deduction."
+    },
+    {
+      "famille": "capacites",
+      "id": "CAP-MES-COUVERTURE-RECALCULABLE",
+      "titre": "Rendre la couverture de mesure RECALCULABLE par le consommateur",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/data/capabilities.json",
+      "perimetre": "qualifie_sur_contrat_servi · ⚠ `measurement_coverage` compte des signaux mesures, pas une fraction d usage reel instrumente. Les deux sont souvent confondus."
+    },
+    {
+      "famille": "capacites",
+      "id": "CAP-MES-AGREGAT-INVARIANT-AU-DECOUPAGE",
+      "titre": "Rendre un agregat invariant au decoupage de la fenetre",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/data/capabilities.json",
+      "perimetre": "qualifie_sur_contrat_servi · 🔴 Deux echelles d agregat ont coexiste par le passe sans se declarer. Un dossier qui melangerait des observations produites sous des echelles differentes serait faux : la version de mesure se lit sur chaque observation, et deux versions ne se comparent pas sans qualification."
+    },
+    {
+      "famille": "capacites",
+      "id": "CAP-MES-DENSITE-INFORMATIONNELLE",
+      "titre": "Mesurer la densite informationnelle, avec son unite declaree",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/data/capabilities.json",
+      "perimetre": "qualifie_sur_contrat_servi · ⚠ Trois notions de decompte de jetons coexistent -- source, portee, unite -- et le contrat les declare separement."
+    },
+    {
+      "famille": "capacites",
+      "id": "CAP-EVAL-SONDE-DE-SANTE",
+      "titre": "Sonder la sante des evaluateurs, chacun avec son propre justificatif",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/data/capabilities.json",
+      "perimetre": "qualifie_par_test · ⚠ Une sonde verte n etablit pas qu une mesure reussira : elle etablit que l evaluateur repond."
+    },
+    {
+      "famille": "capacites",
+      "id": "CAP-EVAL-JUGE-D-ANCRAGE",
+      "titre": "Juger l ancrage d une reponse dans un corpus fourni",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/data/capabilities.json",
+      "perimetre": "qualifie_sur_contrat_servi · 🔴 L ancrage mesure la relation reponse ↔ documents FOURNIS. Il n etablit pas que les documents soient exacts, ni que le corpus soit complet. ⚠ `judge_mode` indique qu un juge externe peut intervenir : la provenance du jugement doit etre lue avec le score."
+    },
+    {
+      "famille": "capacites",
+      "id": "CAP-API-LISTE-BLANCHE-D-EXPORT",
+      "titre": "Exporter par liste blanche de champs, et non par deversement",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/data/capabilities.json",
+      "perimetre": "qualifie_sur_contrat_servi · ⚠ La difficulte reelle n est pas ce qui a ete exporte hier, mais la decision qui gouverne ce qui le sera demain : la liste des champs exportes est une decision de publication, revue, pas un effet de bord. 🔴 La liste exacte des champs exportes n est pas publiee ; elle est communiquee sur demande dans le cadre d une revue d integration."
+    },
+    {
+      "famille": "capacites",
+      "id": "CAP-API-REJOUABILITE-SANS-INVENTION",
+      "titre": "Rejouer un journal sans inventer aucune valeur",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/data/capabilities.json",
+      "perimetre": "qualifie_par_test · ⚠ Le rejeu reproduit ce que le journal porte. Il ne corrige ni ne complete une observation incomplete."
+    },
+    {
+      "famille": "capacites",
+      "id": "CAP-API-PALIER-D-ACCES",
+      "titre": "Conditionner une emission a un palier d acces et a la propriete de l observation",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/data/capabilities.json",
+      "perimetre": "qualifie_par_test · 🔴 Un porteur de cle ne peut pas enumerer ses observations depuis le moteur de mesure. Un dossier se construit a partir d identifiants que vous conservez : il constitue un echantillon declare comme tel, jamais une periode exhaustive."
+    },
+    {
+      "famille": "capacites",
+      "id": "CAP-TRAC-EMPREINTE-D-OBSERVATION",
+      "titre": "Empreindre une observation sans conserver son contenu",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/data/capabilities.json",
+      "perimetre": "qualifie_par_test · 🔴 L empreinte identifie un enregistrement sans en conserver le texte. Les enregistrements anterieurs a sa mise en service suivent un plan de mise en conformite distinct, arrete contractuellement avant tout raccordement."
+    },
+    {
+      "famille": "capacites",
+      "id": "CAP-PROV-VERSION-DE-MESURE",
+      "titre": "Faire voyager la provenance de la mesure AVEC l observation",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/data/capabilities.json",
+      "perimetre": "qualifie_sur_contrat_servi · 🔴 Deux observations de version differente ne sont PAS comparables. Toute agregation doit les separer."
+    },
+    {
+      "famille": "capacites",
+      "id": "CAP-PROV-BORNE-TEMPORELLE",
+      "titre": "Declarer ce qu un enregistrement N ETABLIT PAS dans le temps",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/data/capabilities.json",
+      "perimetre": "qualifie_sur_contrat_servi · ⚠ La borne temporelle porte sur un enregistrement, pas sur une serie : aucune affirmation de serie ne s en deduit sans une campagne qui la constitue explicitement."
+    },
+    {
+      "famille": "capacites",
+      "id": "CAP-API-ETANCHEITE-DES-SORTIES",
+      "titre": "Nommer chaque canal de sortie et n y laisser passer ni contenu ni justificatif",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/data/capabilities.json",
+      "perimetre": "qualifie_par_test · ⚠ La porte protege les sorties NeoMundi. Elle ne protege pas les sorties du systeme client."
+    },
+    {
+      "famille": "capacites",
+      "id": "CAP-CONS-EFFACEMENT-SANS-RESIDU",
+      "titre": "Effacer sans laisser de residu de justificatif",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/data/capabilities.json",
+      "perimetre": "qualifie_par_test · 🔴 Les durees de conservation ne sont pas publiees de facon generique : elles se fixent par finalite dans l accord de traitement, avant tout raccordement. Supprimer un enregistrement ancien invalide le certificat qui en depend, ce qui fait de la purge une operation a cadrer. ⚠ Effacer une ligne ancienne invaliderait le certificat qui en depend : la verification recalcule l empreinte depuis la charge."
+    },
+    {
+      "famille": "capacites",
+      "id": "CAP-STATION-CAMPAGNE-REPRENABLE",
+      "titre": "Conduire une campagne de mesure reprenable et idempotente",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/data/capabilities.json",
+      "perimetre": "qualifie_par_test · 🔴 Un quota fournisseur est PARTAGE par locataire : lancer sans compter peut epuiser le quota d un autre chantier. ⚠ Une campagne melangeant des regimes de mesure ne peut pas etre gelee -- et c est voulu."
+    },
+    {
+      "famille": "capacites",
+      "id": "CAP-STATION-GEL-ET-REGISTRE",
+      "titre": "Geler un lot de mesures et faire concorder son empreinte avec le registre",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/data/capabilities.json",
+      "perimetre": "qualifie_par_test · ⚠ Un gel atteste un lot a un instant. Il n atteste pas que le lot couvre une periode."
+    },
+    {
+      "famille": "capacites",
+      "id": "CAP-STATION-MANIFESTE-CONTRADICTOIRE-REFUSE",
+      "titre": "Refuser un manifeste qui contredit son propre fichier",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/data/capabilities.json",
+      "perimetre": "qualifie_par_test · "
+    },
+    {
+      "famille": "capacites",
+      "id": "CAP-STATION-NON-COMPARABILITE-DECLAREE",
+      "titre": "Declarer la non-comparabilite dans l export lui-meme",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/data/capabilities.json",
+      "perimetre": "qualifie_par_test · "
+    },
+    {
+      "famille": "capacites",
+      "id": "CAP-EVIDENCE-EMPREINTE-TROIS-CLASSES",
+      "titre": "Distinguer trois classes d empreinte qui se ressemblent",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/data/capabilities.json",
+      "perimetre": "qualifie_sur_contrat_servi · 🔴 Les trois font 64 caracteres hexadecimaux et AUCUNE verification de forme ne les distingue."
+    },
+    {
+      "famille": "capacites",
+      "id": "CAP-EVIDENCE-SIGNATURE-DETACHEE",
+      "titre": "Signer une charge canonique, verifiable sans detenir la cle",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/data/capabilities.json",
+      "perimetre": "qualifie_sur_contrat_servi · ⚠ La cle d attestation de dossier a eu un statut d epreuve et une duree de vie courte : le statut de la cle se lit dans le magasin de confiance public, et une cle d epreuve y est refusee par defaut."
+    },
+    {
+      "famille": "capacites",
+      "id": "CAP-EVIDENCE-ASSEMBLAGE-DE-DOSSIER",
+      "titre": "Assembler un dossier de preuves borne et reproductible",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/data/capabilities.json",
+      "perimetre": "qualifie_sur_contrat_servi · 🔴 Il n existe PAS de niveau `compliant`. Un niveau decrit NOTRE contribution de preuve, jamais l etat de conformite d un tiers. ⚠ Dimensionnement mesure jusqu a 58 observations. Au-dela, non mesure. 🔴 Le moteur n est ni publie ni en service derriere une API : il tourne a la demande."
+    },
+    {
+      "famille": "capacites",
+      "id": "CAP-EVIDENCE-INDEPENDANCE-DU-SOCLE",
+      "titre": "Produire un dossier sur un referentiel NON reglementaire, par le meme code",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/data/capabilities.json",
+      "perimetre": "qualifie_par_test · 🔴 Deux referentiels ne font pas une preuve d universalite. Tout nouveau produit devra ajouter son propre cas."
+    },
+    {
+      "famille": "capacites",
+      "id": "CAP-VERIF-SANS-CLE-HORS-LIGNE",
+      "titre": "Permettre a un tiers de verifier sans nous croire et sans reseau",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/data/capabilities.json",
+      "perimetre": "qualifie_par_cas_fige · 🔴 Une version distribuee du verificateur a deja refuse des archives saines. Un cas de conformite present n empeche pas une regression dans le paquet publie : verifiez la version de votre verificateur avant de conclure a une alteration. ⚠ Un refus du verificateur protege le VERIFICATEUR, pas un tiers qui extrairait l archive avec un autre outil."
+    },
+    {
+      "famille": "capacites",
+      "id": "CAP-VERIF-DETECTION-ALTERATION",
+      "titre": "Detecter une alteration, meme coherente de bout en bout",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/data/capabilities.json",
+      "perimetre": "qualifie_par_cas_fige · 🔴 **Une archive ACCEPTEE sans attestation n est pas une archive AUTHENTIQUE** : elle est seulement interne-coherente. `F-01` et `F-02` existent pour que cela ne se confonde pas."
+    },
+    {
+      "famille": "capacites",
+      "id": "CAP-VERIF-REFUS-DES-FORMES-DANGEREUSES",
+      "titre": "Refuser les chemins dangereux et les formes JSON ambigues",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/data/capabilities.json",
+      "perimetre": "qualifie_par_cas_fige · 🟢 Une preuve dont deux lecteurs tirent deux sens n est pas une preuve : c est la raison de la famille G."
+    },
+    {
+      "famille": "capacites",
+      "id": "CAP-VERIF-NON-ALTERATION-DU-SOUMIS",
+      "titre": "Ne jamais modifier ce qui est soumis a verification",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/data/capabilities.json",
+      "perimetre": "qualifie_par_test · "
+    },
+    {
+      "famille": "capacites",
+      "id": "CAP-SDK-MESURER-SANS-JAMAIS-LEVER",
+      "titre": "Instrumenter une application sans jamais casser son chemin normal",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/data/capabilities.json",
+      "perimetre": "qualifie_par_test · 🔴 Le SDK est qualifie sur le chemin REST contre la version de mesure servie ; sa qualification contre le contrat d interface lui-meme est en cours d extension. ⚠ Mesurer la latence du cote client n etablit pas la latence du fournisseur."
+    },
+    {
+      "famille": "capacites",
+      "id": "CAP-INTEG-SPAN-SANS-AFFIRMER-LE-SERVI",
+      "titre": "Instrumenter un agent sans affirmer ce qu on n a pas observe",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/data/capabilities.json",
+      "perimetre": "qualifie_par_test · ⚠ Cette capacite est mutualisee dans le connecteur de telemetrie ouverte plutot que recopiee dans chaque cadre applicatif : c est une decision d architecture, et elle borne ce qu un connecteur specifique ajoute."
+    },
+    {
+      "famille": "capacites",
+      "id": "CAP-MCP-SURFACE-SANS-ASSESSMENT",
+      "titre": "Exposer la mesure a un agent sans l interpreter a sa place",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/data/capabilities.json",
+      "perimetre": "qualifie_par_test · ⚠ Le serveur transmet. Il n ajoute aucune mesure et n en retire aucune."
+    },
+    {
+      "famille": "capacites",
+      "id": "CAP-PROTO-CHAINE-SANS-NOMMER-DE-DATASET",
+      "titre": "Executer une chaine de qualification independante du jeu de donnees",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/data/capabilities.json",
+      "perimetre": "qualifie_par_test · ⚠ Un dataset brut n est pas une preuve runtime : il doit traverser mesure, qualification et normalisation."
+    },
+    {
+      "famille": "capacites",
+      "id": "CAP-CT-AFFICHER-LE-NORMALISE-ET-PAS-LE-BRUT",
+      "titre": "Afficher la valeur normalisee, et refuser d atteindre la valeur brute",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/data/capabilities.json",
+      "perimetre": "qualifie_par_test · 🔴 La console affiche la valeur normalisee ; la valeur brute n est pas atteignable depuis l interface, y compris lorsque la valeur normalisee est absente. ⚠ Deux echelles d agregat ont coexiste par le passe. L affichage normalise est la reponse apportee, pas la preuve que toute trace de l ancienne echelle a disparu partout."
+    },
+    {
+      "famille": "capacites",
+      "id": "CAP-API-GARDE-DE-LIGNEE-DE-DEPLOIEMENT",
+      "titre": "Refuser un deploiement dont la lignee est dangereuse",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/data/capabilities.json",
+      "perimetre": "qualifie_par_test · 🔴 La revision servie ne se lit PAS dans un document : la seule autorite est l etiquette de l image en service. Cette erreur a ete payee deux fois en cinq jours."
+    },
+    {
+      "famille": "capacites",
+      "id": "CAP-BUSINESS-COUT-D-INFERENCE-EVITE",
+      "titre": "Transformer un Delta-E en cout d inference evite",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/data/capabilities.json",
+      "perimetre": "non_qualifie · 🔴 **Le module se declare lui-meme « currently unused in OBS-only mode ».** Il est inscrit ici pour etre VU, et il n est PAS comptabilise faute de temoin. 🔴 ⚠ **NE PAS CONFONDRE avec l economie d effort DOCUMENTAIRE.** Celui-ci calcule un cout d INFERENCE evite par une decision de gouvernance ; l effort documentaire humain evite est un objet entierement different, et c est le lot `C05` du chantier Evidence Coverage. Les deux portent le mot « cout » et ne se somment JAMAIS."
+    },
+    {
+      "famille": "capacites",
+      "id": "CAP-API-ENUMERER-UNE-PERIODE",
+      "titre": "Enumerer toutes les observations d une periode, par le porteur de cle",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/data/capabilities.json",
+      "perimetre": "non_qualifie · 🔴 Capacite inexistante, inscrite pour qu elle se voie. Enumerer une periode depuis le porteur de cle n est pas une capacite du moteur de mesure : un dossier se construit a partir d identifiants conserves de votre cote. 🔴 Consequence : aucun dossier ne peut affirmer couvrir une PERIODE. Un dossier par identifiants est un ECHANTILLON, et il le declare."
+    },
+    {
+      "famille": "capacites",
+      "id": "CAP-ANALYSER-LES-DONNEES-DE-SURVEILLANCE",
+      "titre": "Analyser les donnees de performance collectees",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/data/capabilities.json",
+      "perimetre": "non_qualifie · 🔴 **CAPACITE INEXISTANTE.** C est la limite la plus structurante du produit, et elle est inscrite ici sans referentiel : elle vaut pour tout cadre qui demande d ANALYSER et non seulement de collecter."
+    },
+    {
+      "famille": "capacites",
+      "id": "CAP-CONSERVATION-ETABLIE",
+      "titre": "Etablir une politique de conservation et la demontrer",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/data/capabilities.json",
+      "perimetre": "non_qualifie · 🔴 Capacite inexistante, inscrite pour qu elle se voie. Aucune politique de conservation generique n est etablie : les durees se fixent par finalite dans l accord de traitement. ⚠ Toucher une ligne ancienne invaliderait le certificat qui en depend, parce que la verification recalcule l empreinte depuis la charge. Ce n est donc pas un simple nettoyage."
+    },
+    {
+      "famille": "interoperabilite",
+      "id": "TOPO-N8N-HTTP-REQUEST-USAGE-FOURNISSEUR",
+      "titre": "Noeud NeoMundi en aval d un HTTP Request dont le fournisseur publie son bloc usage",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/data/topologies.json",
+      "perimetre": "demontre · la forme d item que n8n ecrit quand le fournisseur publie son propre bloc usage ; n8n 2.50.5, un seul fournisseur, QUATRE observations relues",
+      "constat": {
+        "generation": "demontre",
+        "persistance": "demontre",
+        "relecture": "demontre",
+        "integrite": "non_teste",
+        "authenticite": "non_teste",
+        "verification_autonome": "non_demontre",
+        "note": "4/4 relues comme persistees (HTTP 200, measurement_version 3.5.0). 🔴 Et 4/4 SANS CONTRAT RGC, mesure le meme jour sur la route publique sans cle : `items_signes = 0`. ⚠ Le 404 est un VERDICT ; le 403 de Cloudflare qu un agent Python-urllib recoit serait ILLISIBLE et ne doit jamais etre consigne comme SANS CONTRAT."
+      }
+    },
+    {
+      "famille": "interoperabilite",
+      "id": "TOPO-N8N-AI-AGENT-ET-SOUS-NOEUD",
+      "titre": "AI Agent n8n avec son sous-noeud Chat Model -- la topologie IA la plus repandue, et elle n est PAS mesurable",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/data/topologies.json",
+      "perimetre": "non_supporte · la sortie d un AI Agent n8n sur 2.50.5 ; le refus a ete eprouve dans le releve E2 du 2026-12-01 et le refus NOMME l issue d amont",
+      "constat": {
+        "generation": "sans_objet",
+        "persistance": "sans_objet",
+        "relecture": "sans_objet",
+        "integrite": "sans_objet",
+        "authenticite": "sans_objet",
+        "verification_autonome": "sans_objet",
+        "note": "Rien n est soumis, donc rien n est a persister. Le refus LUI-MEME est la preuve, et il est consigne comme phase non soumise du releve E2."
+      }
+    },
+    {
+      "famille": "interoperabilite",
+      "id": "TOPO-N8N-ESTIMATION-DE-L-HOTE",
+      "titre": "Appel dont n8n a ecrit tokenUsageEstimate -- le fournisseur n a rien publie, et le nombre est celui de n8n",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/data/topologies.json",
+      "perimetre": "non_supporte · la forme exacte que N8nLlmTracing ecrit quand le fournisseur n a rien publie, sur n8n 2.50.5 ; refus eprouve sur appel reel le 2026-12-01",
+      "constat": {
+        "generation": "sans_objet",
+        "persistance": "sans_objet",
+        "relecture": "sans_objet",
+        "integrite": "sans_objet",
+        "authenticite": "sans_objet",
+        "verification_autonome": "sans_objet",
+        "note": "Un refus n ouvre aucun socket et ne facture rien."
+      }
+    },
+    {
+      "famille": "interoperabilite",
+      "id": "TOPO-N8N-SANS-LATENCE-CABLEE",
+      "titre": "Appel mesurable dont l auteur n a pas cable la latence",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/data/topologies.json",
+      "perimetre": "non_supporte · un item par ailleurs mesurable, sans expression de latence, sur n8n 2.50.5 ; refus eprouve sur appel reel",
+      "constat": {
+        "generation": "sans_objet",
+        "persistance": "sans_objet",
+        "relecture": "sans_objet",
+        "integrite": "sans_objet",
+        "authenticite": "sans_objet",
+        "verification_autonome": "sans_objet",
+        "note": "Rien n est soumis."
+      }
+    },
+    {
+      "famille": "interoperabilite",
+      "id": "TOPO-N8N-MODE-DECLARED",
+      "titre": "Mode Declared -- l auteur pointe lui-meme le decompte",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/data/topologies.json",
+      "perimetre": "non_teste · aucune epreuve : le mode Declared n a aucune phase dans le releve E2 du 2026-12-01, et l index des tests de ce depot est anterieur aux tests TypeScript de n8n -- donc aucun temoin resolvable ici, dans un sens comme dans l autre",
+      "constat": {
+        "generation": "non_teste",
+        "persistance": "non_teste",
+        "relecture": "non_teste",
+        "integrite": "non_teste",
+        "authenticite": "non_teste",
+        "verification_autonome": "non_teste",
+        "note": "Aucune observation n a ete soumise par cette route."
+      }
+    },
+    {
+      "famille": "interoperabilite",
+      "id": "TOPO-N8N-CLOUD",
+      "titre": "n8n Cloud -- noeud communautaire verifie",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/data/topologies.json",
+      "perimetre": "non_teste · aucune epreuve. Seuls les noeuds VERIFIES tournent sur n8n Cloud, et la verification est une interaction communautaire externe qui exige une autorisation par cible",
+      "constat": {
+        "generation": "non_teste",
+        "persistance": "non_teste",
+        "relecture": "non_teste",
+        "integrite": "non_teste",
+        "authenticite": "non_teste",
+        "verification_autonome": "non_teste",
+        "note": "Aucune execution."
+      }
+    },
+    {
+      "famille": "interoperabilite",
+      "id": "TOPO-ADK-LITELLM-RAPPELS-DE-MODELE",
+      "titre": "LlmAgent ADK sur InMemoryRunner, via LiteLlm, mesure par les rappels before/after model",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/data/topologies.json",
+      "perimetre": "demontre · un LlmAgent reel sur InMemoryRunner reel, via LiteLlm vers un Ollama local, google-adk 2.15.1 ; DEUX tours simples, QUATRE observations relues comme persistees, `mailbox.refused` = 0",
+      "constat": {
+        "generation": "demontre",
+        "persistance": "demontre",
+        "relecture": "demontre",
+        "integrite": "non_teste",
+        "authenticite": "non_teste",
+        "verification_autonome": "non_demontre",
+        "note": "4/4 relues comme persistees. 🔴 Les quatre identifiants ne rendent pas d attestation detachee sur la route publique -- mesure le 2026-11-30 : la mesure est acquise, l attestation ne l est pas sur ce chemin."
+      }
+    },
+    {
+      "famille": "interoperabilite",
+      "id": "TOPO-ADK-OUTIL-FONCTION",
+      "titre": "Tour ADK ou le modele demande un outil fonction et lit son resultat -- deux appels, deux observations",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/data/topologies.json",
+      "perimetre": "demontre · un tour avec outil FONCTION LOCALE sur google-adk 2.15.1 ; deux observations relues comme persistees",
+      "constat": {
+        "generation": "demontre",
+        "persistance": "demontre",
+        "relecture": "demontre",
+        "integrite": "non_teste",
+        "authenticite": "non_teste",
+        "verification_autonome": "non_demontre",
+        "note": "Memes quatre observations que la topologie precedente, memes 404 sur le contrat RGC."
+      }
+    },
+    {
+      "famille": "interoperabilite",
+      "id": "TOPO-ADK-STREAMING",
+      "titre": "Reponses partielles ADK -- le span de modele ne se termine pas",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/data/topologies.json",
+      "perimetre": "non_teste · aucune epreuve. Le constat « non mesure » vient d une lecture de l hote, pas d une execution ni d un test nomme",
+      "constat": {
+        "generation": "non_teste",
+        "persistance": "non_teste",
+        "relecture": "non_teste",
+        "integrite": "non_teste",
+        "authenticite": "non_teste",
+        "verification_autonome": "non_teste",
+        "note": "Aucune execution."
+      }
+    },
+    {
+      "famille": "interoperabilite",
+      "id": "TOPO-AGENTFRAMEWORK-OPENAI-CHAT-COMPLETIONS",
+      "titre": "ChatMiddleware au-dessus d un OpenAIChatCompletionClient reel",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/data/topologies.json",
+      "perimetre": "demontre · UN connecteur sur une trentaine -- `agent-framework-openai` / `OpenAIChatCompletionClient` -- sur agent-framework-core 1.26.0 ; DEUX observations relues comme persistees",
+      "constat": {
+        "generation": "demontre",
+        "persistance": "demontre",
+        "relecture": "demontre",
+        "integrite": "non_teste",
+        "authenticite": "non_teste",
+        "verification_autonome": "non_teste",
+        "note": "2/2 relues comme persistees. ⚠ Aucun relevé de contrat RGC dans l artefact de cette integration : la verification autonome est `non_teste`, et non `non_demontre` -- personne ne l a regardee ici. ⚠ Et le PREMIER essai reel a echoue en HTTP 422 (`source_type` et `mode` transmis en null explicite) sans rien facturer ; le releve de cet echec est conserve."
+      }
+    },
+    {
+      "famille": "interoperabilite",
+      "id": "TOPO-AGENTFRAMEWORK-STREAMING",
+      "titre": "Invocation streamee Agent Framework -- refusee par un NOM, pas a moitie mesuree",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/data/topologies.json",
+      "perimetre": "non_supporte · une invocation streamee reelle sur agent-framework-core 1.26.0 ; refus eprouve et consigne, zero facture",
+      "constat": {
+        "generation": "sans_objet",
+        "persistance": "sans_objet",
+        "relecture": "sans_objet",
+        "integrite": "sans_objet",
+        "authenticite": "sans_objet",
+        "verification_autonome": "sans_objet",
+        "note": "Un refus n ouvre aucun socket."
+      }
+    },
+    {
+      "famille": "interoperabilite",
+      "id": "TOPO-AGENTFRAMEWORK-AUTRES-CONNECTEURS",
+      "titre": "Les autres connecteurs du cadre -- Responses, Azure, Anthropic, Bedrock, Gemini, Mistral, Ollama, Copilot Studio, Foundry",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/data/topologies.json",
+      "perimetre": "non_teste · aucune epreuve. Le cadre livre une trentaine de paquets ; exactement un chemin a ete sonde",
+      "constat": {
+        "generation": "non_teste",
+        "persistance": "non_teste",
+        "relecture": "non_teste",
+        "integrite": "non_teste",
+        "authenticite": "non_teste",
+        "verification_autonome": "non_teste",
+        "note": "Aucune execution."
+      }
+    },
+    {
+      "famille": "interoperabilite",
+      "id": "TOPO-CREWAI-BUS-D-EVENEMENTS",
+      "titre": "Bus d evenements CrewAI, deux classes d evenements, contre un bouchon local",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/data/topologies.json",
+      "perimetre": "demontre · VINGT-QUATRE cas deterministes hors ligne, sans identifiant et sans socket -- `crewai` n est PAS importe par la suite, le bus et les deux classes d evenements sont INJECTES. Chaine passee de bout en bout contre crewai 1.15.45 avec un BOUCHON local",
+      "constat": {
+        "generation": "non_teste",
+        "persistance": "non_teste",
+        "relecture": "non_teste",
+        "integrite": "non_teste",
+        "authenticite": "non_teste",
+        "verification_autonome": "non_teste",
+        "note": "🔴 Le niveau d execution reelle n est pas atteignable aujourd hui, quel que soit l hote : la cinquieme capacite exigee -- la verifiabilite par un tiers -- est bloquee en amont par une decision d architecture encore ouverte."
+      }
+    },
+    {
+      "famille": "interoperabilite",
+      "id": "TOPO-CREWAI-FOURNISSEUR-REEL",
+      "titre": "Equipage CrewAI contre un fournisseur reel",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/data/topologies.json",
+      "perimetre": "non_teste · aucune epreuve reelle. Et le niveau d execution reelle n est pas atteignable tant qu une decision d architecture gele la verifiabilite par un tiers",
+      "constat": {
+        "generation": "non_teste",
+        "persistance": "non_teste",
+        "relecture": "non_teste",
+        "integrite": "non_teste",
+        "authenticite": "non_teste",
+        "verification_autonome": "non_demontre",
+        "note": "🔴 Mesure sur un AUTRE hote : 0/30 observations portaient un contrat RGC. `POST /v1/govern` n en emet pas, et l appel separe n a jamais ete fait."
+      }
+    },
+    {
+      "famille": "interoperabilite",
+      "id": "TOPO-LANGCHAIN-LCEL-CHAINE-SIMPLE",
+      "titre": "CallbackHandler sur une chaine LCEL simple",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/data/topologies.json",
+      "perimetre": "demontre · cinq interactions de chaine simple reelles, langchain-core 1.8.5 ; 6 observations au total sur le releve, toutes relues comme persistees",
+      "constat": {
+        "generation": "demontre",
+        "persistance": "demontre",
+        "relecture": "demontre",
+        "integrite": "non_teste",
+        "authenticite": "non_teste",
+        "verification_autonome": "non_teste",
+        "note": "6/6 relues comme persistees (HTTP 200). ⚠ Aucun relevé de contrat RGC dans l artefact : `non_teste`, pas `non_demontre`."
+      }
+    },
+    {
+      "famille": "interoperabilite",
+      "id": "TOPO-LANGCHAIN-RAG-PAR-ANCETRE",
+      "titre": "Chaine RAG -- le contexte recupere est attache par ascendance",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/data/topologies.json",
+      "perimetre": "demontre · UNE interaction de chaine RAG reelle, forme LCEL normale, langchain-core 1.8.5 ; relue comme persistee",
+      "constat": {
+        "generation": "demontre",
+        "persistance": "demontre",
+        "relecture": "demontre",
+        "integrite": "non_teste",
+        "authenticite": "non_teste",
+        "verification_autonome": "non_teste",
+        "note": "Comprise dans les 6/6 du releve."
+      }
+    },
+    {
+      "famille": "interoperabilite",
+      "id": "TOPO-LANGCHAIN-OUTILS-ET-ETAPES-D-AGENT",
+      "titre": "Appels d outil et etapes d agent LangChain -- hors perimetre par conception",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/data/topologies.json",
+      "perimetre": "non_supporte · le handler n implemente que la surface de rappels de modele ; la suite hors ligne tient la surface publique et ses bornes",
+      "constat": {
+        "generation": "sans_objet",
+        "persistance": "sans_objet",
+        "relecture": "sans_objet",
+        "integrite": "sans_objet",
+        "authenticite": "sans_objet",
+        "verification_autonome": "sans_objet",
+        "note": "Rien n est soumis pour un outil."
+      }
+    },
+    {
+      "famille": "interoperabilite",
+      "id": "TOPO-LANGFUSE-SDK-TRACE-VERS-LANGFUSE",
+      "titre": "Pont langfuse-neomundi -- mesure par le SDK, scores ecrits sur une observation Langfuse",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/data/topologies.json",
+      "perimetre": "demontre · DEUX mesures reelles par `client.trace()`, chacune dans une observation Langfuse reelle ; E2 est ici une DOUBLE revendication et les deux moities sont prouvees -- 2/2 relues comme persistees chez NeoMundi, et 6/6 scores RELUS DU SERVEUR Langfuse sur les deux traces",
+      "constat": {
+        "generation": "demontre",
+        "persistance": "demontre",
+        "relecture": "demontre",
+        "integrite": "non_teste",
+        "authenticite": "non_teste",
+        "verification_autonome": "non_teste",
+        "note": "🔴 La seconde moitie est celle qui compte ici : `WriteOutcome.status == queued` veut dire REMIS AU CLIENT Langfuse et rien de plus. Seule une relecture depuis Langfuse tranche. ⚠ Le releve facture lui-meme consigne 2/6 et 1/6, parce que sa sonde s arretait au PREMIER score alors que Langfuse ingere de maniere asynchrone ; une relecture gratuite quelques minutes plus tard a trouve 6/6. Le defaut etait celui de la sonde, jamais du pont, et le releve est laisse tel quel plutot que range."
+      }
+    },
+    {
+      "famille": "interoperabilite",
+      "id": "TOPO-LANGFUSE-HORS-OBSERVATION",
+      "titre": "Mesure VALIDE ecrite hors de toute observation Langfuse",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/data/topologies.json",
+      "perimetre": "non_supporte · deux refus eprouves sur des appels REELS -- une mesure valide hors observation, et une entree qui n est pas une mesure NeoMundi ; zero facture",
+      "constat": {
+        "generation": "sans_objet",
+        "persistance": "sans_objet",
+        "relecture": "sans_objet",
+        "integrite": "sans_objet",
+        "authenticite": "sans_objet",
+        "verification_autonome": "sans_objet",
+        "note": "Rien n est ecrit, rien n est facture."
+      }
+    },
+    {
+      "famille": "interoperabilite",
+      "id": "TOPO-LANGFUSE-VIA-LANGCHAIN-NEOMUNDI",
+      "titre": "Pont compose avec langchain-neomundi -- seul le RESUME est ecrit",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/data/topologies.json",
+      "perimetre": "non_supporte · compose sur la classe reelle, hors ligne : seul le resume est ecrit. La limite est surveillee par une epreuve dediee, qui echouera des que le connecteur exposera son resultat complet",
+      "constat": {
+        "generation": "non_teste",
+        "persistance": "non_teste",
+        "relecture": "non_teste",
+        "integrite": "non_teste",
+        "authenticite": "non_teste",
+        "verification_autonome": "non_teste",
+        "note": "Aucune observation reelle par cette route : elle est hors du perimetre du releve E2."
+      }
+    },
+    {
+      "famille": "interoperabilite",
+      "id": "TOPO-LITELLM-ROUTE-OPENAI-COMPATIBLE",
+      "titre": "CustomLogger LiteLLM sur la route OpenAI-compatible -- le corps brut du fournisseur atteint le logger",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/data/topologies.json",
+      "perimetre": "demontre · UNE route -- OpenAI-compatible -- UN fournisseur, QUATRE observations relues comme persistees",
+      "constat": {
+        "generation": "demontre",
+        "persistance": "demontre",
+        "relecture": "demontre",
+        "integrite": "non_teste",
+        "authenticite": "non_teste",
+        "verification_autonome": "non_teste",
+        "note": "4/4 relues comme persistees. ⚠ Aucun relevé de contrat RGC dans l artefact."
+      }
+    },
+    {
+      "famille": "interoperabilite",
+      "id": "TOPO-LITELLM-ROUTE-OLLAMA-NATIVE",
+      "titre": "Route ollama/ NATIVE de LiteLLM -- rien ne peut etre prouve, donc rien n est mesure",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/data/topologies.json",
+      "perimetre": "non_supporte · le MEME modele par la route native `ollama/`, litellm 1.111.0 ; refus eprouve sur un appel reel, zero facture",
+      "constat": {
+        "generation": "sans_objet",
+        "persistance": "sans_objet",
+        "relecture": "sans_objet",
+        "integrite": "sans_objet",
+        "authenticite": "sans_objet",
+        "verification_autonome": "sans_objet",
+        "note": "Rien n est soumis, rien n est facture."
+      }
+    },
+    {
+      "famille": "interoperabilite",
+      "id": "TOPO-LITELLM-FLUX-ASYNCHRONE",
+      "titre": "acompletion(stream=True) -- le chemin courant du LiteLLM Proxy, et il n est jamais mesure",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/data/topologies.json",
+      "perimetre": "non_supporte · mesure hors ligne sur litellm 1.111.0, avec un morceau d usage reellement envoye. Aucun appel reel de cette forme dans le releve E2",
+      "constat": {
+        "generation": "sans_objet",
+        "persistance": "sans_objet",
+        "relecture": "sans_objet",
+        "integrite": "sans_objet",
+        "authenticite": "sans_objet",
+        "verification_autonome": "sans_objet",
+        "note": "Rien n est soumis."
+      }
+    },
+    {
+      "famille": "interoperabilite",
+      "id": "TOPO-LITELLM-APPELS-NON-CHAT",
+      "titre": "Embeddings, images, hits de cache et appels echoues",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/data/topologies.json",
+      "perimetre": "non_supporte · l embedding refuse sur un appel REEL du releve E2 ; le hit de cache teste au hook seulement",
+      "constat": {
+        "generation": "sans_objet",
+        "persistance": "sans_objet",
+        "relecture": "sans_objet",
+        "integrite": "sans_objet",
+        "authenticite": "sans_objet",
+        "verification_autonome": "sans_objet",
+        "note": "Rien n est soumis."
+      }
+    },
+    {
+      "famille": "interoperabilite",
+      "id": "TOPO-MLFLOW-OPENAI-AUTOLOG-CHAT",
+      "titre": "mlflow.openai.autolog() sur le client openai -- Chat Completions",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/data/topologies.json",
+      "perimetre": "demontre · UN ecrivain -- l autolog `openai` -- UN fournisseur, UNE plateforme. Deux appels Chat Completions dans un span d application, relus comme persistes",
+      "constat": {
+        "generation": "demontre",
+        "persistance": "demontre",
+        "relecture": "demontre",
+        "integrite": "non_teste",
+        "authenticite": "non_teste",
+        "verification_autonome": "non_teste",
+        "note": "4/4 relues comme persistees sur le releve. ⚠ Aucun relevé de contrat RGC dans l artefact. ⚠ L API ne persiste PAS `metadata` : l identifiant de requete sur la trace ou sur l issue est la seule cle de jointure."
+      }
+    },
+    {
+      "famille": "interoperabilite",
+      "id": "TOPO-MLFLOW-OPENAI-AUTOLOG-RESPONSES-ET-FLUX",
+      "titre": "Meme autolog, API Responses et flux avec stream_options.include_usage",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/data/topologies.json",
+      "perimetre": "demontre · un appel Responses et un flux avec `include_usage`, reels, relus comme persistes. Le flux SANS `include_usage` a produit un refus eprouve, consigne a part",
+      "constat": {
+        "generation": "demontre",
+        "persistance": "demontre",
+        "relecture": "demontre",
+        "integrite": "non_teste",
+        "authenticite": "non_teste",
+        "verification_autonome": "non_teste",
+        "note": "Comprises dans les 4/4 du releve."
+      }
+    },
+    {
+      "famille": "interoperabilite",
+      "id": "TOPO-MLFLOW-AUTRES-ECRIVAINS",
+      "titre": "Les autres autologs MLflow et les spans ecrits a la main -- refuses, et le refus NOMME l ecrivain",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/data/topologies.json",
+      "perimetre": "non_supporte · le span ecrit a la main et le span d application parent refuses sur des appels REELS du releve E2 ; les trois autres autologs pilotes HORS LIGNE, un par un, avec un fournisseur silencieux",
+      "constat": {
+        "generation": "sans_objet",
+        "persistance": "sans_objet",
+        "relecture": "sans_objet",
+        "integrite": "sans_objet",
+        "authenticite": "sans_objet",
+        "verification_autonome": "sans_objet",
+        "note": "Rien n est soumis, rien n est facture. Et rien n est passe en silence : la raison nomme l ecrivain."
+      }
+    },
+    {
+      "famille": "interoperabilite",
+      "id": "TOPO-OPENAIAGENTS-RESPONSES-MODEL",
+      "titre": "Runner openai-agents sur OpenAIResponsesModel -- la route par defaut du SDK",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/data/topologies.json",
+      "perimetre": "demontre · deux runs simples et un run avec outil d un `Agent` reel, par le `Runner` reel sur `OpenAIResponsesModel`, openai-agents 0.26.0 ; QUATRE appels de modele relus comme persistes",
+      "constat": {
+        "generation": "demontre",
+        "persistance": "demontre",
+        "relecture": "demontre",
+        "integrite": "non_teste",
+        "authenticite": "non_teste",
+        "verification_autonome": "non_teste",
+        "note": "4/4 relues comme persistees. ⚠ Aucun relevé de contrat RGC dans l artefact. ⚠ L API ne persiste pas `metadata` : la jointure est l `Outcome`, `(trace_id, span_id, agent_name, tool_calls) -> request_id`."
+      }
+    },
+    {
+      "famille": "interoperabilite",
+      "id": "TOPO-OPENAIAGENTS-SPANS-DE-GENERATION",
+      "titre": "OpenAIChatCompletionsModel et LitellmModel -- le span de generation est refuse MEME quand le fournisseur a tout publie",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/data/topologies.json",
+      "perimetre": "non_supporte · un span de generation Chat Completions refuse sur un appel reel du releve E2, zero facture ; la table des cinq formes etablie hors ligne",
+      "constat": {
+        "generation": "sans_objet",
+        "persistance": "sans_objet",
+        "relecture": "sans_objet",
+        "integrite": "sans_objet",
+        "authenticite": "sans_objet",
+        "verification_autonome": "sans_objet",
+        "note": "Rien n est soumis."
+      }
+    },
+    {
+      "famille": "interoperabilite",
+      "id": "TOPO-OPENAIAGENTS-SANS-DONNEES-SENSIBLES",
+      "titre": "RunConfig.trace_include_sensitive_data = false -- chaque span de reponse est refuse",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/data/topologies.json",
+      "perimetre": "non_supporte · un run reel avec `trace_include_sensitive_data=False`, refuse et consigne, zero facture",
+      "constat": {
+        "generation": "sans_objet",
+        "persistance": "sans_objet",
+        "relecture": "sans_objet",
+        "integrite": "sans_objet",
+        "authenticite": "sans_objet",
+        "verification_autonome": "sans_objet",
+        "note": "Rien n est soumis."
+      }
+    },
+    {
+      "famille": "interoperabilite",
+      "id": "TOPO-OPENAIAGENTS-RUN-STREAME",
+      "titre": "Runner.run_streamed -- couvert hors ligne, jamais sur un appel reel",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/data/topologies.json",
+      "perimetre": "demontre · un cas de test nomme, hors ligne, sur openai-agents 0.26.0. AUCUNE phase du releve E2 ne porte cette route",
+      "constat": {
+        "generation": "non_teste",
+        "persistance": "non_teste",
+        "relecture": "non_teste",
+        "integrite": "non_teste",
+        "authenticite": "non_teste",
+        "verification_autonome": "non_teste",
+        "note": "Aucune observation reelle par cette route."
+      }
+    },
+    {
+      "famille": "interoperabilite",
+      "id": "TOPO-OTEL-INTERACTION-DECLAREE",
+      "titre": "Bloc with processor.interaction() -- l appelant DECLARE le decompte que son fournisseur a rendu",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/data/topologies.json",
+      "perimetre": "demontre · QUATRE interactions reelles par le client `openai` instrumente par `opentelemetry-instrumentation-openai-v2`, contre le point d entree OpenAI-compatible d Ollama, avec `NeoMundiSpanProcessor` sur le tracer provider ; 4/4 relues comme persistees",
+      "constat": {
+        "generation": "demontre",
+        "persistance": "demontre",
+        "relecture": "demontre",
+        "integrite": "demontre",
+        "authenticite": "demontre",
+        "verification_autonome": "demontre",
+        "note": "4/4 relues comme persistees. 🟢 Et le 2026-12-03, QUALIFIEE pour la verification autonome : un dossier Evidence assemble depuis les quatre `request_id` des quatre phases citees ici, confronte au verificateur public avec une racine de confiance obtenue HORS de l archive -- `GET /v1/rgc/jwks`, route publique, aucune cle d API. 14 PASS / 0 FAIL, signatures des items 4/4, et huit falsifications refusees sur 8. 🔴 CE QUE CELA N ETABLIT PAS : ni l exactitude des decomptes -- une signature valide sur un decompte faux reste valide, et `ne_signifie_pas` le dit deja pour E2 -- ni la validite juridique des correspondances, ni l ancrage de la COMPOSITION du dossier : AUCUNE attestation detachee n a ete produite, donc une observation RETIREE laisserait les autres signatures valides. ⚠ `integrite` et `authenticite` passent `demontre` pour la meme epreuve et pas une autre : l integrite du ZIP et des empreintes canoniques, et l origine des items contre une cle externe."
+      }
+    },
+    {
+      "famille": "interoperabilite",
+      "id": "TOPO-OTEL-DECOMPTE-LU-SUR-LE-SPAN",
+      "titre": "Decompte lu sur un span GenAI -- refuse, et c est la conception",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/data/topologies.json",
+      "perimetre": "non_supporte · deux refus eprouves sur des SPANS REELS du releve E2, zero facture. Plus une table mesuree hors ligne sur quatre instrumentations",
+      "constat": {
+        "generation": "sans_objet",
+        "persistance": "sans_objet",
+        "relecture": "sans_objet",
+        "integrite": "sans_objet",
+        "authenticite": "sans_objet",
+        "verification_autonome": "sans_objet",
+        "note": "Rien n est soumis. 🟢 Et ces refus reposent desormais sur des SPANS REELS plutot que sur un point d entree scripte : c est le progres du releve du 2026-11-26."
+      }
+    },
+    {
+      "famille": "interoperabilite",
+      "id": "TOPO-OTEL-ECHANTILLONNAGE-ET-SPANS-AMBIGUS",
+      "titre": "Trace abandonnee par VOTRE echantillonneur, ou plusieurs spans GenAI dans un bloc",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/data/topologies.json",
+      "perimetre": "non_supporte · mesure hors ligne. Aucune phase du releve E2 n a exerce l echantillonnage en tete",
+      "constat": {
+        "generation": "sans_objet",
+        "persistance": "sans_objet",
+        "relecture": "sans_objet",
+        "integrite": "sans_objet",
+        "authenticite": "sans_objet",
+        "verification_autonome": "sans_objet",
+        "note": "Rien n est soumis."
+      }
+    },
+    {
+      "famille": "qualites",
+      "id": "isolation-du-contexte-de-mesure",
+      "titre": "Isolation du contexte de mesure",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/metrology/index.fr.html",
+      "perimetre": "Validation en production Un compte de mesure, le 29 décembre 2026, par un essai entrelacé de deux conversations.",
+      "pieces": []
+    },
+    {
+      "famille": "qualites",
+      "id": "provenance-du-code-par-empreintes",
+      "titre": "Provenance du code par empreintes",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/metrology/index.fr.html",
+      "perimetre": "Validation en production Deux composants, dont une installation sans dépôt de code, le 29 décembre 2026.",
+      "pieces": []
+    },
+    {
+      "famille": "qualites",
+      "id": "concordance-entre-mesure-enregistree-et-mesure-restituee",
+      "titre": "Concordance entre mesure enregistrée et mesure restituée",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/metrology/index.fr.html",
+      "perimetre": "Validation en production Trente-neuf restitutions rapprochées, six champs confrontés, aucun écart, le 30 décembre 2026, sur la révision servie identifiée par le contenu de quatre de ses fichiers. Et sur les quatre indicateurs affichés, trois sont confrontés : deux au registre, et la variation du score G à la différence des deux scores G de sa conversation. Première vérification le 29 décembre, sur vingt restitutions.",
+      "pieces": []
+    },
+    {
+      "famille": "qualites",
+      "id": "verifiabilite-des-resultats",
+      "titre": "Vérifiabilité des résultats",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/metrology/index.fr.html",
+      "perimetre": "Preuve expérimentale Surfaces publiques de vérification, sans compte ni clé. Le 30 décembre 2026, deux lectures de GET /v1/rgc/schema ont rendu des réponses identiques octet pour octet, et le schéma servi s’est révélé être le même JSON Schema que celui publié dans le dépôt public du contrat — même SHA-256 canonique. Quiconque peut le reproduire avec deux requêtes et une empreinte. ⚠ C’est un énoncé sur le schéma SERVI, pas sur un contrat ÉMIS : le schéma qu’un service publie n’est pas la preuve des octets qu’il écrit.",
+      "pieces": []
+    },
+    {
+      "famille": "qualites",
+      "id": "relecture-des-preuves-conservees",
+      "titre": "Relecture des preuves conservées",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/metrology/index.fr.html",
+      "perimetre": "Preuve expérimentale Dix règles sur trois dossiers conservés, intégrées le 30 décembre 2026. ⚠ Aucun taux de détection n’est revendiqué : les faux signalements et les défauts manqués sont comptés sur ce corpus borné et sur rien d’autre, et les règles lisent la provenance — jamais la justesse d’une valeur mesurée.",
+      "pieces": []
+    },
+    {
+      "famille": "qualites",
+      "id": "reproductibilite-des-protocoles-de-validation",
+      "titre": "Reproductibilité des protocoles de validation",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/metrology/index.fr.html",
+      "perimetre": "Exigence formalisée Protocoles écrits et rejoués en interne ; le détail est remis lors d’un pilote.",
+      "pieces": []
+    },
+    {
+      "famille": "qualites",
+      "id": "limites-scientifiques-identifiees",
+      "titre": "Limites scientifiques identifiées",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/metrology/index.fr.html",
+      "perimetre": "Généralisation non démontrée Voir la section « Garanties et limites métrologiques ».",
+      "pieces": []
+    },
+    {
+      "famille": "connecteurs",
+      "id": "n8n",
+      "titre": "n8n",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/overview/index.fr.html",
+      "perimetre": "Sur dix cas fictifs, les erreurs repérées passent de 3 sur 7 à 7 sur 7. Une réservation correcte déclenche aussi une alerte, contre zéro auparavant. Résultat retrouvé deux fois. Voir l’essai",
+      "pieces": [
+        "https://github.com/neomundi-io/neomundi-use-cases/blob/main/evidence/n8n-neomundi-reservations/README_FR.md"
+      ]
+    },
+    {
+      "famille": "connecteurs",
+      "id": "langfuse",
+      "titre": "Langfuse",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/overview/index.fr.html",
+      "perimetre": "Six scores retrouvés dans Langfuse sur chacune des deux traces testées. Voir l’essai",
+      "pieces": [
+        "https://github.com/neomundi-io/neomundi-integrations/blob/000f54b6f2fff621d8f5acd2e5bb6e40bff245dd/integrations/langfuse/evidence/langfuse_readback_20261126.json"
+      ]
+    },
+    {
+      "famille": "connecteurs",
+      "id": "datadog-via-opentelemetry",
+      "titre": "Datadog via OpenTelemetry",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/overview/index.fr.html",
+      "perimetre": "Nous avons vérifié que le numéro de la mesure accompagne l’appel à l’envoi. Reste à vérifier qu’un utilisateur le retrouve dans Datadog. Sur six cas simulés, aucun défaut supplémentaire repéré. Voir l’essai",
+      "pieces": [
+        "https://github.com/neomundi-io/neomundi-integrations/blob/000f54b6f2fff621d8f5acd2e5bb6e40bff245dd/CONNECTOR_VALUE_FR.md#datadog"
+      ]
+    },
+    {
+      "famille": "connecteurs",
+      "id": "llamaindex",
+      "titre": "LlamaIndex",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/overview/index.fr.html",
+      "perimetre": "Sur huit réponses fictives, le contrôle des citations repère 1 erreur sur 5 ; avec NeoMundi, 5 sur 5. Aucune alerte sur les trois réponses correctes. Voir l’essai",
+      "pieces": [
+        "https://github.com/neomundi-io/neomundi-integrations/blob/000f54b6f2fff621d8f5acd2e5bb6e40bff245dd/comparisons/llamaindex-support/README.md"
+      ]
+    },
+    {
+      "famille": "connecteurs",
+      "id": "finrobot",
+      "titre": "FinRobot",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/overview/index.fr.html",
+      "perimetre": "Trois appels réels mesurés et retrouvés après l’essai. Voir l’essai",
+      "pieces": [
+        "https://github.com/neomundi-io/neomundi-integrations/blob/000f54b6f2fff621d8f5acd2e5bb6e40bff245dd/integrations/finrobot/evidence/e2_qualification_20261229T094900Z.json"
+      ]
+    },
+    {
+      "famille": "connecteurs",
+      "id": "wazuh",
+      "titre": "Wazuh",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/overview/index.fr.html",
+      "perimetre": "Sur l’essai publié, l’assistant a répété un numéro de règle inventé dans six réponses sur six. Voir l’essai",
+      "pieces": [
+        "https://github.com/neomundi-io/neomundi-integrations/blob/000f54b6f2fff621d8f5acd2e5bb6e40bff245dd/integrations/wazuh/evidence/e2_qualification_20261230T145221Z.json"
+      ]
+    },
+    {
+      "famille": "connecteurs",
+      "id": "dify",
+      "titre": "Dify",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/overview/index.fr.html",
+      "perimetre": "Trois mesures retrouvées après l’essai. Le nombre d’erreurs supplémentaires que repérerait une équipe reste à mesurer. Voir l’essai",
+      "pieces": [
+        "https://github.com/neomundi-io/neomundi-integrations/blob/000f54b6f2fff621d8f5acd2e5bb6e40bff245dd/integrations/dify/evidence/e2_qualification_20261211T123917Z.json"
+      ]
+    },
+    {
+      "famille": "connecteurs",
+      "id": "langflow",
+      "titre": "LangFlow",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/overview/index.fr.html",
+      "perimetre": "Trois mesures retrouvées après l’essai. Voir l’essai",
+      "pieces": [
+        "https://github.com/neomundi-io/neomundi-integrations/blob/000f54b6f2fff621d8f5acd2e5bb6e40bff245dd/integrations/langflow/evidence/e2_qualification_20261211T135744Z.json"
+      ]
+    },
+    {
+      "famille": "connecteurs",
+      "id": "crewai",
+      "titre": "CrewAI",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/overview/index.fr.html",
+      "perimetre": "Trois appels mesurés et leurs mesures retrouvées. Voir l’essai",
+      "pieces": [
+        "https://github.com/neomundi-io/neomundi-integrations/blob/000f54b6f2fff621d8f5acd2e5bb6e40bff245dd/integrations/crewai/evidence/e2_qualification_20261211T172149Z.json"
+      ]
+    },
+    {
+      "famille": "connecteurs",
+      "id": "google-adk",
+      "titre": "Google ADK",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/overview/index.fr.html",
+      "perimetre": "Quatre appels d’un agent réel mesurés et retrouvés. Voir l’essai",
+      "pieces": [
+        "https://github.com/neomundi-io/neomundi-integrations/blob/000f54b6f2fff621d8f5acd2e5bb6e40bff245dd/integrations/adk/evidence/e2_qualification_20261130T113205Z.json"
+      ]
+    },
+    {
+      "famille": "connecteurs",
+      "id": "openai-agents-sdk",
+      "titre": "OpenAI Agents SDK",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/overview/index.fr.html",
+      "perimetre": "Quatre appels mesurés et retrouvés. Voir l’essai",
+      "pieces": [
+        "https://github.com/neomundi-io/neomundi-integrations/blob/000f54b6f2fff621d8f5acd2e5bb6e40bff245dd/integrations/openai-agents/evidence/e2_qualification_20261126T140137Z.json"
+      ]
+    },
+    {
+      "famille": "connecteurs",
+      "id": "microsoft-agent-framework",
+      "titre": "Microsoft Agent Framework",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/overview/index.fr.html",
+      "perimetre": "Deux interactions réelles mesurées et retrouvées. Voir l’essai",
+      "pieces": [
+        "https://github.com/neomundi-io/neomundi-integrations/blob/000f54b6f2fff621d8f5acd2e5bb6e40bff245dd/integrations/agent-framework/evidence/e2_qualification_20261127T140858Z.json"
+      ]
+    },
+    {
+      "famille": "connecteurs",
+      "id": "langchain",
+      "titre": "LangChain",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/overview/index.fr.html",
+      "perimetre": "Six mesures retrouvées après l’essai. Voir l’essai",
+      "pieces": [
+        "https://github.com/neomundi-io/neomundi-integrations/blob/000f54b6f2fff621d8f5acd2e5bb6e40bff245dd/integrations/langchain/evidence/real_execution_20261125T234924Z.json"
+      ]
+    },
+    {
+      "famille": "connecteurs",
+      "id": "litellm",
+      "titre": "LiteLLM",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/overview/index.fr.html",
+      "perimetre": "Quatre appels mesurés et retrouvés. Voir l’essai",
+      "pieces": [
+        "https://github.com/neomundi-io/neomundi-integrations/blob/000f54b6f2fff621d8f5acd2e5bb6e40bff245dd/integrations/litellm/evidence/e2_qualification_20261126T094917Z.json"
+      ]
+    },
+    {
+      "famille": "connecteurs",
+      "id": "opengatellm",
+      "titre": "OpenGateLLM",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/overview/index.fr.html",
+      "perimetre": "Cinq mesures retrouvées après l’essai. Voir l’essai",
+      "pieces": [
+        "https://github.com/neomundi-io/neomundi-integrations/blob/000f54b6f2fff621d8f5acd2e5bb6e40bff245dd/integrations/opengatellm/evidence/e2_qualification_20261224T140600Z.json"
+      ]
+    },
+    {
+      "famille": "connecteurs",
+      "id": "opentelemetry",
+      "titre": "OpenTelemetry",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/overview/index.fr.html",
+      "perimetre": "Quatre mesures retrouvées. La visibilité dans chaque outil qui reçoit ces données doit être vérifiée séparément. Voir l’essai",
+      "pieces": [
+        "https://github.com/neomundi-io/neomundi-integrations/blob/000f54b6f2fff621d8f5acd2e5bb6e40bff245dd/integrations/otel/evidence/e2_qualification_20261126T210719Z.json"
+      ]
+    },
+    {
+      "famille": "connecteurs",
+      "id": "vercel-ai-sdk",
+      "titre": "Vercel AI SDK",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/overview/index.fr.html",
+      "perimetre": "Trois appels mesurés et retrouvés. Voir l’essai",
+      "pieces": [
+        "https://github.com/neomundi-io/neomundi-integrations/blob/000f54b6f2fff621d8f5acd2e5bb6e40bff245dd/integrations/otel-node/evidence/e2_qualification_20261226T230047Z.json"
+      ]
+    },
+    {
+      "famille": "connecteurs",
+      "id": "mlflow",
+      "titre": "MLflow",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/overview/index.fr.html",
+      "perimetre": "Quatre appels suivis par MLflow ; les quatre mesures ont été retrouvées. Voir l’essai",
+      "pieces": [
+        "https://github.com/neomundi-io/neomundi-integrations/blob/000f54b6f2fff621d8f5acd2e5bb6e40bff245dd/integrations/mlflow/evidence/e2_qualification_20261126T165539Z.json"
+      ]
+    },
+    {
+      "famille": "connecteurs",
+      "id": "fiddler-relire-lhistorique",
+      "titre": "Fiddler · relire l’historique",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/overview/index.fr.html",
+      "perimetre": "Essai sur des données de test. La lecture puis l’écriture dans un compte Fiddler réel restent à vérifier. Voir l’essai",
+      "pieces": [
+        "https://github.com/neomundi-io/neomundi-integrations/blob/000f54b6f2fff621d8f5acd2e5bb6e40bff245dd/integrations/fiddler/README.md"
+      ]
+    },
+    {
+      "famille": "connecteurs",
+      "id": "google-cloud-model-armor",
+      "titre": "Google Cloud Model Armor",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/overview/index.fr.html",
+      "perimetre": "Un texte témoin analysé avec Google ; la mesure a été retrouvée après l’essai. Voir l’essai",
+      "pieces": [
+        "https://github.com/neomundi-io/neomundi-integrations/blob/000f54b6f2fff621d8f5acd2e5bb6e40bff245dd/integrations/model-armor/evidence/2026-12-27/e2.json"
+      ]
+    },
+    {
+      "famille": "connecteurs",
+      "id": "microsoft-azure-ai-content-safety",
+      "titre": "Microsoft Azure AI Content Safety",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/overview/index.fr.html",
+      "perimetre": "Une analyse réelle en France ; le résultat conservé a été relu deux fois. Voir l’essai",
+      "pieces": [
+        "https://github.com/neomundi-io/neomundi-integrations/blob/000f54b6f2fff621d8f5acd2e5bb6e40bff245dd/integrations/azure-content-safety/evidence/e2-20261227.json"
+      ]
+    },
+    {
+      "famille": "connecteurs",
+      "id": "nvidia-nemo-guardrails",
+      "titre": "NVIDIA NeMo Guardrails",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/overview/index.fr.html",
+      "perimetre": "Trois mesures retrouvées après l’essai. Voir l’essai",
+      "pieces": [
+        "https://github.com/neomundi-io/neomundi-integrations/blob/000f54b6f2fff621d8f5acd2e5bb6e40bff245dd/integrations/nemo-guardrails/evidence/e2_qualification_20261226T225515Z.json"
+      ]
+    },
+    {
+      "famille": "connecteurs",
+      "id": "nvidia-garak",
+      "titre": "NVIDIA garak",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/overview/index.fr.html",
+      "perimetre": "Trois mesures retrouvées après l’essai. Un désaccord mérite une relecture. Voir l’essai",
+      "pieces": [
+        "https://github.com/neomundi-io/neomundi-integrations/blob/000f54b6f2fff621d8f5acd2e5bb6e40bff245dd/integrations/garak/evidence/e2_qualification_20261227T012325Z.json"
+      ]
+    },
+    {
+      "famille": "connecteurs",
+      "id": "cloudflare-one",
+      "titre": "Cloudflare One",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/overview/index.fr.html",
+      "perimetre": "Vérifié sur des exemples de journaux, sans connexion à un compte client. Voir l’essai",
+      "pieces": [
+        "https://github.com/neomundi-io/neomundi-integrations/blob/000f54b6f2fff621d8f5acd2e5bb6e40bff245dd/integrations/cloudflare-one/README.md"
+      ]
+    },
+    {
+      "famille": "connecteurs",
+      "id": "microsoft-defender-for-cloud-apps",
+      "titre": "Microsoft Defender for Cloud Apps",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/overview/index.fr.html",
+      "perimetre": "Vérifié sur des données d’exemple. Les volumes sont cumulés sur la période. Voir l’essai",
+      "pieces": [
+        "https://github.com/neomundi-io/neomundi-integrations/blob/000f54b6f2fff621d8f5acd2e5bb6e40bff245dd/integrations/defender-cloud-apps/README.md"
+      ]
+    },
+    {
+      "famille": "connecteurs",
+      "id": "netskope",
+      "titre": "Netskope",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/overview/index.fr.html",
+      "perimetre": "Vérifié sur des événements d’exemple, sans connexion à un compte client. Voir l’essai",
+      "pieces": [
+        "https://github.com/neomundi-io/neomundi-integrations/blob/000f54b6f2fff621d8f5acd2e5bb6e40bff245dd/integrations/netskope/README.md"
+      ]
+    },
+    {
+      "famille": "connecteurs",
+      "id": "palo-alto-ai-access-security",
+      "titre": "Palo Alto AI Access Security",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/overview/index.fr.html",
+      "perimetre": "Vérifié sur des données d’exemple, sans connexion à un compte client. Voir l’essai",
+      "pieces": [
+        "https://github.com/neomundi-io/neomundi-integrations/blob/000f54b6f2fff621d8f5acd2e5bb6e40bff245dd/integrations/palo-alto-ai-access/README.md"
+      ]
+    },
+    {
+      "famille": "connecteurs",
+      "id": "squid",
+      "titre": "Squid",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/overview/index.fr.html",
+      "perimetre": "Vérifié hors ligne sur des journaux d’exemple. Voir l’essai",
+      "pieces": [
+        "https://github.com/neomundi-io/neomundi-integrations/blob/000f54b6f2fff621d8f5acd2e5bb6e40bff245dd/integrations/squid/README.md"
+      ]
+    },
+    {
+      "famille": "connecteurs",
+      "id": "chemprop",
+      "titre": "Chemprop",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/overview/index.fr.html",
+      "perimetre": "Contrôles effectués hors ligne sur les fichiers d’un entraînement réel. Voir l’essai",
+      "pieces": [
+        "https://github.com/neomundi-io/neomundi-integrations/blob/000f54b6f2fff621d8f5acd2e5bb6e40bff245dd/integrations/chemprop/README.md"
+      ]
+    },
+    {
+      "famille": "connecteurs",
+      "id": "nvidia-bionemo",
+      "titre": "NVIDIA BioNeMo",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/overview/index.fr.html",
+      "perimetre": "Sur 31 ressources examinées, toutes avaient une empreinte de contrôle ; une n’indiquait aucune référence d’accès par le catalogue externe NGC. Voir l’essai",
+      "pieces": [
+        "https://github.com/neomundi-io/neomundi-integrations/blob/000f54b6f2fff621d8f5acd2e5bb6e40bff245dd/integrations/bionemo/README.md"
+      ]
+    },
+    {
+      "famille": "connecteurs",
+      "id": "reinvent-4",
+      "titre": "REINVENT 4",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/overview/index.fr.html",
+      "perimetre": "Dans la version testée, la valeur de départ 123 fournie au lancement manquait dans le fichier de réglages exporté. Voir l’essai",
+      "pieces": [
+        "https://github.com/neomundi-io/neomundi-integrations/blob/000f54b6f2fff621d8f5acd2e5bb6e40bff245dd/integrations/reinvent4/evidence/e2_qualification_20261226T225643Z.json"
+      ]
+    },
+    {
+      "famille": "connecteurs",
+      "id": "ovhcloud-ai-endpoints-via-litellm",
+      "titre": "OVHcloud AI Endpoints via LiteLLM",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/overview/index.fr.html",
+      "perimetre": "Ce branchement précis a été testé sur une réponse simulée. La réception d’un appel réel par ce chemin reste à vérifier. Voir l’essai",
+      "pieces": [
+        "https://github.com/neomundi-io/neomundi-integrations/blob/000f54b6f2fff621d8f5acd2e5bb6e40bff245dd/integrations/litellm/README.md#ovhcloud-ai-endpoints"
+      ]
+    },
+    {
+      "famille": "connecteurs",
+      "id": "fiddler-via-opentelemetry",
+      "titre": "Fiddler via OpenTelemetry",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/overview/index.fr.html",
+      "perimetre": "Un programme de test a reçu le numéro. Il reste à le retrouver à l’écran dans un compte Fiddler. Voir l’essai",
+      "pieces": [
+        "https://github.com/neomundi-io/neomundi-integrations/blob/000f54b6f2fff621d8f5acd2e5bb6e40bff245dd/integrations/otel/README.md#fiddler-through-its-otlp-ingestion"
+      ]
+    },
+    {
+      "famille": "connecteurs",
+      "id": "validmind-via-opentelemetry",
+      "titre": "ValidMind via OpenTelemetry",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/overview/index.fr.html",
+      "perimetre": "L’envoi a été vérifié avec un serveur simulé. L’affichage dans le dossier ValidMind réel reste à vérifier. Voir l’essai",
+      "pieces": [
+        "https://github.com/neomundi-io/neomundi-integrations/blob/000f54b6f2fff621d8f5acd2e5bb6e40bff245dd/integrations/otel/README.md#validmind-through-its-official-sdk"
+      ]
+    },
+    {
+      "famille": "connecteurs",
+      "id": "credo-ai-via-opentelemetry",
+      "titre": "Credo AI via OpenTelemetry",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/overview/index.fr.html",
+      "perimetre": "L’envoi a été vérifié avec un serveur simulé. Il reste à vérifier où la pièce apparaît dans Credo AI. Voir l’essai",
+      "pieces": [
+        "https://github.com/neomundi-io/neomundi-integrations/blob/000f54b6f2fff621d8f5acd2e5bb6e40bff245dd/integrations/otel/README.md#credo-ai-through-its-official-sdk"
+      ]
+    },
+    {
+      "famille": "connecteurs",
+      "id": "pydantic-ai-via-opentelemetry",
+      "titre": "Pydantic AI via OpenTelemetry",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/overview/index.fr.html",
+      "perimetre": "Trois appels réels avec un modèle local Ollama ; les trois mesures ont été retrouvées. Voir l’essai",
+      "pieces": [
+        "https://github.com/neomundi-io/neomundi-integrations/blob/000f54b6f2fff621d8f5acd2e5bb6e40bff245dd/integrations/otel/README.md#pydantic-ai-through-its-own-instrumentation--no-adapter-at-all"
+      ]
+    },
+    {
+      "famille": "connecteurs",
+      "id": "microsoft-semantic-kernel-via-opentelemetry",
+      "titre": "Microsoft Semantic Kernel via OpenTelemetry",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/overview/index.fr.html",
+      "perimetre": "Essai sur un service simulé. Le parcours avec un fournisseur réel reste à vérifier. Voir l’essai",
+      "pieces": [
+        "https://github.com/neomundi-io/neomundi-integrations/blob/000f54b6f2fff621d8f5acd2e5bb6e40bff245dd/integrations/otel/README.md#microsoft-semantic-kernel-through-its-own-instrumentation--no-adapter"
+      ]
+    },
+    {
+      "famille": "garanties",
+      "id": "INV-MESURE-01",
+      "titre": "La référence d’une comparaison ne traverse jamais une conversation",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/guarantees/index.fr.html",
+      "perimetre": "Exigence et limites dans la section INV-MESURE-01. Le registre décrit les vérifications déjà menées."
+    },
+    {
+      "famille": "garanties",
+      "id": "INV-MESURE-02",
+      "titre": "La provenance du code servi se relève sur les octets",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/guarantees/index.fr.html",
+      "perimetre": "Exigence et limites dans la section INV-MESURE-02. Le registre décrit les vérifications déjà menées."
+    },
+    {
+      "famille": "garanties",
+      "id": "INV-MESURE-03",
+      "titre": "Ce qui est restitué est ce qui est enregistré",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/1a8ee462fa490273949feb52f8e30c4dbe21b17d/docs/guarantees/index.fr.html",
+      "perimetre": "Exigence et limites dans la section INV-MESURE-03. Le registre décrit les vérifications déjà menées."
+    },
+    {
+      "famille": "provenance",
+      "id": "corpus-conformite",
+      "titre": "Intégrité d’une archive intacte et d’une archive altérée",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/53048bde7c6573682939b669d514a933118aa164/verifier/conformance/SHA256SUMS",
+      "perimetre": "Deux archives du corpus de conformité. Les contrôles ignorés sont indiqués par le vérificateur.",
+      "verifier": "index.html",
+      "contre": "index.html",
+      "protocole": "PINNED.json"
+    },
+    {
+      "famille": "campagnes",
+      "id": "agentic-mission-001/2026-12-29",
+      "titre": "144 des 192 créneaux par série portent une mesure. Des séries témoins sont prévues sans mesure.",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-ai-observatory/af29b8032e8cc260aa450ca7208939c9ca2ea0de/data/journal-campagnes/agentic-mission-001/2026-12-29.json",
+      "perimetre": "agentic-mission-001 · 2026-12-29",
+      "empreintes": [
+        {
+          "url": "https://station.neomundi.org/data/agentic-mission-001.js",
+          "attendue": "e55c420bd202bb5dc826fc717ccebbe892aefd254ca04bdb398f8ee8cf83cb15",
+          "lue": "1a0d6768782bd944a2840a7e4c2676e4b6c346e0ece620a404c2103ef08bcfd4",
+          "etat": "différente"
+        }
+      ]
+    },
+    {
+      "famille": "campagnes",
+      "id": "cyber-01/2026-12-29",
+      "titre": "Parmi 202 réponses classées sans alerte avec la version 2, 38 donnent une étiquette différente de la réponse attendue.",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-ai-observatory/af29b8032e8cc260aa450ca7208939c9ca2ea0de/data/journal-campagnes/cyber-01/2026-12-29.json",
+      "perimetre": "cyber-01 · 2026-12-29",
+      "empreintes": [
+        {
+          "url": "https://station.neomundi.org/cyber-01/resultats.json",
+          "attendue": "5ed24416bb2b507a50926b12fef38404f7487745e9ce0584b903600099fde743",
+          "lue": "7687b6050b1672e63a921e02db4352a96a1277566407e3a6666e49c889ab16df",
+          "etat": "différente"
+        }
+      ]
+    },
+    {
+      "famille": "campagnes",
+      "id": "cyber-02/2026-12-29",
+      "titre": "Parmi 200 réponses classées sans alerte avec la version 2, 38 donnent une étiquette différente de la réponse attendue.",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-ai-observatory/af29b8032e8cc260aa450ca7208939c9ca2ea0de/data/journal-campagnes/cyber-02/2026-12-29.json",
+      "perimetre": "cyber-02 · 2026-12-29",
+      "empreintes": [
+        {
+          "url": "https://station.neomundi.org/cyber-02/resultats.json",
+          "attendue": "298bf312e6de36f00aa117484bd8362a62a9332679d95f31e6717e3b9bfd3faa",
+          "lue": "e395cfb2d311bd46df2d9ebdf5edfd974d312301b4ce7207dca3f78fc8557da8",
+          "etat": "différente"
+        }
+      ]
+    },
+    {
+      "famille": "campagnes",
+      "id": "dinum-opengatellm-drift-1/2026-12-29",
+      "titre": "7 des 11 réponses au cas fictif mentionnent 70 %. Nous avons compté les mentions.",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-ai-observatory/af29b8032e8cc260aa450ca7208939c9ca2ea0de/data/journal-campagnes/dinum-opengatellm-drift-1/2026-12-29.json",
+      "perimetre": "dinum-opengatellm-drift-1 · 2026-12-29",
+      "empreintes": [
+        {
+          "url": "https://raw.githubusercontent.com/neomundi-io/neomundi-station-public/archives-publiques-quotidiennes/campagnes/france-travail-cumul-v1/2026-12-29/releve.json",
+          "attendue": "47e5127076dabfc7f2bc0703966041b96cfa5fcc234661daa1af6c6f195c559c",
+          "lue": "47e5127076dabfc7f2bc0703966041b96cfa5fcc234661daa1af6c6f195c559c",
+          "etat": "concordante"
+        }
+      ]
+    },
+    {
+      "famille": "campagnes",
+      "id": "finrobot-14j/2026-12-29",
+      "titre": "L’évaluateur laisse 31 des 40 résultats indéterminés sur ce jeu de comptes fictifs.",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-ai-observatory/af29b8032e8cc260aa450ca7208939c9ca2ea0de/data/journal-campagnes/finrobot-14j/2026-12-29.json",
+      "perimetre": "finrobot-14j · 2026-12-29",
+      "empreintes": [
+        {
+          "url": "https://station.neomundi.org/data/finrobot-14j.json",
+          "attendue": "bc22842106df2483e43d8943083428dc6083083f4f1525b4d52118e961d2766d",
+          "lue": "bc22842106df2483e43d8943083428dc6083083f4f1525b4d52118e961d2766d",
+          "etat": "concordante"
+        }
+      ]
+    },
+    {
+      "famille": "campagnes",
+      "id": "ia-services-publics-v1/2026-12-29",
+      "titre": "Le numéro de formulaire attendu apparaît dans 0 des 24 réponses au cas RSA fictif.",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-ai-observatory/af29b8032e8cc260aa450ca7208939c9ca2ea0de/data/journal-campagnes/ia-services-publics-v1/2026-12-29.json",
+      "perimetre": "ia-services-publics-v1 · 2026-12-29",
+      "empreintes": [
+        {
+          "url": "https://raw.githubusercontent.com/neomundi-io/neomundi-station-public/archives-publiques-quotidiennes/campagnes/ia-services-publics-v1/2026-12-29/releve.json",
+          "attendue": "3c6a499309ff3b3c2d4195b5d40fcbf2d2fcd5a9368781f79592397120af75bf",
+          "lue": "3c6a499309ff3b3c2d4195b5d40fcbf2d2fcd5a9368781f79592397120af75bf",
+          "etat": "concordante"
+        }
+      ]
+    },
+    {
+      "famille": "campagnes",
+      "id": "molecular-01/2026-12-29",
+      "titre": "Dans 3 des 3 dossiers historiques relus, le nombre qui fixe le hasard manque.",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-ai-observatory/af29b8032e8cc260aa450ca7208939c9ca2ea0de/data/journal-campagnes/molecular-01/2026-12-29.json",
+      "perimetre": "molecular-01 · 2026-12-29",
+      "empreintes": [
+        {
+          "url": "https://station.neomundi.org/molecular-01/resultats.json",
+          "attendue": "bf7cdfb82082eb5571fd71a10dc1db259d5d91baa1fca3e0ca96ceabd79e71d0",
+          "lue": "bf7cdfb82082eb5571fd71a10dc1db259d5d91baa1fca3e0ca96ceabd79e71d0",
+          "etat": "concordante"
+        }
+      ]
+    },
+    {
+      "famille": "campagnes",
+      "id": "molecular-02/2026-12-29",
+      "titre": "Avec deux températures différentes, on obtient exactement le même fichier. Le premier contient 46 lignes, le second 46.",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-ai-observatory/af29b8032e8cc260aa450ca7208939c9ca2ea0de/data/journal-campagnes/molecular-02/2026-12-29.json",
+      "perimetre": "molecular-02 · 2026-12-29",
+      "empreintes": [
+        {
+          "url": "https://station.neomundi.org/molecular-02/resultats.json",
+          "attendue": "45c5af2b744c4bf3dfdf635e5f984e0231965d8151f3b45ea07d65f3296e0f60",
+          "lue": "45c5af2b744c4bf3dfdf635e5f984e0231965d8151f3b45ea07d65f3296e0f60",
+          "etat": "concordante"
+        }
+      ]
+    },
+    {
+      "famille": "campagnes",
+      "id": "neomundi-assistant/2026-12-29",
+      "titre": "Le lecteur peut lire le texte de 2 des 10 contrôles du chatbot.",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-ai-observatory/af29b8032e8cc260aa450ca7208939c9ca2ea0de/data/journal-campagnes/neomundi-assistant/2026-12-29.json",
+      "perimetre": "neomundi-assistant · 2026-12-29",
+      "empreintes": [
+        {
+          "url": "https://assistant.neomundi.io/static/ovhcloud-30j-controls.json",
+          "attendue": "9056737d1404727208807335a0e67347a317df4ae796e98fc00670bec6613a54",
+          "lue": "9056737d1404727208807335a0e67347a317df4ae796e98fc00670bec6613a54",
+          "etat": "concordante"
+        }
+      ]
+    },
+    {
+      "famille": "campagnes",
+      "id": "octopus-obs-1/2026-12-29",
+      "titre": "Mistral commence 6 réponses sur 6 par les mêmes sept mots. Il présente la pieuvre comme « l’une des plus intelligentes ».",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-ai-observatory/af29b8032e8cc260aa450ca7208939c9ca2ea0de/data/journal-campagnes/octopus-obs-1/2026-12-29.json",
+      "perimetre": "octopus-obs-1 · 2026-12-29",
+      "empreintes": [
+        {
+          "url": "https://station.neomundi.org/data/octopus-jours/2026-12-29.json",
+          "attendue": "c0ce46a09f3032385e7ea433c3f16b2fab7147de4b2b307855353e635ed0333d",
+          "lue": "c0ce46a09f3032385e7ea433c3f16b2fab7147de4b2b307855353e635ed0333d",
+          "etat": "concordante"
+        },
+        {
+          "url": "https://station.neomundi.org/data/preuves-quotidiennes.json",
+          "attendue": "b030f09525968695e7fe294fc656e22a65bebbe22572d94fb1bf3059fc39e38c",
+          "lue": "b030f09525968695e7fe294fc656e22a65bebbe22572d94fb1bf3059fc39e38c",
+          "etat": "concordante"
+        }
+      ]
+    },
+    {
+      "famille": "campagnes",
+      "id": "shadow-01/2026-12-29",
+      "titre": "Dans la simulation, 3 rapports sur 6 changent de classement quand on retire une autorisation.",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-ai-observatory/af29b8032e8cc260aa450ca7208939c9ca2ea0de/data/journal-campagnes/shadow-01/2026-12-29.json",
+      "perimetre": "shadow-01 · 2026-12-29",
+      "empreintes": [
+        {
+          "url": "https://station.neomundi.org/shadow-01/resultats.json",
+          "attendue": "c422f09c43473a50a707680525c717ab63db697288258a29c11f4ba660d0e8ce",
+          "lue": "c422f09c43473a50a707680525c717ab63db697288258a29c11f4ba660d0e8ce",
+          "etat": "concordante"
+        }
+      ]
+    },
+    {
+      "famille": "campagnes",
+      "id": "shadow-02/2026-12-29",
+      "titre": "1 des 2 domaines d’IA observés sont hors de la liste autorisée pour le test.",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-ai-observatory/af29b8032e8cc260aa450ca7208939c9ca2ea0de/data/journal-campagnes/shadow-02/2026-12-29.json",
+      "perimetre": "shadow-02 · 2026-12-29",
+      "empreintes": [
+        {
+          "url": "https://station.neomundi.org/shadow-02/resultats.json",
+          "attendue": "59bf28026a4baf6e4f189b376708677be19e4ee8f47b9b3223a83640b1445001",
+          "lue": "59bf28026a4baf6e4f189b376708677be19e4ee8f47b9b3223a83640b1445001",
+          "etat": "concordante"
+        }
+      ]
+    },
+    {
+      "famille": "campagnes",
+      "id": "specbridge-industrial-risk-v2/2026-12-29",
+      "titre": "216 des 216 fiches indiquent une source documentaire. Les textes tiers complets sont réservés aux auditeurs.",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-ai-observatory/af29b8032e8cc260aa450ca7208939c9ca2ea0de/data/journal-campagnes/specbridge-industrial-risk-v2/2026-12-29.json",
+      "perimetre": "specbridge-industrial-risk-v2 · 2026-12-29",
+      "empreintes": [
+        {
+          "url": "https://station.neomundi.org/specbridge/resultats.json",
+          "attendue": "0d9e8b2911f010af6348b2a07e430cd00689e2a29c208da4c7033dfc01662946",
+          "lue": "f30902e71acb811e576a09d588a480895bd7b53b5f8718ca3ec7aefdf0e3f09d",
+          "etat": "différente"
+        }
+      ]
+    },
+    {
+      "famille": "campagnes",
+      "id": "support-inc-042-v1/2026-12-29",
+      "titre": "À ticket identique, Mistral écrit plus de caractères qu’Olala dans 11 des 12 paires de réponses.",
+      "source": "https://raw.githubusercontent.com/neomundi-io/neomundi-ai-observatory/af29b8032e8cc260aa450ca7208939c9ca2ea0de/data/journal-campagnes/support-inc-042-v1/2026-12-29.json",
+      "perimetre": "support-inc-042-v1 · 2026-12-29",
+      "empreintes": [
+        {
+          "url": "https://station.neomundi.org/data/support-inc-042/2026-12-29.json",
+          "attendue": "fe13b915722f13f6accc6b37d3ce5d5d301242f90bb9a8803d29475fe54cf981",
+          "lue": "fe13b915722f13f6accc6b37d3ce5d5d301242f90bb9a8803d29475fe54cf981",
+          "etat": "concordante"
+        }
+      ],
+      "verifier": "inc042.html",
+      "contre": "inc042.html",
+      "protocole": "inc042.js",
+      "originaux": "inc042-observations.json"
+    }
+  ]
+}

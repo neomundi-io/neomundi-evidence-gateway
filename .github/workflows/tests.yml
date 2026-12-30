@@ -121,7 +121,9 @@ jobs:
       # ⚠ Ce pas N ETABLIT PAS que le Space tourne : `gradio` n est pas
       # installe ici, et l etat d execution se lit sur le Hub.
       - name: Le Space public ne publie que ce qu il a REELLEMENT joue
-        run: python tests/test_space_evidence_lab.py
+        run: |
+          python tools/build_evidence_index.py --check
+          python tests/test_space_evidence_lab.py
 
       - name: Cas 4 et 5 -- aucune verification n a lieu, et le code le dit
         run: python tests/test_gateway.py
