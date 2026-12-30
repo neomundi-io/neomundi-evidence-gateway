@@ -40,7 +40,7 @@ async function start() {
       if (text) element(article,'p',text);
       if (path) link(article,action,path);
     }
-    section('Données originales',(item.originaux || item.archive)?'Question et réponses conservées dans la projection publique.':'Les pièces référencées sont indiquées ci-dessous. La disponibilité des originaux complets reste à établir pour cette entrée.',item.originaux || item.archive,'Lire les observations');
+    section('Données originales',item.contenu || ((item.originaux || item.archive)?'Question et réponses conservées dans la projection publique.':'Les pièces référencées sont indiquées ci-dessous. La disponibilité des originaux complets reste à établir pour cette entrée.'),item.originaux || item.archive,'Lire les observations');
     for (const href of item.pieces || []) link(element(article,'p',''),'Consulter la pièce référencée',href);
     section('Empreintes et preuves',item.empreintes?'Comparaison entre les octets publics lus à la date du relevé et les empreintes inscrites dans le bulletin.':item.famille==='provenance'?'Le banc confronte les archives au manifeste versionné.':'Aucun contrôle indépendant d’empreinte rattaché à cette entrée.',item.famille==='provenance'?item.verifier:null,'Ouvrir le vérificateur');
     for (const c of item.empreintes || []) {

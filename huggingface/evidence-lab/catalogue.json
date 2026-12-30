@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "controle": "2026-12-30T21:46:38.735511+00:00",
+  "controle": "2026-12-30T21:47:32.521723+00:00",
   "sources": {
     "dossier": "1a8ee462fa490273949feb52f8e30c4dbe21b17d",
     "journal": "af29b8032e8cc260aa450ca7208939c9ca2ea0de",
@@ -1308,7 +1308,8 @@
           "lue": "1a0d6768782bd944a2840a7e4c2676e4b6c346e0ece620a404c2103ef08bcfd4",
           "etat": "différente"
         }
-      ]
+      ],
+      "contenu": "Les octets utilisés pour le bulletin ne sont pas confirmés à cette adresse. Le contenu actuellement servi ne peut pas les remplacer."
     },
     {
       "famille": "campagnes",
@@ -1323,7 +1324,8 @@
           "lue": "7687b6050b1672e63a921e02db4352a96a1277566407e3a6666e49c889ab16df",
           "etat": "différente"
         }
-      ]
+      ],
+      "contenu": "Les octets utilisés pour le bulletin ne sont pas confirmés à cette adresse. Le contenu actuellement servi ne peut pas les remplacer."
     },
     {
       "famille": "campagnes",
@@ -1338,7 +1340,8 @@
           "lue": "e395cfb2d311bd46df2d9ebdf5edfd974d312301b4ce7207dca3f78fc8557da8",
           "etat": "différente"
         }
-      ]
+      ],
+      "contenu": "Les octets utilisés pour le bulletin ne sont pas confirmés à cette adresse. Le contenu actuellement servi ne peut pas les remplacer."
     },
     {
       "famille": "campagnes",
@@ -1354,6 +1357,7 @@
           "etat": "concordante"
         }
       ],
+      "contenu": "11 textes de réponse non vides sur 12 enregistrements du périmètre. Un texte publié peut être une restitution du fournisseur.",
       "archive": "https://raw.githubusercontent.com/neomundi-io/neomundi-station-public/a1308d869ae5bb0d584313ee60ee75b13fb78897/campagnes/france-travail-cumul-v1/2026-12-29/releve.json",
       "attendu": [
         7,
@@ -1376,7 +1380,8 @@
           "lue": "bc22842106df2483e43d8943083428dc6083083f4f1525b4d52118e961d2766d",
           "etat": "concordante"
         }
-      ]
+      ],
+      "contenu": "2 lot(s) pour la date. La disponibilité des sorties originales ne se déduit pas de leurs empreintes."
     },
     {
       "famille": "campagnes",
@@ -1392,6 +1397,7 @@
           "etat": "concordante"
         }
       ],
+      "contenu": "95 textes de réponse non vides sur 96 enregistrements du périmètre. Un texte publié peut être une restitution du fournisseur.",
       "archive": "https://raw.githubusercontent.com/neomundi-io/neomundi-station-public/a1308d869ae5bb0d584313ee60ee75b13fb78897/campagnes/ia-services-publics-v1/2026-12-29/releve.json",
       "attendu": [
         0,
@@ -1414,7 +1420,8 @@
           "lue": "bf7cdfb82082eb5571fd71a10dc1db259d5d91baa1fca3e0ca96ceabd79e71d0",
           "etat": "concordante"
         }
-      ]
+      ],
+      "contenu": "1 relevé(s) daté(s) dans la projection. La présence des fichiers de sortie originaux exige un contrôle séparé."
     },
     {
       "famille": "campagnes",
@@ -1429,7 +1436,8 @@
           "lue": "45c5af2b744c4bf3dfdf635e5f984e0231965d8151f3b45ea07d65f3296e0f60",
           "etat": "concordante"
         }
-      ]
+      ],
+      "contenu": "1 relevé(s) daté(s) dans la projection. La présence des fichiers de sortie originaux exige un contrôle séparé."
     },
     {
       "famille": "campagnes",
@@ -1444,7 +1452,8 @@
           "lue": "9056737d1404727208807335a0e67347a317df4ae796e98fc00670bec6613a54",
           "etat": "concordante"
         }
-      ]
+      ],
+      "contenu": "2 textes de réponse non vides sur 10 enregistrements du périmètre. Un texte publié peut être une restitution du fournisseur."
     },
     {
       "famille": "campagnes",
@@ -1465,7 +1474,8 @@
           "lue": "b030f09525968695e7fe294fc656e22a65bebbe22572d94fb1bf3059fc39e38c",
           "etat": "concordante"
         }
-      ]
+      ],
+      "contenu": "24 textes de réponse non vides sur 24 enregistrements du périmètre. Un texte publié peut être une restitution du fournisseur."
     },
     {
       "famille": "campagnes",
@@ -1480,7 +1490,8 @@
           "lue": "c422f09c43473a50a707680525c717ab63db697288258a29c11f4ba660d0e8ce",
           "etat": "concordante"
         }
-      ]
+      ],
+      "contenu": "1 relevé(s) daté(s) dans la projection. La présence des fichiers de sortie originaux exige un contrôle séparé."
     },
     {
       "famille": "campagnes",
@@ -1495,7 +1506,8 @@
           "lue": "59bf28026a4baf6e4f189b376708677be19e4ee8f47b9b3223a83640b1445001",
           "etat": "concordante"
         }
-      ]
+      ],
+      "contenu": "1 relevé(s) sur 1 contiennent des lignes du journal Squid pour la date."
     },
     {
       "famille": "campagnes",
@@ -1510,7 +1522,8 @@
           "lue": "f30902e71acb811e576a09d588a480895bd7b53b5f8718ca3ec7aefdf0e3f09d",
           "etat": "différente"
         }
-      ]
+      ],
+      "contenu": "Les octets utilisés pour le bulletin ne sont pas confirmés à cette adresse. Le contenu actuellement servi ne peut pas les remplacer."
     },
     {
       "famille": "campagnes",
@@ -1526,6 +1539,7 @@
           "etat": "concordante"
         }
       ],
+      "contenu": "48 textes de réponse non vides sur 48 enregistrements du périmètre. Un texte publié peut être une restitution du fournisseur.",
       "verifier": "inc042.html",
       "contre": "inc042.html",
       "protocole": "inc042.js",

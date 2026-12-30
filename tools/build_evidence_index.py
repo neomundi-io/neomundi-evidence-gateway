@@ -89,6 +89,33 @@ def dossier():
            "Deux archives du corpus de conformité. Les contrôles ignorés sont indiqués par le vérificateur.",
            )
 
+def inventory(cid,day,primary):
+    if primary["etat"] != "concordante":
+        return "Les octets utilisés pour le bulletin ne sont pas confirmés à cette adresse. Le contenu actuellement servi ne peut pas les remplacer."
+    raw=read(primary["url"]).decode("utf-8-sig")
+    if "/octopus-jours/" in primary["url"]:
+        raw="\n".join(line for line in raw.splitlines() if not line.startswith("//"))
+    try:
+        doc=json.loads(raw)
+    except ValueError:
+        return "Empreinte contrôlée. Le format de cette projection ne dispose pas encore de lecteur dans le Lab."
+    if isinstance(doc,list):
+        rows=[r for r in doc if r.get("date")==day]
+    elif "observations" in doc:
+        rows=doc["observations"]
+    elif "entries" in doc:
+        rows=[r for r in doc["entries"] if r.get("utc","")[:10]==day]
+        if rows and "raw_squid" in rows[0]:
+            return f"{sum(bool(r.get('raw_squid')) for r in rows)} relevé(s) sur {len(rows)} contiennent des lignes du journal Squid pour la date."
+        return f"{len(rows)} relevé(s) daté(s) dans la projection. La présence des fichiers de sortie originaux exige un contrôle séparé."
+    elif "lots" in doc:
+        lots=[r for r in doc["lots"] if r.get("date")==day]
+        return f"{len(lots)} lot(s) pour la date. La disponibilité des sorties originales ne se déduit pas de leurs empreintes."
+    else:
+        return "Projection référencée. Aucune vérification du contenu original pour ce format."
+    count=sum(isinstance(r.get("response_text"),str) and bool(r["response_text"].strip()) for r in rows)
+    return f"{count} textes de réponse non vides sur {len(rows)} enregistrements du périmètre. Un texte publié peut être une restitution du fournisseur."
+
 def campaigns():
     for day, ids in json.loads(read(EDITIONS+"index.json"))["editions"].items():
         for cid in ids:
@@ -117,7 +144,7 @@ def campaigns():
                 assert PINS["archives"] in archive and hashlib.sha256(read(archive)).hexdigest()==checks[0]["attendue"]
                 extra=dict(archive=archive,attendu=edition["day"]["count"],jour=day)
             record("campagnes",cid+"/"+day,edition["day"]["fr"]["caption"],url,
-                   cid+" · "+day,empreintes=checks,**extra)
+                   cid+" · "+day,empreintes=checks,contenu=inventory(cid,day,checks[0]) if checks else "Aucune pièce référencée.",**extra)
 
 def controls():
     return json.loads((LAB/"catalogue-controles.json").read_text("utf8"))
