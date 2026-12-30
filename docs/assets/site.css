@@ -214,3 +214,12 @@ footer .small { font-size:.85rem; margin-top:10px }
 .presentation-film video { display: block; width: 100%; height: auto; border-radius: .6rem; }
 .presentation-film figcaption { margin-top: .45rem; }
 @media print { .presentation-film { display: none; } }
+
+.repere { margin: 2rem 0 3rem; }
+.repere-scroll { overflow-x: auto; margin: 1.25rem 0; }
+.repere table { width:100%; min-width: 46rem; border-collapse:collapse; }
+.repere th, .repere td { text-align:left; vertical-align:top; padding:.75rem; border-bottom:1px solid var(--line); }
+.repere thead th { background:var(--soft); }
+.repere tbody td:nth-child(3) { border-left:3px solid var(--blue); }
+.repere dt { margin-top:.8rem; font-weight:700; }
+.repere dd { margin-left:0; }
