@@ -500,7 +500,7 @@
     if (!rows.length) { list.innerHTML = '<p class="small">Aucune capacité ne correspond à ces filtres.</p>'; return; }
     list.innerHTML = `<div class="grid g2">${rows.map(c => `
       <div class="card">
-        <div class="lbl">${esc(c.domaine)} · <span class="mono">${esc(c.id)}</span></div>
+        <div class="lbl">${esc(c.domaine)} · <span class="mono">${esc(c.id)}</span> · <a href="https://neomundi-research-ai-evidence-lab.static.hf.space/catalogue.html?famille=capacites&amp;id=${encodeURIComponent(c.id)}">Vérifier cette capacité</a></div>
         <h3 class="hd" style="margin-top:6px">${esc(td(c.id, "libelle", c.libelle))}</h3>
         <p class="small" style="margin:0 0 var(--s3)">${esc(td(c.id, "sait_faire", c.sait_faire || ""))}</p>
         <div style="margin-bottom:var(--s3)">${pill(c.qualification)} <span class="pill p-off">${esc(c.automatisation || "")}</span></div>
