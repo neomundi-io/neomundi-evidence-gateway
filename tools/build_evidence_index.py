@@ -42,9 +42,11 @@ class Rows(HTMLParser):
         if tag in ("td","th") and self.row is not None:
             self.cell = []
         if tag == "a" and self.cell is not None:
-            self.links.append(dict(attrs).get("href",""))
+            href=dict(attrs).get("href","")
+            if not href.startswith("https://neomundi-research-ai-evidence-lab.static.hf.space/"):
+                self.links.append(href)
     def handle_data(self, data):
-        if self.cell is not None:
+        if self.cell is not None and data.strip() != "Voir les preuves et les contrôles disponibles":
             self.cell.append(data)
     def handle_endtag(self, tag):
         if tag in ("td","th") and self.cell is not None:
