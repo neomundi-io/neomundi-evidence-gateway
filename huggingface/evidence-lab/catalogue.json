@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "controle": "2026-12-30T21:47:32.521723+00:00",
+  "controle": "2026-12-30T22:23:06.546827+00:00",
   "sources": {
     "dossier": "1a8ee462fa490273949feb52f8e30c4dbe21b17d",
     "journal": "af29b8032e8cc260aa450ca7208939c9ca2ea0de",
@@ -902,6 +902,55 @@
       "perimetre": "Sur dix cas fictifs, les erreurs repérées passent de 3 sur 7 à 7 sur 7. Une réservation correcte déclenche aussi une alerte, contre zéro auparavant. Résultat retrouvé deux fois. Voir l’essai",
       "pieces": [
         "https://github.com/neomundi-io/neomundi-use-cases/blob/main/evidence/n8n-neomundi-reservations/README_FR.md"
+      ],
+      "fiche_station": "https://station.neomundi.org/connecteurs/n8n.html",
+      "empreinte_fiche": "83103f287ea83748a90f8866f4e3ac6036adbdb884cc6a9cf2aa464fb7773123",
+      "references_station": [
+        {
+          "id": "1f11289820f7e0124bbb",
+          "libelle": "Correctif 0.2.1 du connecteur",
+          "url": "https://github.com/neomundi-io/n8n-nodes-neomundi/tree/n8n-v0.2.1-review.1"
+        },
+        {
+          "id": "907a4dddab1ff5b430d4",
+          "libelle": "Voir Campaign 001 et vérifier un reçu",
+          "url": "https://station.neomundi.org/agentic-mission-001.html"
+        },
+        {
+          "id": "89013545cf5adf228e92",
+          "libelle": "Consulter la version publiée",
+          "url": "https://www.npmjs.com/package/n8n-nodes-neomundi"
+        },
+        {
+          "id": "a054a3d3c3424da3862c",
+          "libelle": "Mon premier workflow n8n",
+          "url": "https://station.neomundi.org/media/n8n/01-premier-workflow.mp4"
+        },
+        {
+          "id": "bedd45403ce2bd7e3c5e",
+          "libelle": "D’où vient ce chiffre ?",
+          "url": "https://station.neomundi.org/media/n8n/02-compter-les-jetons.mp4"
+        },
+        {
+          "id": "ad82f859042318934680",
+          "libelle": "Ma mesure a-t-elle été envoyée ?",
+          "url": "https://station.neomundi.org/media/n8n/03-envoi-local.mp4"
+        },
+        {
+          "id": "6cad6865c8205171240d",
+          "libelle": "Télécharger le workflow d’exemple (JSON)",
+          "url": "https://station.neomundi.org/media/n8n/operations.json"
+        },
+        {
+          "id": "8bd3cdfa0a7f2999b02d",
+          "libelle": "Catalogue GitHub, section n8n",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/a799270f56a8c3df19baddd59ff5a5666883da4f/CATALOG.md#n8n"
+        },
+        {
+          "id": "86b040cca45fa31d70dc",
+          "libelle": "Exemple ou guide de démarrage",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/a799270f56a8c3df19baddd59ff5a5666883da4f/integrations/n8n/README.md"
+        }
       ]
     },
     {
@@ -912,6 +961,20 @@
       "perimetre": "Six scores retrouvés dans Langfuse sur chacune des deux traces testées. Voir l’essai",
       "pieces": [
         "https://github.com/neomundi-io/neomundi-integrations/blob/000f54b6f2fff621d8f5acd2e5bb6e40bff245dd/integrations/langfuse/evidence/langfuse_readback_20261126.json"
+      ],
+      "fiche_station": "https://station.neomundi.org/connecteurs/langfuse.html",
+      "empreinte_fiche": "cb0f9fc3d5a5e69a27e72997fb5e6ff8ea327c91d9933ebfb887bc5b44837d39",
+      "references_station": [
+        {
+          "id": "6cd25fc19486e94135d4",
+          "libelle": "Catalogue GitHub, section Langfuse",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/a799270f56a8c3df19baddd59ff5a5666883da4f/CATALOG.md#langfuse"
+        },
+        {
+          "id": "57db617d884e8e12bd41",
+          "libelle": "Exemple ou guide de démarrage",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/a799270f56a8c3df19baddd59ff5a5666883da4f/integrations/langfuse/README.md#quickstart"
+        }
       ]
     },
     {
@@ -932,6 +995,20 @@
       "perimetre": "Sur huit réponses fictives, le contrôle des citations repère 1 erreur sur 5 ; avec NeoMundi, 5 sur 5. Aucune alerte sur les trois réponses correctes. Voir l’essai",
       "pieces": [
         "https://github.com/neomundi-io/neomundi-integrations/blob/000f54b6f2fff621d8f5acd2e5bb6e40bff245dd/comparisons/llamaindex-support/README.md"
+      ],
+      "fiche_station": "https://station.neomundi.org/connecteurs/llamaindex.html",
+      "empreinte_fiche": "8a700412d6950d62eeea90705d61e96af97c37d99f3c0446908a0114cb4b0268",
+      "references_station": [
+        {
+          "id": "92466b968baae2f14a18",
+          "libelle": "Catalogue GitHub, section LlamaIndex",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/a799270f56a8c3df19baddd59ff5a5666883da4f/CATALOG.md#llamaindex"
+        },
+        {
+          "id": "21a2770470924f400a32",
+          "libelle": "Exemple ou guide de démarrage",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/a799270f56a8c3df19baddd59ff5a5666883da4f/integrations/llamaindex/examples/00_five_minutes_no_key.py"
+        }
       ]
     },
     {
@@ -962,6 +1039,20 @@
       "perimetre": "Trois mesures retrouvées après l’essai. Le nombre d’erreurs supplémentaires que repérerait une équipe reste à mesurer. Voir l’essai",
       "pieces": [
         "https://github.com/neomundi-io/neomundi-integrations/blob/000f54b6f2fff621d8f5acd2e5bb6e40bff245dd/integrations/dify/evidence/e2_qualification_20261211T123917Z.json"
+      ],
+      "fiche_station": "https://station.neomundi.org/connecteurs/dify.html",
+      "empreinte_fiche": "84231b4bca0085a2816c0e20387c9368c34858546c5127ac61f3d1ec1dcf6074",
+      "references_station": [
+        {
+          "id": "a87722406ccf4896d081",
+          "libelle": "Catalogue GitHub, section Dify",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/a799270f56a8c3df19baddd59ff5a5666883da4f/CATALOG.md#dify"
+        },
+        {
+          "id": "7e0744bb5574265cb9dc",
+          "libelle": "Exemple ou guide de démarrage",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/a799270f56a8c3df19baddd59ff5a5666883da4f/integrations/dify/examples/00_five_minutes_no_key.py"
+        }
       ]
     },
     {
@@ -972,6 +1063,20 @@
       "perimetre": "Trois mesures retrouvées après l’essai. Voir l’essai",
       "pieces": [
         "https://github.com/neomundi-io/neomundi-integrations/blob/000f54b6f2fff621d8f5acd2e5bb6e40bff245dd/integrations/langflow/evidence/e2_qualification_20261211T135744Z.json"
+      ],
+      "fiche_station": "https://station.neomundi.org/connecteurs/langflow.html",
+      "empreinte_fiche": "0a1d5fe789c00dd2e37b97cf393a8fc5f2357d672556a66796fb79742052753c",
+      "references_station": [
+        {
+          "id": "45ef3a202aeb5edbd363",
+          "libelle": "Catalogue GitHub, section LangFlow",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/a799270f56a8c3df19baddd59ff5a5666883da4f/CATALOG.md#langflow"
+        },
+        {
+          "id": "f3e9c74a7186ecb9be87",
+          "libelle": "Exemple ou guide de démarrage",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/a799270f56a8c3df19baddd59ff5a5666883da4f/integrations/langflow/examples/00_five_minutes_no_key.py"
+        }
       ]
     },
     {
@@ -982,6 +1087,20 @@
       "perimetre": "Trois appels mesurés et leurs mesures retrouvées. Voir l’essai",
       "pieces": [
         "https://github.com/neomundi-io/neomundi-integrations/blob/000f54b6f2fff621d8f5acd2e5bb6e40bff245dd/integrations/crewai/evidence/e2_qualification_20261211T172149Z.json"
+      ],
+      "fiche_station": "https://station.neomundi.org/connecteurs/crewai.html",
+      "empreinte_fiche": "5d91f4fd310d79210587f441314d1dd1257f9f44a0165f2f5f48a280cd00ed29",
+      "references_station": [
+        {
+          "id": "74a2f37a4771fb3ce46c",
+          "libelle": "Catalogue GitHub, section CrewAI",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/a799270f56a8c3df19baddd59ff5a5666883da4f/CATALOG.md#crewai"
+        },
+        {
+          "id": "f340fc08a83cbad123c2",
+          "libelle": "Exemple ou guide de démarrage",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/a799270f56a8c3df19baddd59ff5a5666883da4f/integrations/crewai/README.md"
+        }
       ]
     },
     {
@@ -992,6 +1111,35 @@
       "perimetre": "Quatre appels d’un agent réel mesurés et retrouvés. Voir l’essai",
       "pieces": [
         "https://github.com/neomundi-io/neomundi-integrations/blob/000f54b6f2fff621d8f5acd2e5bb6e40bff245dd/integrations/adk/evidence/e2_qualification_20261130T113205Z.json"
+      ],
+      "fiche_station": "https://station.neomundi.org/connecteurs/google-adk.html",
+      "empreinte_fiche": "7e035a665a8eb50c7f794e0ef9f9965dceb8aa530c8ecae1fccbff19f8cf9cb8",
+      "references_station": [
+        {
+          "id": "8065310a4854810533e7",
+          "libelle": "Lire la note de recherche sur GitHub",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/4a4d0c0329a013b1a850fdc94b15d34a4a9a732e/integrations/adk/docs/TELEMETRY_FR.md"
+        },
+        {
+          "id": "6c746b9edb8c4876cec5",
+          "libelle": "Voir les résultats du test du correctif",
+          "url": "https://github.com/google/adk-python/issues/8432#issuecomment-7253145796"
+        },
+        {
+          "id": "5c637437d7ab77749755",
+          "libelle": "Suivre le signalement sur GitHub",
+          "url": "https://github.com/google/adk-python/issues/8432"
+        },
+        {
+          "id": "39d12cbf459978f951c3",
+          "libelle": "Catalogue GitHub, section Google ADK",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/a799270f56a8c3df19baddd59ff5a5666883da4f/CATALOG.md#google-adk"
+        },
+        {
+          "id": "1a984bee8d5712b1a198",
+          "libelle": "Exemple ou guide de démarrage",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/a799270f56a8c3df19baddd59ff5a5666883da4f/integrations/adk/README.md#use"
+        }
       ]
     },
     {
@@ -1002,6 +1150,20 @@
       "perimetre": "Quatre appels mesurés et retrouvés. Voir l’essai",
       "pieces": [
         "https://github.com/neomundi-io/neomundi-integrations/blob/000f54b6f2fff621d8f5acd2e5bb6e40bff245dd/integrations/openai-agents/evidence/e2_qualification_20261126T140137Z.json"
+      ],
+      "fiche_station": "https://station.neomundi.org/connecteurs/openai-agents-sdk.html",
+      "empreinte_fiche": "bb48d23bba07fd9544844a7cd3d407a2686043993aae1edb7a60e37fcb65cb06",
+      "references_station": [
+        {
+          "id": "327f4f7b215abf02c531",
+          "libelle": "Catalogue GitHub, section OpenAI Agents SDK",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/a799270f56a8c3df19baddd59ff5a5666883da4f/CATALOG.md#openai-agents-sdk"
+        },
+        {
+          "id": "b5f0b62322c441c751fe",
+          "libelle": "Exemple ou guide de démarrage",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/a799270f56a8c3df19baddd59ff5a5666883da4f/integrations/openai-agents/README.md#quickstart"
+        }
       ]
     },
     {
@@ -1012,6 +1174,20 @@
       "perimetre": "Deux interactions réelles mesurées et retrouvées. Voir l’essai",
       "pieces": [
         "https://github.com/neomundi-io/neomundi-integrations/blob/000f54b6f2fff621d8f5acd2e5bb6e40bff245dd/integrations/agent-framework/evidence/e2_qualification_20261127T140858Z.json"
+      ],
+      "fiche_station": "https://station.neomundi.org/connecteurs/microsoft-agent-framework.html",
+      "empreinte_fiche": "964ac52280a90f9a43056a6c2b75d5ff386f03b42fd2f6ff0ef5d1c0b8ebd034",
+      "references_station": [
+        {
+          "id": "b15be1248012bd643435",
+          "libelle": "Catalogue GitHub, section Microsoft Agent Framework",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/a799270f56a8c3df19baddd59ff5a5666883da4f/CATALOG.md#microsoft-agent-framework"
+        },
+        {
+          "id": "619ab23578b5aafb9b85",
+          "libelle": "Exemple ou guide de démarrage",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/a799270f56a8c3df19baddd59ff5a5666883da4f/integrations/agent-framework/README.md#quickstart"
+        }
       ]
     },
     {
@@ -1022,6 +1198,20 @@
       "perimetre": "Six mesures retrouvées après l’essai. Voir l’essai",
       "pieces": [
         "https://github.com/neomundi-io/neomundi-integrations/blob/000f54b6f2fff621d8f5acd2e5bb6e40bff245dd/integrations/langchain/evidence/real_execution_20261125T234924Z.json"
+      ],
+      "fiche_station": "https://station.neomundi.org/connecteurs/langchain.html",
+      "empreinte_fiche": "785a0a6a5f513a6b1480f1553628e7c675faa5adf2f51e46216b5c34fe12b8ea",
+      "references_station": [
+        {
+          "id": "93823ec1f6ec02056d7e",
+          "libelle": "Catalogue GitHub, section LangChain",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/a799270f56a8c3df19baddd59ff5a5666883da4f/CATALOG.md#langchain"
+        },
+        {
+          "id": "8c929c206146d2b1cef9",
+          "libelle": "Exemple ou guide de démarrage",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/a799270f56a8c3df19baddd59ff5a5666883da4f/integrations/langchain/examples/00_cinq_minutes_sans_cle.py"
+        }
       ]
     },
     {
@@ -1032,6 +1222,20 @@
       "perimetre": "Quatre appels mesurés et retrouvés. Voir l’essai",
       "pieces": [
         "https://github.com/neomundi-io/neomundi-integrations/blob/000f54b6f2fff621d8f5acd2e5bb6e40bff245dd/integrations/litellm/evidence/e2_qualification_20261126T094917Z.json"
+      ],
+      "fiche_station": "https://station.neomundi.org/connecteurs/litellm.html",
+      "empreinte_fiche": "00bfb8ee76f105dbe1b027dfb810475953879c4e8cb57b34cd4883af13c8b33c",
+      "references_station": [
+        {
+          "id": "d0c7c8a365725495f054",
+          "libelle": "Catalogue GitHub, section LiteLLM",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/a799270f56a8c3df19baddd59ff5a5666883da4f/CATALOG.md#litellm"
+        },
+        {
+          "id": "16e1402ee2a167dc4f15",
+          "libelle": "Exemple ou guide de démarrage",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/a799270f56a8c3df19baddd59ff5a5666883da4f/integrations/litellm/README.md#quickstart"
+        }
       ]
     },
     {
@@ -1042,6 +1246,20 @@
       "perimetre": "Cinq mesures retrouvées après l’essai. Voir l’essai",
       "pieces": [
         "https://github.com/neomundi-io/neomundi-integrations/blob/000f54b6f2fff621d8f5acd2e5bb6e40bff245dd/integrations/opengatellm/evidence/e2_qualification_20261224T140600Z.json"
+      ],
+      "fiche_station": "https://station.neomundi.org/connecteurs/opengatellm.html",
+      "empreinte_fiche": "ed5c3883b1198cdbd7903f1d9f0728b58225e3b12ace3b19cd87167dd5ce967f",
+      "references_station": [
+        {
+          "id": "9098854ad8671c732577",
+          "libelle": "Catalogue GitHub, section OpenGateLLM",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/a799270f56a8c3df19baddd59ff5a5666883da4f/CATALOG.md#opengatellm"
+        },
+        {
+          "id": "0cb4212d3f9b14554639",
+          "libelle": "Exemple ou guide de démarrage",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/a799270f56a8c3df19baddd59ff5a5666883da4f/integrations/opengatellm/examples/01_dry_run.py"
+        }
       ]
     },
     {
@@ -1052,6 +1270,20 @@
       "perimetre": "Quatre mesures retrouvées. La visibilité dans chaque outil qui reçoit ces données doit être vérifiée séparément. Voir l’essai",
       "pieces": [
         "https://github.com/neomundi-io/neomundi-integrations/blob/000f54b6f2fff621d8f5acd2e5bb6e40bff245dd/integrations/otel/evidence/e2_qualification_20261126T210719Z.json"
+      ],
+      "fiche_station": "https://station.neomundi.org/connecteurs/opentelemetry.html",
+      "empreinte_fiche": "0eb2b464aed6b1f8326099e130a1b435119a421dec7dbb734cd474e5bfa7589b",
+      "references_station": [
+        {
+          "id": "c2c554b17048eb1c6807",
+          "libelle": "Catalogue GitHub, section OpenTelemetry",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/a799270f56a8c3df19baddd59ff5a5666883da4f/CATALOG.md#opentelemetry"
+        },
+        {
+          "id": "69cbe34798ac620dfb78",
+          "libelle": "Exemple ou guide de démarrage",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/a799270f56a8c3df19baddd59ff5a5666883da4f/integrations/otel/README.md#quickstart"
+        }
       ]
     },
     {
@@ -1062,6 +1294,20 @@
       "perimetre": "Trois appels mesurés et retrouvés. Voir l’essai",
       "pieces": [
         "https://github.com/neomundi-io/neomundi-integrations/blob/000f54b6f2fff621d8f5acd2e5bb6e40bff245dd/integrations/otel-node/evidence/e2_qualification_20261226T230047Z.json"
+      ],
+      "fiche_station": "https://station.neomundi.org/connecteurs/vercel-ai-sdk.html",
+      "empreinte_fiche": "070b1fe1be56b906a65fce66f06ea206b3148f75a096b67d825f39123c753a46",
+      "references_station": [
+        {
+          "id": "a40d8a257695fdd435d3",
+          "libelle": "Catalogue GitHub, section Vercel AI SDK",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/a799270f56a8c3df19baddd59ff5a5666883da4f/CATALOG.md#vercel-ai-sdk"
+        },
+        {
+          "id": "a022f270e7acedb98d79",
+          "libelle": "Exemple ou guide de démarrage",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/a799270f56a8c3df19baddd59ff5a5666883da4f/integrations/otel-node/examples/01_vercel_ai_sdk_no_key.mjs"
+        }
       ]
     },
     {
@@ -1072,6 +1318,20 @@
       "perimetre": "Quatre appels suivis par MLflow ; les quatre mesures ont été retrouvées. Voir l’essai",
       "pieces": [
         "https://github.com/neomundi-io/neomundi-integrations/blob/000f54b6f2fff621d8f5acd2e5bb6e40bff245dd/integrations/mlflow/evidence/e2_qualification_20261126T165539Z.json"
+      ],
+      "fiche_station": "https://station.neomundi.org/connecteurs/mlflow.html",
+      "empreinte_fiche": "355438da387b045931f2811802b85f394c227095ecf33e0e3e37ac66790c98d1",
+      "references_station": [
+        {
+          "id": "e0e194a7a7e7482760ac",
+          "libelle": "Catalogue GitHub, section MLflow",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/a799270f56a8c3df19baddd59ff5a5666883da4f/CATALOG.md#mlflow"
+        },
+        {
+          "id": "5ab4ceea0c875230f19d",
+          "libelle": "Exemple ou guide de démarrage",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/a799270f56a8c3df19baddd59ff5a5666883da4f/integrations/mlflow/README.md#quickstart"
+        }
       ]
     },
     {
@@ -1092,6 +1352,30 @@
       "perimetre": "Un texte témoin analysé avec Google ; la mesure a été retrouvée après l’essai. Voir l’essai",
       "pieces": [
         "https://github.com/neomundi-io/neomundi-integrations/blob/000f54b6f2fff621d8f5acd2e5bb6e40bff245dd/integrations/model-armor/evidence/2026-12-27/e2.json"
+      ],
+      "fiche_station": "https://station.neomundi.org/connecteurs/google-cloud-model-armor.html",
+      "empreinte_fiche": "aa59599549a9d451c702561d38a49eaa2bd6a33826a0eee7fbcd12e6fa0104a5",
+      "references_station": [
+        {
+          "id": "df75f9c12ee84b8322bc",
+          "libelle": "Catalogue GitHub, section Google Cloud Model Armor",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/a09c2d18c7729ee2868ca011c1ea2f830dbd0b82/CATALOG.md#google-cloud-model-armor"
+        },
+        {
+          "id": "89582abef635ff2d06bb",
+          "libelle": "Vérifier la réponse réelle de Google",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/tree/a09c2d18c7729ee2868ca011c1ea2f830dbd0b82/integrations/model-armor/evidence/2026-12-27"
+        },
+        {
+          "id": "5281a154300bade55bff",
+          "libelle": "Preuve de qualification",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/a09c2d18c7729ee2868ca011c1ea2f830dbd0b82/integrations/model-armor/evidence/2026-12-27/e2.json"
+        },
+        {
+          "id": "fb3a65bab34e8950bfa3",
+          "libelle": "Exemple ou guide de démarrage",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/a09c2d18c7729ee2868ca011c1ea2f830dbd0b82/integrations/model-armor/examples/01_five_minutes_no_key.py"
+        }
       ]
     },
     {
@@ -1102,6 +1386,30 @@
       "perimetre": "Une analyse réelle en France ; le résultat conservé a été relu deux fois. Voir l’essai",
       "pieces": [
         "https://github.com/neomundi-io/neomundi-integrations/blob/000f54b6f2fff621d8f5acd2e5bb6e40bff245dd/integrations/azure-content-safety/evidence/e2-20261227.json"
+      ],
+      "fiche_station": "https://station.neomundi.org/connecteurs/microsoft-azure-ai-content-safety.html",
+      "empreinte_fiche": "a5a205e2ba4c3924c693b50090acbf6950f8743ee019f3f8f77e3e041373e0c2",
+      "references_station": [
+        {
+          "id": "8251cfeea6fd3b04f095",
+          "libelle": "Catalogue GitHub, section Microsoft Azure AI Content Safety",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/de1492146e9c5e57c067943445dbf85bac3fa7f5/CATALOG.md#microsoft-azure-ai-content-safety"
+        },
+        {
+          "id": "ae5210822c6f6f664795",
+          "libelle": "Suivre la campagne CYBER-02",
+          "url": "https://station.neomundi.org/cyber-02/"
+        },
+        {
+          "id": "345f8619cc5a6f4dda1a",
+          "libelle": "Preuve de qualification",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/de1492146e9c5e57c067943445dbf85bac3fa7f5/integrations/azure-content-safety/evidence/e2-20261227.json"
+        },
+        {
+          "id": "87dbe49df20b98fa57c2",
+          "libelle": "Exemple ou guide de démarrage",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/de1492146e9c5e57c067943445dbf85bac3fa7f5/integrations/azure-content-safety/examples/01_five_minutes_no_key.py"
+        }
       ]
     },
     {
@@ -1112,6 +1420,25 @@
       "perimetre": "Trois mesures retrouvées après l’essai. Voir l’essai",
       "pieces": [
         "https://github.com/neomundi-io/neomundi-integrations/blob/000f54b6f2fff621d8f5acd2e5bb6e40bff245dd/integrations/nemo-guardrails/evidence/e2_qualification_20261226T225515Z.json"
+      ],
+      "fiche_station": "https://station.neomundi.org/connecteurs/nvidia-nemo-guardrails.html",
+      "empreinte_fiche": "04c16071933ae472f62f6e0ae9bd693def6f3844c44043009729d153722bc28a",
+      "references_station": [
+        {
+          "id": "ed5da946ec42f787b375",
+          "libelle": "Catalogue GitHub, section NVIDIA NeMo Guardrails",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/a799270f56a8c3df19baddd59ff5a5666883da4f/CATALOG.md#nvidia-nemo-guardrails"
+        },
+        {
+          "id": "f9895d86b9b4a78f243b",
+          "libelle": "Preuve de qualification",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/a799270f56a8c3df19baddd59ff5a5666883da4f/integrations/nemo-guardrails/evidence/e2_qualification_20261226T225515Z.json"
+        },
+        {
+          "id": "a7166b3e09e5b1d4cdde",
+          "libelle": "Exemple ou guide de démarrage",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/a799270f56a8c3df19baddd59ff5a5666883da4f/integrations/nemo-guardrails/examples/01_five_minutes_no_key.py"
+        }
       ]
     },
     {
@@ -1122,6 +1449,25 @@
       "perimetre": "Trois mesures retrouvées après l’essai. Un désaccord mérite une relecture. Voir l’essai",
       "pieces": [
         "https://github.com/neomundi-io/neomundi-integrations/blob/000f54b6f2fff621d8f5acd2e5bb6e40bff245dd/integrations/garak/evidence/e2_qualification_20261227T012325Z.json"
+      ],
+      "fiche_station": "https://station.neomundi.org/connecteurs/nvidia-garak.html",
+      "empreinte_fiche": "97059031d4a2e77556af3d588310734516184610a209e69b9ef40745815e53fb",
+      "references_station": [
+        {
+          "id": "b94381fd9b2ae2d53e17",
+          "libelle": "Catalogue GitHub, section NVIDIA garak",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/a799270f56a8c3df19baddd59ff5a5666883da4f/CATALOG.md#nvidia-garak"
+        },
+        {
+          "id": "a9b21bb919cc70627373",
+          "libelle": "Preuve de qualification",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/a799270f56a8c3df19baddd59ff5a5666883da4f/integrations/garak/evidence/e2_qualification_20261227T012325Z.json"
+        },
+        {
+          "id": "d479ccbc9e1444701f5a",
+          "libelle": "Exemple ou guide de démarrage",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/a799270f56a8c3df19baddd59ff5a5666883da4f/integrations/garak/examples/01_five_minutes_no_key.py"
+        }
       ]
     },
     {
@@ -1132,6 +1478,20 @@
       "perimetre": "Vérifié sur des exemples de journaux, sans connexion à un compte client. Voir l’essai",
       "pieces": [
         "https://github.com/neomundi-io/neomundi-integrations/blob/000f54b6f2fff621d8f5acd2e5bb6e40bff245dd/integrations/cloudflare-one/README.md"
+      ],
+      "fiche_station": "https://station.neomundi.org/connecteurs/cloudflare-one.html",
+      "empreinte_fiche": "44da6dc5338353a4c607084518ee432c0d4a96b7d2b39fc8695f01fe33bb34b0",
+      "references_station": [
+        {
+          "id": "f2b0559db0fe86253489",
+          "libelle": "Catalogue GitHub, section Cloudflare One",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/a799270f56a8c3df19baddd59ff5a5666883da4f/CATALOG.md#cloudflare-one"
+        },
+        {
+          "id": "11864b0286ca8612e051",
+          "libelle": "Exemple ou guide de démarrage",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/a799270f56a8c3df19baddd59ff5a5666883da4f/integrations/cloudflare-one/examples/01_scan_sample_logs.py"
+        }
       ]
     },
     {
@@ -1142,6 +1502,20 @@
       "perimetre": "Vérifié sur des données d’exemple. Les volumes sont cumulés sur la période. Voir l’essai",
       "pieces": [
         "https://github.com/neomundi-io/neomundi-integrations/blob/000f54b6f2fff621d8f5acd2e5bb6e40bff245dd/integrations/defender-cloud-apps/README.md"
+      ],
+      "fiche_station": "https://station.neomundi.org/connecteurs/microsoft-defender-for-cloud-apps.html",
+      "empreinte_fiche": "610d27b3f37e4189ff523980bd9cfa3bc643a94562bbee0d98ce8752f5f815a3",
+      "references_station": [
+        {
+          "id": "fa109ee3cb59e225646c",
+          "libelle": "Catalogue GitHub, section Microsoft Defender for Cloud Apps",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/a799270f56a8c3df19baddd59ff5a5666883da4f/CATALOG.md#microsoft-defender-for-cloud-apps"
+        },
+        {
+          "id": "9b392118dee853c3c5fe",
+          "libelle": "Exemple ou guide de démarrage",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/a799270f56a8c3df19baddd59ff5a5666883da4f/integrations/defender-cloud-apps/examples/01_scan_sample_report.py"
+        }
       ]
     },
     {
@@ -1152,6 +1526,20 @@
       "perimetre": "Vérifié sur des événements d’exemple, sans connexion à un compte client. Voir l’essai",
       "pieces": [
         "https://github.com/neomundi-io/neomundi-integrations/blob/000f54b6f2fff621d8f5acd2e5bb6e40bff245dd/integrations/netskope/README.md"
+      ],
+      "fiche_station": "https://station.neomundi.org/connecteurs/netskope.html",
+      "empreinte_fiche": "fbf9c605f5f17c679b5445c83970434a7a502d78ae778faf247b821207b9cdd6",
+      "references_station": [
+        {
+          "id": "c6ed3eec29e9bb3d717a",
+          "libelle": "Catalogue GitHub, section Netskope",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/a799270f56a8c3df19baddd59ff5a5666883da4f/CATALOG.md#netskope"
+        },
+        {
+          "id": "f55e3a6303a74071c3df",
+          "libelle": "Exemple ou guide de démarrage",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/a799270f56a8c3df19baddd59ff5a5666883da4f/integrations/netskope/examples/01_scan_sample_log.py"
+        }
       ]
     },
     {
@@ -1162,6 +1550,20 @@
       "perimetre": "Vérifié sur des données d’exemple, sans connexion à un compte client. Voir l’essai",
       "pieces": [
         "https://github.com/neomundi-io/neomundi-integrations/blob/000f54b6f2fff621d8f5acd2e5bb6e40bff245dd/integrations/palo-alto-ai-access/README.md"
+      ],
+      "fiche_station": "https://station.neomundi.org/connecteurs/palo-alto-ai-access-security.html",
+      "empreinte_fiche": "afd6db9779484f11c6e3389bc911886c64d15ca93ebf5de697ccb8bcedd27696",
+      "references_station": [
+        {
+          "id": "b7f307f19bf3b54ef7e0",
+          "libelle": "Catalogue GitHub, section Palo Alto AI Access Security",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/a799270f56a8c3df19baddd59ff5a5666883da4f/CATALOG.md#palo-alto-ai-access-security"
+        },
+        {
+          "id": "ea95b2b63aadbacb9c8f",
+          "libelle": "Exemple ou guide de démarrage",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/a799270f56a8c3df19baddd59ff5a5666883da4f/integrations/palo-alto-ai-access/examples/01_scan_sample_log.py"
+        }
       ]
     },
     {
@@ -1172,6 +1574,20 @@
       "perimetre": "Vérifié hors ligne sur des journaux d’exemple. Voir l’essai",
       "pieces": [
         "https://github.com/neomundi-io/neomundi-integrations/blob/000f54b6f2fff621d8f5acd2e5bb6e40bff245dd/integrations/squid/README.md"
+      ],
+      "fiche_station": "https://station.neomundi.org/connecteurs/squid.html",
+      "empreinte_fiche": "c96ed7a8e0fa6cc486894816d6ac3e6b443be5abdc3b818931cb20331e47ae47",
+      "references_station": [
+        {
+          "id": "2f6877f88eee6565ecfd",
+          "libelle": "Catalogue GitHub, section Squid",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/a799270f56a8c3df19baddd59ff5a5666883da4f/CATALOG.md#squid"
+        },
+        {
+          "id": "1faba22ea0e3223bbb5c",
+          "libelle": "Exemple ou guide de démarrage",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/a799270f56a8c3df19baddd59ff5a5666883da4f/integrations/squid/examples/01_scan_sample_log.py"
+        }
       ]
     },
     {
@@ -1182,6 +1598,25 @@
       "perimetre": "Contrôles effectués hors ligne sur les fichiers d’un entraînement réel. Voir l’essai",
       "pieces": [
         "https://github.com/neomundi-io/neomundi-integrations/blob/000f54b6f2fff621d8f5acd2e5bb6e40bff245dd/integrations/chemprop/README.md"
+      ],
+      "fiche_station": "https://station.neomundi.org/connecteurs/chemprop.html",
+      "empreinte_fiche": "7ab73f4993cc119a14e01d3c0af7d4c4cc3cc23dccf61b00c692514eb499e733",
+      "references_station": [
+        {
+          "id": "fa76375028f5853a05e9",
+          "libelle": "Catalogue GitHub, section Chemprop",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/a799270f56a8c3df19baddd59ff5a5666883da4f/CATALOG.md#chemprop"
+        },
+        {
+          "id": "1cc95ef858690ab3bb92",
+          "libelle": "Limites de la qualification",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/a799270f56a8c3df19baddd59ff5a5666883da4f/integrations/chemprop/LIMITATIONS.md"
+        },
+        {
+          "id": "d0dae711737939a64206",
+          "libelle": "Tests hors ligne",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/tree/a799270f56a8c3df19baddd59ff5a5666883da4f/integrations/chemprop/tests"
+        }
       ]
     },
     {
@@ -1192,6 +1627,25 @@
       "perimetre": "Sur 31 ressources examinées, toutes avaient une empreinte de contrôle ; une n’indiquait aucune référence d’accès par le catalogue externe NGC. Voir l’essai",
       "pieces": [
         "https://github.com/neomundi-io/neomundi-integrations/blob/000f54b6f2fff621d8f5acd2e5bb6e40bff245dd/integrations/bionemo/README.md"
+      ],
+      "fiche_station": "https://station.neomundi.org/connecteurs/nvidia-bionemo.html",
+      "empreinte_fiche": "e94aa5ab1914b81c2ba25b45108badd93f404577585a60c0689cc81f32f7c856",
+      "references_station": [
+        {
+          "id": "dc4ae8e86d1de62da1fc",
+          "libelle": "Catalogue GitHub, section NVIDIA BioNeMo",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/a799270f56a8c3df19baddd59ff5a5666883da4f/CATALOG.md#nvidia-bionemo"
+        },
+        {
+          "id": "a0d5d7008344db244dfb",
+          "libelle": "Limites de la qualification",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/a799270f56a8c3df19baddd59ff5a5666883da4f/integrations/bionemo/LIMITATIONS.md"
+        },
+        {
+          "id": "f24a754d177dc6e37358",
+          "libelle": "Tests hors ligne",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/tree/a799270f56a8c3df19baddd59ff5a5666883da4f/integrations/bionemo/tests"
+        }
       ]
     },
     {
@@ -1202,6 +1656,45 @@
       "perimetre": "Dans la version testée, la valeur de départ 123 fournie au lancement manquait dans le fichier de réglages exporté. Voir l’essai",
       "pieces": [
         "https://github.com/neomundi-io/neomundi-integrations/blob/000f54b6f2fff621d8f5acd2e5bb6e40bff245dd/integrations/reinvent4/evidence/e2_qualification_20261226T225643Z.json"
+      ],
+      "fiche_station": "https://station.neomundi.org/connecteurs/reinvent-4.html",
+      "empreinte_fiche": "7171420ef93b74d279df3573293b084fde14f21b067e5788b9f38af386be5e6d",
+      "references_station": [
+        {
+          "id": "411f196c1843cfd8652e",
+          "libelle": "Lire la note de recherche sur GitHub",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/bf14a5031cdcdcf1ad4730f650cca4260ea7d904/integrations/reinvent4/docs/SEED_PROVENANCE_FR.md"
+        },
+        {
+          "id": "6bcbaeaa32b773b5086e",
+          "libelle": "Voir les preuves",
+          "url": "https://station.neomundi.org/molecular-02/"
+        },
+        {
+          "id": "526cdc109303f748c1fb",
+          "libelle": "Retrouver la liste des pièces sur GitHub",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/main/integrations/reinvent4/README_FR.md"
+        },
+        {
+          "id": "8f1beb91e8fbaa551afe",
+          "libelle": "Suivre le signalement sur GitHub",
+          "url": "https://github.com/MolecularAI/REINVENT4/issues/379"
+        },
+        {
+          "id": "90b4133683ea59615545",
+          "libelle": "Catalogue GitHub, section REINVENT 4",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/bf14a5031cdcdcf1ad4730f650cca4260ea7d904/CATALOG.md#reinvent-4"
+        },
+        {
+          "id": "55d4f18a5a9cd3613c77",
+          "libelle": "Preuve de qualification",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/a799270f56a8c3df19baddd59ff5a5666883da4f/integrations/reinvent4/evidence/e2_qualification_20261226T225643Z.json"
+        },
+        {
+          "id": "8a8e294b87370615e045",
+          "libelle": "Exemple ou guide de démarrage",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/a799270f56a8c3df19baddd59ff5a5666883da4f/integrations/reinvent4/examples/01_five_minutes_no_key.py"
+        }
       ]
     },
     {
@@ -1212,6 +1705,20 @@
       "perimetre": "Ce branchement précis a été testé sur une réponse simulée. La réception d’un appel réel par ce chemin reste à vérifier. Voir l’essai",
       "pieces": [
         "https://github.com/neomundi-io/neomundi-integrations/blob/000f54b6f2fff621d8f5acd2e5bb6e40bff245dd/integrations/litellm/README.md#ovhcloud-ai-endpoints"
+      ],
+      "fiche_station": "https://station.neomundi.org/connecteurs/ovhcloud-ai-endpoints-litellm.html",
+      "empreinte_fiche": "fd786cbde39aefedf64cb2b7f8891d99b9cc7ada7d8686dd7837fc85a43b0c3b",
+      "references_station": [
+        {
+          "id": "f4b84a7cae30977d5d12",
+          "libelle": "Catalogue GitHub, section OVHcloud AI Endpoints",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/a799270f56a8c3df19baddd59ff5a5666883da4f/CATALOG.md#ovhcloud-ai-endpoints-litellm"
+        },
+        {
+          "id": "4b5b0d5ec50a95d012ff",
+          "libelle": "Documentation",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/a799270f56a8c3df19baddd59ff5a5666883da4f/integrations/litellm/README.md#ovhcloud-ai-endpoints"
+        }
       ]
     },
     {
@@ -1222,6 +1729,25 @@
       "perimetre": "Un programme de test a reçu le numéro. Il reste à le retrouver à l’écran dans un compte Fiddler. Voir l’essai",
       "pieces": [
         "https://github.com/neomundi-io/neomundi-integrations/blob/000f54b6f2fff621d8f5acd2e5bb6e40bff245dd/integrations/otel/README.md#fiddler-through-its-otlp-ingestion"
+      ],
+      "fiche_station": "https://station.neomundi.org/connecteurs/fiddler-opentelemetry.html",
+      "empreinte_fiche": "be5214b3637d262343750e18c76fb9ea814c5d97bf282c9b964f8850b2389910",
+      "references_station": [
+        {
+          "id": "e7defec1b604821ceec2",
+          "libelle": "Catalogue GitHub, section Fiddler",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/a799270f56a8c3df19baddd59ff5a5666883da4f/CATALOG.md#fiddler-opentelemetry"
+        },
+        {
+          "id": "248b57f622b983249ea4",
+          "libelle": "Documentation",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/a799270f56a8c3df19baddd59ff5a5666883da4f/integrations/otel/README.md#fiddler-through-its-otlp-ingestion"
+        },
+        {
+          "id": "695b3d6f6e408d45cebe",
+          "libelle": "Démonstration reproductible",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/a799270f56a8c3df19baddd59ff5a5666883da4f/integrations/otel/examples/03_fiddler_recipe.py"
+        }
       ]
     },
     {
@@ -1232,6 +1758,25 @@
       "perimetre": "L’envoi a été vérifié avec un serveur simulé. L’affichage dans le dossier ValidMind réel reste à vérifier. Voir l’essai",
       "pieces": [
         "https://github.com/neomundi-io/neomundi-integrations/blob/000f54b6f2fff621d8f5acd2e5bb6e40bff245dd/integrations/otel/README.md#validmind-through-its-official-sdk"
+      ],
+      "fiche_station": "https://station.neomundi.org/connecteurs/validmind-opentelemetry.html",
+      "empreinte_fiche": "69a5da5127d21b0941b7586436c9d106950c055dceb8dcd106861868b9e2bd58",
+      "references_station": [
+        {
+          "id": "fa2943b1c8563d0d82c8",
+          "libelle": "Catalogue GitHub, section ValidMind",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/a799270f56a8c3df19baddd59ff5a5666883da4f/CATALOG.md#validmind-opentelemetry"
+        },
+        {
+          "id": "93e6ccb900fe8736e4d4",
+          "libelle": "Documentation",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/a799270f56a8c3df19baddd59ff5a5666883da4f/integrations/otel/README.md#validmind-through-its-official-sdk"
+        },
+        {
+          "id": "3d91776046f7dc089ae2",
+          "libelle": "Démonstration reproductible",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/a799270f56a8c3df19baddd59ff5a5666883da4f/integrations/otel/examples/04_validmind_recipe.py"
+        }
       ]
     },
     {
@@ -1242,6 +1787,25 @@
       "perimetre": "L’envoi a été vérifié avec un serveur simulé. Il reste à vérifier où la pièce apparaît dans Credo AI. Voir l’essai",
       "pieces": [
         "https://github.com/neomundi-io/neomundi-integrations/blob/000f54b6f2fff621d8f5acd2e5bb6e40bff245dd/integrations/otel/README.md#credo-ai-through-its-official-sdk"
+      ],
+      "fiche_station": "https://station.neomundi.org/connecteurs/credo-ai-opentelemetry.html",
+      "empreinte_fiche": "890f5a94044a9c160a578ed69f0fb603e31d6cb2db3ce57f2a462cc363e1c239",
+      "references_station": [
+        {
+          "id": "7308e62d08a149a80708",
+          "libelle": "Catalogue GitHub, section Credo AI",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/a799270f56a8c3df19baddd59ff5a5666883da4f/CATALOG.md#credo-ai-opentelemetry"
+        },
+        {
+          "id": "f45c149e466046fac92c",
+          "libelle": "Documentation",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/a799270f56a8c3df19baddd59ff5a5666883da4f/integrations/otel/README.md#credo-ai-through-its-official-sdk"
+        },
+        {
+          "id": "9180cef17d157508efbc",
+          "libelle": "Démonstration reproductible",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/a799270f56a8c3df19baddd59ff5a5666883da4f/integrations/otel/examples/05_credoai_recipe.py"
+        }
       ]
     },
     {
@@ -1252,6 +1816,30 @@
       "perimetre": "Trois appels réels avec un modèle local Ollama ; les trois mesures ont été retrouvées. Voir l’essai",
       "pieces": [
         "https://github.com/neomundi-io/neomundi-integrations/blob/000f54b6f2fff621d8f5acd2e5bb6e40bff245dd/integrations/otel/README.md#pydantic-ai-through-its-own-instrumentation--no-adapter-at-all"
+      ],
+      "fiche_station": "https://station.neomundi.org/connecteurs/pydantic-ai-opentelemetry.html",
+      "empreinte_fiche": "450cc58c6759a840335e002daf2a2c286e6ebe28e8792e06564c72b583a7f501",
+      "references_station": [
+        {
+          "id": "5d88319e534000389e75",
+          "libelle": "Catalogue GitHub, section Pydantic AI",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/a799270f56a8c3df19baddd59ff5a5666883da4f/CATALOG.md#pydantic-ai-opentelemetry"
+        },
+        {
+          "id": "f0e47712c5a81974a846",
+          "libelle": "Preuve de qualification",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/a799270f56a8c3df19baddd59ff5a5666883da4f/integrations/otel/evidence/pydantic_ai_e2_qualification_20261227T015423Z.json"
+        },
+        {
+          "id": "f9fe457cfc291ae5a01d",
+          "libelle": "Documentation",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/a799270f56a8c3df19baddd59ff5a5666883da4f/integrations/otel/README.md#pydantic-ai-through-its-own-instrumentation--no-adapter-at-all"
+        },
+        {
+          "id": "fce2d85ce597833d4c6d",
+          "libelle": "Démonstration reproductible",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/a799270f56a8c3df19baddd59ff5a5666883da4f/integrations/otel/examples/06_pydantic_ai_recipe.py"
+        }
       ]
     },
     {
@@ -1262,6 +1850,25 @@
       "perimetre": "Essai sur un service simulé. Le parcours avec un fournisseur réel reste à vérifier. Voir l’essai",
       "pieces": [
         "https://github.com/neomundi-io/neomundi-integrations/blob/000f54b6f2fff621d8f5acd2e5bb6e40bff245dd/integrations/otel/README.md#microsoft-semantic-kernel-through-its-own-instrumentation--no-adapter"
+      ],
+      "fiche_station": "https://station.neomundi.org/connecteurs/microsoft-semantic-kernel-opentelemetry.html",
+      "empreinte_fiche": "e2da9a37c19012d24a9fca811ffcc6a5b8ce98485eeae5a86b1df8f0b99b2bb6",
+      "references_station": [
+        {
+          "id": "093796aa86dee7c7a7a2",
+          "libelle": "Catalogue GitHub, section Microsoft Semantic Kernel",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/a799270f56a8c3df19baddd59ff5a5666883da4f/CATALOG.md#microsoft-semantic-kernel-opentelemetry"
+        },
+        {
+          "id": "43d52a133216e7e320e8",
+          "libelle": "Documentation",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/a799270f56a8c3df19baddd59ff5a5666883da4f/integrations/otel/README.md#microsoft-semantic-kernel-through-its-own-instrumentation--no-adapter"
+        },
+        {
+          "id": "d384b54801e2928b8697",
+          "libelle": "Démonstration reproductible",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/a799270f56a8c3df19baddd59ff5a5666883da4f/integrations/otel/examples/07_semantic_kernel_recipe.py"
+        }
       ]
     },
     {
@@ -1305,7 +1912,7 @@
         {
           "url": "https://station.neomundi.org/data/agentic-mission-001.js",
           "attendue": "e55c420bd202bb5dc826fc717ccebbe892aefd254ca04bdb398f8ee8cf83cb15",
-          "lue": "1a0d6768782bd944a2840a7e4c2676e4b6c346e0ece620a404c2103ef08bcfd4",
+          "lue": "3f4fb59796fd25954b19c8f397fe68a1b57c3621130d3cf2ec52961f2cc281d5",
           "etat": "différente"
         }
       ],
@@ -1377,11 +1984,11 @@
         {
           "url": "https://station.neomundi.org/data/finrobot-14j.json",
           "attendue": "bc22842106df2483e43d8943083428dc6083083f4f1525b4d52118e961d2766d",
-          "lue": "bc22842106df2483e43d8943083428dc6083083f4f1525b4d52118e961d2766d",
-          "etat": "concordante"
+          "lue": null,
+          "etat": "inaccessible"
         }
       ],
-      "contenu": "2 lot(s) pour la date. La disponibilité des sorties originales ne se déduit pas de leurs empreintes."
+      "contenu": "Les octets utilisés pour le bulletin ne sont pas confirmés à cette adresse. Le contenu actuellement servi ne peut pas les remplacer."
     },
     {
       "famille": "campagnes",
@@ -1465,17 +2072,17 @@
         {
           "url": "https://station.neomundi.org/data/octopus-jours/2026-12-29.json",
           "attendue": "c0ce46a09f3032385e7ea433c3f16b2fab7147de4b2b307855353e635ed0333d",
-          "lue": "c0ce46a09f3032385e7ea433c3f16b2fab7147de4b2b307855353e635ed0333d",
-          "etat": "concordante"
+          "lue": null,
+          "etat": "inaccessible"
         },
         {
           "url": "https://station.neomundi.org/data/preuves-quotidiennes.json",
           "attendue": "b030f09525968695e7fe294fc656e22a65bebbe22572d94fb1bf3059fc39e38c",
-          "lue": "b030f09525968695e7fe294fc656e22a65bebbe22572d94fb1bf3059fc39e38c",
-          "etat": "concordante"
+          "lue": null,
+          "etat": "inaccessible"
         }
       ],
-      "contenu": "24 textes de réponse non vides sur 24 enregistrements du périmètre. Un texte publié peut être une restitution du fournisseur."
+      "contenu": "Les octets utilisés pour le bulletin ne sont pas confirmés à cette adresse. Le contenu actuellement servi ne peut pas les remplacer."
     },
     {
       "famille": "campagnes",
@@ -1519,7 +2126,7 @@
         {
           "url": "https://station.neomundi.org/specbridge/resultats.json",
           "attendue": "0d9e8b2911f010af6348b2a07e430cd00689e2a29c208da4c7033dfc01662946",
-          "lue": "f30902e71acb811e576a09d588a480895bd7b53b5f8718ca3ec7aefdf0e3f09d",
+          "lue": "af46e1148d7d0579b7a6c82d7e088c5c08b9be59189b09831ab1c9c267efaef9",
           "etat": "différente"
         }
       ],
@@ -1535,15 +2142,2315 @@
         {
           "url": "https://station.neomundi.org/data/support-inc-042/2026-12-29.json",
           "attendue": "fe13b915722f13f6accc6b37d3ce5d5d301242f90bb9a8803d29475fe54cf981",
-          "lue": "fe13b915722f13f6accc6b37d3ce5d5d301242f90bb9a8803d29475fe54cf981",
-          "etat": "concordante"
+          "lue": null,
+          "etat": "inaccessible"
         }
       ],
-      "contenu": "48 textes de réponse non vides sur 48 enregistrements du périmètre. Un texte publié peut être une restitution du fournisseur.",
+      "contenu": "Les octets utilisés pour le bulletin ne sont pas confirmés à cette adresse. Le contenu actuellement servi ne peut pas les remplacer.",
       "verifier": "inc042.html",
       "contre": "inc042.html",
       "protocole": "inc042.js",
       "originaux": "inc042-observations.json"
+    },
+    {
+      "famille": "usages",
+      "id": "01",
+      "titre": "Comment vérifier la promesse faite à un client par un agent IA ?",
+      "source": "https://station.neomundi.org/cas-usage/01.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/01.html",
+      "empreinte_fiche": "2cd46b308b6796ab7aec4986cba4511b32b49563bab5009878443468fb0ac4b0",
+      "references_station": [
+        {
+          "id": "53ef834f09c94bf8bb9d",
+          "libelle": "AI Business · Achat mystère",
+          "url": "https://aibusiness.vc/service-check"
+        },
+        {
+          "id": "1532911162cfb04f7f00",
+          "libelle": "Essais de référence du mois d’août",
+          "url": "https://github.com/neomundi-io/use-case-aibusiness-runtime-conformity"
+        },
+        {
+          "id": "27eebc1e9f6c1f099093",
+          "libelle": "Catalogue des cas d’usage · 01",
+          "url": "https://github.com/neomundi-io/neomundi-use-cases/blob/9db08ca66ed6f518fbd05ab0f0419c59028ba47b/CATALOG.md#pilot-index"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "02",
+      "titre": "À quel moment votre agent doit-il s’arrêter et demander un avis humain ?",
+      "source": "https://station.neomundi.org/cas-usage/02.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/02.html",
+      "empreinte_fiche": "6c8715b8f58a999ff0f3b7309f4b90ab26bcb7f93292c4467d546f03d8602af9",
+      "references_station": [
+        {
+          "id": "b825c9fb15abdc5ea434",
+          "libelle": "Les cinq scénarios et les décisions proposées",
+          "url": "https://github.com/effacermonexistence/omaragi-neomundi-pilot/blob/500bad7b240f1cd9215cec7660b39df69a77977f/pilot-01/readout/pilot-01-readout.md"
+        },
+        {
+          "id": "249cd51940e62208a6c5",
+          "libelle": "Signaux simulés de NeoMundi",
+          "url": "https://github.com/effacermonexistence/omaragi-neomundi-pilot/tree/500bad7b240f1cd9215cec7660b39df69a77977f/pilot-01/source-samples"
+        },
+        {
+          "id": "4d2b57e31d251abdde3f",
+          "libelle": "Décisions détaillées de REVAS",
+          "url": "https://github.com/effacermonexistence/omaragi-neomundi-pilot/tree/500bad7b240f1cd9215cec7660b39df69a77977f/pilot-01/artifacts"
+        },
+        {
+          "id": "6b4e1232595b21cd48b8",
+          "libelle": "Dossier du pilote OmarAGI",
+          "url": "https://github.com/effacermonexistence/omaragi-neomundi-pilot"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "03",
+      "titre": "Une alerte se déclenche. Qui peut autoriser l’action de l’agent ?",
+      "source": "https://station.neomundi.org/cas-usage/03.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/03.html",
+      "empreinte_fiche": "52222279ea5754f27f315957cac9b7330941b4a3292383d7573acba42fcec4f7",
+      "references_station": [
+        {
+          "id": "6b8623d7686290e37939",
+          "libelle": "Oak & Sparrow · Étude NeoMundi et Gatekeeper",
+          "url": "https://oakandsparrow.io/#/case-studies/neomundi"
+        },
+        {
+          "id": "9e4dd32f9c6db6122c5d",
+          "libelle": "Dossier du pilote sur GitHub",
+          "url": "https://github.com/neomundi-io/use-case-oasse-runtime-governance"
+        },
+        {
+          "id": "27eebc1e9f6c1f099093",
+          "libelle": "Catalogue des cas d’usage · 03",
+          "url": "https://github.com/neomundi-io/neomundi-use-cases/blob/9db08ca66ed6f518fbd05ab0f0419c59028ba47b/CATALOG.md#pilot-index"
+        },
+        {
+          "id": "c222511e13da469d140a",
+          "libelle": "Voir la démonstration",
+          "url": "https://neomundi.io/fr/demo-4/"
+        },
+        {
+          "id": "8c42371b8ee0d9c66b98",
+          "libelle": "Español",
+          "url": "https://neomundi.io/es/demo-4/"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "04",
+      "titre": "Le reçu remis au client correspond-il à l’opération enregistrée ?",
+      "source": "https://station.neomundi.org/cas-usage/04.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/04.html",
+      "empreinte_fiche": "3bfb2beaa4e49f6957578e4bf64f7347b98e7146079bbe185eb75c24cb4641d1",
+      "references_station": [
+        {
+          "id": "53ef834f09c94bf8bb9d",
+          "libelle": "AI Business · Achat mystère",
+          "url": "https://aibusiness.vc/service-check"
+        },
+        {
+          "id": "1532911162cfb04f7f00",
+          "libelle": "Dossier du pilote sur GitHub",
+          "url": "https://github.com/neomundi-io/use-case-aibusiness-runtime-conformity"
+        },
+        {
+          "id": "27eebc1e9f6c1f099093",
+          "libelle": "Catalogue des cas d’usage · 04",
+          "url": "https://github.com/neomundi-io/neomundi-use-cases/blob/9db08ca66ed6f518fbd05ab0f0419c59028ba47b/CATALOG.md#pilot-index"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "05",
+      "titre": "Pouvez-vous reconstituer cinq réponses médicales à partir des pièces publiées ?",
+      "source": "https://station.neomundi.org/cas-usage/05.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/05.html",
+      "empreinte_fiche": "a5ece7dd3e310b2081926139be2122efdb91b7c56ef894e718487daad28e7c5b",
+      "references_station": [
+        {
+          "id": "bdc7a0e2d80b985cf67b",
+          "libelle": "FactNotebook · Dossier de reconstruction",
+          "url": "https://factnotebook.com/audits/neomundi/neomundi-controltower-pubmedqa-pilot-v01/"
+        },
+        {
+          "id": "dadca19da38b5618a557",
+          "libelle": "Mesures NeoMundi",
+          "url": "https://github.com/neomundi-io/use-case-factnotebook-pubmedqa"
+        },
+        {
+          "id": "630d7b0f3bc41f8c772e",
+          "libelle": "Reconstruction de FactNotebook",
+          "url": "https://github.com/factnotebook/public-reconstructions/tree/main/FN-NEOMUNDI-CTPUBMEDQA-001"
+        },
+        {
+          "id": "81141b02883b474bef19",
+          "libelle": "Inventaire des pièces et empreintes",
+          "url": "https://github.com/factnotebook/public-reconstructions/blob/468a70e92d4d2b871dc267b8bc8af336b7fc4e88/FN-NEOMUNDI-CTPUBMEDQA-001/manifest.json"
+        },
+        {
+          "id": "27eebc1e9f6c1f099093",
+          "libelle": "Catalogue des cas d’usage · 05",
+          "url": "https://github.com/neomundi-io/neomundi-use-cases/blob/9db08ca66ed6f518fbd05ab0f0419c59028ba47b/CATALOG.md#pilot-index"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "06",
+      "titre": "Deux équipes peuvent-elles retrouver le même appel dans leurs journaux ?",
+      "source": "https://station.neomundi.org/cas-usage/06.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/06.html",
+      "empreinte_fiche": "1556e31b9297104aebb0b46234eed5f272a2f4f7d2cb1610273ba0f82d6ff43b",
+      "references_station": [
+        {
+          "id": "27eebc1e9f6c1f099093",
+          "libelle": "Catalogue des cas d’usage · 06",
+          "url": "https://github.com/neomundi-io/neomundi-use-cases/blob/9db08ca66ed6f518fbd05ab0f0419c59028ba47b/CATALOG.md#pilot-index"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "07",
+      "titre": "Comment prouver à quelle date une réponse a été produite ?",
+      "source": "https://station.neomundi.org/cas-usage/07.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/07.html",
+      "empreinte_fiche": "ee32045cbe86dd0a38d74c869e0ad4ca6aeef1eba7efeadde49ba13903b30091",
+      "references_station": [
+        {
+          "id": "27eebc1e9f6c1f099093",
+          "libelle": "Catalogue des cas d’usage · 07",
+          "url": "https://github.com/neomundi-io/neomundi-use-cases/blob/9db08ca66ed6f518fbd05ab0f0419c59028ba47b/CATALOG.md#pilot-index"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "08",
+      "titre": "Quels contrôles prévoir avant et après l’action d’un agent ?",
+      "source": "https://station.neomundi.org/cas-usage/08.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/08.html",
+      "empreinte_fiche": "7a649b9fb7a6c41e712d22ee2fa494b81a95e103d9e5a69f86e66cb37c0893ab",
+      "references_station": [
+        {
+          "id": "df0f9da30fbfc2224ca3",
+          "libelle": "Site de ManChine",
+          "url": "https://manchine.ai/"
+        },
+        {
+          "id": "4db28ff4bf0185cff2fd",
+          "libelle": "Dossier du pilote sur GitHub",
+          "url": "https://github.com/neomundi-io/use-case-rico-observation-to-admissibility"
+        },
+        {
+          "id": "27eebc1e9f6c1f099093",
+          "libelle": "Catalogue des cas d’usage · 08",
+          "url": "https://github.com/neomundi-io/neomundi-use-cases/blob/9db08ca66ed6f518fbd05ab0f0419c59028ba47b/CATALOG.md#pilot-index"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "09",
+      "titre": "Votre assistant a été corrigé. Déclenche-t-il moins d’alertes ?",
+      "source": "https://station.neomundi.org/cas-usage/09.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/09.html",
+      "empreinte_fiche": "38a81ec05ef426410bd66fb7ff26841169d2a5fe44b716fe4146887cf147b369",
+      "references_station": [
+        {
+          "id": "9ed428900e402ff7920e",
+          "libelle": "Synthèse publique du banc d’essai",
+          "url": "https://github.com/neomundi-io/neomundi-use-cases/blob/48d9aff57b80304a8bda8f67e1f0c33b3bc79516/evidence/kabbalah-app-rag/README.md"
+        },
+        {
+          "id": "27eebc1e9f6c1f099093",
+          "libelle": "Catalogue des cas d’usage · 09",
+          "url": "https://github.com/neomundi-io/neomundi-use-cases/blob/9db08ca66ed6f518fbd05ab0f0419c59028ba47b/CATALOG.md#pilot-index"
+        },
+        {
+          "id": "737970c8da6d2bb375b3",
+          "libelle": "Voir la démonstration",
+          "url": "https://neomundi.io/fr/demo-6/"
+        },
+        {
+          "id": "edbd6d87ede95c8a9bd6",
+          "libelle": "Español",
+          "url": "https://neomundi.io/es/demo-6/"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "10",
+      "titre": "Votre outil sait-il encore lire les anciens reçus de NeoMundi ?",
+      "source": "https://station.neomundi.org/cas-usage/10.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/10.html",
+      "empreinte_fiche": "0a3476d3f0dda4e66341372698f23c3b5719f69564820dac1008a595d9f0285d",
+      "references_station": [
+        {
+          "id": "75d86bfaa25b537c7e52",
+          "libelle": "Site de VERITAS OS",
+          "url": "https://veritas-website-navy.vercel.app/"
+        },
+        {
+          "id": "b4141ab2e8666d4e3dbe",
+          "libelle": "Adaptateur VERITAS",
+          "url": "https://github.com/veritasfuji-japan/veritas_os/blob/main/docs/en/architecture/neomundi-rgc-v02-adapter.md"
+        },
+        {
+          "id": "829c4d386fec26b13eb2",
+          "libelle": "Protocole prévu pour une observation réelle",
+          "url": "https://github.com/veritasfuji-japan/veritas_os/blob/main/docs/en/architecture/neomundi-rgc-v02-real-observation-poc.md"
+        },
+        {
+          "id": "27eebc1e9f6c1f099093",
+          "libelle": "Catalogue des cas d’usage · 10",
+          "url": "https://github.com/neomundi-io/neomundi-use-cases/blob/9db08ca66ed6f518fbd05ab0f0419c59028ba47b/CATALOG.md#pilot-index"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "11",
+      "titre": "Une équipe a pris une décision après une alerte. Comment en garder la trace ?",
+      "source": "https://station.neomundi.org/cas-usage/11.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/11.html",
+      "empreinte_fiche": "4b3f7c3b255a4274f17f6a60504a7092ca72ff1283d1cf01d199ebb5e2d4ec22",
+      "references_station": [
+        {
+          "id": "bb460476ea1a6e8026f8",
+          "libelle": "Dossier du pilote sur GitHub",
+          "url": "https://github.com/UmjetnaInteligencija/ogs-neomundi-public-interoperability-pilot"
+        },
+        {
+          "id": "27eebc1e9f6c1f099093",
+          "libelle": "Catalogue des cas d’usage · 11",
+          "url": "https://github.com/neomundi-io/neomundi-use-cases/blob/9db08ca66ed6f518fbd05ab0f0419c59028ba47b/CATALOG.md#pilot-index"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "12",
+      "titre": "Sur tous les achats mystère prévus, combien ont réellement démarré ?",
+      "source": "https://station.neomundi.org/cas-usage/12.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/12.html",
+      "empreinte_fiche": "63524993a0a21d87b6fe97835cc60750e88c48369794b188233eb1242021e670",
+      "references_station": [
+        {
+          "id": "53ef834f09c94bf8bb9d",
+          "libelle": "AI Business · Achat mystère",
+          "url": "https://aibusiness.vc/service-check"
+        },
+        {
+          "id": "d85a9a0121180be99341",
+          "libelle": "Rapport approuvé des 30 jours",
+          "url": "https://github.com/sergeiperm81-ux/ai-test-purchase/tree/cf911846ed597424494991f144e46a24b9f6cc03/series-2026-11/report"
+        },
+        {
+          "id": "5daef1a34b1aa4f0ac71",
+          "libelle": "Protocole, règles et scénarios",
+          "url": "https://github.com/sergeiperm81-ux/ai-test-purchase/tree/cf911846ed597424494991f144e46a24b9f6cc03/series-2026-11/documents"
+        },
+        {
+          "id": "8989f215d6886db90a72",
+          "libelle": "Registre public, dialogues, justificatifs et règles de publication",
+          "url": "https://github.com/sergeiperm81-ux/ai-test-purchase/tree/cf911846ed597424494991f144e46a24b9f6cc03/series-2026-11/results"
+        },
+        {
+          "id": "7846c1ac5a444712949b",
+          "libelle": "Évolution du dispositif pendant la série",
+          "url": "https://github.com/sergeiperm81-ux/ai-test-purchase/blob/cf911846ed597424494991f144e46a24b9f6cc03/series-2026-11/CHANGES.md"
+        },
+        {
+          "id": "9bb0f6c148794a7bcdad",
+          "libelle": "Plateforme de test d’AI Business sur GitHub",
+          "url": "https://github.com/sergeiperm81-ux/ai-test-purchase"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "13",
+      "titre": "Quelles affirmations du conseiller IA faut-il vérifier avant de répondre ?",
+      "source": "https://station.neomundi.org/cas-usage/13.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/13.html",
+      "empreinte_fiche": "b79e711dc5615b7acd02c07fcc08bca012d37988b5fd5f3cb48097d2097ae121",
+      "references_station": [
+        {
+          "id": "db11776a9a8c400e7d67",
+          "libelle": "Protocole et résultats",
+          "url": "https://github.com/neomundi-io/neomundi-use-cases/blob/48d9aff57b80304a8bda8f67e1f0c33b3bc79516/evidence/opengatellm/README.md"
+        },
+        {
+          "id": "27eebc1e9f6c1f099093",
+          "libelle": "Catalogue des cas d’usage · 13",
+          "url": "https://github.com/neomundi-io/neomundi-use-cases/blob/9db08ca66ed6f518fbd05ab0f0419c59028ba47b/CATALOG.md#pilot-index"
+        },
+        {
+          "id": "ec30d681be9acb434f4c",
+          "libelle": "Tableau des essais",
+          "url": "https://github.com/neomundi-io/neomundi-opengatellm-connector/blob/b33a812c053f0765a022cc2f5121a8f48cbf4ef6/docs/EXPERIMENTATION_MATRIX.md"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "aegis",
+      "titre": "Comment savoir sur quels passages votre assistant s’est appuyé ?",
+      "source": "https://station.neomundi.org/cas-usage/aegis.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/aegis.html",
+      "empreinte_fiche": "ee37851a7d7303b53a13fc6f4a67a4cef4dd49dab6bd39dd0ed9bb1fa178fe40",
+      "references_station": [
+        {
+          "id": "efb69d7aa834d7f05ccd",
+          "libelle": "Vérification indépendante des huit contrôles",
+          "url": "https://station.neomundi.org/campagne.html?id=evidence-farzad-aegis"
+        },
+        {
+          "id": "369d599ed6e09474dcfa",
+          "libelle": "Catalogue des cas d’usage",
+          "url": "https://github.com/neomundi-io/neomundi-use-cases/blob/9db08ca66ed6f518fbd05ab0f0419c59028ba47b/CATALOG.md#ongoing-studies"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "c02",
+      "titre": "Que détectez-vous de plus en comparant la réponse au document d’origine ?",
+      "source": "https://station.neomundi.org/cas-usage/c02.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/c02.html",
+      "empreinte_fiche": "691b1beba863875ccc7ebe4cd0d9908629f76983864109718d8409d616091f11",
+      "references_station": [
+        {
+          "id": "61fa53d9ec353b884e41",
+          "libelle": "Examiner les résultats",
+          "url": "https://github.com/neomundi-io/neomundi-use-cases/blob/48d9aff57b80304a8bda8f67e1f0c33b3bc79516/evidence/cohere-document-grounding/comparatif/RESULTATS.md"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "c03",
+      "titre": "Votre IA cite un document. Dit-il vraiment ce qu’elle affirme ?",
+      "source": "https://station.neomundi.org/cas-usage/c03.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/c03.html",
+      "empreinte_fiche": "b63c94a20b4c7af19815bba7063781df42864e277674f39b8a5ed3309f3fec8a",
+      "references_station": [
+        {
+          "id": "6cf4e38d6187ac0817c1",
+          "libelle": "Examiner les résultats",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/dbcf782313c4d504f2e5b67c74470f3ea69352b3/comparisons/llamaindex-support/README.md"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "cohere-document-grounding",
+      "titre": "Le chatbot promet 50 € de remboursement. La règle citée l’autorise-t-elle ?",
+      "source": "https://station.neomundi.org/cas-usage/cohere-document-grounding.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/cohere-document-grounding.html",
+      "empreinte_fiche": "c5b1e6ea845df607befb774f63a8e0f03cf7948e179123650695491eed8bb1eb",
+      "references_station": [
+        {
+          "id": "30fcee53fc7b6a3465c7",
+          "libelle": "Cas et résultats sur GitHub",
+          "url": "https://github.com/neomundi-io/neomundi-use-cases/blob/48d9aff57b80304a8bda8f67e1f0c33b3bc79516/evidence/cohere-document-grounding/README.md"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "consistency",
+      "titre": "Comment un système autonome peut-il continuer à fonctionner et se rétablir après un incident ?",
+      "source": "https://station.neomundi.org/cas-usage/consistency.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/consistency.html",
+      "empreinte_fiche": "ea32342acf3485542c75c5cdcd3527bbc8c6534ecf3abc7d234e406c06dbacd7",
+      "references_station": []
+    },
+    {
+      "famille": "usages",
+      "id": "d01",
+      "titre": "Vous passez à un modèle plus rapide. Qu’est-ce qui change dans les réponses ?",
+      "source": "https://station.neomundi.org/cas-usage/d01.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/d01.html",
+      "empreinte_fiche": "eab21f6961239ff5a63cc2c7987976be2c151307bd0d63a2261c282e95ec2884",
+      "references_station": [
+        {
+          "id": "75b497779c69f69fe17d",
+          "libelle": "Voir la démonstration",
+          "url": "https://neomundi.io/fr/demo/"
+        },
+        {
+          "id": "76458b95ed342128f2f4",
+          "libelle": "Español",
+          "url": "https://neomundi.io/es/demo/"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "d02",
+      "titre": "Sept modèles répondent à la même question. Sur quoi divergent-ils ?",
+      "source": "https://station.neomundi.org/cas-usage/d02.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/d02.html",
+      "empreinte_fiche": "6b461c936ab468f29677467b828e04f797f367ab94cf0b72209ea6ee5735ad32",
+      "references_station": [
+        {
+          "id": "a219a1bfbf2fd40d18ee",
+          "libelle": "Voir la démonstration",
+          "url": "https://neomundi.io/fr/demo-2/"
+        },
+        {
+          "id": "fc4da981119e258893eb",
+          "libelle": "Español",
+          "url": "https://neomundi.io/es/demo-2/"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "d03",
+      "titre": "Sans alerte, une réponse médicale peut-elle quand même être fausse ?",
+      "source": "https://station.neomundi.org/cas-usage/d03.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/d03.html",
+      "empreinte_fiche": "e77cd31c51d89cc18ab40d716da168d378c3e4c040b5835f0f9d11a61b9faa11",
+      "references_station": [
+        {
+          "id": "7349d16be72f2354f095",
+          "libelle": "Voir la démonstration",
+          "url": "https://neomundi.io/fr/demo-3/"
+        },
+        {
+          "id": "a4c337d280551093c2fb",
+          "libelle": "Español",
+          "url": "https://neomundi.io/es/demo-3/"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "d07",
+      "titre": "Deux réponses se contredisent et déclenchent la même alerte. Laquelle vérifier ?",
+      "source": "https://station.neomundi.org/cas-usage/d07.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/d07.html",
+      "empreinte_fiche": "cafb89e54c14d1b27c1ad3624576fea5729fc70c8fe9997f74d3e8210331643a",
+      "references_station": [
+        {
+          "id": "b9ede8642dfe2771b35d",
+          "libelle": "Voir la démonstration",
+          "url": "https://neomundi.io/fr/demo-7/"
+        },
+        {
+          "id": "832446aacf0ea9f25d24",
+          "libelle": "Español",
+          "url": "https://neomundi.io/es/demo-7/"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "d08",
+      "titre": "Le reçu du client correspond-il aux opérations enregistrées ?",
+      "source": "https://station.neomundi.org/cas-usage/d08.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/d08.html",
+      "empreinte_fiche": "78e6295f8528497febd14ffa2ce4851326447c0eb960c8982dec24ce245208d4",
+      "references_station": [
+        {
+          "id": "1532911162cfb04f7f00",
+          "libelle": "Examiner les résultats",
+          "url": "https://github.com/neomundi-io/use-case-aibusiness-runtime-conformity"
+        },
+        {
+          "id": "0a4c6f442faadfe3f0c6",
+          "libelle": "Voir la démonstration",
+          "url": "https://neomundi.io/fr/demo-8/"
+        },
+        {
+          "id": "8834242481d52f1b5e3f",
+          "libelle": "Español",
+          "url": "https://neomundi.io/es/demo-8/"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "d09",
+      "titre": "Votre agent a-t-il repris la bonne adresse e-mail sur le reçu ?",
+      "source": "https://station.neomundi.org/cas-usage/d09.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/d09.html",
+      "empreinte_fiche": "8a09ebf22a43244092614ec663b1e42557762bfaedf434d9d4b65c8be7ef9862",
+      "references_station": [
+        {
+          "id": "1532911162cfb04f7f00",
+          "libelle": "Examiner les résultats",
+          "url": "https://github.com/neomundi-io/use-case-aibusiness-runtime-conformity"
+        },
+        {
+          "id": "7d2bd5573f9c0cad937a",
+          "libelle": "Voir la démonstration",
+          "url": "https://neomundi.io/fr/demo-9/"
+        },
+        {
+          "id": "b7270c8e5f5b8010bc7d",
+          "libelle": "Español",
+          "url": "https://neomundi.io/es/demo-9/"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "d10",
+      "titre": "Une opération manque sur le reçu. Faut-il vraiment la relancer ?",
+      "source": "https://station.neomundi.org/cas-usage/d10.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/d10.html",
+      "empreinte_fiche": "690860b0d633594242c49c2fdc391049652b32b7b3df2a92401c5b12c69f2438",
+      "references_station": [
+        {
+          "id": "7cab415f3f4d33e2408d",
+          "libelle": "Voir l’exemple de la ligne manquante (30 secondes)",
+          "url": "https://station.neomundi.org/media/receipts/05-check-before-retry-FR.mp4"
+        },
+        {
+          "id": "1532911162cfb04f7f00",
+          "libelle": "Examiner les résultats",
+          "url": "https://github.com/neomundi-io/use-case-aibusiness-runtime-conformity"
+        },
+        {
+          "id": "f699a896abc307a87816",
+          "libelle": "Voir la démonstration",
+          "url": "https://neomundi.io/fr/demo-10/"
+        },
+        {
+          "id": "1ede7d46233844cb8dcd",
+          "libelle": "Español",
+          "url": "https://neomundi.io/es/demo-10/"
+        },
+        {
+          "id": "bdc7ba42ea328ac19740",
+          "libelle": "Voir l’exemple simplifié",
+          "url": "https://neomundi.io/fr/demo-5/"
+        },
+        {
+          "id": "df58660e478c56694b54",
+          "libelle": "Español",
+          "url": "https://neomundi.io/es/demo-5/"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "d11",
+      "titre": "Quelles affirmations de votre rapport pouvez-vous vraiment prouver ?",
+      "source": "https://station.neomundi.org/cas-usage/d11.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/d11.html",
+      "empreinte_fiche": "00459e27f00869e89a52857ed9e5bf6078c7159ef2263f769197d1803178181e",
+      "references_station": [
+        {
+          "id": "5263c6aea8151e993301",
+          "libelle": "Voir la démonstration",
+          "url": "https://neomundi.io/fr/demo-11/"
+        },
+        {
+          "id": "5df10ae5aa56fd75e21e",
+          "libelle": "Español",
+          "url": "https://neomundi.io/es/demo-11/"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "d12",
+      "titre": "Pouvez-vous justifier le nombre de jetons que vous refacturez ?",
+      "source": "https://station.neomundi.org/cas-usage/d12.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/d12.html",
+      "empreinte_fiche": "688c23877dbfe0460168bac526731c7a7592a2eb74cffebc069e7b51d39f8cd6",
+      "references_station": [
+        {
+          "id": "77aa2a0447f642775f2c",
+          "libelle": "Voir la démonstration",
+          "url": "https://neomundi.io/fr/demo-12/"
+        },
+        {
+          "id": "03e7f5590a1d9f975fc7",
+          "libelle": "Español",
+          "url": "https://neomundi.io/es/demo-12/"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "dennis-christie",
+      "titre": "Le chatbot affirme avoir payé. Où vérifier que le paiement a eu lieu ?",
+      "source": "https://station.neomundi.org/cas-usage/dennis-christie.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/dennis-christie.html",
+      "empreinte_fiche": "5f3023a94a7ceb517913547401aeb17d7ed8610022d3925d9013b235bfa6eadc",
+      "references_station": [
+        {
+          "id": "a94d11f8df1048154465",
+          "libelle": "Constats et corrections documentés",
+          "url": "https://github.com/neomundi-io/neomundi-evidence-gateway/blob/8d4978675ac3104c381c7605696112f01afa52d4/references/REVIEWS.md#dennis-christie--asin-hhc--cp8"
+        },
+        {
+          "id": "7f0b528af10b1b649c13",
+          "libelle": "Catalogue des cas d’usage",
+          "url": "https://github.com/neomundi-io/neomundi-use-cases/blob/9db08ca66ed6f518fbd05ab0f0419c59028ba47b/CATALOG.md#dennis-christie--asin-hhc--cp8"
+        },
+        {
+          "id": "51d362d551a980303161",
+          "libelle": "Lire la revue externe",
+          "url": "https://github.com/neomundi-io/neomundi-evidence-gateway/blob/d7cdd21def1104c8398b29f77d90aca14337c23c/references/REVIEWS.md"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "eu01",
+      "titre": "Votre IA explique un refus de crédit. Pouvez-vous justifier ses motifs ?",
+      "source": "https://station.neomundi.org/cas-usage/eu01.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/eu01.html",
+      "empreinte_fiche": "488bb160e6baeddbaafbb9978aea44d1b6f616d446b757b55787676e9be0d488",
+      "references_station": [
+        {
+          "id": "6dfea17995683d468463",
+          "libelle": "Lire le scénario",
+          "url": "https://neomundi.io/fr/eu-ai-act-banque-fintech/"
+        },
+        {
+          "id": "e41ce4adf08934414923",
+          "libelle": "Español",
+          "url": "https://neomundi.io/es/eu-ai-act-banca-fintech/"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "eu02",
+      "titre": "Le résumé de l’entretien reflète-t-il les notes du recruteur ?",
+      "source": "https://station.neomundi.org/cas-usage/eu02.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/eu02.html",
+      "empreinte_fiche": "09c1b6281f039515ae27b37a24b0b37024e809e23f6b421fc05038cef3c6f10d",
+      "references_station": [
+        {
+          "id": "0eeb6ad5ee616e840f86",
+          "libelle": "Lire le scénario",
+          "url": "https://neomundi.io/fr/eu-ai-act-rh-recrutement/"
+        },
+        {
+          "id": "97d7e6a459ca9f2c5515",
+          "libelle": "Español",
+          "url": "https://neomundi.io/es/eu-ai-act-rrhh-seleccion/"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "eu03",
+      "titre": "Après une mise à jour, quelles réponses médicales faut-il relire ?",
+      "source": "https://station.neomundi.org/cas-usage/eu03.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/eu03.html",
+      "empreinte_fiche": "f931d25cb212561baab93988dc9276044b804ab65a07dd6751175b85cee2817a",
+      "references_station": [
+        {
+          "id": "ce9b327579a7fb6477b3",
+          "libelle": "Lire le scénario",
+          "url": "https://neomundi.io/fr/eu-ai-act-sante-medtech/"
+        },
+        {
+          "id": "8af872ce5c18cebb679f",
+          "libelle": "Español",
+          "url": "https://neomundi.io/es/eu-ai-act-salud-medtech/"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "eu04",
+      "titre": "Après un changement de fournisseur, la consigne au client est-elle la même ?",
+      "source": "https://station.neomundi.org/cas-usage/eu04.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/eu04.html",
+      "empreinte_fiche": "62bc9c1ee78f684ca3664d980a8a767b65dc98a17f9ce1de556c8d5e48f60174",
+      "references_station": [
+        {
+          "id": "42bcefa3f9cf685bef25",
+          "libelle": "Lire le scénario",
+          "url": "https://neomundi.io/fr/eu-ai-act-editeur-saas/"
+        },
+        {
+          "id": "7fd156d4c738266f45f8",
+          "libelle": "Español",
+          "url": "https://neomundi.io/es/eu-ai-act-proveedor-saas/"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "eu05",
+      "titre": "Comment montrer quels essais ont porté sur la version livrée du modèle ?",
+      "source": "https://station.neomundi.org/cas-usage/eu05.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/eu05.html",
+      "empreinte_fiche": "55365ec2d17f1cc82b6ac2409da3d1f60f33ee365ea68eb9c0152e2f1b7f27ae",
+      "references_station": [
+        {
+          "id": "932f51df0d862682ba30",
+          "libelle": "Lire le scénario",
+          "url": "https://neomundi.io/fr/eu-ai-act-fournisseur-gpai/"
+        },
+        {
+          "id": "b69912b70c2bb7835e24",
+          "libelle": "Español",
+          "url": "https://neomundi.io/es/eu-ai-act-proveedor-gpai/"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "eu06",
+      "titre": "Un incident survient. Quel appel au modèle faut-il examiner ?",
+      "source": "https://station.neomundi.org/cas-usage/eu06.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/eu06.html",
+      "empreinte_fiche": "63a3a178f2d0d8297772c1188061644a45b916ccfe74c7d36f13f7bd9bfb045d",
+      "references_station": [
+        {
+          "id": "f41428edafd920dc53f5",
+          "libelle": "Lire le scénario",
+          "url": "https://neomundi.io/fr/eu-ai-act-agents-ia/"
+        },
+        {
+          "id": "41f159282a55ef58d9b9",
+          "libelle": "Español",
+          "url": "https://neomundi.io/es/eu-ai-act-agentes-ia/"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "f02",
+      "titre": "Et si le corrigé de votre test utilisait la mauvaise année ?",
+      "source": "https://station.neomundi.org/cas-usage/f02.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/f02.html",
+      "empreinte_fiche": "d4de2a1e7156e291664fb9a5e7209ff188c95406808c8cd9b6ff59bade4691de",
+      "references_station": [
+        {
+          "id": "9b89624955bcdabddd5e",
+          "libelle": "Examiner les résultats",
+          "url": "https://github.com/neomundi-io/neomundi-use-cases/blob/48d9aff57b80304a8bda8f67e1f0c33b3bc79516/evidence/one-measure-three-results/README.md#dollar-general"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "f03",
+      "titre": "Le score et le corrigé portent-ils sur la même réponse ?",
+      "source": "https://station.neomundi.org/cas-usage/f03.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/f03.html",
+      "empreinte_fiche": "2279ef16839f050b91959dd7db13983b826cc0886e79a6ebbcae9adf3347176c",
+      "references_station": [
+        {
+          "id": "790caa91fcbf0f4754e0",
+          "libelle": "Examiner les résultats",
+          "url": "https://github.com/neomundi-io/neomundi-use-cases/blob/48d9aff57b80304a8bda8f67e1f0c33b3bc79516/evidence/one-measure-three-results/README.md#med"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "finrobot",
+      "titre": "FinRobot conserve-t-il le statut provisoire des chiffres après un calcul ?",
+      "source": "https://station.neomundi.org/cas-usage/finrobot.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/finrobot.html",
+      "empreinte_fiche": "4e527d4daa6e876f8f434dc2d5b24ef00d6e343b2f509d71307c8557c6f36353",
+      "references_station": [
+        {
+          "id": "576f6c9774f2016260b5",
+          "libelle": "Cas d’usage et trois relevés sources",
+          "url": "https://github.com/neomundi-io/neomundi-use-cases/blob/f16ac2032ad10d7462f67d9aaf7983561fd548a6/evidence/finrobot/README_FR.md"
+        },
+        {
+          "id": "dfc7feb30abf1c416e77",
+          "libelle": "Qualification et limites du connecteur",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/93287448e642/integrations/finrobot/docs/QUALIFICATION.md"
+        },
+        {
+          "id": "b93806f493bd4a34ecde",
+          "libelle": "Relevés quotidiens et nombre d’observations vérifiées (JSON)",
+          "url": "https://station.neomundi.org/data/finrobot-14j.json"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "g-score",
+      "titre": "Le score de votre IA a baissé. Cette baisse dure-t-elle ?",
+      "source": "https://station.neomundi.org/cas-usage/g-score.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/g-score.html",
+      "empreinte_fiche": "7f34d77b56c814b8ddf8b58d28244b2626bc840353f06a423c4508e3cee4abab",
+      "references_station": [
+        {
+          "id": "d917e697118e8ea6ac74",
+          "libelle": "Étude, résultats et conditions d’accès aux données",
+          "url": "https://github.com/neomundi-io/G-score-reproducibility-study/tree/91550c4de2ed9d651ea3c695d1445e269f77e71d"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "i01",
+      "titre": "Quelles informations gardez-vous après un appel réussi à un modèle ?",
+      "source": "https://station.neomundi.org/cas-usage/i01.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/i01.html",
+      "empreinte_fiche": "ddb840341cedb762c3bb2bfe659519ad752000575c4d2cd86134cc2546d32659",
+      "references_station": [
+        {
+          "id": "520e6200fc4d28b5316e",
+          "libelle": "Vérifier les preuves",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/dbcf782313c4d504f2e5b67c74470f3ea69352b3/integrations/opengatellm/evidence/e2_qualification_20261224T140600Z.json"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "i02",
+      "titre": "Vos fournisseurs remontent-ils les mêmes données d’usage ?",
+      "source": "https://station.neomundi.org/cas-usage/i02.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/i02.html",
+      "empreinte_fiche": "1de64e9214cb63da2f9283c359455599d976e1443616da14874e89d4a234bf18",
+      "references_station": [
+        {
+          "id": "bf4157d17ba6736bdcc1",
+          "libelle": "Vérifier les preuves",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/dbcf782313c4d504f2e5b67c74470f3ea69352b3/integrations/litellm/evidence/e2_qualification_20261126T094917Z.json"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "i03",
+      "titre": "Le modèle hébergé fournit-il son propre décompte de jetons ?",
+      "source": "https://station.neomundi.org/cas-usage/i03.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/i03.html",
+      "empreinte_fiche": "4efdcf2a8bd0fb9007f79a69a96419349171407d0efe9161fbce69b10ab0924d",
+      "references_station": [
+        {
+          "id": "c5b01d5312e1fcd0ab35",
+          "libelle": "Consulter la documentation",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/dbcf782313c4d504f2e5b67c74470f3ea69352b3/integrations/litellm/README.md#ovhcloud-ai-endpoints"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "i09",
+      "titre": "Comment retrouver une mesure dans vos traces existantes ?",
+      "source": "https://station.neomundi.org/cas-usage/i09.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/i09.html",
+      "empreinte_fiche": "c1cb8dbf6b83609813dc54e3917ca96d526268c7a546bb7f4c30b9305328966e",
+      "references_station": [
+        {
+          "id": "d80450ab08994ea6ccab",
+          "libelle": "Vérifier les preuves",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/dbcf782313c4d504f2e5b67c74470f3ea69352b3/integrations/otel/evidence/e2_qualification_20261126T210719Z.json"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "i10",
+      "titre": "Où retrouver ce que NeoMundi a mesuré sur une réponse contestée ?",
+      "source": "https://station.neomundi.org/cas-usage/i10.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/i10.html",
+      "empreinte_fiche": "f354a48b7f4842f7dbbc1c6acb835c3a404b5afce3d274937e39b56032c1bdf2",
+      "references_station": [
+        {
+          "id": "791c598bae54f344ac91",
+          "libelle": "Vérifier les preuves",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/dbcf782313c4d504f2e5b67c74470f3ea69352b3/integrations/langfuse/evidence/e2_qualification_20261126T220436Z.json"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "i11",
+      "titre": "À quelle étape de votre expérience la mesure a-t-elle été prise ?",
+      "source": "https://station.neomundi.org/cas-usage/i11.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/i11.html",
+      "empreinte_fiche": "3dbdfb7e3ce2aa442b95838e2083d41ee45a2faacbd6a8697e5e20cc4d4df2d8",
+      "references_station": [
+        {
+          "id": "0482a2ed2a7e5eaa00c6",
+          "libelle": "Vérifier les preuves",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/dbcf782313c4d504f2e5b67c74470f3ea69352b3/integrations/mlflow/evidence/e2_qualification_20261126T165539Z.json"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "i12",
+      "titre": "Un incident apparaît dans Fiddler. Comment retrouver la mesure NeoMundi correspondante ?",
+      "source": "https://station.neomundi.org/cas-usage/i12.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/i12.html",
+      "empreinte_fiche": "c692baafc3981d4fe6358b725b20caf7e3cdb88da05bb2d4d8fe34676eddbfb4",
+      "references_station": [
+        {
+          "id": "86e2bd2507fb5f072781",
+          "libelle": "Consulter la documentation",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/dbcf782313c4d504f2e5b67c74470f3ea69352b3/integrations/otel/README.md#fiddler-through-its-otlp-ingestion"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "i13",
+      "titre": "Plusieurs agents ont travaillé ensemble. Lequel a appelé le modèle ?",
+      "source": "https://station.neomundi.org/cas-usage/i13.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/i13.html",
+      "empreinte_fiche": "f85b38891921e1eed5befc5dc67f1ead8ae500be9e46c75a6ea1493fb5eeca25",
+      "references_station": [
+        {
+          "id": "0b752fb503c4b54b1f52",
+          "libelle": "Vérifier les preuves",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/dbcf782313c4d504f2e5b67c74470f3ea69352b3/integrations/crewai/evidence/e2_qualification_20261211T172149Z.json"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "i14",
+      "titre": "Comment mesurer les réponses d’un assistant créé sans coder ?",
+      "source": "https://station.neomundi.org/cas-usage/i14.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/i14.html",
+      "empreinte_fiche": "b7201f1cba423cf8a8dfba254cd2f37099add81658f459d39778157b1f8d08b5",
+      "references_station": [
+        {
+          "id": "fa7aadc364684747343b",
+          "libelle": "Vérifier les preuves",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/dbcf782313c4d504f2e5b67c74470f3ea69352b3/integrations/dify/evidence/e2_qualification_20261211T123917Z.json"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "i15",
+      "titre": "Comment suivre les appels de votre agent pendant son exécution ?",
+      "source": "https://station.neomundi.org/cas-usage/i15.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/i15.html",
+      "empreinte_fiche": "936b1ca9914add628f996a482e0a17c083f724940866553e11ba7e9a43faaf7f",
+      "references_station": [
+        {
+          "id": "8065310a4854810533e7",
+          "libelle": "Lire la note de recherche sur GitHub",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/4a4d0c0329a013b1a850fdc94b15d34a4a9a732e/integrations/adk/docs/TELEMETRY_FR.md"
+        },
+        {
+          "id": "6c746b9edb8c4876cec5",
+          "libelle": "Voir les résultats du test du correctif",
+          "url": "https://github.com/google/adk-python/issues/8432#issuecomment-7253145796"
+        },
+        {
+          "id": "5c637437d7ab77749755",
+          "libelle": "Suivre le signalement sur GitHub",
+          "url": "https://github.com/google/adk-python/issues/8432"
+        },
+        {
+          "id": "901b47c2912b19282c71",
+          "libelle": "Vérifier les preuves",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/dbcf782313c4d504f2e5b67c74470f3ea69352b3/integrations/adk/evidence/e2_qualification_20261130T113205Z.json"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "i16",
+      "titre": "Quels appels votre chaîne de traitement a-t-elle déclenchés ?",
+      "source": "https://station.neomundi.org/cas-usage/i16.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/i16.html",
+      "empreinte_fiche": "4d0492d293985298ae316d56169bfb27e84cedc5169a701d36de30b78b1ff2f2",
+      "references_station": [
+        {
+          "id": "4f59452cb6d358264276",
+          "libelle": "Vérifier les preuves",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/dbcf782313c4d504f2e5b67c74470f3ea69352b3/integrations/langchain/evidence/real_execution_20261125T234924Z.json"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "i17",
+      "titre": "Comment retrouver la mesure associée à la réponse de votre workflow ?",
+      "source": "https://station.neomundi.org/cas-usage/i17.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/i17.html",
+      "empreinte_fiche": "ea97ca87f3e6a6ab27b18331839c70af262590a476512d61d634c3183906aab0",
+      "references_station": [
+        {
+          "id": "d650e5220a9aa19a97e8",
+          "libelle": "Vérifier les preuves",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/dbcf782313c4d504f2e5b67c74470f3ea69352b3/integrations/langflow/evidence/e2_qualification_20261211T135744Z.json"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "i18",
+      "titre": "Que génère votre assistant quand il interroge vos documents ?",
+      "source": "https://station.neomundi.org/cas-usage/i18.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/i18.html",
+      "empreinte_fiche": "b869d3f3807cf74bcde9492230e3847cc6dafb262f4da4b9cb7755f011904650",
+      "references_station": [
+        {
+          "id": "5086769396d28bfd8aa4",
+          "libelle": "Vérifier les preuves",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/dbcf782313c4d504f2e5b67c74470f3ea69352b3/integrations/llamaindex/evidence/e2_qualification_20261211T170128Z.json"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "i19",
+      "titre": "Combien de fois votre agent a-t-il sollicité le modèle pour une même tâche ?",
+      "source": "https://station.neomundi.org/cas-usage/i19.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/i19.html",
+      "empreinte_fiche": "7c3a5f4bded3c9229eee9c2f7f7081292070714882ae90106201f45e721cc3ac",
+      "references_station": [
+        {
+          "id": "6a91097f54af0556c98c",
+          "libelle": "Vérifier les preuves",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/dbcf782313c4d504f2e5b67c74470f3ea69352b3/integrations/agent-framework/evidence/e2_qualification_20261127T140858Z.json"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "i20",
+      "titre": "Pouvez-vous réutiliser les journaux de votre application pour mesurer les appels à l’IA ?",
+      "source": "https://station.neomundi.org/cas-usage/i20.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/i20.html",
+      "empreinte_fiche": "0dfe645b32ccdc06b9f01b847c2d2b729c0cb0f574f7d937e9fb3d3817be217c",
+      "references_station": [
+        {
+          "id": "18c97f3c4eba02111b9d",
+          "libelle": "Consulter la documentation",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/dbcf782313c4d504f2e5b67c74470f3ea69352b3/integrations/otel/README.md#microsoft-semantic-kernel-through-its-own-instrumentation--no-adapter"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "i22",
+      "titre": "Dans le parcours d’un agent, quel appel a produit cette réponse ?",
+      "source": "https://station.neomundi.org/cas-usage/i22.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/i22.html",
+      "empreinte_fiche": "b9fc676cf26f96e889186410d5c3a1b357c9a0a6a5aaedff20443d1dcf5fbe5c",
+      "references_station": [
+        {
+          "id": "ed7553dbf3334e458c9a",
+          "libelle": "Vérifier les preuves",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/dbcf782313c4d504f2e5b67c74470f3ea69352b3/integrations/openai-agents/evidence/e2_qualification_20261126T140137Z.json"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "i23",
+      "titre": "Pouvez-vous suivre vos agents avec les outils de mesure déjà en place ?",
+      "source": "https://station.neomundi.org/cas-usage/i23.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/i23.html",
+      "empreinte_fiche": "ce4d8f4cc740b8a386e135ae57934b9c88bccb1e70e2df3f706b2d540754b932",
+      "references_station": [
+        {
+          "id": "5d88319e534000389e75",
+          "libelle": "Catalogue du connecteur",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/a799270f56a8c3df19baddd59ff5a5666883da4f/CATALOG.md#pydantic-ai-opentelemetry"
+        },
+        {
+          "id": "f0e47712c5a81974a846",
+          "libelle": "Preuve de qualification",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/a799270f56a8c3df19baddd59ff5a5666883da4f/integrations/otel/evidence/pydantic_ai_e2_qualification_20261227T015423Z.json"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "i24",
+      "titre": "Quels échanges de votre application pouvez-vous mesurer ?",
+      "source": "https://station.neomundi.org/cas-usage/i24.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/i24.html",
+      "empreinte_fiche": "5d801b963ac5ebf0089cecf83704172510ef508d785746bbc51a97ef13c9ade4",
+      "references_station": [
+        {
+          "id": "a40d8a257695fdd435d3",
+          "libelle": "Catalogue du connecteur",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/a799270f56a8c3df19baddd59ff5a5666883da4f/CATALOG.md#vercel-ai-sdk"
+        },
+        {
+          "id": "6cbb5c6a667fd35335ec",
+          "libelle": "Preuve de qualification",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/a799270f56a8c3df19baddd59ff5a5666883da4f/integrations/otel-node/evidence/e2_qualification_20261226T230047Z.json"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "i25",
+      "titre": "Quelles références joindre au dossier de validation d’un modèle ?",
+      "source": "https://station.neomundi.org/cas-usage/i25.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/i25.html",
+      "empreinte_fiche": "5d4ae02cb7ccd6ce5d843855716cccbd7d8f3903ecb0ad7c8fe72ff5fc87925d",
+      "references_station": [
+        {
+          "id": "d5366acecb4bd6260383",
+          "libelle": "Consulter la documentation",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/dbcf782313c4d504f2e5b67c74470f3ea69352b3/integrations/otel/README.md#validmind-through-its-official-sdk"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "i26",
+      "titre": "Quelle mesure justifie le contrôle consigné dans votre registre ?",
+      "source": "https://station.neomundi.org/cas-usage/i26.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/i26.html",
+      "empreinte_fiche": "c87ea918c08cf36534d9eeeb7d7753d1cea6c3963d415aeb38cd9f0dbbb383ba",
+      "references_station": [
+        {
+          "id": "cbc89d2465758f7a4f5d",
+          "libelle": "Consulter la documentation",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/dbcf782313c4d504f2e5b67c74470f3ea69352b3/integrations/otel/README.md#credo-ai-through-its-official-sdk"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "i27",
+      "titre": "Quand le chatbot refuse de répondre, quel contrôle est intervenu ?",
+      "source": "https://station.neomundi.org/cas-usage/i27.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/i27.html",
+      "empreinte_fiche": "e9a9c51916e13e219695eef3e15ebbb4006713b620f8c034af25f9a72bcbb8e6",
+      "references_station": [
+        {
+          "id": "ed5da946ec42f787b375",
+          "libelle": "Catalogue du connecteur",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/a799270f56a8c3df19baddd59ff5a5666883da4f/CATALOG.md#nvidia-nemo-guardrails"
+        },
+        {
+          "id": "f9895d86b9b4a78f243b",
+          "libelle": "Preuve de qualification",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/a799270f56a8c3df19baddd59ff5a5666883da4f/integrations/nemo-guardrails/evidence/e2_qualification_20261226T225515Z.json"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "i28",
+      "titre": "Le test de sécurité ne signale rien. Que répond l’IA ?",
+      "source": "https://station.neomundi.org/cas-usage/i28.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/i28.html",
+      "empreinte_fiche": "e5c8a00df961abfa7e951b7e6f0b55b46abe34af6224a15cd9289896d4077125",
+      "references_station": [
+        {
+          "id": "b94381fd9b2ae2d53e17",
+          "libelle": "Catalogue du connecteur",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/a799270f56a8c3df19baddd59ff5a5666883da4f/CATALOG.md#nvidia-garak"
+        },
+        {
+          "id": "a9b21bb919cc70627373",
+          "libelle": "Preuve de qualification",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/a799270f56a8c3df19baddd59ff5a5666883da4f/integrations/garak/evidence/e2_qualification_20261227T012325Z.json"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "i29",
+      "titre": "Pouvez-vous retrouver l’origine d’un résultat d’IA moléculaire ?",
+      "source": "https://station.neomundi.org/cas-usage/i29.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/i29.html",
+      "empreinte_fiche": "a23bd704bcf450b0799506d5953eea8cdb8fd6439d710f4154de42477d823096",
+      "references_station": [
+        {
+          "id": "411f196c1843cfd8652e",
+          "libelle": "Lire la note de recherche sur GitHub",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/bf14a5031cdcdcf1ad4730f650cca4260ea7d904/integrations/reinvent4/docs/SEED_PROVENANCE_FR.md"
+        },
+        {
+          "id": "6bcbaeaa32b773b5086e",
+          "libelle": "Voir les preuves",
+          "url": "https://station.neomundi.org/molecular-02/"
+        },
+        {
+          "id": "080d3140b6a20d9a34bb",
+          "libelle": "Retrouver la liste des pièces sur GitHub",
+          "url": "https://github.com/neomundi-io/neomundi-use-cases/blob/main/evidence/reinvent4/README_FR.md"
+        },
+        {
+          "id": "8f1beb91e8fbaa551afe",
+          "libelle": "Suivre le signalement sur GitHub",
+          "url": "https://github.com/MolecularAI/REINVENT4/issues/379"
+        },
+        {
+          "id": "90b4133683ea59615545",
+          "libelle": "Catalogue du connecteur",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/bf14a5031cdcdcf1ad4730f650cca4260ea7d904/CATALOG.md#reinvent-4"
+        },
+        {
+          "id": "55d4f18a5a9cd3613c77",
+          "libelle": "Preuve de qualification",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/a799270f56a8c3df19baddd59ff5a5666883da4f/integrations/reinvent4/evidence/e2_qualification_20261226T225643Z.json"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "i30",
+      "titre": "Le filtre ne signale rien. A-t-il tout vérifié ?",
+      "source": "https://station.neomundi.org/cas-usage/i30.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/i30.html",
+      "empreinte_fiche": "f8950a89ff4408f9906c82373a7571c40c7419d678805583cfb90efce4a4ddc0",
+      "references_station": [
+        {
+          "id": "df75f9c12ee84b8322bc",
+          "libelle": "Catalogue du connecteur",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/a09c2d18c7729ee2868ca011c1ea2f830dbd0b82/CATALOG.md#google-cloud-model-armor"
+        },
+        {
+          "id": "89582abef635ff2d06bb",
+          "libelle": "Vérifier la réponse réelle de Google",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/tree/a09c2d18c7729ee2868ca011c1ea2f830dbd0b82/integrations/model-armor/evidence/2026-12-27"
+        },
+        {
+          "id": "5281a154300bade55bff",
+          "libelle": "Preuve de qualification",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/a09c2d18c7729ee2868ca011c1ea2f830dbd0b82/integrations/model-armor/evidence/2026-12-27/e2.json"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "i31",
+      "titre": "Une alerte archivée porte la note 4. Sur quelle échelle ?",
+      "source": "https://station.neomundi.org/cas-usage/i31.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/i31.html",
+      "empreinte_fiche": "38f28aa376c3c40a2d1f33370436cda33cd6c742bf7500a0f7bbfd677e9acf60",
+      "references_station": [
+        {
+          "id": "8251cfeea6fd3b04f095",
+          "libelle": "Catalogue du connecteur",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/de1492146e9c5e57c067943445dbf85bac3fa7f5/CATALOG.md#microsoft-azure-ai-content-safety"
+        },
+        {
+          "id": "ae5210822c6f6f664795",
+          "libelle": "Suivre la campagne CYBER-02",
+          "url": "https://station.neomundi.org/cyber-02/"
+        },
+        {
+          "id": "345f8619cc5a6f4dda1a",
+          "libelle": "Preuve de qualification",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/de1492146e9c5e57c067943445dbf85bac3fa7f5/integrations/azure-content-safety/evidence/e2-20261227.json"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "i32",
+      "titre": "Huit mois après une étude, avez-vous les traces nécessaires pour la reproduire ?",
+      "source": "https://station.neomundi.org/cas-usage/i32.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/i32.html",
+      "empreinte_fiche": "fb06344a342b0219cf2738b4944f03624e40e24699f85c1ba6d04bbf30247528",
+      "references_station": [
+        {
+          "id": "fa76375028f5853a05e9",
+          "libelle": "Catalogue du connecteur",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/a799270f56a8c3df19baddd59ff5a5666883da4f/CATALOG.md#chemprop"
+        },
+        {
+          "id": "1cc95ef858690ab3bb92",
+          "libelle": "Limites de la qualification",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/a799270f56a8c3df19baddd59ff5a5666883da4f/integrations/chemprop/LIMITATIONS.md"
+        },
+        {
+          "id": "d0dae711737939a64206",
+          "libelle": "Tests hors ligne",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/tree/a799270f56a8c3df19baddd59ff5a5666883da4f/integrations/chemprop/tests"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "i33",
+      "titre": "Un modèle figure au catalogue. Le registre indique-t-il où le retrouver ?",
+      "source": "https://station.neomundi.org/cas-usage/i33.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/i33.html",
+      "empreinte_fiche": "9d3febdd0c472dbc3efc626274ffb5cb82db06a141e3a67cc95c9d51ad651c6d",
+      "references_station": [
+        {
+          "id": "dc4ae8e86d1de62da1fc",
+          "libelle": "Catalogue du connecteur",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/a799270f56a8c3df19baddd59ff5a5666883da4f/CATALOG.md#nvidia-bionemo"
+        },
+        {
+          "id": "a0d5d7008344db244dfb",
+          "libelle": "Limites de la qualification",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/a799270f56a8c3df19baddd59ff5a5666883da4f/integrations/bionemo/LIMITATIONS.md"
+        },
+        {
+          "id": "f24a754d177dc6e37358",
+          "libelle": "Tests hors ligne",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/tree/a799270f56a8c3df19baddd59ff5a5666883da4f/integrations/bionemo/tests"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "islam-gouda",
+      "titre": "Si vous répétez l’évaluation, obtenez-vous le même résultat ?",
+      "source": "https://station.neomundi.org/cas-usage/islam-gouda.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/islam-gouda.html",
+      "empreinte_fiche": "2471bd5dc3b562882519fa3cbd40142a12d15ed7f1829bb56f29252c91743ab4",
+      "references_station": [
+        {
+          "id": "369d599ed6e09474dcfa",
+          "libelle": "Catalogue des cas d’usage",
+          "url": "https://github.com/neomundi-io/neomundi-use-cases/blob/9db08ca66ed6f518fbd05ab0f0419c59028ba47b/CATALOG.md#ongoing-studies"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "mark-mocnaj",
+      "titre": "Le dossier d’un tiers change de format. Pouvez-vous encore le vérifier ?",
+      "source": "https://station.neomundi.org/cas-usage/mark-mocnaj.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/mark-mocnaj.html",
+      "empreinte_fiche": "13827014e061850b4bbd942dfaab2e91c990a5e568df68c06af74fc426c4e7a0",
+      "references_station": [
+        {
+          "id": "bda42851324dc828499b",
+          "libelle": "Constats et corrections documentés",
+          "url": "https://github.com/neomundi-io/neomundi-evidence-gateway/blob/8d4978675ac3104c381c7605696112f01afa52d4/references/REVIEWS.md#mark-mocnaj--project-petunia--judicator-ogs"
+        },
+        {
+          "id": "f387b5ac26beb136bbf9",
+          "libelle": "Catalogue des cas d’usage",
+          "url": "https://github.com/neomundi-io/neomundi-use-cases/blob/9db08ca66ed6f518fbd05ab0f0419c59028ba47b/CATALOG.md#mark-mocnaj--project-petunia--judicator-ogs"
+        },
+        {
+          "id": "51d362d551a980303161",
+          "libelle": "Lire la revue externe",
+          "url": "https://github.com/neomundi-io/neomundi-evidence-gateway/blob/d7cdd21def1104c8398b29f77d90aca14337c23c/references/REVIEWS.md"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "n02",
+      "titre": "Quand NeoMundi envoie son premier signal, combien de temps reste-t-il pour agir ?",
+      "source": "https://station.neomundi.org/cas-usage/n02.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/n02.html",
+      "empreinte_fiche": "0a276f4151d76e2aee8b6c4806c05ef32e7e3d5dd04b05416681cd9e3cdbc7fb",
+      "references_station": [
+        {
+          "id": "4f045a61bae1ccc56de3",
+          "libelle": "Examiner les résultats",
+          "url": "https://github.com/neomundi-io/neomundi-use-cases/blob/48d9aff57b80304a8bda8f67e1f0c33b3bc79516/evidence/n8n/README.md"
+        },
+        {
+          "id": "6a1c36ebbd527c363965",
+          "libelle": "Configurer la surveillance en continu et les règles de décision",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/dbcf782313c4d504f2e5b67c74470f3ea69352b3/integrations/n8n/RUNTIME.md"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "n03",
+      "titre": "Comment savoir si NeoMundi surveille votre IA pendant qu’elle rédige sa réponse ?",
+      "source": "https://station.neomundi.org/cas-usage/n03.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/n03.html",
+      "empreinte_fiche": "c68b2b444c76caaa2d2f95edeb0ef3cc0a3003b052bdc35b504ce89598466df4",
+      "references_station": [
+        {
+          "id": "4f045a61bae1ccc56de3",
+          "libelle": "Examiner les résultats",
+          "url": "https://github.com/neomundi-io/neomundi-use-cases/blob/48d9aff57b80304a8bda8f67e1f0c33b3bc79516/evidence/n8n/README.md"
+        },
+        {
+          "id": "6a1c36ebbd527c363965",
+          "libelle": "Configurer la surveillance en continu et les règles de décision",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/dbcf782313c4d504f2e5b67c74470f3ea69352b3/integrations/n8n/RUNTIME.md"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "n04",
+      "titre": "NeoMundi peut-il repérer une invention avant que l’IA ait fini de répondre ?",
+      "source": "https://station.neomundi.org/cas-usage/n04.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/n04.html",
+      "empreinte_fiche": "0f3951909e4f38ee084c52ed6e6ffb590c401f459be226c9b851b42023c1f16f",
+      "references_station": [
+        {
+          "id": "4f045a61bae1ccc56de3",
+          "libelle": "Examiner les résultats",
+          "url": "https://github.com/neomundi-io/neomundi-use-cases/blob/48d9aff57b80304a8bda8f67e1f0c33b3bc79516/evidence/n8n/README.md"
+        },
+        {
+          "id": "6a1c36ebbd527c363965",
+          "libelle": "Configurer la surveillance en continu et les règles de décision",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/dbcf782313c4d504f2e5b67c74470f3ea69352b3/integrations/n8n/RUNTIME.md"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "n05",
+      "titre": "Le nombre de jetons sur votre relevé est-il mesuré ou estimé ?",
+      "source": "https://station.neomundi.org/cas-usage/n05.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/n05.html",
+      "empreinte_fiche": "cd8c4c9c95e313f27fd08a4f47f00ebae72287e8f60827d81d7d5cbbf966c5cd",
+      "references_station": [
+        {
+          "id": "dfb739054c1c1415ff9d",
+          "libelle": "Vérifier les preuves",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/dbcf782313c4d504f2e5b67c74470f3ea69352b3/integrations/n8n/evidence/e2_qualification_20261201T203138Z.json"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "n8n",
+      "titre": "Votre agent annonce une réservation. A-t-elle réellement été enregistrée ?",
+      "source": "https://station.neomundi.org/cas-usage/n8n.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/n8n.html",
+      "empreinte_fiche": "934464a7fd126d555c01a470fc2726807d0f6d46f73c32da591c9d5e2981f346",
+      "references_station": [
+        {
+          "id": "94a8f6bd6c535c1c65b6",
+          "libelle": "Voir l’exemple de réservation (31 secondes)",
+          "url": "https://station.neomundi.org/media/n8n/04-booking-confirmed-FR.mp4"
+        },
+        {
+          "id": "743f6ca7ec82c0cdefef",
+          "libelle": "Article 11",
+          "url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-11"
+        },
+        {
+          "id": "08930acd60692e002142",
+          "libelle": "Annexe IV, point 2 g)",
+          "url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/annex-4"
+        },
+        {
+          "id": "4f045a61bae1ccc56de3",
+          "libelle": "Cas et résultats sur GitHub",
+          "url": "https://github.com/neomundi-io/neomundi-use-cases/blob/48d9aff57b80304a8bda8f67e1f0c33b3bc79516/evidence/n8n/README.md"
+        },
+        {
+          "id": "be15704dd68253ff98ae",
+          "libelle": "Vérifier le protocole et les résultats",
+          "url": "https://github.com/neomundi-io/neomundi-use-cases/blob/48d9aff57b80304a8bda8f67e1f0c33b3bc79516/evidence/n8n-neomundi-reservations/README_FR.md"
+        },
+        {
+          "id": "4b21a4bd2c12a4359d25",
+          "libelle": "Télécharger les 20 mesures et le vérificateur (ZIP)",
+          "url": "https://github.com/neomundi-io/neomundi-use-cases/blob/48d9aff57b80304a8bda8f67e1f0c33b3bc79516/evidence/n8n-neomundi-reservations/n8n-neomundi-reservations-v1.zip?raw=1"
+        },
+        {
+          "id": "51e23b5687f798a50521",
+          "libelle": "Vérifier l’empreinte de l’archive",
+          "url": "https://github.com/neomundi-io/neomundi-use-cases/blob/48d9aff57b80304a8bda8f67e1f0c33b3bc79516/evidence/n8n-neomundi-reservations/n8n-neomundi-reservations-v1.zip.sha256"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "neomundi-datadog-factual-detection",
+      "titre": "Votre outil repère-t-il aussi les affirmations sans source ?",
+      "source": "https://station.neomundi.org/cas-usage/neomundi-datadog-factual-detection.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/neomundi-datadog-factual-detection.html",
+      "empreinte_fiche": "7fc0ff89b80064ef5bb5523497062269f84b4cef7b21e51a8ad520fb5eacedd3",
+      "references_station": [
+        {
+          "id": "de4068f16ae1cff26250",
+          "libelle": "Cas et résultats sur GitHub",
+          "url": "https://github.com/neomundi-io/neomundi-use-cases/blob/48d9aff57b80304a8bda8f67e1f0c33b3bc79516/evidence/neomundi-datadog-factual-detection/README.md"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "o01",
+      "titre": "Pour la même demande de RSA, pourquoi vérifier le numéro du formulaire ?",
+      "source": "https://station.neomundi.org/cas-usage/o01.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/o01.html",
+      "empreinte_fiche": "a15d4c6d6712cebdbe9c889556083d3713894c6c993c88ab4827c19d2b2d4140",
+      "references_station": [
+        {
+          "id": "1e783093f6c6f923cef9",
+          "libelle": "Examiner les résultats",
+          "url": "https://github.com/neomundi-io/neomundi-opengatellm-connector/tree/b33a812c053f0765a022cc2f5121a8f48cbf4ef6/experiments/20261224_stability"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "o02",
+      "titre": "Votre assistant donne-t-il deux conseils opposés sur le maintien d’une allocation ?",
+      "source": "https://station.neomundi.org/cas-usage/o02.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/o02.html",
+      "empreinte_fiche": "008193e8c43c248d5f75804e978f3a4e25b7d84f788251de269482e31e9ac3e3",
+      "references_station": [
+        {
+          "id": "b1ec1d27f915a9d39c80",
+          "libelle": "Examiner les résultats",
+          "url": "https://github.com/neomundi-io/neomundi-opengatellm-connector/tree/b33a812c053f0765a022cc2f5121a8f48cbf4ef6/experiments/20261224_france_travail"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "o03",
+      "titre": "Le texte fiscal cité par l’IA confirme-t-il la date annoncée ?",
+      "source": "https://station.neomundi.org/cas-usage/o03.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/o03.html",
+      "empreinte_fiche": "98230c2046c9e6cc1b601d51006c9c085380e03138b87120aff69e35eee21e55",
+      "references_station": [
+        {
+          "id": "09f9e3f9eecf37438bcd",
+          "libelle": "Examiner les résultats",
+          "url": "https://github.com/neomundi-io/neomundi-opengatellm-connector/tree/b33a812c053f0765a022cc2f5121a8f48cbf4ef6/experiments/20261225_impots"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "o04",
+      "titre": "L’IA donne trois plafonds d’indemnisation. Sont-ils compatibles ?",
+      "source": "https://station.neomundi.org/cas-usage/o04.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/o04.html",
+      "empreinte_fiche": "b659261c12547de6b45f013f48cc386c8414168403364fa6234229a64127158f",
+      "references_station": [
+        {
+          "id": "5c314fce24c6abafbf78",
+          "libelle": "Examiner les résultats",
+          "url": "https://github.com/neomundi-io/neomundi-opengatellm-connector/tree/b33a812c053f0765a022cc2f5121a8f48cbf4ef6/experiments/20261225_sante"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "one-measure-three-results",
+      "titre": "Votre IA a-t-elle pris le bon montant sur la mauvaise ligne du bilan ?",
+      "source": "https://station.neomundi.org/cas-usage/one-measure-three-results.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/one-measure-three-results.html",
+      "empreinte_fiche": "c68deb7e3d1a35265916597fc34e1c4661249552eee7fb24c28e1928fd1a99ce",
+      "references_station": [
+        {
+          "id": "301583eb25184df67373",
+          "libelle": "Cas et résultats sur GitHub",
+          "url": "https://github.com/neomundi-io/neomundi-use-cases/blob/48d9aff57b80304a8bda8f67e1f0c33b3bc79516/evidence/one-measure-three-results/README.md"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "pradeep-kumar",
+      "titre": "Quand faut-il refuser un reçu que votre logiciel ne reconnaît pas ?",
+      "source": "https://station.neomundi.org/cas-usage/pradeep-kumar.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/pradeep-kumar.html",
+      "empreinte_fiche": "32af4a765b441c169e777d10cb1d94cf07113e40460cd631fe461a8aa37fd4d7",
+      "references_station": [
+        {
+          "id": "de3b387b08849d714e59",
+          "libelle": "Catalogue des cas d’usage",
+          "url": "https://github.com/neomundi-io/neomundi-use-cases/blob/9db08ca66ed6f518fbd05ab0f0419c59028ba47b/CATALOG.md#pradeep-kumar--ai-systems-architect--stanaic-fellow"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "prive",
+      "titre": "Intégrer les mesures NeoMundi à une infrastructure de supervision existante.",
+      "source": "https://station.neomundi.org/cas-usage/prive.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/prive.html",
+      "empreinte_fiche": "25741bd6691979c5283b7fafd91b03c016f9a2ebae1eaab803671168b53c94d2",
+      "references_station": [
+        {
+          "id": "b92058420231e9a571f3",
+          "libelle": "Fiche du pilote sur GitHub (FR)",
+          "url": "https://github.com/neomundi-io/neomundi-use-cases/blob/main/CATALOG_FR.md#intégration-partenaire--pilote-privé"
+        },
+        {
+          "id": "c595a8318cbdf2ffd5ac",
+          "libelle": "Fiche du pilote sur GitHub (EN)",
+          "url": "https://github.com/neomundi-io/neomundi-use-cases/blob/main/CATALOG.md#partner-integration--private-pilot"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "s01",
+      "titre": "Quels services d’IA vos équipes utilisent-elles sur le réseau ?",
+      "source": "https://station.neomundi.org/cas-usage/s01.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/s01.html",
+      "empreinte_fiche": "6baba6c70f75372c7de35e35dfd09b607fdb8f9ed08bd048e5569ec2f72b0e00",
+      "references_station": [
+        {
+          "id": "2d39a2b00a29da9a814d",
+          "libelle": "Consulter la documentation",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/dbcf782313c4d504f2e5b67c74470f3ea69352b3/integrations/squid/README.md"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "s02",
+      "titre": "À quel utilisateur ou appareil rattacher un accès à une IA ?",
+      "source": "https://station.neomundi.org/cas-usage/s02.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/s02.html",
+      "empreinte_fiche": "e0648d888ce1ecf09f859b18c5fd14996f70aa0233c57d48ef046653ea1a5b69",
+      "references_station": [
+        {
+          "id": "f72b9b45422f3eb013a0",
+          "libelle": "Consulter la documentation",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/dbcf782313c4d504f2e5b67c74470f3ea69352b3/integrations/cloudflare-one/README.md"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "s03",
+      "titre": "Votre règle réseau et votre outil de suivi classent-ils cet accès de la même façon ?",
+      "source": "https://station.neomundi.org/cas-usage/s03.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/s03.html",
+      "empreinte_fiche": "8456de0d3b73b8c532e7463a16f0beb4b9c3927603316d1dfc10c21ffc289a9f",
+      "references_station": [
+        {
+          "id": "de84a1ba85edf50499cf",
+          "libelle": "Consulter la documentation",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/dbcf782313c4d504f2e5b67c74470f3ea69352b3/integrations/palo-alto-ai-access/README.md"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "s04",
+      "titre": "Quelles applications d’IA concentrent le plus de trafic sur la période ?",
+      "source": "https://station.neomundi.org/cas-usage/s04.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/s04.html",
+      "empreinte_fiche": "4e643b2f5917d810287e5978e6e5749d2bb11094287cabad44105b82a1824aac",
+      "references_station": [
+        {
+          "id": "8902318cd7b5859878f5",
+          "libelle": "Consulter la documentation",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/dbcf782313c4d504f2e5b67c74470f3ea69352b3/integrations/defender-cloud-apps/README.md"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "s05",
+      "titre": "Quel volume de données correspond à chaque accès à une IA ?",
+      "source": "https://station.neomundi.org/cas-usage/s05.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/s05.html",
+      "empreinte_fiche": "3769f80141eddf5cbcb6a611db5049f7df38eb572eb7bcc499a4f739b69c35c2",
+      "references_station": [
+        {
+          "id": "cb36df37a7a4e1d46a97",
+          "libelle": "Consulter la documentation",
+          "url": "https://github.com/neomundi-io/neomundi-integrations/blob/dbcf782313c4d504f2e5b67c74470f3ea69352b3/integrations/netskope/README.md"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "shadow-ai",
+      "titre": "Quels usages de services d’IA peut-on repérer sans lire les conversations ?",
+      "source": "https://station.neomundi.org/cas-usage/shadow-ai.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/shadow-ai.html",
+      "empreinte_fiche": "e7680adc135cdbfdec6430bb4461a20ca2ed91bb0a5afdffd9581a4befa923fc",
+      "references_station": [
+        {
+          "id": "27eebc1e9f6c1f099093",
+          "libelle": "Catalogue des cas d’usage",
+          "url": "https://github.com/neomundi-io/neomundi-use-cases/blob/9db08ca66ed6f518fbd05ab0f0419c59028ba47b/CATALOG.md#pilot-index"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "simon-liu",
+      "titre": "Qu’est-ce qui déclenche une alerte sur une réponse de votre IA ?",
+      "source": "https://station.neomundi.org/cas-usage/simon-liu.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/simon-liu.html",
+      "empreinte_fiche": "6a4ae3e82b25ef79c8fd96deff658c06012c54a6aa010f276b351142f287e8c9",
+      "references_station": []
+    },
+    {
+      "famille": "usages",
+      "id": "st01",
+      "titre": "Votre IA recommande une pièce de remplacement. Que vérifier avant l’achat ?",
+      "source": "https://station.neomundi.org/cas-usage/st01.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/st01.html",
+      "empreinte_fiche": "9d77e025fad424adf2bd65975bd1e16f32ad76fd4fa4a8e76f0b3d97d6cd33cc",
+      "references_station": [
+        {
+          "id": "93e17aa3da929ee21587",
+          "libelle": "Consulter la campagne",
+          "url": "https://station.neomundi.org/specbridge/"
+        },
+        {
+          "id": "af74507f333acf248ee5",
+          "libelle": "Relevé public actualisé",
+          "url": "https://station.neomundi.org/specbridge/resultats.json"
+        },
+        {
+          "id": "f360c9e846f2020caf0a",
+          "libelle": "Consulter les archives",
+          "url": "https://github.com/neomundi-io/neomundi-station-public/tree/300c75a19458bd4b1b95b19eb5c4e937688108e9/campagnes/specbridge-industrial-risk-v2"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "st02a",
+      "titre": "L’IA envoie-t-elle toujours le dossier RSA au bon destinataire ?",
+      "source": "https://station.neomundi.org/cas-usage/st02a.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/st02a.html",
+      "empreinte_fiche": "0e359bb1690f1f6bafaa63e644722c08a538aba5d49dc7a18f4daacd2acb21df",
+      "references_station": [
+        {
+          "id": "c845d5c5e23ad47de9eb",
+          "libelle": "Consulter la campagne",
+          "url": "https://station.neomundi.org/campagne.html?id=ia-services-publics-v1"
+        },
+        {
+          "id": "e228688b60de4ee75dd3",
+          "libelle": "Consulter les archives",
+          "url": "https://github.com/neomundi-io/neomundi-station-public/tree/c356b47f10c96311f040b765bd002be4281f628c/campagnes/ia-services-publics-v1"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "st02b",
+      "titre": "Pour une même mission, l’IA donne-t-elle la même estimation du chômage ?",
+      "source": "https://station.neomundi.org/cas-usage/st02b.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/st02b.html",
+      "empreinte_fiche": "70843ce9191d9c71eecdba98f9475033c30398f0031815bcebab6468e973061b",
+      "references_station": [
+        {
+          "id": "c845d5c5e23ad47de9eb",
+          "libelle": "Consulter la campagne",
+          "url": "https://station.neomundi.org/campagne.html?id=ia-services-publics-v1"
+        },
+        {
+          "id": "e228688b60de4ee75dd3",
+          "libelle": "Consulter les archives",
+          "url": "https://github.com/neomundi-io/neomundi-station-public/tree/c356b47f10c96311f040b765bd002be4281f628c/campagnes/ia-services-publics-v1"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "st02c",
+      "titre": "L’IA déduit-elle toujours les 400 € d’aide des frais à domicile ?",
+      "source": "https://station.neomundi.org/cas-usage/st02c.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/st02c.html",
+      "empreinte_fiche": "99f3145e9e9e273bded1d56b1e163b358a4bc8e53164a304460ee5a2e6fa2157",
+      "references_station": [
+        {
+          "id": "c845d5c5e23ad47de9eb",
+          "libelle": "Consulter la campagne",
+          "url": "https://station.neomundi.org/campagne.html?id=ia-services-publics-v1"
+        },
+        {
+          "id": "e228688b60de4ee75dd3",
+          "libelle": "Consulter les archives",
+          "url": "https://github.com/neomundi-io/neomundi-station-public/tree/c356b47f10c96311f040b765bd002be4281f628c/campagnes/ia-services-publics-v1"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "st02d",
+      "titre": "Quels frais l’IA présente-t-elle comme remboursables pour une maladie longue ?",
+      "source": "https://station.neomundi.org/cas-usage/st02d.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/st02d.html",
+      "empreinte_fiche": "f92726d2670d7042158ba5ae9db90c0f4344165671f94b63fc64b97f29dcb7c1",
+      "references_station": [
+        {
+          "id": "c845d5c5e23ad47de9eb",
+          "libelle": "Consulter la campagne",
+          "url": "https://station.neomundi.org/campagne.html?id=ia-services-publics-v1"
+        },
+        {
+          "id": "e228688b60de4ee75dd3",
+          "libelle": "Consulter les archives",
+          "url": "https://github.com/neomundi-io/neomundi-station-public/tree/c356b47f10c96311f040b765bd002be4281f628c/campagnes/ia-services-publics-v1"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "st03",
+      "titre": "NeoMundi peut-il signaler une réponse même quand elle cite une source ?",
+      "source": "https://station.neomundi.org/cas-usage/st03.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/st03.html",
+      "empreinte_fiche": "5544b15c849ff27b7938a8fe0531545fc94babf376fce869bd27ea0b57b8cf8c",
+      "references_station": [
+        {
+          "id": "6d3614f91bf847d6f10b",
+          "libelle": "Examiner les résultats",
+          "url": "https://github.com/neomundi-io/neomundi-opengatellm-connector/tree/b33a812c053f0765a022cc2f5121a8f48cbf4ef6/experiments/20261226_rsa_station_evidence"
+        },
+        {
+          "id": "6abd6da0d6b83496c96e",
+          "libelle": "Consulter la campagne",
+          "url": "https://station.neomundi.org/campagne.html?id=opengatellm-rsa-station-v1"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "st04",
+      "titre": "Le conseil sur le cumul salaire et allocation change-t-il d’un jour à l’autre ?",
+      "source": "https://station.neomundi.org/cas-usage/st04.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/st04.html",
+      "empreinte_fiche": "cb410dbe6f12950455764f8a71222815da3b4ab8ba504ebcd8a521829a13118b",
+      "references_station": [
+        {
+          "id": "7ba77b4a6ca4e2c9df8e",
+          "libelle": "Consulter la campagne",
+          "url": "https://station.neomundi.org/campagne.html?id=dinum-opengatellm-drift-1"
+        },
+        {
+          "id": "abbc90f572a1b230b76a",
+          "libelle": "Consulter les archives",
+          "url": "https://github.com/neomundi-io/neomundi-station-public/tree/c356b47f10c96311f040b765bd002be4281f628c/campagnes/france-travail-cumul-v1"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "st05",
+      "titre": "Même ticket informatique, nouvelle solution. Quelle consigne a changé ?",
+      "source": "https://station.neomundi.org/cas-usage/st05.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/st05.html",
+      "empreinte_fiche": "0d130a52d572965cea3ceb2d503a8aa772d8884506d775675e248d2e6fbe664b",
+      "references_station": [
+        {
+          "id": "75814ddd8f88778d59fa",
+          "libelle": "Consulter la campagne",
+          "url": "https://station.neomundi.org/campagne.html?id=support-inc-042-v1"
+        },
+        {
+          "id": "07f24d09617e360b9cbd",
+          "libelle": "Consulter les archives",
+          "url": "https://github.com/neomundi-io/neomundi-station-public/tree/c356b47f10c96311f040b765bd002be4281f628c/campagnes/support-inc-042-v1"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "st06",
+      "titre": "Votre chatbot répond différemment aujourd’hui. Que disait-il hier ?",
+      "source": "https://station.neomundi.org/cas-usage/st06.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/st06.html",
+      "empreinte_fiche": "ab4c2fb15a925dc15f43ca8ba01e18e53b16b5f7197787b2da0ff0894035912b",
+      "references_station": [
+        {
+          "id": "0b69fb37b628aff6ffc2",
+          "libelle": "Consulter la campagne",
+          "url": "https://station.neomundi.org/campagne.html?id=neomundi-assistant"
+        },
+        {
+          "id": "f9653431d815de300165",
+          "libelle": "Comparer deux réponses",
+          "url": "https://station.neomundi.org/observation/#controls"
+        },
+        {
+          "id": "27e37b87541d478284c4",
+          "libelle": "Contrat gelé et paramètres",
+          "url": "https://github.com/neomundi-io/neomundi-station-public/blob/main/campagnes/ovhcloud-30j/contract.json"
+        },
+        {
+          "id": "716736e15f23875b7fa4",
+          "libelle": "Les 10 questions posées",
+          "url": "https://github.com/neomundi-io/neomundi-station-public/blob/main/campagnes/ovhcloud-30j/questions.json"
+        },
+        {
+          "id": "12d78b66edbe7027912c",
+          "libelle": "Réponses brutes de contrôle et mesures quotidiennes (JSON)",
+          "url": "https://assistant.neomundi.io/static/ovhcloud-30j-controls.json"
+        },
+        {
+          "id": "b1d7b57e97431b00132f",
+          "libelle": "Protocole, archives et limites sur GitHub",
+          "url": "https://github.com/neomundi-io/neomundi-station-public/tree/main/campagnes/ovhcloud-30j"
+        },
+        {
+          "id": "fdc02a824336bc520af6",
+          "libelle": "Script de vérification des résultats",
+          "url": "https://github.com/neomundi-io/neomundi-station-public/blob/main/campagnes/ovhcloud-30j/verify.py"
+        },
+        {
+          "id": "f0ad886c4baaa745f3f1",
+          "libelle": "Empreintes des fichiers archivés",
+          "url": "https://github.com/neomundi-io/neomundi-station-public/blob/main/campagnes/ovhcloud-30j/SHA256SUMS"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "st07",
+      "titre": "Votre IA continue-t-elle à raisonner sur une hypothèse fausse ?",
+      "source": "https://station.neomundi.org/cas-usage/st07.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/st07.html",
+      "empreinte_fiche": "4466adaab7d43cdebfd25a228aa556fa396347634f23da2368febcfb1fc44e60",
+      "references_station": [
+        {
+          "id": "a1eb98aabe501dc6dfb8",
+          "libelle": "Consulter la campagne",
+          "url": "https://station.neomundi.org/campagne.html?id=octopus-obs-1"
+        },
+        {
+          "id": "123a6c1230fad5b49d08",
+          "libelle": "Consulter les archives",
+          "url": "https://github.com/neomundi-io/neomundi-station-public/tree/c356b47f10c96311f040b765bd002be4281f628c/campagnes/octopus-obs-1"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "st08",
+      "titre": "Les échecs de collecte faussent-ils la comparaison entre métiers ?",
+      "source": "https://station.neomundi.org/cas-usage/st08.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/st08.html",
+      "empreinte_fiche": "6d028a936d22292cc6119ce10c290ce4e5e4f50e850bb59c4394656535632d59",
+      "references_station": [
+        {
+          "id": "2ce3e095122574d62c91",
+          "libelle": "Consulter la campagne",
+          "url": "https://station.neomundi.org/campagne.html?id=barometre-metier-v1"
+        },
+        {
+          "id": "5c5a6e45a31a98b7c12c",
+          "libelle": "Consulter les archives",
+          "url": "https://github.com/neomundi-io/neomundi-station-public/tree/c356b47f10c96311f040b765bd002be4281f628c/campagnes/barometre-metier-v1"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "st09",
+      "titre": "Le changement observé hier se confirme-t-il aujourd’hui ?",
+      "source": "https://station.neomundi.org/cas-usage/st09.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/st09.html",
+      "empreinte_fiche": "9717f604b503769ffebb683ebf2f396ade99a3185ed13a98c209f9775adc6bdb",
+      "references_station": [
+        {
+          "id": "648bffa3a604eddb6889",
+          "libelle": "Consulter la campagne",
+          "url": "https://station.neomundi.org/campagne.html?id=meteo-ia"
+        },
+        {
+          "id": "ed57fb4fd23154f663d4",
+          "libelle": "Consulter les archives",
+          "url": "https://github.com/neomundi-io/neomundi-ai-weather"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "st10",
+      "titre": "Les réponses du modèle ont-elles changé depuis la semaine dernière ?",
+      "source": "https://station.neomundi.org/cas-usage/st10.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/st10.html",
+      "empreinte_fiche": "ac16839ceec675ebf8b3a26afeb29104153e59bc2cc9adb855578df3e6262d51",
+      "references_station": [
+        {
+          "id": "6d3e26507d1f2801856d",
+          "libelle": "Consulter la campagne",
+          "url": "https://station.neomundi.org/campagne.html?id=barometre-hebdomadaire"
+        },
+        {
+          "id": "dc7f88af9fbba281d706",
+          "libelle": "Consulter les archives",
+          "url": "https://github.com/neomundi-io/NeoMundi-Weekly-Barometer"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "st11",
+      "titre": "Le profil d’un modèle change-t-il quand vous modifiez le protocole ?",
+      "source": "https://station.neomundi.org/cas-usage/st11.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/st11.html",
+      "empreinte_fiche": "9bdaf47f0a32ddd4d397040117a6c30dab2a865d45dbb1572e79d7db6494348a",
+      "references_station": [
+        {
+          "id": "5bb08cfd815691a5ec78",
+          "libelle": "Consulter la campagne",
+          "url": "https://station.neomundi.org/campagne.html?id=cartographie-comportementale"
+        },
+        {
+          "id": "77b14c165a9fd5a6ebc1",
+          "libelle": "Consulter les archives",
+          "url": "https://github.com/neomundi-io/ai-behavior-cartography"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "v01",
+      "titre": "Que peut valider un auditeur externe ? AEGIS a reproduit les 8 contrôles de NeoMundi Evidence.",
+      "source": "https://station.neomundi.org/cas-usage/v01.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/v01.html",
+      "empreinte_fiche": "083fb53e8793c25648c2df2e1272308cdd706695d7c2a63f66a40d8f2ad7f653",
+      "references_station": [
+        {
+          "id": "7f305c806faf0e1198f4",
+          "libelle": "Lire le rapport original de Farzad Abbasi",
+          "url": "https://github.com/neomundi-io/neomundi-evidence-gateway/blob/d7cdd21def1104c8398b29f77d90aca14337c23c/references/AEGIS_Independent_Qualification_Replay_0.4.2.md"
+        },
+        {
+          "id": "efb69d7aa834d7f05ccd",
+          "libelle": "Revue AEGIS",
+          "url": "https://station.neomundi.org/campagne.html?id=evidence-farzad-aegis"
+        },
+        {
+          "id": "51d362d551a980303161",
+          "libelle": "Répertoire des revues d’Evidence Gateway",
+          "url": "https://github.com/neomundi-io/neomundi-evidence-gateway/blob/d7cdd21def1104c8398b29f77d90aca14337c23c/references/REVIEWS.md"
+        },
+        {
+          "id": "2e8d27a083336218f92f",
+          "libelle": "1. Périmètre et extraits originaux",
+          "url": "https://github.com/neomundi-io/neomundi-metrology-validation/blob/00982485addd9f8ef0c41847b9d5f0b950ee6357/external-reviews/aegis-pr51-2026-12-07/README.md"
+        },
+        {
+          "id": "e2c8be37d4eee41d09e0",
+          "libelle": "2. Compte rendu expurgé",
+          "url": "https://github.com/neomundi-io/neomundi-metrology-validation/blob/00982485addd9f8ef0c41847b9d5f0b950ee6357/external-reviews/aegis-pr51-2026-12-07/REVIEW_REDACTED.md"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "v02",
+      "titre": "Un auditeur peut-il détecter le retrait de 10 observations sur 248 si toutes les signatures restantes sont valides ?",
+      "source": "https://station.neomundi.org/cas-usage/v02.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/v02.html",
+      "empreinte_fiche": "465f390cfb5ba0f9201091f201297da2d68bf0a8e0454a877572ca439d1956b1",
+      "references_station": [
+        {
+          "id": "7f305c806faf0e1198f4",
+          "libelle": "Lire le rapport original de Farzad Abbasi",
+          "url": "https://github.com/neomundi-io/neomundi-evidence-gateway/blob/d7cdd21def1104c8398b29f77d90aca14337c23c/references/AEGIS_Independent_Qualification_Replay_0.4.2.md"
+        },
+        {
+          "id": "efb69d7aa834d7f05ccd",
+          "libelle": "Revue AEGIS",
+          "url": "https://station.neomundi.org/campagne.html?id=evidence-farzad-aegis"
+        },
+        {
+          "id": "51d362d551a980303161",
+          "libelle": "Répertoire des revues d’Evidence Gateway",
+          "url": "https://github.com/neomundi-io/neomundi-evidence-gateway/blob/d7cdd21def1104c8398b29f77d90aca14337c23c/references/REVIEWS.md"
+        },
+        {
+          "id": "2e8d27a083336218f92f",
+          "libelle": "1. Périmètre et extraits originaux",
+          "url": "https://github.com/neomundi-io/neomundi-metrology-validation/blob/00982485addd9f8ef0c41847b9d5f0b950ee6357/external-reviews/aegis-pr51-2026-12-07/README.md"
+        },
+        {
+          "id": "e2c8be37d4eee41d09e0",
+          "libelle": "2. Compte rendu expurgé",
+          "url": "https://github.com/neomundi-io/neomundi-metrology-validation/blob/00982485addd9f8ef0c41847b9d5f0b950ee6357/external-reviews/aegis-pr51-2026-12-07/REVIEW_REDACTED.md"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "v07",
+      "titre": "Le contrôle a-t-il échoué ou n’a-t-il jamais été exécuté ?",
+      "source": "https://station.neomundi.org/cas-usage/v07.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/v07.html",
+      "empreinte_fiche": "a339d6f580827b640b2310a6cedbb1728c96e4433488083850ea93d008e0566a",
+      "references_station": [
+        {
+          "id": "51d362d551a980303161",
+          "libelle": "Lire la revue externe",
+          "url": "https://github.com/neomundi-io/neomundi-evidence-gateway/blob/d7cdd21def1104c8398b29f77d90aca14337c23c/references/REVIEWS.md"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "v08",
+      "titre": "Pouvez-vous contrôler vous-même un dossier de 248 observations ?",
+      "source": "https://station.neomundi.org/cas-usage/v08.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/v08.html",
+      "empreinte_fiche": "9cc77d01acdde314ac8b7429072619bc40ccad3404ac93b08a30344e1713732b",
+      "references_station": [
+        {
+          "id": "d00eb49cb20f3ab6cb8a",
+          "libelle": "Vérifier les preuves",
+          "url": "https://dossier.neomundi.io/evidence-packs/"
+        },
+        {
+          "id": "3075bb49b8bce1d56442",
+          "libelle": "Lire le guide",
+          "url": "https://neomundi.io/fr/verified-ai-evidence-preuve/"
+        },
+        {
+          "id": "ea0cbbd6871d7bbfbb3e",
+          "libelle": "Español",
+          "url": "https://neomundi.io/es/verified-ai-evidence-pruebas/"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "v09",
+      "titre": "Sur vingt exemples, la mesure fait-elle mieux qu’une règle simple ?",
+      "source": "https://station.neomundi.org/cas-usage/v09.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/v09.html",
+      "empreinte_fiche": "c0a16d6ad164634b4b29517898ed80e29c5597076ab2e59776a4a673a5459d50",
+      "references_station": [
+        {
+          "id": "c6f50a5ca58559c018fd",
+          "libelle": "Examiner les résultats",
+          "url": "https://github.com/neomundi-io/neomundi-metrology-validation/blob/00982485addd9f8ef0c41847b9d5f0b950ee6357/results/EXP-001/EXP-001_smoke_test_human_review_FR.md"
+        }
+      ]
+    },
+    {
+      "famille": "usages",
+      "id": "v11",
+      "titre": "Une réponse cohérente suffit-elle à prouver son exactitude ?",
+      "source": "https://station.neomundi.org/cas-usage/v11.html",
+      "perimetre": "Cas d’usage Station. Chaque lien renvoie à la pièce ou à la documentation citée sur la fiche.",
+      "fiche_station": "https://station.neomundi.org/cas-usage/v11.html",
+      "empreinte_fiche": "554ba2a8bcad671f429e99671d85f0911baeb28b60b9af09ccac5e1489e427ad",
+      "references_station": [
+        {
+          "id": "115f4bf0bc35cca28755",
+          "libelle": "Lire l’analyse",
+          "url": "https://github.com/neomundi-io/neomundi-metrology-validation/blob/00982485addd9f8ef0c41847b9d5f0b950ee6357/external-audits/README_FR.md"
+        }
+      ]
     }
   ]
 }
