@@ -291,6 +291,23 @@
   </section>
 
   <section class="tight">
+    <details class="capability" id="langgraph-attribution" open><summary><span class="kicker">13 · Attribute each AI call to its attempt in LangGraph</span> <span class="pill p-ok">Demonstrated within a defined scope</span></summary>
+    <dl>
+      <dt>What is it for?</dt>
+      <dd>For incident analysis and auditing agentic systems: distinguish concurrent calls and attempts replayed after a failure.</dd>
+      <dt>How does it work?</dt>
+      <dd>The LangChain connector is used inside LangGraph with one handler instance. An independent graph journal matches each call to its receipt by trace identifier, not arrival order.</dd>
+      <dt>What is actually demonstrated?</dt>
+      <dd><strong>31 December 2026 campaign:</strong> three scenarios (sequential, parallel, retry after failure), two real calls per scenario. Six calls, six unique receipts, six successful readbacks; zero duplicates, missing receipts or indeterminate matches. The branches overlapped by 217.4 ms; the failed node attempt and its replay each have their own receipt. The detailed record is available subject to authorization. The <a href="https://github.com/neomundi-io/neomundi-integrations/blob/main/integrations/langchain/evidence/langgraph_ovh_e2_qualification_20261231T141735Z.json">public E2 connector qualification</a> is a separate experiment.</dd>
+      <dt>What are the limits?</dt>
+      <dd>One repetition per scenario, two branches and one remote model; scale and statistical reproducibility have not been demonstrated. The tested failure occurs in the node after the model responds, not at the provider. Observations use measurement version 3.8.0, not verified by SDK 2.3.1; no score comparison or independent cryptographic verification is claimed.</dd>
+      <dt>What can I say about it?</dt>
+      <dd><strong>“In the three tested scenarios, each AI call was retrieved and attributed to its own attempt, including concurrent calls and a replay.”</strong></dd>
+    </dl>
+    </details>
+  </section>
+
+  <section class="tight">
     <div class="sec-head"><div class="kicker">The open reservations, as of 30 December 2026</div></div>
     <p>Four reservations remain open on the provenance work, and they are tracked by name in the internal technical registry rather than forgotten.</p>
     <ul>

@@ -291,6 +291,23 @@
   </section>
 
   <section class="tight">
+    <details class="capability" id="langgraph-attribution" open><summary><span class="kicker">13 · Atribuir cada llamada de IA a su intento en LangGraph</span> <span class="pill p-ok">Demostrado en un perímetro definido</span></summary>
+    <dl>
+      <dt>¿Para qué sirve?</dt>
+      <dd>Para el análisis de incidentes y la auditoría de sistemas de agentes: distinguir las llamadas paralelas y los intentos repetidos tras un fallo.</dd>
+      <dt>¿Cómo funciona?</dt>
+      <dd>El conector de LangChain se utiliza en LangGraph con una sola instancia del manejador. Un registro independiente del grafo permite asociar cada llamada con su justificante por identificador de traza, no por orden de llegada.</dd>
+      <dt>¿Qué está realmente demostrado?</dt>
+      <dd><strong>Campaña del 31 de diciembre de 2026:</strong> tres escenarios (secuencial, paralelo, reintento tras fallo), dos llamadas reales por escenario. Seis llamadas, seis justificantes únicos, seis relecturas correctas; cero duplicados, ausencias o correspondencias indeterminadas. Las ramas se solaparon durante 217,4 ms; el intento fallido del nodo y su repetición tienen cada uno su justificante. El registro detallado está disponible bajo autorización. La <a href="https://github.com/neomundi-io/neomundi-integrations/blob/main/integrations/langchain/evidence/langgraph_ovh_e2_qualification_20261231T141735Z.json">cualificación E2 pública del conector</a> es un experimento distinto.</dd>
+      <dt>¿Cuáles son los límites?</dt>
+      <dd>Una repetición por escenario, dos ramas y un modelo remoto; no se ha demostrado el funcionamiento a escala ni la reproducibilidad estadística. El fallo ensayado ocurre en el nodo tras la respuesta del modelo, no en el proveedor. Las observaciones utilizan la versión de medición 3.8.0, no verificada por el SDK 2.3.1; no se afirma una comparación de puntuaciones ni una verificación criptográfica autónoma.</dd>
+      <dt>¿Qué puedo decir al respecto?</dt>
+      <dd><strong>«En los tres escenarios ensayados, cada llamada de IA se recuperó y se atribuyó a su intento, incluidas las llamadas paralelas y un reintento.»</strong></dd>
+    </dl>
+    </details>
+  </section>
+
+  <section class="tight">
     <div class="sec-head"><div class="kicker">Las reservas abiertas, a 30 de diciembre de 2026</div></div>
     <p>Cuatro reservas siguen abiertas en el trabajo sobre procedencia, y se siguen nominalmente en el registro técnico interno en lugar de olvidarse.</p>
     <ul>
