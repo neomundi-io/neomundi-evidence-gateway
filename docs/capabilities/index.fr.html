@@ -292,6 +292,23 @@
   </section>
 
   <section class="tight">
+    <details class="capability" id="langgraph-attribution" open><summary><span class="kicker">13 · Attribuer chaque appel IA à sa tentative dans LangGraph</span> <span class="pill p-ok">Démontré dans un périmètre défini</span></summary>
+    <dl>
+      <dt>À quoi ça sert ?</dt>
+      <dd>Pour l’analyse d’incidents et l’audit d’un système agentique : distinguer les appels parallèles et les tentatives rejouées après un échec.</dd>
+      <dt>Comment ça fonctionne ?</dt>
+      <dd>Le connecteur LangChain est utilisé dans LangGraph avec une seule instance du gestionnaire. Un journal de graphe indépendant permet de rapprocher chaque appel et son reçu par identifiant de trace, et non par ordre d’arrivée.</dd>
+      <dt>Qu’est-ce qui est réellement démontré ?</dt>
+      <dd><strong>Campagne du 31 décembre 2026 :</strong> trois scénarios (séquentiel, parallèle, reprise après échec), deux appels réels par scénario. Six appels, six reçus uniques, six relectures réussies ; zéro doublon, absence ou attribution indéterminée. Les branches se sont chevauchées de 217,4 ms ; la tentative du nœud en échec et son rejeu ont chacun leur reçu. Le relevé détaillé est accessible sur autorisation. La <a href="https://github.com/neomundi-io/neomundi-integrations/blob/main/integrations/langchain/evidence/langgraph_ovh_e2_qualification_20261231T141735Z.json">qualification E2 publique du connecteur</a> est une expérience distincte.</dd>
+      <dt>Quelles sont les limites ?</dt>
+      <dd>Une répétition par scénario, deux branches et un modèle distant ; ni passage à l’échelle ni reproductibilité statistique démontrés. L’échec éprouvé survient dans le nœud après la réponse du modèle, pas chez le fournisseur. Les observations sont en version de mesure 3.8.0, non vérifiée par le SDK 2.3.1 ; aucune comparaison de scores ni vérification cryptographique autonome n’est revendiquée.</dd>
+      <dt>Ce que je peux en dire</dt>
+      <dd><strong>« Dans les trois scénarios éprouvés, chaque appel IA est retrouvé et attribué à sa tentative, y compris en parallèle et après un rejeu. »</strong></dd>
+    </dl>
+    </details>
+  </section>
+
+  <section class="tight">
     <div class="sec-head"><div class="kicker">Les réserves ouvertes, au 30 décembre 2026</div></div>
     <p>Quatre réserves restent ouvertes sur le chantier de provenance, et elles sont suivies nommément dans le registre technique interne plutôt qu’oubliées.</p>
     <ul>

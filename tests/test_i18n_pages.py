@@ -218,8 +218,17 @@ def controle_sommaire_commun() -> None:
         if actual != expected or len(links) != len(expected) or nav.count('aria-current="page"') != 1:
             souci.append(f"{path} : sommaire incomplet, duplique ou langue incorrecte")
         if path.startswith("evidence-packs/"):
-            files = re.findall(r'href="\.\./demo/artifacts/([^"]+)"', source)
-            if source.count('id="downloads"') != 1 or len(files) != 4 or len(set(files)) != 4:
+            # Les raccourcis du hero peuvent repeter un lien de telechargement.
+            # Les quatre cartes de reference, elles, doivent rester sous l'ancre.
+            zone = re.search(r'<div id="downloads"[^>]*>(.*?)</a>\s*</div>', source, re.S)
+            files = re.findall(r'href="\.\./demo/artifacts/([^"]+)"', zone.group(1) + '</a>') if zone else []
+            expected_files = {
+                "executive-report.pdf", "detailed-evidence-report.pdf",
+                "evidence-pack-248-original.zip", "evidence-pack-248-original.zip.jws",
+            }
+            all_files = re.findall(r'href="\.\./demo/artifacts/([^"]+)"', source)
+            if (source.count('id="downloads"') != 1 or len(files) != 4
+                    or set(files) != expected_files or set(all_files) != expected_files):
                 souci.append(f"{path} : les quatre pieces doivent partager une ancre unique")
     _dire("FAIL" if souci else "PASS", "sommaire du dossier et pieces de reference",
           "; ".join(souci) if souci else f"{len(pages)} pages verifiees")
