@@ -62,19 +62,31 @@
 <div class="wrap">
 
   <div class="hero compact">
-    <h1 class="sm">Vérifiez notre preuve <u>vous-même</u></h1>
-    <p class="lede">
-      Les contrôles Python de base utilisent la bibliothèque standard. La vérification complète de la signature du dossier requiert l’option <code>[attestations]</code>. Les contrôles s’exécutent localement et utilisent les clés publiques de NeoMundi pour identifier le signataire.
-    </p>
+    <h1 class="sm">Vérifier l’origine et l’intégrité d’une archive</h1>
+    <p class="lede">Avec l’archive et son attestation, vous pouvez contrôler qui l’a signée et si son contenu a changé depuis la signature.</p>
+    <div class="cta-row">
+      <a class="btn primary" href="../evidence-packs/index.fr.html#downloads">Récupérer l’archive et son attestation</a>
+      <a class="btn ghost" href="#verify-archive">J’ai déjà les fichiers : lancer la vérification</a>
+    </div>
     <p><a href="https://neomundi-research-ai-evidence-lab.static.hf.space/catalogue.html?famille=provenance">Voir les preuves et les contrôles disponibles</a></p>
     <details class="reader"><summary>Guide de lecture</summary>
       <!-- READER_GUIDE_START --><div class="reader-guide" aria-label="Ce que vous allez découvrir"><div><span>Ce que vous allez découvrir</span><p>Comment contrôler l’intégrité, l’authenticité et la cohérence interne d’une preuve.</p></div><div><span>Pourquoi c’est utile</span><p>Une preuve utile doit pouvoir être examinée sans faire confiance à NeoMundi sur parole.</p></div><div><span>À la fin, vous saurez</span><p>Rejouer les contrôles et comprendre exactement ce qu’un résultat “vérifié” signifie.</p></div><div><span>Pour qui</span><p>Audit, sécurité, DSI et CTO.</p></div></div><!-- READER_GUIDE_END -->
     </details>
+
+  </div>
+
+  <section id="verify-archive" tabindex="-1" class="card">
+    <h2>Vérifier l’archive EU AI Act sur votre ordinateur</h2>
+    <p>Enregistrez le <a href="https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/main/trust/trust-store.json">registre public des clés de NeoMundi</a> sous le nom trust-store.json dans le même dossier que le ZIP et son attestation .jws. Dans ce dossier, exécutez ces deux commandes.</p>
+    <pre style="white-space:pre-wrap;overflow-wrap:anywhere"><code>python -m pip install "neomundi-evidence-verify[attestations]==0.4.2"
+neomundi-evidence attest evidence-pack-248-original.zip.jws --archive evidence-pack-248-original.zip --trust-store trust-store.json --lang fr</code></pre>
+    <p>Sur l’exemple publié : 10 PASS, 0 FAIL, 5 NOT TESTED. La signature est valide et le ZIP correspond à l’empreinte signée. Le registre de clés fourni identifie NeoMundi Recherche.</p>
+    <p class="small">L’empreinte du registre de clés n’a pas été confirmée par un canal indépendant. Le contrôle porte sur l’archive signée. La conformité réglementaire demande un examen distinct.</p>
     <div class="cta-row">
       <a class="btn primary" href="https://pypi.org/project/neomundi-evidence-verify/">pip install neomundi-evidence-verify →</a>
       <a class="btn ghost" href="https://github.com/neomundi-io/neomundi-evidence-gateway/tree/main/verifier">Lire la source →</a>
     </div>
-  </div>
+  </section>
 
   <div class="note">
     <h2>Ce que chaque contrôle établit</h2>

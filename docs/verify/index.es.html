@@ -62,18 +62,30 @@
 <div class="wrap">
 
   <div class="hero compact">
-    <h1 class="sm">Compruebe nuestra prueba <u>usted mismo</u></h1>
-    <p class="lede">
-      Los controles básicos en Python utilizan la biblioteca estándar. La verificación completa de la firma del expediente requiere la opción <code>[attestations]</code>. Los controles se ejecutan localmente y utilizan las claves públicas de NeoMundi para identificar al firmante.
-    </p>
+    <h1 class="sm">Verificar el origen y la integridad de un archivo</h1>
+    <p class="lede">Con el archivo y su atestación puede comprobar quién lo firmó y si su contenido ha cambiado desde la firma.</p>
+    <div class="cta-row">
+      <a class="btn primary" href="../evidence-packs/index.es.html#downloads">Obtener el archivo y su atestación</a>
+      <a class="btn ghost" href="#verify-archive">Ya tengo los archivos: iniciar la verificación</a>
+    </div>
     <details class="reader"><summary>Guía de lectura</summary>
       <!-- READER_GUIDE_START --><div class="reader-guide" aria-label="Lo que va a descubrir"><div><span>Lo que va a descubrir</span><p>Cómo controlar la integridad, autenticidad y coherencia interna de una prueba.</p></div><div><span>Por qué es útil</span><p>Una prueba útil debe poder examinarse sin confiar ciegamente en NeoMundi.</p></div><div><span>Al final, sabrá</span><p>Repetir los controles y entender exactamente qué significa “verificado”.</p></div><div><span>Para quién</span><p>Auditoría, seguridad, DSI y CTO.</p></div></div><!-- READER_GUIDE_END -->
     </details>
+
+  </div>
+
+  <section id="verify-archive" tabindex="-1" class="card">
+    <h2>Verificar el archivo del Reglamento de IA de la UE en su equipo</h2>
+    <p>Guarde el <a href="https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/main/trust/trust-store.json">registro público de claves de NeoMundi</a> con el nombre trust-store.json en la misma carpeta que el ZIP y su atestación .jws. Ejecute ambos comandos en esa carpeta. El resultado se muestra en inglés.</p>
+    <pre style="white-space:pre-wrap;overflow-wrap:anywhere"><code>python -m pip install "neomundi-evidence-verify[attestations]==0.4.2"
+neomundi-evidence attest evidence-pack-248-original.zip.jws --archive evidence-pack-248-original.zip --trust-store trust-store.json --lang en</code></pre>
+    <p>Ejemplo publicado: 10 PASS, 0 FAIL, 5 NOT TESTED. La firma es válida y el ZIP coincide con la huella firmada. El registro de claves utilizado identifica a NeoMundi Recherche.</p>
+    <p class="small">La huella del registro de claves no se confirmó por un canal independiente. Esta comprobación se refiere al archivo firmado. El cumplimiento normativo requiere una evaluación separada.</p>
     <div class="cta-row">
       <a class="btn primary" href="https://pypi.org/project/neomundi-evidence-verify/">pip install neomundi-evidence-verify →</a>
       <a class="btn ghost" href="https://github.com/neomundi-io/neomundi-evidence-gateway/tree/main/verifier">Leer el código fuente →</a>
     </div>
-  </div>
+  </section>
 
   <div class="note">
     <h2>Qué establece cada comprobación</h2>
