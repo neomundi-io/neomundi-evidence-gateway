@@ -62,18 +62,30 @@
 <div class="wrap">
 
   <div class="hero compact">
-    <h1 class="sm">Check our evidence <u>yourself</u></h1>
-    <p class="lede">
-      The base Python checks use the standard library. Full verification of the Evidence Pack signature requires the <code>[attestations]</code> extra. The checks run locally and use public keys published by NeoMundi to identify the signer.
-    </p>
+    <h1 class="sm">Verify the origin and integrity of an archive</h1>
+    <p class="lede">Use the archive and its attestation to check who signed it and whether its contents have changed since signing.</p>
+    <div class="cta-row">
+      <a class="btn primary" href="../evidence-packs/index.html#downloads">Get the archive and its attestation</a>
+      <a class="btn ghost" href="#verify-archive">I have the files: start verification</a>
+    </div>
     <details class="reader"><summary>Reading guide</summary>
       <!-- READER_GUIDE_START --><div class="reader-guide" aria-label="What you will discover"><div><span>What you will discover</span><p>How to check the integrity, authenticity and internal consistency of evidence.</p></div><div><span>Why it matters</span><p>Useful evidence must be reviewable without taking NeoMundi at its word.</p></div><div><span>At the end, you will know</span><p>Replay the checks and understand exactly what “verified” means.</p></div><div><span>Who this is for</span><p>Audit, security, CIO and CTO.</p></div></div><!-- READER_GUIDE_END -->
     </details>
+
+  </div>
+
+  <section id="verify-archive" tabindex="-1" class="card">
+    <h2>Verify the EU AI Act archive on your computer</h2>
+    <p>Save the <a href="https://raw.githubusercontent.com/neomundi-io/neomundi-evidence-gateway/main/trust/trust-store.json">public NeoMundi key registry</a> as trust-store.json in the same folder as the ZIP and its .jws attestation. Run both commands from that folder.</p>
+    <pre style="white-space:pre-wrap;overflow-wrap:anywhere"><code>python -m pip install "neomundi-evidence-verify[attestations]==0.4.2"
+neomundi-evidence attest evidence-pack-248-original.zip.jws --archive evidence-pack-248-original.zip --trust-store trust-store.json --lang en</code></pre>
+    <p>Published example: 10 PASS, 0 FAIL, 5 NOT TESTED. The signature is valid and the ZIP matches the signed digest. The supplied key registry identifies NeoMundi Recherche.</p>
+    <p class="small">The key registry digest was not independently confirmed. This check covers the signed archive. Regulatory compliance requires a separate assessment.</p>
     <div class="cta-row">
       <a class="btn primary" href="https://pypi.org/project/neomundi-evidence-verify/">pip install neomundi-evidence-verify →</a>
       <a class="btn ghost" href="https://github.com/neomundi-io/neomundi-evidence-gateway/tree/main/verifier">Read the source →</a>
     </div>
-  </div>
+  </section>
 
   <div class="note">
     <h2>What each check establishes</h2>
