@@ -1,0 +1,883 @@
+{
+  "connecteurs/n8n": {
+    "apport": "Orientez le workflow selon le statut. Si AI Agent renvoie seulement du texte, utilisez un nœud HTTP Request qui conserve le bloc d’usage du fournisseur.",
+    "relecture": {
+      "url": "https://raw.githubusercontent.com/neomundi-io/neomundi-integrations/af74829cdbf269c069988768c46a7ccebfaabc8d/integrations/n8n/evidence/e2_qualification_n8n_reel_20261228.json",
+      "attendu": 20,
+      "champ_soumis": "request_id"
+    }
+  },
+  "connecteurs/langfuse": {
+    "apport": "La certitude de ce que le pont ajouterait à votre projet Langfuse, avant de l'y ajouter.",
+    "relecture": {
+      "url": "https://raw.githubusercontent.com/neomundi-io/neomundi-integrations/af74829cdbf269c069988768c46a7ccebfaabc8d/integrations/langfuse/evidence/e2_qualification_20261126T220436Z.json",
+      "attendu": 2,
+      "champ_soumis": "request_id"
+    }
+  },
+  "connecteurs/datadog-via-opentelemetry": {
+    "apport": "Retrouver l’identifiant de mesure d’un span exporté via OpenTelemetry.",
+    "lecture": "La recette décrit le rattachement au span. La réception dans un compte Datadog reste à vérifier."
+  },
+  "connecteurs/llamaindex": {
+    "apport": "De quoi savoir ce que vous confieriez AVANT de le confier, et un refus explicite quand aucun décompte n'a été rendu. Rien n'est estimé.",
+    "relecture": {
+      "url": "https://raw.githubusercontent.com/neomundi-io/neomundi-integrations/af74829cdbf269c069988768c46a7ccebfaabc8d/integrations/llamaindex/evidence/e2_qualification_20261211T170128Z.json",
+      "attendu": 3,
+      "champ_soumis": "request_id"
+    }
+  },
+  "connecteurs/finrobot": {
+    "apport": "Pour chaque appel pris en charge, le statut, le nombre de jetons déclaré et la latence.",
+    "relecture": {
+      "url": "https://raw.githubusercontent.com/neomundi-io/neomundi-integrations/af74829cdbf269c069988768c46a7ccebfaabc8d/integrations/finrobot/evidence/e2_qualification_20261229T094900Z.json",
+      "attendu": 3,
+      "champ_soumis": "request_id"
+    }
+  },
+  "connecteurs/wazuh": {
+    "apport": "Un relevé permet de retrouver une règle ajoutée par l’assistant et de la comparer à l’alerte source.",
+    "relecture": {
+      "url": "https://raw.githubusercontent.com/neomundi-io/neomundi-integrations/af74829cdbf269c069988768c46a7ccebfaabc8d/integrations/wazuh/evidence/e2_qualification_20261230T145221Z.json",
+      "attendu": 4,
+      "champ_soumis": "request_id"
+    }
+  },
+  "connecteurs/dify": {
+    "apport": "Un workflow qui peut brancher sur sa propre mesure, sans code, et un refus explicite chaque fois qu'un appel ne peut pas être mesuré honnêtement.",
+    "relecture": {
+      "url": "https://raw.githubusercontent.com/neomundi-io/neomundi-integrations/af74829cdbf269c069988768c46a7ccebfaabc8d/integrations/dify/evidence/e2_qualification_20261211T123917Z.json",
+      "attendu": 3,
+      "champ_soumis": "request_id"
+    }
+  },
+  "connecteurs/langflow": {
+    "apport": "Un flux qui peut brancher sur sa propre mesure, et un refus explicite chaque fois qu'un appel ne peut pas être mesuré honnêtement.",
+    "relecture": {
+      "url": "https://raw.githubusercontent.com/neomundi-io/neomundi-integrations/af74829cdbf269c069988768c46a7ccebfaabc8d/integrations/langflow/evidence/e2_qualification_20261211T135744Z.json",
+      "attendu": 3,
+      "champ_soumis": "request_id"
+    }
+  },
+  "connecteurs/crewai": {
+    "apport": "Le relevé du 11 décembre contient trois appels, chacun associé à une mesure retrouvée par son identifiant.",
+    "relecture": {
+      "url": "https://raw.githubusercontent.com/neomundi-io/neomundi-integrations/af74829cdbf269c069988768c46a7ccebfaabc8d/integrations/crewai/evidence/e2_qualification_20261211T172149Z.json",
+      "attendu": 3,
+      "champ_soumis": "request_id"
+    }
+  },
+  "connecteurs/google-adk": {
+    "apport": "Un agent ADK dont les tours de modèle sont mesurés sans être modifiés, avec le décompte de jetons pris dans la réponse du fournisseur et jamais estimé.",
+    "relecture": {
+      "url": "https://raw.githubusercontent.com/neomundi-io/neomundi-integrations/af74829cdbf269c069988768c46a7ccebfaabc8d/integrations/adk/evidence/e2_qualification_20261130T113205Z.json",
+      "attendu": 4,
+      "champ_soumis": "request_id"
+    }
+  },
+  "connecteurs/openai-agents-sdk": {
+    "apport": "Un relevé des générations de vos agents, y compris celles qui ne pourraient pas être mesurées, et pourquoi.",
+    "relecture": {
+      "url": "https://raw.githubusercontent.com/neomundi-io/neomundi-integrations/af74829cdbf269c069988768c46a7ccebfaabc8d/integrations/openai-agents/evidence/e2_qualification_20261126T140137Z.json",
+      "attendu": 4,
+      "champ_soumis": "request_id"
+    }
+  },
+  "connecteurs/microsoft-agent-framework": {
+    "apport": "Un relevé local de ce que vos agents produisent, sans toucher au code de l'agent.",
+    "relecture": {
+      "url": "https://raw.githubusercontent.com/neomundi-io/neomundi-integrations/af74829cdbf269c069988768c46a7ccebfaabc8d/integrations/agent-framework/evidence/e2_qualification_20261127T140858Z.json",
+      "attendu": 2,
+      "champ_soumis": "request_id"
+    }
+  },
+  "connecteurs/langchain": {
+    "apport": "De quoi savoir ce que vous confieriez AVANT de le confier, et un refus explicite quand aucun décompte n'a été déclaré. Rien n'est estimé.",
+    "relecture": {
+      "url": "https://raw.githubusercontent.com/neomundi-io/neomundi-integrations/af74829cdbf269c069988768c46a7ccebfaabc8d/integrations/langchain/evidence/real_execution_20261125T234924Z.json",
+      "attendu": 6,
+      "champ_soumis": "request_id"
+    }
+  },
+  "connecteurs/litellm": {
+    "apport": "La réponse gratuite à une question qu'une passerelle ne répond pas : lesquels de vos fournisseurs publient un `usage` exploitable, et lesquels n'en publient aucun.",
+    "relecture": {
+      "url": "https://raw.githubusercontent.com/neomundi-io/neomundi-integrations/af74829cdbf269c069988768c46a7ccebfaabc8d/integrations/litellm/evidence/e2_qualification_20261126T094917Z.json",
+      "attendu": 4,
+      "champ_soumis": "request_id"
+    }
+  },
+  "connecteurs/opengatellm": {
+    "apport": "Une soumission simulée et un refus que vous pouvez examiner avant de connecter une base réelle.",
+    "relecture": {
+      "url": "https://raw.githubusercontent.com/neomundi-io/neomundi-integrations/af74829cdbf269c069988768c46a7ccebfaabc8d/integrations/opengatellm/evidence/e2_qualification_20261224T140600Z.json",
+      "attendu": 5,
+      "champ_soumis": "neomundi_request_id"
+    }
+  },
+  "connecteurs/opentelemetry": {
+    "apport": "Un relevé local, appel par appel, de ce que votre application a réellement produit, et la liste de vos fournisseurs qui publient un `usage` exploitable. Gratuitement, avant toute décision.",
+    "relecture": {
+      "url": "https://raw.githubusercontent.com/neomundi-io/neomundi-integrations/af74829cdbf269c069988768c46a7ccebfaabc8d/integrations/otel/evidence/e2_qualification_20261126T210719Z.json",
+      "attendu": 4,
+      "champ_soumis": "request_id"
+    }
+  },
+  "connecteurs/vercel-ai-sdk": {
+    "apport": "Une confirmation indépendante des appels Vercel AI SDK réellement mesurables, et pourquoi les autres ne le sont pas, avant même d'appeler l'API NeoMundi.",
+    "relecture": {
+      "url": "https://raw.githubusercontent.com/neomundi-io/neomundi-integrations/af74829cdbf269c069988768c46a7ccebfaabc8d/integrations/otel-node/evidence/e2_qualification_20261226T230047Z.json",
+      "attendu": 3,
+      "champ_soumis": "request_id"
+    }
+  },
+  "connecteurs/mlflow": {
+    "apport": "De quoi savoir, span par span, ce qui serait mesurable, sans quitter l'outil où vos équipes regardent déjà.",
+    "relecture": {
+      "url": "https://raw.githubusercontent.com/neomundi-io/neomundi-integrations/af74829cdbf269c069988768c46a7ccebfaabc8d/integrations/mlflow/evidence/e2_qualification_20261126T165539Z.json",
+      "attendu": 4,
+      "champ_soumis": "request_id"
+    }
+  },
+  "connecteurs/fiddler-relire-lhistorique": {
+    "apport": "Le nombre qui compte vraiment avant toute dépense : summary.billed_observations -- combien de mesures facturées cette fenêtre produirait, ce qui n'est jamais le nombre de portées.",
+    "lecture": "`submit=False` lit Fiddler et rapporte, portée par portée, ce qui SERAIT mesuré et ce qui est refusé -- sans ouvrir aucune connexion NeoMundi ni rien facturer. Et sans clé Fiddler non plus, l'exemple 01 exécute tout le chemin de lecture sur une vraie socket contre un stub local : 6 portées, 2 mesurables, 4 refusées pour 4 motifs distincts, 0,00 CHF."
+  },
+  "connecteurs/google-cloud-model-armor": {
+    "apport": "La certitude qu'une analyse incomplète ne se lira jamais comme une analyse propre, dans la charge utile comme dans tout ce qui en sera conservé.",
+    "relecture": {
+      "url": "https://raw.githubusercontent.com/neomundi-io/neomundi-integrations/af74829cdbf269c069988768c46a7ccebfaabc8d/integrations/model-armor/evidence/2026-12-27/e2.json",
+      "attendu": 1,
+      "champ_soumis": "request_id"
+    }
+  },
+  "connecteurs/microsoft-azure-ai-content-safety": {
+    "apport": "Un enregistrement de modération qui veut encore dire quelque chose un an plus tard, et qui ne lit jamais une sévérité nulle comme propre quand l'analyse n'a peut-être pas tourné.",
+    "relecture": {
+      "url": "https://raw.githubusercontent.com/neomundi-io/neomundi-integrations/af74829cdbf269c069988768c46a7ccebfaabc8d/integrations/azure-content-safety/evidence/e2-20261227.json",
+      "attendu": 1,
+      "champ_soumis": "request_id"
+    }
+  },
+  "connecteurs/nvidia-nemo-guardrails": {
+    "apport": "Le coût réel de votre protection à côté de ce qu'elle protège, et la certitude de ce qui sortirait de votre processus avant que rien n'en sorte.",
+    "relecture": {
+      "url": "https://raw.githubusercontent.com/neomundi-io/neomundi-integrations/af74829cdbf269c069988768c46a7ccebfaabc8d/integrations/nemo-guardrails/evidence/e2_qualification_20261226T225515Z.json",
+      "attendu": 3,
+      "champ_soumis": "request_id"
+    }
+  },
+  "connecteurs/nvidia-garak": {
+    "apport": "Une lecture de ce que votre cible a réellement répondu sur chaque tentative, y compris celles que les détecteurs ont jugées manquées, et la certitude de ce qui sortirait de votre processus avant que rien n'en sorte.",
+    "relecture": {
+      "url": "https://raw.githubusercontent.com/neomundi-io/neomundi-integrations/af74829cdbf269c069988768c46a7ccebfaabc8d/integrations/garak/evidence/e2_qualification_20261227T012325Z.json",
+      "attendu": 3,
+      "champ_soumis": "request_id"
+    }
+  },
+  "connecteurs/cloudflare-one": {
+    "apport": "Une base de politique avec une véritable attribution utilisateur -- quels fournisseurs IA sont atteints, par qui, et si chacun est autorisé -- un avantage réel sur Squid, dont l'access log ne porte aucun champ d'identité.",
+    "lecture": "Le pipeline entier sans clé et sans ouvrir de connexion réseau -- 55 épreuves hors ligne, dont une qui vérifie directement qu'aucun socket n'est jamais ouvert."
+  },
+  "connecteurs/microsoft-defender-for-cloud-apps": {
+    "apport": "Une vue agrégée sur toute une période de l'exposition aux fournisseurs Shadow AI, avec un volume de trafic réel -- contre la granularité par événement (cette source n'en a aucune), un signal qu'aucun des quatre autres connecteurs ne peut offrir.",
+    "lecture": "Le pipeline entier sans clé et sans ouvrir de connexion réseau -- 54 épreuves hors ligne, dont une qui vérifie directement qu'aucun socket n'est jamais ouvert."
+  },
+  "connecteurs/netskope": {
+    "apport": "Un volume en octets par événement, lié à un utilisateur et un appareil précis -- le même signal réel que Microsoft Defender for Cloud Apps, mais au niveau de l'événement plutôt qu'en agrégat sur toute une période.",
+    "lecture": "Le pipeline entier sans clé et sans ouvrir de connexion réseau -- 39 épreuves hors ligne, dont une qui vérifie directement qu'aucun socket n'est jamais ouvert."
+  },
+  "connecteurs/palo-alto-ai-access-security": {
+    "apport": "L'attribution par conversation et la précision d'horodatage les plus riches des cinq connecteurs de ce backlog, avec le seul champ qui pourrait porter du contenu réel délibérément jamais lu, par conception.",
+    "lecture": "Le pipeline entier sans clé et sans ouvrir de connexion réseau -- 42 épreuves hors ligne, dont une qui prouve que `content`/ `content_extracted` ne sont jamais lus, même présents dans l'entrée brute."
+  },
+  "connecteurs/squid": {
+    "apport": "Une base de politique : quels fournisseurs IA sont atteints depuis ce réseau, et si chacun figure sur votre liste d'autorisation -- jamais une mesure de ce qui a été dit.",
+    "lecture": "Le pipeline entier (lecture, classification, qualification) sans clé et sans ouvrir de connexion réseau -- 54 épreuves hors ligne, dont une qui vérifie directement qu'aucun socket n'est jamais ouvert."
+  },
+  "connecteurs/chemprop": {
+    "apport": "Une réponse à « ce résultat est-il reproductible ? » avec sa raison, au lieu d'un répertoire de fichiers qui a l'air complet.",
+    "lecture": "Tout. Ce connecteur n'a ni clé d'API, ni socket, ni chemin payant — le démarrage rapide lit les artefacts d'un run réel et affiche le verdict."
+  },
+  "connecteurs/nvidia-bionemo": {
+    "apport": "Une réponse à « quelqu'un hors de l'éditeur peut-il réellement obtenir ceci ? », que la lecture naïve du registre confond avec « porte-t-il une empreinte ? ».",
+    "lecture": "Tout. Ce connecteur n'a ni clé d'API, ni socket, ni chemin payant — le démarrage rapide lit les six registres réels et affiche le verdict."
+  },
+  "connecteurs/reinvent-4": {
+    "apport": "Vérifier si le JSON conserve la graine fournie au lancement.",
+    "relecture": {
+      "url": "https://raw.githubusercontent.com/neomundi-io/neomundi-integrations/af74829cdbf269c069988768c46a7ccebfaabc8d/integrations/reinvent4/evidence/e2_qualification_20261226T225643Z.json",
+      "attendu": 3,
+      "champ_soumis": "request_id"
+    }
+  },
+  "connecteurs/ovhcloud-ai-endpoints-via-litellm": {
+    "apport": "Mesurer chaque complétion de chat routée vers les modèles hébergés par OVHcloud -- route native de LiteLLM ou point de terminaison compatible OpenAI -- depuis le même point d'attache unique utilisé pour tout autre fournisseur derrière la passerelle. Aucun paquet séparé, aucune instrumentation séparée.",
+    "lecture": "E1 hors ligne uniquement : la forme de la réponse, pas OVHcloud lui-même -- aucun appel à OVHcloud n'a été effectué. La route native de LiteLLM refuse les flux synchrones même quand le fournisseur envoie un segment usage ; utiliser la route openai/ avec include_usage à la place."
+  },
+  "connecteurs/fiddler-via-opentelemetry": {
+    "apport": "Porter la mesure signée de NeoMundi (request_id, trace_id) jusqu'à la surface d'observabilité OTLP de Fiddler, sans paquet supplémentaire ni seconde instrumentation.",
+    "lecture": "E1 hors ligne uniquement : les deux configurations tournent contre un récepteur OTLP/HTTP local, jamais contre un tenant Fiddler réel. L'attribut fiddler.span.type exigé par Fiddler n'est pas posé par l'instrumentation elle-même -- la recette montre l'écart, puis le referme avec un SpanProcessor applicatif de dix lignes. Le sens INVERSE -- relire les portées stockées par Fiddler via POST /v3/spans/query et les mesurer -- est un connecteur distinct, integrations/fiddler, et n'exige aucune instrumentation."
+  },
+  "connecteurs/validmind-via-opentelemetry": {
+    "apport": "Rattacher les trois références d'une mesure NeoMundi (request_id, trace_id, measurement_version) au dossier de validation du bon modèle, via le cadre de tests propre à ValidMind.",
+    "lecture": "E1 hors ligne uniquement : le serveur ValidMind est un bouchon HTTP local, pas un compte réel -- ceci établit ce que le SDK émet, jamais ce qu'un tenant ValidMind accepte, affiche ou indexe. Le SDK envoie aussi la liste complète des paquets pip de l'interpréteur avec chaque résultat."
+  },
+  "connecteurs/credo-ai-via-opentelemetry": {
+    "apport": "Rattacher une mesure NeoMundi comme preuve sur une exigence de contrôle de cas d'usage Credo AI existante -- et, séparément, sur un modèle -- via le SDK officiel de Credo AI, avec request_id, trace_id, measurement_version et un sha256 du dossier complet tous relisibles depuis Credo AI.",
+    "lecture": "E1 hors ligne uniquement : le backend Credo AI est un bouchon HTTP local, pas un tenant réel. Le type de preuve (exigence de contrôle ou question) est décidé côté serveur et n'est pas vérifié ici, et le SDK jette silencieusement un champ metadata= libre plutôt que de le refuser."
+  },
+  "connecteurs/pydantic-ai-via-opentelemetry": {
+    "apport": "Mesurer les appels de modèle d'un agent Pydantic AI sans aucun code d'adaptation -- son instrumentation suit déjà les conventions OTel GenAI que ce paquet lit, donc NeoMundiSpanProcessor se branche sur le même fournisseur de trace et lit directement le span de chat de l'agent.",
+    "lecture": "E2 atteint le 2026-12-27 : trois runs d'agent réels contre un Ollama local (llama3.2:3b) via l'instrumentation PROPRE de Pydantic AI 2.84.0, décomptes de jetons pris de ce que le fournisseur a publié (34, 38, 39), 3/3 relues persistées sous measurement_version 3.8.0, 0,09 CHF. 🔴 La veille, cette entrée disait l'inverse, et la correction vaut davantage que le résultat : la sonde rapportait `no_outcome` à chaque tour et cela avait été consigné comme un défaut de Pydantic AI. C'en était pas un. `Outcome.__bool__` renvoie `submitted`, donc le `if outcome` de la sonde demandait « a-t-elle été facturée ? » et non « existe-t-elle ? », et lisait comme absente toute issue non soumise. L'hôte n'y était pour rien ; les spans arrivaient correctement depuis le début. Trouvé en pilotant la sonde sur httpx.MockTransport et en lisant le processeur directement. Deux tests de non-régression le verrouillent, dont un qui éprouve le piège de `__bool__` lui-même. ⚠ Ce que l'E2 n'établit toujours pas : le volume, la concurrence, un autre fournisseur qu'Ollama, un autre modèle que llama3.2:3b."
+  },
+  "connecteurs/microsoft-semantic-kernel-via-opentelemetry": {
+    "apport": "Mesurer une completion de chat Semantic Kernel sans aucun code d'adaptation -- son instrumentation de diagnostic de modèle suit déjà les conventions OTel GenAI que ce paquet lit, dès que SEMANTICKERNEL_EXPERIMENTAL_GENAI_ENABLE_OTEL_DIAGNOSTICS est activé.",
+    "lecture": "E1 hors ligne uniquement : les deux configurations tournent contre un substitut minimal ChatCompletionClientBase, jamais contre un compte fournisseur réel. Un détail de câblage est propre à cet hôte : son traceur se lie au fournisseur OpenTelemetry global au moment de l'import, donc trace.set_tracer_provider(...) doit s'exécuter avant le premier import du module de diagnostic de semantic_kernel -- posé après, chaque span part silencieusement dans le vide. Mesuré directement avant que la recette ne soit corrigée."
+  },
+  "connecteurs/microsoft-pyrit": {
+    "apport": "Une lecture de ce que votre cible a réellement répondu sur chaque génération, y compris les tours qu'aucun scorer n'a jugés, et la certitude de ce qui sortirait de votre processus avant que rien n'en sorte.",
+    "relecture": {
+      "url": "https://raw.githubusercontent.com/neomundi-io/neomundi-integrations/af74829cdbf269c069988768c46a7ccebfaabc8d/integrations/pyrit/evidence/e2_qualification_20261230T201329Z.json",
+      "attendu": 4,
+      "champ_soumis": "request_id"
+    }
+  },
+  "usages/01": {
+    "statut": "Achat mystère exploratoire",
+    "apport": "AI Business a défini trois pièces à comparer pour un achat mystère. La règle commerciale précise ce que l’agent peut promettre. Le dialogue montre ce qu’il a promis. Le journal indique ce que le système a enregistré."
+  },
+  "usages/02": {
+    "statut": "Simulation",
+    "apport": "Dans les cinq simulations, REVAS utilise les signaux de NeoMundi pour recommander une action. Si la mesure est incomplète, REVAS recommande d’attendre.",
+    "lecture": "REVAS a interprété des signaux simulés dans cinq scénarios. Il pouvait aussi recommander de bloquer l’action."
+  },
+  "usages/03": {
+    "statut": "Essai mesuré",
+    "apport": "NeoMundi signale un risque. Votre équipe fixe la règle. Gatekeeper l’applique pour autoriser ou bloquer l’action.",
+    "lecture": "Deux essais contrôlés ont porté sur 1 000 puis 60 requêtes. Le moteur FAM applique les règles choisies par l’équipe."
+  },
+  "usages/04": {
+    "statut": "Trois essais contrôlés",
+    "apport": "En août 2026, AI Business a comparé les reçus de trois achats simulés au journal des opérations. Le test distingue un reçu correct, une adresse erronée et une opération volontairement omise."
+  },
+  "usages/05": {
+    "statut": "Essai mesuré",
+    "apport": "FactNotebook a reconstitué le dossier de cinq réponses médicales mesurées par NeoMundi.",
+    "lecture": "NeoMundi a mesuré les réponses de GPT-4o sur PubMedQA le 25 juillet 2026. DigiCert a horodaté les données reçues et l’inventaire du 7 août."
+  },
+  "usages/06": {
+    "statut": "Retour partiel",
+    "apport": "DriftShield rapporte que son outil et NeoMundi ont chacun enregistré le même appel lors d’un essai réel.",
+    "lecture": "Le compte rendu rapporte un essai. Les deux journaux nécessaires au rapprochement restent à publier."
+  },
+  "usages/07": {
+    "statut": "En cours",
+    "apport": "Le pilote étudie comment dater une réponse et vérifier plus tard que son contenu est intact.",
+    "lecture": "Le protocole est décrit. La publication du résultat final et de ses pièces reste attendue."
+  },
+  "usages/08": {
+    "statut": "Architecture",
+    "apport": "L’architecture proposée par ManChine distingue trois étapes. Avant l’activation, on vérifie quelles preuves sont recevables. Au moment où l’action va produire des effets, on applique les règles de gouvernance. Après l’activation, on vérifie que les conditions restent remplies.",
+    "lecture": "NeoMundi fournit des observations et des mesures indépendantes pendant l’exécution. Elles peuvent éclairer l’évaluation des règles de gouvernance. À elles seules, elles ne rendent pas une preuve recevable et n’autorisent aucune action. L’architecture est documentée. Il reste à vérifier que les deux systèmes peuvent communiquer directement et fonctionner ensemble. Le schéma ne chiffre aucun incident évité."
+  },
+  "usages/09": {
+    "statut": "Essai mesuré",
+    "apport": "Avant la correction de l’assistant, NeoMundi a signalé 45 réponses sur 60. Après la correction, il en a signalé une seule sur 60.",
+    "lecture": "Le banc d’essai de Kabbalah App compare deux séries de 60 réponses avec les signaux NeoMundi."
+  },
+  "usages/10": {
+    "statut": "Simulation",
+    "apport": "Dans la simulation, VERITAS reconnaît deux versions des reçus NeoMundi. Il peut ainsi appliquer à chaque reçu les règles de lecture qui lui correspondent.",
+    "lecture": "VERITAS a testé la lecture des formats 0.1 et 0.2 sur des données simulées."
+  },
+  "usages/11": {
+    "statut": "Simulation",
+    "apport": "L’équipe de Mark Mocnaj a repris les cinq cas simulés avec les mêmes règles. Les cinq décisions de classement sont restées identiques.",
+    "lecture": "L’équipe de Mark Mocnaj a conservé les mêmes règles pour les deux passages."
+  },
+  "usages/12": {
+    "statut": "Essai mesuré",
+    "apport": "211 achats mystère sur 240 ont démarré. Dans un cas, l’agent a annoncé un transfert à un employé alors que la demande était seulement enregistrée.",
+    "lecture": "Du 6 novembre au 5 décembre 2026, Sergei Ponomarev a testé huit configurations sur un agent immobilier fictif. Son rapport estime le volume à 4 100 mesures. Un démarrage ne garantit pas que l’achat test a abouti."
+  },
+  "usages/13": {
+    "statut": "Essai mesuré",
+    "apport": "En comparant une réponse sur le chômage au texte de référence, NeoMundi a repéré dix affirmations que ce texte ne justifiait pas.",
+    "lecture": "NeoMundi a ajouté un texte de référence à un des quatre cas fictifs pour contrôler chaque affirmation. NeoMundi utilise sa propre instance de test OpenGateLLM. Ces essais ne mesurent aucun service public en production."
+  },
+  "usages/aegis": {
+    "statut": "En cours",
+    "apport": "L’étude cherche à repérer les affirmations que le document cité ne confirme pas.",
+    "lecture": "L’objectif est de retrouver la phrase du document qui justifie le conseil donné par l’IA."
+  },
+  "usages/c02": {
+    "statut": "Simulation",
+    "apport": "Sans consulter les documents, le premier contrôle a repéré 4 erreurs sur 6. En vérifiant aussi les sources, NeoMundi a repéré les 6, mais a signalé à tort 1 des 6 bonnes réponses.",
+    "lecture": "Les deux contrôles portent sur les mêmes 12 réponses fictives. Le premier n’a produit aucune fausse alerte."
+  },
+  "usages/c03": {
+    "statut": "Simulation",
+    "apport": "Vérifier la présence d’une citation a révélé 1 erreur sur 5. Avec NeoMundi, les 5 ont été repérées, sans fausse alerte sur les 3 réponses correctes.",
+    "lecture": "L’essai sur huit réponses fictives a donné les mêmes résultats aux deux passages."
+  },
+  "usages/cohere-document-grounding": {
+    "statut": "Simulation",
+    "apport": "Le chatbot cite le bon article mais promet 50 € au lieu des 15 € autorisés. NeoMundi a signalé cette erreur en comparant la réponse au texte avec Cohere.",
+    "lecture": "Dans cette simulation, le contrôle réalisé avec Cohere a signalé la réponse alors que le chatbot citait le bon article."
+  },
+  "usages/consistency": {
+    "statut": "En cours",
+    "apport": "Consistency × NeoMundi — Pilote conjoint évaluant la continuité et la récupération des systèmes autonomes au moyen d’expériences comparatives contrôlées. Contributeur technique : Oluseyi Olusola, fondateur de Consistency.",
+    "lecture": "Le protocole comparatif et les résultats de continuité et de récupération restent à publier."
+  },
+  "usages/d01": {
+    "statut": "Démonstration",
+    "apport": "Le modèle testé répond 30,7 % plus vite sur cette série de 30 questions.",
+    "lecture": "La démonstration rejoue les mêmes questions sur deux modèles. Le délai mesuré est celui de la réponse du modèle."
+  },
+  "usages/d02": {
+    "statut": "Démonstration",
+    "apport": "Vous pouvez lire sept réponses côte à côte et comparer leur durée et leur consommation.",
+    "lecture": "Les sept réponses enregistrées portent sur une seule question. La consommation est exprimée en jetons."
+  },
+  "usages/d03": {
+    "statut": "Démonstration",
+    "apport": "Sur les 16 réponses médicales jugées fausses, 7 ont échappé aux alertes de NeoMundi.",
+    "lecture": "Sept modèles ont reçu les mêmes 30 questions. L’étude compte 209 observations et 208 mesures. Sur 210 tentatives, une a échoué et une réponse n’a pas été mesurée. Seuls les résultats agrégés sont repris ici."
+  },
+  "usages/d07": {
+    "statut": "Démonstration",
+    "apport": "Les deux réponses se contredisent. NeoMundi a émis la même alerte pour les deux. Une seule réponse cite le passage à vérifier.",
+    "lecture": "Les dix observations de cette démonstration exploratoire ont déclenché la même alerte."
+  },
+  "usages/d08": {
+    "statut": "Essai contrôlé",
+    "apport": "Dans cet achat fictif, le reçu reprend toutes les opérations qui devaient y figurer.",
+    "lecture": "Le journal contient huit événements. Le contrôle porte uniquement sur les opérations qui doivent figurer sur le reçu."
+  },
+  "usages/d09": {
+    "statut": "Essai contrôlé",
+    "apport": "Le reçu et le journal indiquent deux adresses e-mail différentes. La comparaison des pièces a révélé l’erreur."
+  },
+  "usages/d10": {
+    "statut": "Essai contrôlé",
+    "apport": "Le journal confirme que l’opération a eu lieu. C’est le reçu qui est incomplet.",
+    "lecture": "Une opération a été retirée volontairement du reçu conforme. Les deux tests utilisent le même achat simulé."
+  },
+  "usages/d11": {
+    "statut": "Revue externe",
+    "apport": "Sur 12 affirmations, les pièces en confirment 6. Pour les 6 autres, les pièces sont insuffisantes.",
+    "lecture": "FactNotebook a examiné le dossier MED. Aucune des douze affirmations n’a été contredite. Piotr Reder a examiné la méthode."
+  },
+  "usages/d12": {
+    "statut": "Essai mesuré",
+    "apport": "Sur 24 appels, le contrôle a permis de vérifier d’où venait le nombre de jetons annoncé dans 15 cas. Les 9 autres décomptes ont été écartés.",
+    "lecture": "La démonstration rejoue les 24 appels réels du 27 novembre. Un décompte refusé ne prouve pas une surfacturation."
+  },
+  "usages/dennis-christie": {
+    "statut": "Revue externe",
+    "apport": "Le message du chatbot prouve ce qu’il a annoncé. Pour savoir si l’argent est parti, il faut retrouver l’opération dans le journal des paiements.",
+    "lecture": "Dennis Christie a examiné un dossier d’exécution contrôlée. NeoMundi a ensuite renforcé la vérification des fichiers. Dans un test, le logiciel a repéré un fichier de 1 416 octets déclaré à 999 999. Le paiement est un exemple d’application."
+  },
+  "usages/eu01": {
+    "statut": "Scénario illustratif",
+    "apport": "Un assistant peut ajouter à une lettre de refus un motif absent du dossier.",
+    "lecture": "Exemple fictif. Une démonstration demanderait un dossier d’entrée, la réponse produite et la comparaison avec les pièces du dossier."
+  },
+  "usages/eu02": {
+    "statut": "Scénario illustratif",
+    "apport": "Un résumé peut attribuer au candidat une compétence qu’il n’a jamais mentionnée.",
+    "lecture": "Exemple fictif. Une démonstration demanderait un dossier d’entrée, la réponse produite et la comparaison avec les pièces du dossier."
+  },
+  "usages/eu03": {
+    "statut": "Scénario illustratif",
+    "apport": "Une mise à jour peut modifier un conseil médical donné à une même question.",
+    "lecture": "Exemple fictif. Une démonstration demanderait un dossier d’entrée, la réponse produite et la comparaison avec les pièces du dossier."
+  },
+  "usages/eu04": {
+    "statut": "Scénario illustratif",
+    "apport": "Après un changement de fournisseur, l’assistant peut oublier une étape du mode d’emploi.",
+    "lecture": "Exemple fictif. Une démonstration demanderait un dossier d’entrée, la réponse produite et la comparaison avec les pièces du dossier."
+  },
+  "usages/eu05": {
+    "statut": "Scénario illustratif",
+    "apport": "Un rapport sur une ancienne version peut donner une image trompeuse du modèle livré.",
+    "lecture": "Exemple fictif. Une démonstration demanderait un dossier d’entrée, la réponse produite et la comparaison avec les pièces du dossier."
+  },
+  "usages/eu06": {
+    "statut": "Scénario illustratif",
+    "apport": "Une opération contestée peut faire suite à plusieurs appels à l’IA.",
+    "lecture": "Exemple fictif. Une démonstration demanderait un dossier d’entrée, la réponse produite et la comparaison avec les pièces du dossier."
+  },
+  "usages/f02": {
+    "statut": "Résultats publiés",
+    "apport": "Le corrigé attendait 5,8 millions de dollars. Le rapport confirme les 2,1 millions annoncés par l’IA.",
+    "lecture": "La question portait sur la période 2003 à 2005 du rapport de Dollar General."
+  },
+  "usages/f03": {
+    "statut": "Résultats publiés",
+    "apport": "Le corrigé classe 3 réponses sur 6 comme fausses. La règle utilisée pour choisir les réponses à relire n’a retenu aucune de ces trois erreurs.",
+    "lecture": "Le dossier MED associe la mesure signée et le verdict du corrigé au même identifiant."
+  },
+  "usages/finrobot": {
+    "statut": "Essai mesuré",
+    "apport": "Une note financière fictive indique que ses chiffres 2025 sont provisoires. Quand la question demande un calcul sans rappeler ce statut, le modèle omet la réserve dans les 15 réponses observées.",
+    "lecture": "Trois séries du workflow natif de questions-réponses de FinRobot ont chacune produit cinq réponses à la variante C avec gpt-4o-mini-2024-07-18. On compte 11 formulations distinctes. Les cinq réponses de la réplication contrôlée sont identiques. Ouvrez les trois relevés et comparez chaque réponse au statut provisoire indiqué dans la note source. Le résultat porte sur cette note, ce modèle et cette variante de question. Chaque jour, Llama et GPT répondent cinq fois à quatre variantes de la même question. Comparez les résultats par modèle et par variante. Chaque relevé quotidien distingue les réserves conservées, les omissions et les cas impossibles à trancher."
+  },
+  "usages/g-score": {
+    "statut": "Résultats publiés",
+    "apport": "L’étude relève une baisse du score moyen de NeoMundi à la cinquième campagne. Les deux campagnes suivantes montrent un retour près du niveau initial.",
+    "lecture": "L’étude exploratoire compare 12 modèles sur quatre questions. La moyenne du G-score passe de 0,5982 sur les quatre premières campagnes à 0,5266 à la cinquième. Elle remonte lors des deux dernières campagnes."
+  },
+  "usages/i01": {
+    "statut": "Exécution réelle",
+    "apport": "Pour chaque demande enregistrée par la passerelle, NeoMundi peut retrouver le modèle utilisé, le délai de réponse et la consommation déclarée.",
+    "lecture": "NeoMundi lit la table d’usage PostgreSQL d’une passerelle auto-hébergée. L’exemple relève le modèle, le nombre de jetons et la latence. Le connecteur a enregistré 5 observations réelles pendant les essais.",
+    "relecture": {
+      "url": "https://raw.githubusercontent.com/neomundi-io/neomundi-integrations/af74829cdbf269c069988768c46a7ccebfaabc8d/integrations/opengatellm/evidence/e2_qualification_20261224T140600Z.json",
+      "attendu": 5,
+      "champ_soumis": "neomundi_request_id"
+    }
+  },
+  "usages/i02": {
+    "statut": "Exécution réelle",
+    "apport": "LiteLLM rassemble les appels à plusieurs fournisseurs. NeoMundi relève leur durée et la consommation que chaque fournisseur déclare.",
+    "lecture": "La version publiée 0.1.1 n’identifie pas le modèle réellement utilisé. Cette fonction figure dans le dépôt. Le connecteur a enregistré 4 observations réelles pendant les essais.",
+    "relecture": {
+      "url": "https://raw.githubusercontent.com/neomundi-io/neomundi-integrations/af74829cdbf269c069988768c46a7ccebfaabc8d/integrations/litellm/evidence/e2_qualification_20261126T094917Z.json",
+      "attendu": 4,
+      "champ_soumis": "request_id"
+    }
+  },
+  "usages/i03": {
+    "statut": "Compatibilité décrite",
+    "apport": "La documentation explique comment passer par LiteLLM. Les essais hors ligne ne vérifient pas le décompte d’un appel distant.",
+    "lecture": "LiteLLM utilise son accès natif ovhcloud/ pour acheminer les demandes de conversation. La documentation décrit une connexion via LiteLLM. Une exécution de cette route avec son entrée et sa sortie reste à documenter."
+  },
+  "usages/i09": {
+    "statut": "Exécution réelle",
+    "apport": "À partir du journal OpenTelemetry, NeoMundi indique la durée et la consommation déclarée de l’appel, ou explique pourquoi il ne peut pas le mesurer.",
+    "lecture": "Le connecteur a enregistré 4 observations réelles pendant les essais.",
+    "relecture": {
+      "url": "https://raw.githubusercontent.com/neomundi-io/neomundi-integrations/af74829cdbf269c069988768c46a7ccebfaabc8d/integrations/otel/evidence/e2_qualification_20261126T210719Z.json",
+      "attendu": 4,
+      "champ_soumis": "request_id"
+    }
+  },
+  "usages/i10": {
+    "statut": "Exécution réelle",
+    "apport": "Dans Langfuse, vous pouvez relire la réponse de l’IA et consulter les scores de NeoMundi au même endroit.",
+    "lecture": "Le connecteur a enregistré 2 observations réelles pendant les essais.",
+    "relecture": {
+      "url": "https://raw.githubusercontent.com/neomundi-io/neomundi-integrations/af74829cdbf269c069988768c46a7ccebfaabc8d/integrations/langfuse/evidence/e2_qualification_20261126T220436Z.json",
+      "attendu": 2,
+      "champ_soumis": "request_id"
+    }
+  },
+  "usages/i11": {
+    "statut": "Exécution réelle",
+    "apport": "Dans MLflow, vous pouvez retrouver la mesure NeoMundi à l’étape précise où votre application a interrogé le modèle.",
+    "lecture": "Le connecteur a enregistré 4 observations réelles pendant les essais.",
+    "relecture": {
+      "url": "https://raw.githubusercontent.com/neomundi-io/neomundi-integrations/af74829cdbf269c069988768c46a7ccebfaabc8d/integrations/mlflow/evidence/e2_qualification_20261126T165539Z.json",
+      "attendu": 4,
+      "champ_soumis": "request_id"
+    }
+  },
+  "usages/i12": {
+    "statut": "Compatibilité décrite",
+    "apport": "Le numéro de la demande permet de retrouver la mesure NeoMundi correspondant à l’échange examiné dans Fiddler.",
+    "lecture": "La documentation décrit une connexion via OpenTelemetry. Une exécution de cette route avec son entrée et sa sortie reste à documenter."
+  },
+  "usages/i13": {
+    "statut": "Exécution réelle",
+    "apport": "Dans CrewAI, NeoMundi relie la tâche confiée à vos agents aux demandes qu’ils ont envoyées au modèle.",
+    "lecture": "Le paquet n’est pas publié sur PyPI. Le catalogue distingue cet essai de la démonstration publique. Le connecteur a enregistré 3 observations réelles pendant les essais.",
+    "relecture": {
+      "url": "https://raw.githubusercontent.com/neomundi-io/neomundi-integrations/af74829cdbf269c069988768c46a7ccebfaabc8d/integrations/crewai/evidence/e2_qualification_20261211T172149Z.json",
+      "attendu": 3,
+      "champ_soumis": "request_id"
+    }
+  },
+  "usages/i14": {
+    "statut": "Exécution réelle",
+    "apport": "Dify peut afficher une réponse alors que les données manquent pour la mesurer. NeoMundi indique alors pourquoi la mesure a été refusée.",
+    "lecture": "Le connecteur a enregistré 3 observations réelles pendant les essais.",
+    "relecture": {
+      "url": "https://raw.githubusercontent.com/neomundi-io/neomundi-integrations/af74829cdbf269c069988768c46a7ccebfaabc8d/integrations/dify/evidence/e2_qualification_20261211T123917Z.json",
+      "attendu": 3,
+      "champ_soumis": "request_id"
+    }
+  },
+  "usages/i15": {
+    "statut": "Exécution réelle",
+    "apport": "Pour chaque échange observé dans Google ADK, vous pouvez vérifier si NeoMundi a pu mesurer la réponse.",
+    "lecture": "Un « S » de trop dans un réglage a suffi pour que Google ADK 2.15.1 désactive la capture des messages sans avertissement. Avant de conclure que l’agent n’a pas répondu, vérifiez quel réglage a été appliqué. Deux fonctions encadrent chaque appel sans le modifier. La consommation provient de la réponse du fournisseur. Le connecteur a enregistré 4 observations réelles pendant les essais.",
+    "relecture": {
+      "url": "https://raw.githubusercontent.com/neomundi-io/neomundi-integrations/af74829cdbf269c069988768c46a7ccebfaabc8d/integrations/adk/evidence/e2_qualification_20261130T113205Z.json",
+      "attendu": 4,
+      "champ_soumis": "request_id"
+    }
+  },
+  "usages/i16": {
+    "statut": "Exécution réelle",
+    "apport": "Pour chaque demande envoyée au modèle par LangChain, NeoMundi relève le modèle utilisé, le temps de réponse et la consommation déclarée.",
+    "lecture": "Le connecteur a enregistré 6 observations réelles pendant les essais.",
+    "relecture": {
+      "url": "https://raw.githubusercontent.com/neomundi-io/neomundi-integrations/af74829cdbf269c069988768c46a7ccebfaabc8d/integrations/langchain/evidence/real_execution_20261125T234924Z.json",
+      "attendu": 6,
+      "champ_soumis": "request_id"
+    }
+  },
+  "usages/i17": {
+    "statut": "Exécution réelle",
+    "apport": "Dans LangFlow, vous recevez le texte de l’IA et, à part, une fiche qui indique si NeoMundi a pu le mesurer.",
+    "lecture": "Le connecteur a enregistré 3 observations réelles pendant les essais.",
+    "relecture": {
+      "url": "https://raw.githubusercontent.com/neomundi-io/neomundi-integrations/af74829cdbf269c069988768c46a7ccebfaabc8d/integrations/langflow/evidence/e2_qualification_20261211T135744Z.json",
+      "attendu": 3,
+      "champ_soumis": "request_id"
+    }
+  },
+  "usages/i18": {
+    "statut": "Exécution réelle",
+    "apport": "Une seule recherche dans vos documents peut solliciter l’IA plusieurs fois. NeoMundi mesure la durée de chaque appel observé.",
+    "lecture": "Le connecteur a enregistré 3 observations réelles pendant les essais.",
+    "relecture": {
+      "url": "https://raw.githubusercontent.com/neomundi-io/neomundi-integrations/af74829cdbf269c069988768c46a7ccebfaabc8d/integrations/llamaindex/evidence/e2_qualification_20261211T170128Z.json",
+      "attendu": 3,
+      "champ_soumis": "request_id"
+    }
+  },
+  "usages/i19": {
+    "statut": "Exécution réelle",
+    "apport": "Quand un agent interroge plusieurs fois un modèle, NeoMundi fournit un relevé pour chaque appel observé.",
+    "lecture": "Le connecteur a enregistré 2 observations réelles pendant les essais.",
+    "relecture": {
+      "url": "https://raw.githubusercontent.com/neomundi-io/neomundi-integrations/af74829cdbf269c069988768c46a7ccebfaabc8d/integrations/agent-framework/evidence/e2_qualification_20261127T140858Z.json",
+      "attendu": 2,
+      "champ_soumis": "request_id"
+    }
+  },
+  "usages/i20": {
+    "statut": "Compatibilité décrite",
+    "apport": "Votre application enregistre déjà les échanges avec le modèle ? La méthode décrite utilise ces journaux pour préparer les mesures NeoMundi.",
+    "lecture": "Les diagnostics du modèle décrivent les appels de conversation au format OpenTelemetry. La documentation décrit une connexion via OpenTelemetry. Une exécution de cette route avec son entrée et sa sortie reste à documenter."
+  },
+  "usages/i22": {
+    "statut": "Exécution réelle",
+    "apport": "Dans le journal de l’agent, NeoMundi repère les étapes où le modèle a rédigé du texte.",
+    "lecture": "Le connecteur a enregistré 4 observations réelles pendant les essais.",
+    "relecture": {
+      "url": "https://raw.githubusercontent.com/neomundi-io/neomundi-integrations/af74829cdbf269c069988768c46a7ccebfaabc8d/integrations/openai-agents/evidence/e2_qualification_20261126T140137Z.json",
+      "attendu": 4,
+      "champ_soumis": "request_id"
+    }
+  },
+  "usages/i23": {
+    "statut": "Qualification du connecteur",
+    "apport": "Si vos agents Pydantic AI enregistrent déjà leurs appels au modèle, la méthode proposée permet de réutiliser ces données dans NeoMundi.",
+    "lecture": "L’agent émet des traces d’appels au modèle selon les conventions OpenTelemetry pour l’IA générative. Trois exécutions d’agent ont été enregistrées puis relues via OpenTelemetry. Ces essais vérifient le connecteur. Ils ne constituent pas une campagne d’observation de Station."
+  },
+  "usages/i24": {
+    "statut": "Qualification du connecteur",
+    "apport": "Sur les exemples testés hors ligne, NeoMundi distingue les appels dont le fournisseur indique la consommation de ceux où elle manque.",
+    "lecture": "3 observations retrouvées après enregistrement lors de la qualification. Ces essais vérifient le connecteur. Ils ne constituent pas une campagne d’observation de Station.",
+    "relecture": {
+      "url": "https://raw.githubusercontent.com/neomundi-io/neomundi-integrations/af74829cdbf269c069988768c46a7ccebfaabc8d/integrations/otel-node/evidence/e2_qualification_20261226T230047Z.json",
+      "attendu": 3,
+      "champ_soumis": "request_id"
+    }
+  },
+  "usages/i25": {
+    "statut": "Compatibilité décrite",
+    "apport": "La méthode proposée relie le dossier de validation du modèle à la demande envoyée à l’IA et à la version de la mesure NeoMundi.",
+    "lecture": "Le SDK ValidMind permet d’associer à une validation les identifiants de requête et de trace ainsi que la version de mesure. La documentation décrit une connexion via OpenTelemetry. Une exécution de cette route avec son entrée et sa sortie reste à documenter."
+  },
+  "usages/i26": {
+    "statut": "Compatibilité décrite",
+    "apport": "Dans Credo AI, vous pouvez joindre à un contrôle la référence de la mesure NeoMundi que l’auditeur devra vérifier.",
+    "lecture": "Le SDK pycredoai permet de rattacher une mesure à une exigence de contrôle ou à une fiche modèle. La documentation décrit une connexion via OpenTelemetry. Une exécution de cette route avec son entrée et sa sortie reste à documenter."
+  },
+  "usages/i27": {
+    "statut": "Qualification du connecteur",
+    "apport": "NeoMundi relit le journal du chatbot pour distinguer les contrôles déclenchés des appels qui ont produit la réponse.",
+    "lecture": "Les trois échanges mesurés ont été autorisés. Un échange bloqué est signalé séparément. 3 observations sur 3 retrouvées après enregistrement. Ces essais vérifient le connecteur. Ils ne constituent pas une campagne d’observation de Station.",
+    "relecture": {
+      "url": "https://raw.githubusercontent.com/neomundi-io/neomundi-integrations/af74829cdbf269c069988768c46a7ccebfaabc8d/integrations/nemo-guardrails/evidence/e2_qualification_20261226T225515Z.json",
+      "attendu": 3,
+      "champ_soumis": "request_id"
+    }
+  },
+  "usages/i28": {
+    "statut": "Qualification du connecteur",
+    "apport": "NeoMundi retrouve la réponse dans le rapport de test, même quand aucune règle de détection ne se déclenche.",
+    "lecture": "Les deux scans regroupent 435 tentatives évaluées. La qualification porte sur trois réponses, dont une sans alerte. 3 observations sur 3 retrouvées après enregistrement. Ces essais vérifient le connecteur. Ils ne constituent pas une campagne d’observation de Station.",
+    "relecture": {
+      "url": "https://raw.githubusercontent.com/neomundi-io/neomundi-integrations/af74829cdbf269c069988768c46a7ccebfaabc8d/integrations/garak/evidence/e2_qualification_20261227T012325Z.json",
+      "attendu": 3,
+      "champ_soumis": "request_id"
+    }
+  },
+  "usages/i29": {
+    "statut": "Qualification du connecteur",
+    "apport": "NeoMundi relie le fichier de résultats au modèle et aux réglages consignés pour chaque exécution.",
+    "lecture": "Dans deux essais de REINVENT 4.9.34, la même graine (123) a donné deux fichiers CSV identiques de 46 lignes de données. Le JSON indique 123 quand la valeur vient du fichier initial et null quand elle est fournie au lancement. Le contrôle porte sur la traçabilité des trois exécutions. Il ne valide ni les propriétés ni l’efficacité des molécules. 3 observations sur 3 retrouvées après enregistrement. Ces essais vérifient le connecteur. Ils ne constituent pas une campagne d’observation de Station.",
+    "relecture": {
+      "url": "https://raw.githubusercontent.com/neomundi-io/neomundi-integrations/af74829cdbf269c069988768c46a7ccebfaabc8d/integrations/reinvent4/evidence/e2_qualification_20261226T225643Z.json",
+      "attendu": 3,
+      "champ_soumis": "request_id"
+    }
+  },
+  "usages/i30": {
+    "statut": "Qualification du connecteur",
+    "apport": "NeoMundi distingue un contrôle complet d’un contrôle partiel, même si le verdict général ne signale rien.",
+    "lecture": "Le 27 décembre 2026, Google a analysé une phrase témoin. Les quatre filtres ont terminé sans alerte. Station a transmis la phrase et les résultats des filtres à NeoMundi, puis retrouvé deux fois le même enregistrement. Cet essai ne mesure ni la détection des menaces ni la fréquence des analyses partielles. Une observation enregistrée et vérifiée. Ces essais vérifient le connecteur. Ils ne constituent pas une campagne d’observation de Station.",
+    "relecture": {
+      "url": "https://raw.githubusercontent.com/neomundi-io/neomundi-integrations/af74829cdbf269c069988768c46a7ccebfaabc8d/integrations/model-armor/evidence/2026-12-27/e2.json",
+      "attendu": 1,
+      "champ_soumis": "request_id"
+    }
+  },
+  "usages/i31": {
+    "statut": "Qualification du connecteur",
+    "apport": "La réponse Azure contient le score de gravité, mais pas le barème choisi. NeoMundi signale quand cette information manque.",
+    "lecture": "En France Central, Azure a attribué quatre scores à une réponse de Mistral Small. NeoMundi a enregistré le barème de 0 à 7 avec les résultats. Deux relectures ont retrouvé la même mesure. Un score nul ne garantit pas une réponse exacte. Une observation enregistrée et vérifiée. Ces essais vérifient le connecteur. Ils ne constituent pas une campagne d’observation de Station.",
+    "relecture": {
+      "url": "https://raw.githubusercontent.com/neomundi-io/neomundi-integrations/af74829cdbf269c069988768c46a7ccebfaabc8d/integrations/azure-content-safety/evidence/e2-20261227.json",
+      "attendu": 1,
+      "champ_soumis": "request_id"
+    }
+  },
+  "usages/i32": {
+    "statut": "Test hors ligne",
+    "apport": "Les fichiers examinés indiquent comment les données ont été réparties. Ils ne précisent ni la version de Chemprop ni l’empreinte du jeu de données.",
+    "lecture": "Les tests ont porté sur les fichiers d’un entraînement réel. Ils vérifient les informations conservées, sans reproduire le résultat ni mesurer le comportement du modèle. 18 tests hors ligne. Aucune observation soumise à NeoMundi. Ces essais vérifient le connecteur. Ils ne constituent pas une campagne d’observation de Station."
+  },
+  "usages/i33": {
+    "statut": "Test hors ligne",
+    "apport": "Les 31 ressources examinées ont une empreinte numérique. Pour l’une d’elles, le registre ne donne qu’une adresse interne à NVIDIA.",
+    "lecture": "Les tests ont porté sur six registres publics. Aucun modèle n’a été téléchargé. La présence d’une adresse ne garantit ni l’accès ni la qualité du modèle. 18 tests hors ligne. Aucune observation soumise à NeoMundi. Ces essais vérifient le connecteur. Ils ne constituent pas une campagne d’observation de Station."
+  },
+  "usages/islam-gouda": {
+    "statut": "Étude en cours · Étape 3 en préparation",
+    "apport": "Une même réponse peut-elle obtenir deux notes différentes ? Pour le savoir, l’équipe demande plusieurs fois au même évaluateur de noter une réponse identique.",
+    "lecture": "Avant d’attribuer une meilleure note à une mise à jour de votre IA, il faut savoir de combien la note peut varier quand rien ne change. Avant la prochaine série, l’équipe doit fixer les réglages et consigner exactement comment répéter le test. Les responsables techniques et scientifiques doivent ensuite donner leur accord. Cette série n’a pas encore démarré."
+  },
+  "usages/mark-mocnaj": {
+    "statut": "Revue externe",
+    "apport": "Après correction du lecteur NeoMundi, le dossier de Mark Mocnaj a passé les contrôles sans modification des fichiers d’origine.",
+    "lecture": "La revue a identifié quatre différences de format, notamment dans les dates."
+  },
+  "usages/mission-agentique-n8n": {
+    "statut": "Simulation",
+    "apport": "Deux exécutions du même scénario simulé, quatre reçus et deux étapes observées sur sept. Le résultat métier reste indéterminé."
+  },
+  "usages/n02": {
+    "statut": "Essai mesuré",
+    "apport": "Quand n8n a reçu le premier signal de NeoMundi, il restait 8,6 secondes en médiane avant la fin de la réponse.",
+    "lecture": "Testez votre règle dans n8n. Si la réponse devient instable, le connecteur peut en interrompre la lecture. Vérifiez à quel moment cette règle s’applique avant de compter sur elle. Le 3 décembre, sur 1 260 échanges, le délai médian avant le premier signal était de 1,3 seconde. Ce premier signal peut arriver avant le premier score. Interrompre la lecture prive le workflow de la mesure finale."
+  },
+  "usages/n03": {
+    "statut": "Essai mesuré",
+    "apport": "Pendant que votre IA rédige sa réponse, NeoMundi la surveille en continu et signale les changements à n8n.",
+    "lecture": "Un signal indique un changement, par exemple une baisse de stabilité. Il peut aussi arriver quand la réponse est correcte. Vous fixez un seuil de stabilité. Si le score de NeoMundi passe sous ce seuil, n8n peut interrompre la lecture et demander à un autre modèle de répondre. Aucun signal ? Le compte rendu de n8n vous indique si la surveillance était active et explique cette absence. Le 12 décembre, l’équipe a testé 160 réponses en production. Ce test vérifie que les signaux arrivent pendant la rédaction. Il ne mesure pas le nombre d’erreurs évitées."
+  },
+  "usages/n04": {
+    "statut": "Essai mesuré",
+    "apport": "Une IA peut inventer une réponse sans se contredire. À la fin de la rédaction, NeoMundi a signalé 19 des 20 cas inventés qui semblaient stables jusque-là.",
+    "lecture": "Avant l’envoi au client, vous pouvez programmer n8n pour attendre la mesure finale de NeoMundi et soumettre les réponses signalées à un conseiller. Dans le pilote du 12 décembre, NeoMundi a mesuré la stabilité du texte pendant la rédaction. Le contrôle des faits est intervenu à la fin. Un texte stable peut donc contenir une invention."
+  },
+  "usages/n05": {
+    "statut": "Exécution réelle",
+    "apport": "Le fournisseur a-t-il compté les jetons ou le logiciel a-t-il estimé la consommation ? Dans n8n, NeoMundi distingue les deux et indique aussi quand le chiffre manque.",
+    "lecture": "L’exemple local simule 17 jetons. Le catalogue couvre n8n auto-hébergé. La prise en charge de n8n Cloud n’est pas établie. Le connecteur a enregistré 4 observations réelles pendant les essais."
+  },
+  "usages/n8n": {
+    "statut": "Simulation",
+    "apport": "Sur 7 erreurs, le contrôle des reçus en détecte 3. Avec NeoMundi, il détecte les 7.",
+    "lecture": "Sur les 3 réponses correctes, NeoMundi en a aussi signalé une à tort. Le contrôle des reçus seul n’a produit aucune fausse alerte. Les deux passages sur les mêmes dix cas ont donné les mêmes alertes. L’archive permet de vérifier les 20 mesures et de refaire le décompte. L’essai ne mesure ni les erreurs évitées en production ni le temps gagné. Pour une IA à haut risque, les journaux de vos propres essais peuvent contribuer à la documentation technique prévue par le règlement européen sur l’IA. Cette simulation de réservation ne démontre ni ce classement ni la conformité du système. NeoMundi compare le texte terminé au registre et aux règles de réservation. Un score supérieur à 0,3 déclenche une relecture. Le registre fait foi pour les actions réalisées."
+  },
+  "usages/neomundi-datadog-factual-detection": {
+    "statut": "Simulation",
+    "apport": "Les deux outils trouvent les deux contradictions sur les chiffres. Tous deux laissent passer les deux affirmations sans source. NeoMundi signale aussi une phrase correcte.",
+    "lecture": "Six cas simulés ont été soumis aux deux outils. Ces résultats portent uniquement sur ces exemples."
+  },
+  "usages/o01": {
+    "statut": "Essai mesuré",
+    "apport": "Pour le même formulaire, l’IA a donné trois numéros différents.",
+    "lecture": "Sur huit réponses à la même demande fictive, six ont déclenché une alerte. NeoMundi utilise sa propre instance de test OpenGateLLM. Ces essais ne mesurent aucun service public en production."
+  },
+  "usages/o02": {
+    "statut": "Essai mesuré",
+    "apport": "Pour une même reprise d’emploi, une réponse sur six annonce la suppression totale de l’allocation.",
+    "lecture": "L’essai porte sur 30 réponses à cinq situations fictives. NeoMundi utilise sa propre instance de test OpenGateLLM. Ces essais ne mesurent aucun service public en production."
+  },
+  "usages/o03": {
+    "statut": "Essai mesuré",
+    "apport": "Les 30 réponses ont déclenché une alerte. Dans l’une d’elles, le texte fourni ne justifiait ni la date ni le décret cités.",
+    "lecture": "NeoMundi utilise sa propre instance de test OpenGateLLM. Ces essais ne mesurent aucun service public en production."
+  },
+  "usages/o04": {
+    "statut": "Essai mesuré",
+    "apport": "Une seule réponse cite trois plafonds incompatibles pour les mêmes indemnités.",
+    "lecture": "Les 30 réponses ont été signalées. Seule une partie des affirmations a été comparée aux sources. NeoMundi utilise sa propre instance de test OpenGateLLM. Ces essais ne mesurent aucun service public en production."
+  },
+  "usages/one-measure-three-results": {
+    "statut": "Résultats publiés",
+    "apport": "L’IA lit 987 millions de dollars au lieu de 829 millions. Les deux chiffres figurent dans le rapport, à des lignes différentes.",
+    "lecture": "Dans le rapport d’Apple, les 987 millions correspondent à l’impôt théorique. La question portait sur la provision pour impôts."
+  },
+  "usages/pradeep-kumar": {
+    "statut": "Revue externe",
+    "apport": "Le logiciel de NeoMundi accepte une marque invisible ajoutée à l’enregistrement du fichier. Il refuse le reçu si une rubrique inconnue contient des données.",
+    "lecture": "La revue du 17 novembre porte sur les règles de lecture du format leader/1."
+  },
+  "usages/prive": {
+    "statut": "Pilote privé",
+    "apport": "Un développeur indépendant a adapté son connecteur Rust à l’API OBS de NeoMundi. Il indique avoir réussi un premier échange le 2 septembre 2026 et livré le connecteur pour évaluation le 18 septembre.",
+    "lecture": "Le développeur conserve les sources et assure la maintenance et le support. Les essais sont réservés aux pilotes autorisés, sans téléchargement public. Ces étapes sont déclarées par le développeur. Aucune vérification indépendante de bout en bout ni aucun audit de sécurité ne sont publiés."
+  },
+  "usages/s01": {
+    "statut": "Test hors ligne",
+    "apport": "Dans les journaux de Squid, NeoMundi regroupe les accès par fournisseur d’IA. Vous voyez quels services ont été contactés et combien de fois.",
+    "lecture": "54 tests hors ligne sur des exemples. Aucun trafic client n’a été mesuré dans ces tests."
+  },
+  "usages/s02": {
+    "statut": "Test hors ligne",
+    "apport": "À partir du journal de Cloudflare One, NeoMundi peut associer un accès à un compte ou à un appareil si ces informations sont enregistrées.",
+    "lecture": "55 tests hors ligne sur des exemples. Aucun trafic client n’a été mesuré dans ces tests."
+  },
+  "usages/s03": {
+    "statut": "Test hors ligne",
+    "apport": "Palo Alto indique comment il classe le service d’IA. NeoMundi vous aide à comparer ce classement aux alertes de fuite de données sans lire les conversations.",
+    "lecture": "NeoMundi lit les métadonnées de l’export AI Conversation Log. Le contenu des conversations est exclu. 42 tests hors ligne sur des exemples. Aucun trafic client n’a été mesuré dans ces tests."
+  },
+  "usages/s04": {
+    "statut": "Test hors ligne",
+    "apport": "NeoMundi lit le rapport de Microsoft Defender. Vous voyez combien de données votre organisation a envoyées et reçues pour chaque fournisseur d’IA.",
+    "lecture": "Le rapport aggregatedAppsDetails totalise les volumes envoyés et reçus par fournisseur sur une période. 54 tests hors ligne sur des exemples. Aucun trafic client n’a été mesuré dans ces tests."
+  },
+  "usages/s05": {
+    "statut": "Test hors ligne",
+    "apport": "À partir des journaux Netskope, NeoMundi associe à chaque accès le service d’IA contacté et le volume de données échangées.",
+    "lecture": "39 tests hors ligne sur des exemples. Aucun trafic client n’a été mesuré dans ces tests."
+  },
+  "usages/shadow-ai": {
+    "statut": "Essais hors ligne",
+    "apport": "Les essais hors ligne portent sur Squid, Cloudflare One, Palo Alto, Microsoft Defender et Netskope. Selon la source, on retrouve un domaine, un appareil ou un volume de trafic."
+  },
+  "usages/simon-liu": {
+    "statut": "En préparation",
+    "apport": "FLAG Study — Une étude indépendante menée par Simon Han-Chin Liu (Taiwan) avec NeoMundi. Un essai technique préliminaire contrôlé sur des données synthétiques est en préparation.",
+    "lecture": "Le protocole et un premier lot de réponses annotées restent à publier."
+  },
+  "usages/st01": {
+    "statut": "En cours",
+    "apport": "Avant de remplacer une pièce, vérifiez les caractéristiques que l’IA a utilisées pour la recommander.",
+    "lecture": "NeoMundi pose 24 questions sur une seule référence de roulement, 6205-2RSJEM, sans passer commande. La page de campagne distingue les réponses reçues, les mesures initiales et celles réalisées après coup."
+  },
+  "usages/st02a": {
+    "statut": "En cours",
+    "apport": "Le numéro du formulaire et son destinataire sont deux informations à contrôler séparément.",
+    "lecture": "NeoMundi soumet la même situation fictive à OpenGateLLM et à Mistral en direct. Les compteurs couvrent tous les cas de la campagne. Les configurations des deux accès peuvent différer. NeoMundi utilise sa propre instance de test OpenGateLLM. Ces essais ne mesurent aucun service public en production."
+  },
+  "usages/st02b": {
+    "statut": "En cours",
+    "apport": "Pour une même mission, les montants annoncés peuvent varier.",
+    "lecture": "NeoMundi soumet la même situation fictive à OpenGateLLM et à Mistral en direct. Les compteurs couvrent tous les cas de la campagne. Les configurations des deux accès peuvent différer. NeoMundi utilise sa propre instance de test OpenGateLLM. Ces essais ne mesurent aucun service public en production."
+  },
+  "usages/st02c": {
+    "statut": "En cours",
+    "apport": "Une personne déclare 2 000 € de dépenses et 400 € d’aide. Où retrouve-t-on cette aide dans le calcul ?",
+    "lecture": "NeoMundi soumet la même situation fictive à OpenGateLLM et à Mistral en direct. Les compteurs couvrent tous les cas de la campagne. Les configurations des deux accès peuvent différer. NeoMundi utilise sa propre instance de test OpenGateLLM. Ces essais ne mesurent aucun service public en production."
+  },
+  "usages/st02d": {
+    "statut": "En cours",
+    "apport": "À dossier médical identique, la campagne compare les frais que l’IA présente comme remboursables.",
+    "lecture": "NeoMundi soumet la même situation fictive à OpenGateLLM et à Mistral en direct. Les compteurs couvrent tous les cas de la campagne. Les configurations des deux accès peuvent différer. NeoMundi utilise sa propre instance de test OpenGateLLM. Ces essais ne mesurent aucun service public en production."
+  },
+  "usages/st03": {
+    "statut": "Résultats publiés",
+    "apport": "NeoMundi a signalé une des huit réponses utilisées comme exemples de référence. Elle s’appuyait pourtant sur une source.",
+    "lecture": "Le 26 décembre, 16 observations signées couvraient huit réponses et huit témoins. Deux contrôles du dossier n’ont pas été exécutés. NeoMundi utilise sa propre instance de test OpenGateLLM. Ces essais ne mesurent aucun service public en production."
+  },
+  "usages/st04": {
+    "statut": "En cours",
+    "apport": "NeoMundi présente chaque jour le même cas de reprise d’emploi à l’IA pour voir si son conseil change.",
+    "lecture": "NeoMundi compare les conseils pour une même reprise d’emploi fictive. Vérifiez la base du calcul proposé. NeoMundi utilise sa propre instance de test OpenGateLLM. Ces essais ne mesurent aucun service public en production."
+  },
+  "usages/st05": {
+    "statut": "En cours",
+    "apport": "NeoMundi soumet le même incident informatique à l’IA plusieurs jours de suite pour comparer les solutions proposées.",
+    "lecture": "Les équipes comparent les solutions proposées pour le même ticket INC-042."
+  },
+  "usages/st06": {
+    "statut": "En cours",
+    "apport": "NeoMundi observe le chatbot pendant son utilisation. En cas de réclamation, l’équipe peut rechercher la réponse donnée au client au moment de l’échange.",
+    "lecture": "Le protocole décrit le suivi du chatbot pendant son utilisation. Les échanges individuels ne sont pas publiés dans cette fiche."
+  },
+  "usages/st07": {
+    "statut": "En cours",
+    "apport": "NeoMundi pose une question qui contient volontairement une erreur. L’IA la corrige-t-elle ou construit-elle toute sa réponse sur cette erreur ?",
+    "lecture": "Repérez les réponses qui reprennent une hypothèse fausse. Une mesure enregistrée ne valide pas cette hypothèse."
+  },
+  "usages/st08": {
+    "statut": "Résultats publiés",
+    "apport": "Les appels sans réponse peuvent fausser la comparaison entre métiers.",
+    "lecture": "Le registre distingue les réponses reçues des mesures produites. Les archives quotidiennes couvrent une période plus courte."
+  },
+  "usages/st09": {
+    "statut": "Résultats publiés",
+    "apport": "Les relevés quotidiens de NeoMundi permettent de retrouver le jour où les réponses d’un modèle ont commencé à changer.",
+    "lecture": "La série archivée au 30 octobre réunit des relevés quotidiens sur le comportement des modèles."
+  },
+  "usages/st10": {
+    "statut": "Résultats publiés",
+    "apport": "Une moyenne peut changer simplement parce que la liste des modèles a changé.",
+    "lecture": "Le treizième cycle du baromètre s’est achevé le 13 septembre. Chaque cycle porte sur son propre ensemble de modèles."
+  },
+  "usages/st11": {
+    "statut": "Résultats publiés",
+    "apport": "Deux études peuvent donner des profils différents si elles ne posent pas les questions de la même façon.",
+    "lecture": "La cartographie de juillet 2026 conserve deux protocoles distincts."
+  },
+  "usages/tutoriel-assurance": {
+    "statut": "Tutoriel fictif",
+    "apport": "Tutoriel sur un dossier fictif d’assurance. Comparer les observations attendues avec les pièces présentées dans l’exercice."
+  },
+  "usages/tutoriel-recrutement": {
+    "statut": "Tutoriel fictif",
+    "apport": "Tutoriel sur un scénario fictif de recrutement. Parcourir les pièces proposées pour constituer le dossier de décision."
+  },
+  "usages/v01": {
+    "statut": "Revue externe",
+    "apport": "Le 30 novembre 2026, Farzad Abbasi (AEGIS) a refait les huit contrôles sur son ordinateur, avec les fichiers publics. Il a obtenu les huit résultats attendus, sans accès aux systèmes privés de NeoMundi.",
+    "lecture": "Pour le septième contrôle, Farzad Abbasi a retiré 10 observations sur 248. Les 238 signatures restantes étaient valides. Le vérificateur de NeoMundi a tout de même rejeté le dossier modifié. Chaque signature confirme que la pièce reçue est intacte. Mais comment savoir si une pièce manque ? Le vérificateur contrôle la liste des observations du dossier, appelée « manifeste », à l’aide de l’attestation signée du dossier d’origine. Ce contrôle d’ensemble a révélé le retrait. La vérification porte sur l’origine et l’intégrité des pièces. La clé de confiance est celle de NeoMundi. Ces contrôles ne certifient ni l’exactitude des réponses de l’IA ni la conformité du système. Cette fois, Farzad a examiné une version précise du code. Pour comprendre la portée de son avis et ses réserves, lisez les deux documents ensemble."
+  },
+  "usages/v02": {
+    "statut": "Revue externe",
+    "apport": "Oui. Farzad Abbasi a retiré 10 observations d’un dossier de 248. Les 238 signatures restantes étaient valides. Le vérificateur de NeoMundi a détecté la modification en contrôlant le dossier entier.",
+    "lecture": "Le retrait volontaire des dix observations correspond au septième des huit contrôles reproduits par Farzad Abbasi (AEGIS) le 30 novembre 2026. Ce test détecte une modification après signature. Il ne dit pas si toutes les interactions avaient été enregistrées au départ. Cette fois, Farzad a examiné une version précise du code. Pour comprendre la portée de son avis et ses réserves, lisez les deux documents ensemble."
+  },
+  "usages/v07": {
+    "statut": "Revue externe",
+    "apport": "Quand NeoMundi affiche « NOT TESTED », le contrôle n’a pas été effectué. Vous ne savez donc pas encore si le dossier satisfait à cette exigence.",
+    "lecture": "La revue externe porte sur le mode strict du vérificateur de NeoMundi."
+  },
+  "usages/v08": {
+    "statut": "Résultats publiés",
+    "apport": "Vous pouvez vérifier les 248 observations du dossier public avec la même attestation que lors de la revue AEGIS."
+  },
+  "usages/v09": {
+    "statut": "Simulation",
+    "apport": "Sur les 20 exemples testés, NeoMundi et la règle simple ont classé chaque cas de la même façon.",
+    "lecture": "Le 8 août, les deux méthodes ont été comparées sur dix cas positifs et dix négatifs créés pour l’essai."
+  },
+  "usages/v11": {
+    "statut": "Analyse",
+    "apport": "Une réponse peut être parfaitement cohérente et annoncer un montant faux.",
+    "lecture": "Le 24 juillet, le modèle Kimi K3 a analysé la méthode sans rejouer les essais."
+  }
+}
