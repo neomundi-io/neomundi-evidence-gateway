@@ -62,18 +62,18 @@
 <div class="wrap">
 
   <div class="hero compact">
-    <h1 class="sm">Regulatory coverage, <u>scoped honestly</u></h1>
-    <p class="lede">
-      This page is built from the same coverage data the EU AI Act Evidence
-      Pack demo publishes — it does not recompute a single number. A
-      coverage level documents a <em>contribution</em> to a requirement,
-      never a compliance verdict, and that distinction holds on every row
-      below.
-    </p>
+    <h1 class="sm">What technical evidence is available for each article of the EU AI Act?</h1>
+    <p class="lede">NeoMundi reviewed all 113 articles of the regulation. The dossier identifies a documented technical contribution for 10 of them. Open an article to see the available evidence, what it establishes and its limits.</p>
+    <div class="cta-row">
+      <a class="btn primary" href="#cards113">View the 10 articles</a>
+      <a class="btn ghost" href="#all-articles">Explore the full analysis of all 113 articles</a>
+    </div>
     <details class="reader"><summary>Reading guide</summary>
       <!-- READER_GUIDE_START --><div class="reader-guide" aria-label="What you will discover"><div><span>What you will discover</span><p>The review of all 113 articles and NeoMundi’s exact technical contribution.</p></div><div><span>Why it matters</span><p>It prevents technical evidence, partial coverage and legal compliance from being confused.</p></div><div><span>At the end, you will know</span><p>Explain the 10 contributions out of 113, available evidence and structural limits.</p></div><div><span>Who this is for</span><p>First-time reader, decision-maker, audit and legal teams — with separate legal review.</p></div></div><!-- READER_GUIDE_END -->
     </details>
   </div>
+
+  <div id="cards113" tabindex="-1" style="margin-top:var(--s6)"></div>
 
   <div class="note">
     <p><b>Three things this page will never say.</b> No coverage level means
@@ -84,7 +84,7 @@
        can establish — organisational process, human judgment, proportionality.</p>
   </div>
 
-  <div class="hero compact" style="padding-top:0">
+  <div id="all-articles" tabindex="-1" class="hero compact" style="padding-top:0">
     <div class="kicker">Exhaustive sweep — 113 articles</div>
     <h2 class="sm">Every article of the base act, read in full</h2>
     <p class="lede">
@@ -117,7 +117,7 @@
 
   <p class="small">Eight matches draw on experimental data. Articles 16 and 21 use the same test and document only part of each requirement. Article 13 has a structural limit. Article 55 has partial evidence below the required threshold.</p>
 
-  <div id="cards113" style="margin-top:var(--s6)"></div>
+
 
   <div class="note" style="margin-top:var(--s6)">
     <p><b>Source.</b> <code>../demo/data/coverage-113.json</code>, a projection
@@ -241,14 +241,13 @@ async function render113() {
 
   const green = data113.articles.filter(a => a.categorie === "vert").sort((a, b) => a.numero - b.numero);
   document.getElementById("cards113").innerHTML = `
-    <h3 class="hd">${NEOMUNDI_LANG === "en" ? `The ${d.vert} technical matches, in detail` : NEOMUNDI_LANG === "es" ? `Las ${d.vert} correspondencias técnicas, en detalle` : `Les ${d.vert} correspondances techniques, en détail`}</h3>
+    <h2 class="hd">${NEOMUNDI_LANG === "en" ? `The ${d.vert} technical matches, in detail` : NEOMUNDI_LANG === "es" ? `Las ${d.vert} correspondencias técnicas, en detalle` : `Les ${d.vert} correspondances techniques, en détail`}</h2>
     <div class="grid g2" style="margin-top:var(--s4)">
     ${green.map(a => {
       const valid = a.preuve_experimentale === "valide";
       const badge = pill(a.preuve_experimentale, expLabel(EXP_LABEL_CARD, a.preuve_experimentale, NEOMUNDI_LANG));
-      return `<div class="card">
-        <div class="lbl">Art. ${a.numero} · ${badge}</div>
-        <h3 class="hd" style="margin-top:6px">${esc(a.intitule_officiel)}</h3>
+      return `<details class="card">
+        <summary><strong>Art. ${a.numero} · ${esc(a.intitule_officiel)}</strong> ${badge}</summary>
         <p class="small" style="margin:var(--s2) 0"><b>${NEOMUNDI_LANG === "en" ? "Obligation" : NEOMUNDI_LANG === "es" ? "Obligación" : "Obligation"}:</b> ${esc(pickLang113(a, "obligation"))}</p>
         ${valid ? `
           <p class="small" style="margin:var(--s2) 0"><b>${NEOMUNDI_LANG === "en" ? "Contribution" : NEOMUNDI_LANG === "es" ? "Contribución" : "Contribution"}:</b> ${esc(pickLang113(a, "contribution"))}</p>
@@ -259,7 +258,7 @@ async function render113() {
         ` : `
           <p class="small" style="margin:var(--s2) 0">${esc(pickLang113(a, "raison"))}</p>
         `}
-      </div>`;
+      </details>`;
     }).join("")}
     </div>`;
 }
