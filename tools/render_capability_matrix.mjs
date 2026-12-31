@@ -47,14 +47,15 @@ function card(cap, cfg) {
     `<li>${esc(td(cap.id, `limites.${index}`, limit, cfg.lang))}</li>`).join('');
   const articles = capToArticles[cap.id]?.slice().sort((a, b) => a - b);
   const coverageLink = cfg.lang === 'en' ? '../evidence-coverage/' : `../evidence-coverage/index.${cfg.lang}.html`;
-  return `<div class="card" data-domain="${esc(cap.domaine)}" data-qualification="${esc(cap.qualification)}">
+  return `<details class="card" data-domain="${esc(cap.domaine)}" data-qualification="${esc(cap.qualification)}">
+        <summary>${esc(td(cap.id, 'libelle', cap.libelle, cfg.lang))}</summary>
         <div class="lbl">${esc(cap.domaine)} · <span class="mono">${esc(cap.id)}</span></div>
-        <h3 class="hd" style="margin-top:6px">${esc(td(cap.id, 'libelle', cap.libelle, cfg.lang))}</h3>
+
         <p class="small" style="margin:0 0 var(--s3)">${esc(td(cap.id, 'sait_faire', cap.sait_faire, cfg.lang))}</p>
         <div style="margin-bottom:var(--s3)"><span class="pill ${qualClass}">${esc(cap.qualification)}</span> <span class="pill p-off">${esc(cap.automatisation || '')}</span></div>
         ${limits ? `<ul class="tight small">${limits}</ul>` : ''}
         ${articles ? `<p class="small" style="margin-top:var(--s3)"><b>${cfg.act} :</b> art. ${articles.join(', ')} <a href="${coverageLink}">→</a></p>` : ''}
-      </div>`;
+      </details>`;
 }
 
 for (const cfg of configs) {
@@ -66,7 +67,7 @@ for (const cfg of configs) {
     .replace(/(<select id="f-domaine">).*?(<\/select>)/s, `$1${options(cfg.allDomain, data.decomptes.par_domaine)}$2`)
     .replace(/(<select id="f-qual">).*?(<\/select>)/s, `$1${options(cfg.allQualification, data.decomptes.par_qualification)}$2`)
     .replace(/(<div style="margin-left:auto" class="small" id="count">).*?(<\/div>)/s, `$1${data.capacites.length} / ${data.capacites.length} ${cfg.count}$2`);
-  const snapshot = `<!-- CAPABILITY_STATIC_START -->\n  <div id="list"><div class="grid g2">${data.capacites.map((cap) => card(cap, cfg)).join('')}</div></div>\n  <!-- CAPABILITY_STATIC_END -->`;
+  const snapshot = `<!-- CAPABILITY_STATIC_START -->\n  <div id="list"><div class="grid">${data.capacites.map((cap) => card(cap, cfg)).join('')}</div></div>\n  <!-- CAPABILITY_STATIC_END -->`;
   html = html.replace(/<!-- CAPABILITY_STATIC_START -->.*?<!-- CAPABILITY_STATIC_END -->/s, snapshot);
   html = html.replace(/[ \t]+$/gm, '');
   fs.writeFileSync(target, html, 'utf8');
