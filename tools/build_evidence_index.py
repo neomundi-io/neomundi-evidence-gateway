@@ -168,6 +168,21 @@ def campaigns():
 def controls():
     return json.loads((LAB/"catalogue-controles.json").read_text("utf8"))
 
+def apply_journeys(items):
+    journeys = json.loads(Path(__file__).with_name("catalogue-parcours.json").read_text("utf8"))
+    by_key = {i["famille"] + "/" + i["id"]: i for i in items}
+    required = {key for key in by_key if key.startswith(("usages/", "connecteurs/"))}
+    if set(journeys) != required:
+        raise ValueError("Parcours à réconcilier : " + str(sorted(required ^ set(journeys))))
+    for key, journey in journeys.items():
+        by_key[key]["parcours"] = journey
+    crew = by_key["interoperabilite/TOPO-CREWAI-FOURNISSEUR-REEL"]
+    crew["perimetre"] = ("La matrice historique du 3 décembre précède l’essai du 11 décembre. "
+                        "Trois appels réels ont depuis été mesurés et relus. "
+                        "Le contrôle autonome du contrat RGC sur cette topologie reste à démontrer.")
+    crew["parcours"] = journeys["connecteurs/crewai"]
+
+
 def validate(items):
     mapping=controls()
     ids={i["famille"]+"/"+i["id"] for i in items}
@@ -209,6 +224,7 @@ if __name__=="__main__":
         mapping=controls()
         for item in entries:
             item.update(mapping.get(item["famille"]+"/"+item["id"],{}))
+        apply_journeys(entries)
         validate(entries)
         path.write_text(json.dumps(dict(schema=1,controle=datetime.now(timezone.utc).isoformat(),sources=PINS,entrees=entries),ensure_ascii=False,indent=2)+"\n","utf8")
 

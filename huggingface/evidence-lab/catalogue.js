@@ -18,6 +18,37 @@ function link(parent, text, href) {
   anchor.href = url.href;
   return anchor;
 }
+function showReadback(parent, rule) {
+  const button = element(parent, 'button', 'Comparer les appels et les relectures');
+  button.type = 'button';
+  const status = element(parent, 'p', '');
+  status.setAttribute('aria-live', 'polite');
+  button.onclick = async () => {
+    button.disabled = true;
+    status.textContent = 'Lecture de la pièce versionnée…';
+    try {
+      const response = await fetch(rule.url);
+      if (!response.ok) throw Error();
+      const record = await response.json();
+      const sent = record.records.filter(row => row.submitted === true)
+        .map(row => row[rule.champ_soumis]);
+      const read = record.readback;
+      const ids = new Set(sent);
+      const match = Number.isInteger(rule.attendu) && rule.attendu > 0 &&
+        sent.length === rule.attendu && ids.size === sent.length &&
+        sent.every(id => typeof id === 'string' && id.length > 0) &&
+        read.length === sent.length && new Set(read.map(row => row.request_id)).size === sent.length &&
+        read.every(row => ids.has(row.request_id) && row.http_status === 200 && row.persisted === true);
+      status.textContent = match
+        ? rule.attendu + ' identifiant(s) soumis retrouvé(s) dans les relectures archivées, avec HTTP 200 et persisted=true.'
+        : 'Écart dans la pièce : les identifiants, les états ou le nombre attendu ne concordent pas.';
+    } catch {
+      status.textContent = 'Contrôle indisponible : la pièce n’a pas pu être lue dans le format attendu.';
+    } finally {
+      button.disabled = false;
+    }
+  };
+}
 async function start() {
   const response = await fetch('catalogue.json');
   if (!response.ok) throw Error();
@@ -38,6 +69,19 @@ async function start() {
     }
     element(article,'h2',item.titre);
     element(article,'p',item.perimetre);
+    const journey = item.parcours;
+    if (journey) {
+      if (journey.statut) element(article, 'p', journey.statut);
+      element(article, 'h3', 'Apport et portée');
+      element(article, 'p', journey.apport);
+      if (journey.lecture) element(article, 'p', journey.lecture);
+      if (journey.relecture) {
+        element(article, 'h3', 'Contrôle du relevé du connecteur');
+        element(article, 'p', 'Comparer les identifiants soumis aux relectures archivées dans la pièce. Nombre attendu : ' + journey.relecture.attendu + '.');
+        link(article, 'Lire le JSON versionné', journey.relecture.url);
+        showReadback(article, journey.relecture);
+      }
+    }
     if(item.famille==='capacites') showReplay(article,item.id);
     link(article,item.famille==='usages'?'Lire la fiche Station':'Lire la source versionnée',item.source);
     if(item.references_station) {
@@ -72,7 +116,7 @@ async function start() {
       if(c.origine) link(element(row,'p',''),'Consulter la source à son adresse actuelle',c.origine);
     }
     if (item.constat) element(article,'p',item.constat.note || '');
-    section('Calcul ou contrôle reproductible',item.famille==='capacites'?'Consulter le détail du rejeu de la matrice ci-dessus. Les témoins de contrat disposent d’un contrôle dans le navigateur.':(item.verifier || item.regle)?'Exécutable dans le navigateur.':'Aucun calcul exécutable et validé pour ce résultat dans le Lab.',item.verifier,'Exécuter le contrôle');
+    if (!journey?.relecture) section('Calcul ou contrôle reproductible',item.famille==='capacites'?'Consulter le détail du rejeu de la matrice ci-dessus. Les témoins de contrat disposent d’un contrôle dans le navigateur.':(item.verifier || item.regle)?'Exécutable dans le navigateur.':'Aucun calcul exécutable et validé pour ce résultat dans le Lab.',item.verifier,'Exécuter le contrôle');
     section('Contre-épreuve',item.regle?'Changer une mention sur une copie doit déplacer le résultat d’une unité.':item.contre?'Une copie altérée doit être refusée.':'Aucun jeu de contre-épreuve validé et rattaché à cette entrée.',item.contre,'Rejouer la contre-épreuve');
     if(item.regle) controlesMentions(article,item);
     section('Protocole',item.protocole?'Règle ou versions utilisées pour le rejeu.':'La source versionnée ci-dessus documente le périmètre. Aucun protocole de rejeu autonome qualifié ici.',item.protocole,'Consulter la règle ou les versions');

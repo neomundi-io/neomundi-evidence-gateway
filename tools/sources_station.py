@@ -79,6 +79,14 @@ def importer(read,entries,station_dir=None):
                 else:
                     aliases={e["id"]:e for e in entries if e["famille"]==family}
                     key=slug if slug in aliases else slug.replace("-opentelemetry","-via-opentelemetry").replace("-litellm","-via-litellm")
-                    item=aliases[key]
+                    if key not in aliases:
+                        if slug != "microsoft-pyrit":
+                            raise ValueError("Connecteur sans correspondance : "+slug)
+                        item=dict(famille=family,id=slug,titre=title,source=url,
+                                  perimetre="Évaluation des réponses de la cible. Relevé du 30 décembre.",
+                                  pieces=[r["url"] for r in refs])
+                        entries.append(item)
+                    else:
+                        item=aliases[key]
                 item.update(fiche_station=url,empreinte_fiche=digest,references_station=refs)
 
